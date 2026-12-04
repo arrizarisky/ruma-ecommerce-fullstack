@@ -10,6 +10,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDimensions, formatRupiah } from '@/lib/formatters';
 import type { WishlistItemWithProduct } from '@/types/catalog';
@@ -21,7 +22,6 @@ interface WishlistModalProps {
   isLoading: boolean;
   items: WishlistItemWithProduct[];
   onRemoveWishlist: (productId: string) => void;
-  onPhaseNotice: (message: string) => void;
 }
 
 export function WishlistModal({
@@ -31,8 +31,9 @@ export function WishlistModal({
   isLoading,
   items,
   onRemoveWishlist,
-  onPhaseNotice,
 }: WishlistModalProps) {
+  const { addItem, mutatingVariantIds } = useCart();
+
   if (!isOpen) return null;
 
   return (
@@ -175,15 +176,27 @@ export function WishlistModal({
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         type="button"
-                        onClick={() =>
-                          onPhaseNotice(
-                            `Keranjang belanja terintegrasi untuk "${product.name}" aktif di Fase 3.`
-                          )
+                        disabled={
+                          variant.stock <= 0 ||
+                          mutatingVariantIds.includes(variant.id)
                         }
-                        className="px-3 py-1.5 rounded-lg bg-[#222222] text-white text-xs font-semibold hover:bg-[#333333] flex items-center gap-1.5 transition-colors cursor-pointer"
+                        onClick={async () => {
+                          const res = await addItem({
+                            variantId: variant.id,
+                            quantity: 1,
+                            includeAssembly: false,
+                            productName: product.name,
+                          });
+                          if (res.ok || res.redirectedToLogin) {
+                            onClose();
+                          }
+                        }}
+                        className="px-3 py-1.5 rounded-lg bg-[#222222] text-white text-xs font-semibold hover:bg-[#333333] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                       >
                         <ShoppingBag className="w-3 h-3 text-[#F6A925]" />
-                        <span className="hidden sm:inline">Beli</span>
+                        <span className="hidden sm:inline">
+                          {variant.stock <= 0 ? 'Habis' : 'Beli'}
+                        </span>
                       </button>
 
                       <button

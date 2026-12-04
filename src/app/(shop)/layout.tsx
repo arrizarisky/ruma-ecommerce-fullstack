@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { WishlistProvider } from '@/components/account/WishlistContext';
 import { CompareProvider } from '@/components/catalog/CompareContext';
+import { CartProvider } from '@/components/checkout/CartContext';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
@@ -30,7 +31,7 @@ async function loadNavbarSession(): Promise<{
         .select('id, full_name, role, avatar_url')
         .eq('id', user.id)
         .maybeSingle(),
-      supabase.from('cart_items').select('quantity'),
+      supabase.from('cart_items').select('quantity').eq('user_id', user.id),
       supabase
         .from('wishlists')
         .select('product_id')
@@ -75,22 +76,27 @@ export default async function ShopLayout({
   const { user, cartCount, wishlistIds } = await loadNavbarSession();
 
   return (
-    <WishlistProvider
-      initialWishlistIds={wishlistIds}
+    <CartProvider
+      initialCartCount={cartCount}
       isAuthenticated={Boolean(user)}
     >
-      <div className="min-h-screen flex flex-col bg-white text-[#222222] pb-16 md:pb-0">
-        <Navbar
-          initialUser={user}
-          initialCartCount={cartCount}
-          initialWishlistCount={wishlistIds.length}
-        />
-        <CompareProvider>
-          <main className="flex-1">{children}</main>
-        </CompareProvider>
-        <Footer />
-        <BottomNav />
-      </div>
-    </WishlistProvider>
+      <WishlistProvider
+        initialWishlistIds={wishlistIds}
+        isAuthenticated={Boolean(user)}
+      >
+        <div className="min-h-screen flex flex-col bg-white text-[#222222] pb-16 md:pb-0">
+          <Navbar
+            initialUser={user}
+            initialCartCount={cartCount}
+            initialWishlistCount={wishlistIds.length}
+          />
+          <CompareProvider>
+            <main className="flex-1">{children}</main>
+          </CompareProvider>
+          <Footer />
+          <BottomNav />
+        </div>
+      </WishlistProvider>
+    </CartProvider>
   );
 }

@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Check,
   ChevronRight,
   Heart,
   Maximize2,
@@ -13,6 +12,7 @@ import {
   Star,
 } from 'lucide-react';
 import { useWishlist } from '@/components/account/WishlistContext';
+import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate, formatRupiah } from '@/lib/formatters';
 import {
@@ -55,8 +55,8 @@ function FormattedText({ text }: { text: string }) {
 
 export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
   const { isWishlisted, toggleWishlist } = useWishlist();
+  const { addItem, mutatingVariantIds } = useCart();
   const [copiedLink, setCopiedLink] = useState(false);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const parsed = parseBlogMarkdown(post.contentMarkdown);
   const firstChar = parsed.intro.charAt(0) || post.title.charAt(0) || 'R';
@@ -69,13 +69,6 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
     setTimeout(() => setCopiedLink(false), 2200);
   };
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage((prev) => (prev === msg ? null : prev));
-    }, 2400);
-  };
-
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -85,15 +78,6 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
 
   return (
     <div className="min-h-screen bg-white text-[#222222]">
-      {toastMessage && (
-        <div className="fixed top-20 right-4 sm:right-8 z-50 bg-[#18181B] text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 max-w-sm">
-          <div className="w-5 h-5 rounded-full bg-[#1E3A2B] flex items-center justify-center text-white shrink-0">
-            <Check className="w-3 h-3 stroke-3" />
-          </div>
-          <span>{toastMessage}</span>
-        </div>
-      )}
-
       {/* 1. TOP BANNER & BREADCRUMB */}
       <div className="relative bg-[#F9FAFB] border-b border-[#F0F0F0] py-10 sm:py-16 text-center overflow-hidden">
         <div
@@ -510,10 +494,19 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
 
                         <button
                           type="button"
-                          onClick={() =>
-                            showToast('Keranjang belanja aktif di Fase 3.')
+                          disabled={
+                            prod.defaultVariant.stock <= 0 ||
+                            mutatingVariantIds.includes(prod.defaultVariant.id)
                           }
-                          className="w-8 h-8 rounded-full bg-white text-[#27272A] hover:text-[#1E3A2B] hover:bg-gray-50 flex items-center justify-center shadow-xs cursor-pointer transition-all"
+                          onClick={() =>
+                            void addItem({
+                              variantId: prod.defaultVariant.id,
+                              quantity: 1,
+                              includeAssembly: false,
+                              productName: prod.name,
+                            })
+                          }
+                          className="w-8 h-8 rounded-full bg-white text-[#27272A] hover:text-[#1E3A2B] hover:bg-gray-50 flex items-center justify-center shadow-xs cursor-pointer transition-all disabled:opacity-45 disabled:cursor-not-allowed"
                           title="Tambah ke Keranjang"
                           aria-label="Tambah ke Keranjang"
                         >

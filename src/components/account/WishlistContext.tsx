@@ -346,7 +346,6 @@ export function WishlistProvider({
         isLoading={isLoadingItems}
         items={wishlistItems ?? []}
         onRemoveWishlist={(productId) => void removeWishlist(productId)}
-        onPhaseNotice={(msg) => showToast(msg)}
       />
     </WishlistContext.Provider>
   );

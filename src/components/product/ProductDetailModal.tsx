@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useWishlist } from '@/components/account/WishlistContext';
 import { useCompare } from '@/components/catalog/CompareContext';
+import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import {
   calculateMonthlyInstallment,
@@ -32,7 +33,6 @@ interface ProductDetailModalProps {
   isOpen: boolean;
   onClose: () => void;
   onOpenAR: (product: CatalogProduct, variant: CatalogVariant) => void;
-  onFeedback?: (message: string) => void;
 }
 
 export function ProductDetailModal({
@@ -41,10 +41,10 @@ export function ProductDetailModal({
   isOpen,
   onClose,
   onOpenAR,
-  onFeedback,
 }: ProductDetailModalProps) {
   const { isWishlisted, toggleWishlist } = useWishlist();
   const { isCompared, toggleCompare } = useCompare();
+  const { addItem, mutatingVariantIds } = useCart();
 
   const [selectedVariantId, setSelectedVariantId] = useState<string>(
     initialVariant?.id ?? product?.defaultVariant.id ?? ''
@@ -114,10 +114,20 @@ export function ProductDetailModal({
     selectedVariant.sku
   )}`;
 
-  const handlePhaseThreeNotice = (label: string) => {
-    onFeedback?.(
-      `${label} untuk "${product.name}" (${selectedVariant.colorName}) aktif di Fase 3.`
-    );
+  const isOutOfStock = selectedVariant.stock <= 0;
+  const isMutating = mutatingVariantIds.includes(selectedVariant.id);
+
+  const handleAddToCart = async () => {
+    if (isOutOfStock || isMutating) return;
+    const result = await addItem({
+      variantId: selectedVariant.id,
+      quantity: 1,
+      includeAssembly: product.assemblyAvailable ? includeAssembly : false,
+      productName: product.name,
+    });
+    if (result.ok) {
+      onClose();
+    }
   };
 
   return (
@@ -536,11 +546,18 @@ export function ProductDetailModal({
 
             <button
               type="button"
-              onClick={() => handlePhaseThreeNotice('Keranjang belanja')}
-              className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1E3A2B] hover:bg-[#152a1f] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              disabled={isOutOfStock || isMutating}
+              onClick={() => void handleAddToCart()}
+              className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1E3A2B] hover:bg-[#152a1f] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
-              <span>+ Keranjang</span>
+              <span>
+                {isOutOfStock
+                  ? 'Stok Habis'
+                  : isMutating
+                    ? 'Menyimpan...'
+                    : '+ Keranjang'}
+              </span>
             </button>
           </div>
         </div>

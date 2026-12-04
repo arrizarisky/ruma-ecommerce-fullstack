@@ -12,6 +12,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate, formatDimensions, formatRupiah } from '@/lib/formatters';
 import type { WishlistItemWithProduct } from '@/types/catalog';
@@ -36,6 +37,7 @@ export function WishlistView({
     removeWishlist,
     clearWishlist,
   } = useWishlist();
+  const { addItem, addItemsBatch, mutatingVariantIds } = useCart();
 
   const [displayCurrency, setDisplayCurrency] = useState<'IDR' | 'USD'>('IDR');
   const [copiedLink, setCopiedLink] = useState(false);
@@ -64,10 +66,19 @@ export function WishlistView({
     setTimeout(() => setCopiedLink(false), 2600);
   };
 
-  const handlePhaseThreeCartNotice = (label: string) => {
-    showToast(
-      `Keranjang belanja terintegrasi untuk ${label} aktif di Fase 3.`
-    );
+  const handleAddAllToCart = async () => {
+    const available = items
+      .filter((item) => item.product.defaultVariant.stock > 0)
+      .map((item) => ({
+        variantId: item.product.defaultVariant.id,
+        quantity: 1,
+        includeAssembly: false,
+        productName: item.product.name,
+      }));
+    await addItemsBatch(available, {
+      label: `${available.length} produk favorit`,
+      redirectToCart: true,
+    });
   };
 
   return (
@@ -307,12 +318,21 @@ export function WishlistView({
                       <div className="col-span-2 text-right">
                         <button
                           type="button"
-                          onClick={() =>
-                            handlePhaseThreeCartNotice(`"${product.name}"`)
+                          disabled={
+                            variant.stock <= 0 ||
+                            mutatingVariantIds.includes(variant.id)
                           }
-                          className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white font-semibold text-xs sm:text-sm transition-all shadow-xs active:scale-95 cursor-pointer whitespace-nowrap"
+                          onClick={() =>
+                            void addItem({
+                              variantId: variant.id,
+                              quantity: 1,
+                              includeAssembly: false,
+                              productName: product.name,
+                            })
+                          }
+                          className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white font-semibold text-xs sm:text-sm transition-all shadow-xs active:scale-95 cursor-pointer whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed"
                         >
-                          Add to Cart
+                          {variant.stock <= 0 ? 'Stok Habis' : 'Add to Cart'}
                         </button>
                       </div>
                     </div>
@@ -368,12 +388,21 @@ export function WishlistView({
 
                       <button
                         type="button"
-                        onClick={() =>
-                          handlePhaseThreeCartNotice(`"${product.name}"`)
+                        disabled={
+                          variant.stock <= 0 ||
+                          mutatingVariantIds.includes(variant.id)
                         }
-                        className="w-full py-2.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white font-semibold text-xs transition-all shadow-xs active:scale-95 cursor-pointer text-center"
+                        onClick={() =>
+                          void addItem({
+                            variantId: variant.id,
+                            quantity: 1,
+                            includeAssembly: false,
+                            productName: product.name,
+                          })
+                        }
+                        className="w-full py-2.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white font-semibold text-xs transition-all shadow-xs active:scale-95 cursor-pointer text-center disabled:opacity-45 disabled:cursor-not-allowed"
                       >
-                        Add to Cart
+                        {variant.stock <= 0 ? 'Stok Habis' : 'Add to Cart'}
                       </button>
                     </div>
                   </div>
@@ -414,9 +443,7 @@ export function WishlistView({
 
                 <button
                   type="button"
-                  onClick={() =>
-                    handlePhaseThreeCartNotice(`${items.length} produk favorit`)
-                  }
+                  onClick={() => void handleAddAllToCart()}
                   className="py-2.5 px-7 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white font-semibold text-xs sm:text-sm transition-all shadow-xs active:scale-95 cursor-pointer whitespace-nowrap"
                 >
                   Add All to Cart
@@ -448,11 +475,11 @@ export function WishlistView({
                 Lihat Katalog Lainnya
               </Link>
               <Link
-                href="/moodboard"
+                href="/cart"
                 className="py-2 px-4 rounded-xl bg-[#222222] hover:bg-black text-white font-semibold text-xs transition-colors flex items-center gap-1.5"
               >
                 <ShoppingBag className="w-3.5 h-3.5 text-[#F6B73C]" />
-                <span>Buka Moodboard 2D</span>
+                <span>Lihat Keranjang Belanja</span>
               </Link>
             </div>
           </div>

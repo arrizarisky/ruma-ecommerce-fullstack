@@ -20,6 +20,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
+import { useCart } from '@/components/checkout/CartContext';
 import { formatDimensions, formatRupiah } from '@/lib/formatters';
 import type { CatalogProduct, CatalogVariant } from '@/types/catalog';
 
@@ -28,7 +29,6 @@ export interface ARViewerModalProps {
   initialVariant?: CatalogVariant;
   isOpen: boolean;
   onClose: () => void;
-  onFeedback?: (message: string) => void;
 }
 
 export function ARViewerModal({
@@ -36,8 +36,8 @@ export function ARViewerModal({
   initialVariant,
   isOpen,
   onClose,
-  onFeedback,
 }: ARViewerModalProps) {
+  const { buyNow, mutatingVariantIds } = useCart();
   const defaultVariant = initialVariant ?? product?.defaultVariant ?? null;
   const [selectedVariantId, setSelectedVariantId] = useState<string>(
     defaultVariant?.id ?? ''
@@ -435,16 +435,27 @@ export function ARViewerModal({
 
           <button
             type="button"
-            onClick={() => {
-              onFeedback?.(
-                `Keranjang & checkout untuk "${product.name}" (${activeVariant.colorName}) aktif di Fase 3.`
-              );
-              onClose();
+            disabled={
+              activeVariant.stock <= 0 ||
+              mutatingVariantIds.includes(activeVariant.id)
+            }
+            onClick={async () => {
+              const res = await buyNow({
+                variantId: activeVariant.id,
+                quantity: 1,
+                includeAssembly: false,
+                productName: product.name,
+              });
+              if (res.ok || res.redirectedToLogin) {
+                onClose();
+              }
             }}
-            className="px-5 py-2.5 rounded-xl bg-[#7A907C] hover:bg-[#627764] text-white font-bold text-xs shadow-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-[#7A907C] hover:bg-[#627764] text-white font-bold text-xs shadow-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-45 disabled:cursor-not-allowed"
           >
             <ShoppingBag className="w-4 h-4" />
-            <span>Beli Sekarang</span>
+            <span>
+              {activeVariant.stock <= 0 ? 'Stok Habis' : 'Beli Sekarang'}
+            </span>
           </button>
         </div>
       </div>

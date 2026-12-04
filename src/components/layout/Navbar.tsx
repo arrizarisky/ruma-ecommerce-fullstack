@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { useWishlist } from '@/components/account/WishlistContext';
+import { useCart } from '@/components/checkout/CartContext';
 import { POPULAR_CITIES, type NavbarUserSummary } from './navbar/nav-data';
 import { NavbarMegaMenu } from './navbar/NavbarMegaMenu';
 import { NavbarMobileDrawer } from './navbar/NavbarMobileDrawer';
@@ -34,8 +35,10 @@ export function Navbar({
 }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { wishlistCount: liveWishlistCount, openWishlistModal } = useWishlist();
+  const { wishlistCount: liveWishlistCount } = useWishlist();
+  const { cartCount: liveCartCount } = useCart();
   const wishlistCount = liveWishlistCount ?? initialWishlistCount;
+  const cartCount = liveCartCount ?? initialCartCount;
 
   const [selectedCity, setSelectedCity] = useState(POPULAR_CITIES[0].name);
   const [searchQuery, setSearchQuery] = useState('');
@@ -111,6 +114,8 @@ export function Navbar({
 
   const isHome = pathname === '/';
   const isCatalog = pathname.startsWith('/catalog');
+  const isWishlist = pathname.startsWith('/wishlist');
+  const isCart = pathname.startsWith('/cart');
   const isAbout = pathname.startsWith('/about');
   const isBlog = pathname.startsWith('/blog');
   const isMoodboard = pathname.startsWith('/moodboard');
@@ -170,11 +175,14 @@ export function Navbar({
                 />
               </button>
 
-              <button
-                type="button"
+              <Link
+                href="/wishlist"
                 id="header-action-wishlist"
-                onClick={openWishlistModal}
-                className="p-2 sm:p-2.5 rounded-full hover:bg-gray-100/80 text-[#18181B] hover:text-[#1E3A2B] transition-colors relative flex items-center justify-center cursor-pointer"
+                className={`p-2 sm:p-2.5 rounded-full transition-colors relative flex items-center justify-center ${
+                  isWishlist
+                    ? 'bg-[#1E3A2B]/10 text-[#1E3A2B]'
+                    : 'hover:bg-gray-100/80 text-[#18181B] hover:text-[#1E3A2B]'
+                }`}
                 title="Wishlist Favorit"
                 aria-label="Favorit Saya"
               >
@@ -187,12 +195,16 @@ export function Navbar({
                     {wishlistCount}
                   </span>
                 )}
-              </button>
+              </Link>
 
               <Link
                 href="/cart"
                 id="header-action-cart"
-                className="p-2 sm:p-2.5 rounded-full hover:bg-gray-100/80 text-[#18181B] hover:text-[#1E3A2B] transition-colors relative flex items-center justify-center"
+                className={`p-2 sm:p-2.5 rounded-full transition-colors relative flex items-center justify-center ${
+                  isCart
+                    ? 'bg-[#1E3A2B]/10 text-[#1E3A2B]'
+                    : 'hover:bg-gray-100/80 text-[#18181B] hover:text-[#1E3A2B]'
+                }`}
                 title="Keranjang Belanja"
                 aria-label="Keranjang Belanja"
               >
@@ -200,9 +212,9 @@ export function Navbar({
                   className="w-5 h-5 sm:w-[22px] sm:h-[22px]"
                   strokeWidth={1.8}
                 />
-                {initialCartCount > 0 && (
+                {cartCount > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 bg-[#FAB836] text-[#18181B] text-[9px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
-                    {initialCartCount}
+                    {cartCount}
                   </span>
                 )}
               </Link>
@@ -397,7 +409,7 @@ export function Navbar({
         selectedCity={selectedCity}
         onSelectCity={setSelectedCity}
         user={initialUser}
-        cartCount={initialCartCount}
+        cartCount={cartCount}
         wishlistCount={wishlistCount}
         isLoggingOut={isLoggingOut}
         onLogout={handleLogout}

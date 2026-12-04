@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Check, Heart, Maximize2, ShoppingBag, Star } from 'lucide-react';
+import { Heart, Maximize2, ShoppingBag, Star } from 'lucide-react';
 import { useWishlist } from '@/components/account/WishlistContext';
+import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatRupiah } from '@/lib/formatters';
 import type { CatalogProduct } from '@/types/catalog';
@@ -16,10 +17,10 @@ export function FeaturedCollectionsSection({
   products,
 }: FeaturedCollectionsSectionProps) {
   const { isWishlisted, toggleWishlist } = useWishlist();
+  const { addItem, mutatingVariantIds } = useCart();
   const [activeTab, setActiveTab] = useState<
     'all' | 'latest' | 'best-sellers' | 'featured'
   >('latest');
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [countdown, setCountdown] = useState({
     days: 5,
     hours: 12,
@@ -65,24 +66,8 @@ export function FeaturedCollectionsSection({
     return products.slice(0, 4);
   }, [activeTab, products]);
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage((prev) => (prev === msg ? null : prev));
-    }, 2400);
-  };
-
   return (
     <section className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-gray-100">
-      {toastMessage && (
-        <div className="fixed top-20 right-4 sm:right-8 z-50 bg-[#18181B] text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 max-w-sm">
-          <div className="w-5 h-5 rounded-full bg-[#1E3A2B] flex items-center justify-center text-white shrink-0">
-            <Check className="w-3 h-3 stroke-3" />
-          </div>
-          <span>{toastMessage}</span>
-        </div>
-      )}
-
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
         <div className="inline-flex items-center justify-center gap-2 mb-2.5 text-xs sm:text-sm font-bold text-gray-900 tracking-wide">
@@ -175,10 +160,19 @@ export function FeaturedCollectionsSection({
                   <button
                     type="button"
                     title="Tambah ke Keranjang"
-                    onClick={() =>
-                      showToast('Keranjang belanja aktif di Fase 3.')
+                    disabled={
+                      product.defaultVariant.stock <= 0 ||
+                      mutatingVariantIds.includes(product.defaultVariant.id)
                     }
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-gray-900 hover:text-[#1E3A2B] transition-transform hover:scale-110 cursor-pointer border border-gray-100"
+                    onClick={() =>
+                      void addItem({
+                        variantId: product.defaultVariant.id,
+                        quantity: 1,
+                        includeAssembly: false,
+                        productName: product.name,
+                      })
+                    }
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-gray-900 hover:text-[#1E3A2B] transition-transform hover:scale-110 cursor-pointer border border-gray-100 disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                   </button>

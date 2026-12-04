@@ -1,10 +1,9 @@
 import { z } from 'zod';
 
 /**
- * Default landing path after authentication during Fase 2A
- * (switchable to '/account' once MyAccountPage is migrated in Fase 3).
+ * Default landing path after authentication (updated to '/account' in Fase 3A).
  */
-export const AUTHENTICATED_HOME_PATH = '/';
+export const AUTHENTICATED_HOME_PATH = '/account';
 
 export const loginSchema = z
   .object({

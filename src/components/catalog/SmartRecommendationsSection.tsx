@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Check,
   ChevronLeft,
   ChevronRight,
   Heart,
@@ -15,6 +14,7 @@ import {
   Star,
 } from 'lucide-react';
 import { useWishlist } from '@/components/account/WishlistContext';
+import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatRupiah } from '@/lib/formatters';
 import type { ScoredRecommendation } from '@/types/catalog';
@@ -27,11 +27,11 @@ export function SmartRecommendationsSection({
   recommendations,
 }: SmartRecommendationsSectionProps) {
   const { isWishlisted, toggleWishlist } = useWishlist();
+  const { addItem, mutatingVariantIds } = useCart();
   const [activeFilterTab, setActiveFilterTab] = useState<
     'all' | 'compact' | 'bestseller' | 'office'
   >('all');
   const [currentPage, setCurrentPage] = useState(1);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
   const itemsPerPage = 6;
 
   const filteredRecommendations = useMemo(() => {
@@ -59,27 +59,11 @@ export function SmartRecommendationsSection({
     startIndex + itemsPerPage
   );
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage((prev) => (prev === msg ? null : prev));
-    }, 2600);
-  };
-
   return (
     <section
       id="rekomendasi-cerdas-section"
       className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-gray-100 scroll-mt-20"
     >
-      {toastMessage && (
-        <div className="fixed top-20 right-4 sm:right-8 z-50 bg-gray-900 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 animate-in fade-in slide-in-from-top-2 duration-200 max-w-sm">
-          <div className="w-5 h-5 rounded-full bg-[#1E3A2B] flex items-center justify-center text-white shrink-0">
-            <Check className="w-3 h-3 stroke-3" />
-          </div>
-          <span>{toastMessage}</span>
-        </div>
-      )}
-
       {/* Section Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
         <div className="space-y-3 max-w-2xl">
@@ -200,12 +184,19 @@ export function SmartRecommendationsSection({
 
                     <button
                       type="button"
-                      onClick={() =>
-                        showToast(
-                          `Keranjang belanja terintegrasi aktif di Fase 3.`
-                        )
+                      disabled={
+                        product.defaultVariant.stock <= 0 ||
+                        mutatingVariantIds.includes(product.defaultVariant.id)
                       }
-                      className="w-8 h-8 rounded-full bg-white text-gray-900 hover:text-[#F6A925] hover:scale-105 flex items-center justify-center transition-all cursor-pointer shadow-xs border border-gray-100"
+                      onClick={() =>
+                        void addItem({
+                          variantId: product.defaultVariant.id,
+                          quantity: 1,
+                          includeAssembly: false,
+                          productName: product.name,
+                        })
+                      }
+                      className="w-8 h-8 rounded-full bg-white text-gray-900 hover:text-[#F6A925] hover:scale-105 flex items-center justify-center transition-all cursor-pointer shadow-xs border border-gray-100 disabled:opacity-45 disabled:cursor-not-allowed"
                       title="Tambah ke Keranjang"
                       aria-label={`Tambah ${product.name} ke keranjang`}
                     >

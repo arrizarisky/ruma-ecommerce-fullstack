@@ -1,69 +1,28 @@
 import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import {
+  readBoundedJsonBody as readJsonWithLimit,
+  type ReadJsonResult,
+} from '@/lib/http/read-json-body';
+import { MAX_MOODBOARD_RAW_BYTES } from '@/lib/validators/moodboard';
 import type { MoodboardCanvasNode } from '@/types/catalog';
 import type { Database } from '@/types/database';
-import { MAX_MOODBOARD_RAW_BYTES } from '@/lib/validators/moodboard';
 
-export type ReadJsonResult =
-  | { ok: true; data: unknown }
-  | { ok: false; status: 400 | 413; error: string };
+export type { ReadJsonResult };
 
 /**
- * Safely reads a JSON request body while enforcing a strict byte limit
- * to prevent oversized JSONB payload flooding.
+ * Safely reads a JSON request body for moodboard payloads (64 KB limit).
  */
 export async function readBoundedJsonBody(
   request: Request,
   maxBytes: number = MAX_MOODBOARD_RAW_BYTES
-): Promise<ReadJsonResult> {
-  const contentLength = request.headers.get('content-length');
-  if (contentLength !== null) {
-    const parsedLength = Number(contentLength);
-    if (Number.isFinite(parsedLength) && parsedLength > maxBytes) {
-      return {
-        ok: false,
-        status: 413,
-        error: 'Ukuran payload moodboard melebihi batas maksimal 64 KB.',
-      };
-    }
-  }
-
-  let rawText: string;
-  try {
-    rawText = await request.text();
-  } catch {
-    return {
-      ok: false,
-      status: 400,
-      error: 'Gagal membaca body request.',
-    };
-  }
-
-  if (Buffer.byteLength(rawText, 'utf8') > maxBytes) {
-    return {
-      ok: false,
-      status: 413,
-      error: 'Ukuran payload moodboard melebihi batas maksimal 64 KB.',
-    };
-  }
-
-  if (!rawText.trim()) {
-    return {
-      ok: false,
-      status: 400,
-      error: 'Payload JSON wajib diisi.',
-    };
-  }
-
-  try {
-    return { ok: true, data: JSON.parse(rawText) as unknown };
-  } catch {
-    return {
-      ok: false,
-      status: 400,
-      error: 'Format JSON tidak valid.',
-    };
-  }
+): Promise<ReadJsonResult<false>> {
+  return readJsonWithLimit(request, {
+    maxBytes,
+    allowEmpty: false,
+    oversizedErrorMessage:
+      'Ukuran payload moodboard melebihi batas maksimal 64 KB.',
+  });
 }
 
 /**

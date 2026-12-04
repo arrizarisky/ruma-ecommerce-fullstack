@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Check,
   Compass,
   Ruler,
   ShieldCheck,
@@ -13,6 +12,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
+import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDimensions, formatRupiah } from '@/lib/formatters';
 import type { RoomHotspotItem, RoomWithHotspots } from '@/types/catalog';
@@ -30,13 +30,13 @@ export function ShopByRoomModal({
   initialRoomSlug,
   onClose,
 }: ShopByRoomModalProps) {
+  const { addItem, addItemsBatch, mutatingVariantIds } = useCart();
   const [selectedSlug, setSelectedSlug] = useState<string>(
     initialRoomSlug || rooms[0]?.slug || 'studio'
   );
   const [activeHotspotId, setActiveHotspotId] = useState<string | null>(null);
   const [hoveredHotspotId, setHoveredHotspotId] = useState<string | null>(null);
   const [currency, setCurrency] = useState<'IDR' | 'USD'>('IDR');
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const activeScene = useMemo(() => {
     return rooms.find((r) => r.slug === selectedSlug) ?? rooms[0] ?? null;
@@ -63,13 +63,6 @@ export function ShopByRoomModal({
     return formatRupiah(priceIdr);
   };
 
-  const showToast = (message: string) => {
-    setToastMessage(message);
-    setTimeout(() => {
-      setToastMessage((prev) => (prev === message ? null : prev));
-    }, 3000);
-  };
-
   return (
     <div
       className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-200"
@@ -78,19 +71,6 @@ export function ShopByRoomModal({
       aria-label="Shop by Room Interaktif"
     >
       <div className="min-h-screen bg-white text-[#18181B]">
-        {/* Toast */}
-        {toastMessage && (
-          <div
-            id="shop-by-room-toast"
-            className="fixed top-20 right-4 sm:right-8 z-60 bg-[#18181B] text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-3 max-w-sm"
-          >
-            <div className="w-5 h-5 rounded-full bg-[#1E3A2B] flex items-center justify-center text-white shrink-0">
-              <Check className="w-3 h-3 stroke-3" />
-            </div>
-            <span>{toastMessage}</span>
-          </div>
-        )}
-
         {/* Top Header Bar */}
         <div className="sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-md">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
@@ -308,12 +288,29 @@ export function ShopByRoomModal({
                               </Link>
                               <button
                                 type="button"
-                                onClick={() =>
-                                  showToast(
-                                    `"${hotspot.product.name}" siap dipesan di Fase 3 (Cart & Midtrans Checkout).`
+                                disabled={
+                                  (hotspot.variant ?? hotspot.product.defaultVariant)
+                                    .stock <= 0 ||
+                                  mutatingVariantIds.includes(
+                                    (hotspot.variant ?? hotspot.product.defaultVariant)
+                                      .id
                                   )
                                 }
-                                className="py-2 px-3.5 bg-[#1E3A2B] hover:bg-[#152a1f] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+                                onClick={async () => {
+                                  const chosenVariant =
+                                    hotspot.variant ??
+                                    hotspot.product.defaultVariant;
+                                  const res = await addItem({
+                                    variantId: chosenVariant.id,
+                                    quantity: 1,
+                                    includeAssembly: false,
+                                    productName: hotspot.product.name,
+                                  });
+                                  if (res.redirectedToLogin) {
+                                    onClose();
+                                  }
+                                }}
+                                className="py-2 px-3.5 bg-[#1E3A2B] hover:bg-[#152a1f] text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs disabled:opacity-45 disabled:cursor-not-allowed"
                               >
                                 <ShoppingBag className="w-3.5 h-3.5" />
                                 <span>Beli</span>
@@ -498,11 +495,27 @@ export function ShopByRoomModal({
                   <button
                     type="button"
                     id="buy-room-bundle-btn"
-                    onClick={() =>
-                      showToast(
-                        `Paket "${activeScene.name}" (${sceneHotspots.length} furnitur) siap di-checkout di Fase 3!`
-                      )
-                    }
+                    onClick={async () => {
+                      const bundleItems = sceneHotspots
+                        .filter(
+                          (h) =>
+                            (h.variant ?? h.product.defaultVariant).stock > 0
+                        )
+                        .map((h) => ({
+                          variantId: (h.variant ?? h.product.defaultVariant).id,
+                          quantity: 1,
+                          includeAssembly: false,
+                          productName: h.product.name,
+                        }));
+
+                      const res = await addItemsBatch(bundleItems, {
+                        label: `Paket "${activeScene.name}"`,
+                        redirectToCart: true,
+                      });
+                      if (res.ok || res.redirectedToLogin) {
+                        onClose();
+                      }
+                    }}
                     className="w-full py-3.5 px-6 rounded-full bg-[#1E3A2B] hover:bg-[#152a1f] text-white text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer group"
                   >
                     <ShoppingBag className="w-4 h-4" />

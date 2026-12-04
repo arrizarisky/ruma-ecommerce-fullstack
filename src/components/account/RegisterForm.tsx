@@ -16,7 +16,10 @@ import {
   Sparkles,
   Truck,
 } from 'lucide-react';
-import { sanitizeNextPath } from '@/lib/validators/auth';
+import {
+  AUTHENTICATED_HOME_PATH,
+  sanitizeNextPath,
+} from '@/lib/validators/auth';
 
 interface RegisterFormProps {
   nextPath?: string | null;
@@ -24,7 +27,7 @@ interface RegisterFormProps {
 
 export function RegisterForm({ nextPath }: RegisterFormProps) {
   const router = useRouter();
-  const safeNext = sanitizeNextPath(nextPath);
+  const safeNext = sanitizeNextPath(nextPath, AUTHENTICATED_HOME_PATH);
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');

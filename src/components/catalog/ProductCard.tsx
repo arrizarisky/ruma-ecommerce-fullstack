@@ -12,6 +12,7 @@ import {
   Star,
 } from 'lucide-react';
 import { useWishlist } from '@/components/account/WishlistContext';
+import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import {
   calculateMonthlyInstallment,
@@ -24,7 +25,6 @@ import { useCompare } from './CompareContext';
 interface ProductCardProps {
   product: CatalogProduct;
   currency?: 'IDR' | 'USD';
-  onFeedback?: (message: string) => void;
   onQuickView?: (product: CatalogProduct, variant: CatalogVariant) => void;
   onOpenAR?: (product: CatalogProduct, variant: CatalogVariant) => void;
 }
@@ -36,17 +36,20 @@ function formatUsd(idr: number): string {
 export function ProductCard({
   product,
   currency = 'IDR',
-  onFeedback,
   onQuickView,
   onOpenAR,
 }: ProductCardProps) {
   const router = useRouter();
   const { isCompared, toggleCompare } = useCompare();
   const { isWishlisted, toggleWishlist } = useWishlist();
+  const { addItem, mutatingVariantIds } = useCart();
   const [selectedVariant, setSelectedVariant] = useState<CatalogVariant>(
     product.defaultVariant
   );
   const [justCheckedAction, setJustCheckedAction] = useState(false);
+
+  const isAddingToCart = mutatingVariantIds.includes(selectedVariant.id);
+  const isOutOfStock = selectedVariant.stock <= 0;
 
   const compared = isCompared(product.id);
   const wishlisted = isWishlisted(product.id);
@@ -63,18 +66,21 @@ export function ProductCard({
     selectedVariant.sku
   )}`;
 
-  const handlePendingPhaseNotice = (
-    e: MouseEvent,
-    message: string,
-    markIcon = false
-  ) => {
+  const handleAddToCart = async (e: MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (markIcon) {
+    if (isOutOfStock || isAddingToCart) return;
+
+    const result = await addItem({
+      variantId: selectedVariant.id,
+      quantity: 1,
+      includeAssembly: false,
+      productName: product.name,
+    });
+    if (result.ok) {
       setJustCheckedAction(true);
       setTimeout(() => setJustCheckedAction(false), 1400);
     }
-    onFeedback?.(message);
   };
 
   return (
@@ -299,19 +305,14 @@ export function ProductCard({
 
             <button
               type="button"
-              onClick={(e) =>
-                handlePendingPhaseNotice(
-                  e,
-                  `Keranjang belanja terintegrasi akan aktif di Fase 3. Klik "${product.name}" untuk melihat spesifikasi varian.`,
-                  true
-                )
-              }
-              className={`w-10 h-10 rounded-xl transition-all flex items-center justify-center shadow-xs shrink-0 cursor-pointer ${
+              disabled={isOutOfStock || isAddingToCart}
+              onClick={(e) => void handleAddToCart(e)}
+              className={`w-10 h-10 rounded-xl transition-all flex items-center justify-center shadow-xs shrink-0 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
                 justCheckedAction
                   ? 'bg-[#F6A925] text-gray-950 shadow-sm'
                   : 'bg-[#1E3A2B] hover:bg-[#152a1f] text-white hover:scale-105 active:scale-95'
               }`}
-              title="Tambah ke Keranjang"
+              title={isOutOfStock ? 'Stok Habis' : 'Tambah ke Keranjang'}
               aria-label={`Tambah ${product.name} ke Keranjang`}
             >
               {justCheckedAction ? (

@@ -4,7 +4,6 @@ import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
-  Check,
   ChevronLeft,
   ChevronRight,
   Heart,
@@ -15,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useWishlist } from '@/components/account/WishlistContext';
 import { useCompare } from '@/components/catalog/CompareContext';
+import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatRupiah } from '@/lib/formatters';
 import type {
@@ -49,6 +49,7 @@ export function ProductDetailView({
 }: ProductDetailViewProps) {
   const { isWishlisted, toggleWishlist } = useWishlist();
   const { isCompared, toggleCompare } = useCompare();
+  const { addItem, mutatingVariantIds } = useCart();
 
   const [selectedVariant, setSelectedVariant] =
     useState<CatalogVariant>(initialVariant);
@@ -59,7 +60,6 @@ export function ProductDetailView({
     'description' | 'additional' | 'review'
   >('description');
   const [isAROpen, setIsAROpen] = useState<boolean>(initialOpenAR);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Sync variant selection when user navigates between products
   const [prevProductId, setPrevProductId] = useState(product.id);
@@ -120,13 +120,6 @@ export function ProductDetailView({
 
   const relatedCarouselRef = useRef<HTMLDivElement>(null);
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage((prev) => (prev === msg ? null : prev));
-    }, 2800);
-  };
-
   const syncVariantUrl = (sku: string) => {
     if (typeof window === 'undefined') return;
     const url = new URL(window.location.href);
@@ -176,15 +169,6 @@ export function ProductDetailView({
 
   return (
     <div className="bg-white min-h-screen">
-      {toastMessage && (
-        <div className="fixed top-20 right-4 sm:right-8 z-50 bg-[#18181B] text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 max-w-sm animate-in fade-in slide-in-from-top-3">
-          <div className="w-5 h-5 rounded-full bg-[#1E3A2B] flex items-center justify-center text-white shrink-0">
-            <Check className="w-3 h-3 stroke-3" />
-          </div>
-          <span>{toastMessage}</span>
-        </div>
-      )}
-
       {/* Top Breadcrumb Bar */}
       <div className="border-b border-gray-100 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
@@ -295,7 +279,6 @@ export function ProductDetailView({
                   .getElementById('product-tabs-section')
                   ?.scrollIntoView({ behavior: 'smooth' });
               }}
-              onPhaseNotice={showToast}
             />
           </div>
         </div>
@@ -452,14 +435,21 @@ export function ProductDetailView({
 
                           <button
                             type="button"
+                            disabled={
+                              rel.defaultVariant.stock <= 0 ||
+                              mutatingVariantIds.includes(rel.defaultVariant.id)
+                            }
                             onClick={() =>
-                              showToast(
-                                `Keranjang belanja untuk "${rel.name}" aktif di Fase 3.`
-                              )
+                              void addItem({
+                                variantId: rel.defaultVariant.id,
+                                quantity: 1,
+                                includeAssembly: false,
+                                productName: rel.name,
+                              })
                             }
                             title="Tambah ke Keranjang"
                             aria-label={`Tambah ${rel.name} ke Keranjang`}
-                            className="w-8 h-8 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-gray-700 hover:text-[#1E3A2B] transition-all cursor-pointer"
+                            className="w-8 h-8 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-gray-700 hover:text-[#1E3A2B] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                           >
                             <ShoppingBag className="w-4 h-4" />
                           </button>
@@ -528,7 +518,6 @@ export function ProductDetailView({
         initialVariant={selectedVariant}
         isOpen={isAROpen}
         onClose={() => setIsAROpen(false)}
-        onFeedback={showToast}
       />
     </div>
   );

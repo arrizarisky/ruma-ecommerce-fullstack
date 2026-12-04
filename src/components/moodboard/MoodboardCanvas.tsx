@@ -36,6 +36,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
+import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { ARViewerDynamic } from '@/components/product/ARViewerDynamic';
 import { ProductDetailModal } from '@/components/product/ProductDetailModal';
@@ -215,6 +216,7 @@ export function MoodboardCanvas({
   preselectedVariantSku,
 }: MoodboardCanvasProps) {
   const router = useRouter();
+  const { addItemsBatch } = useCart();
   const canvasRef = useRef<HTMLDivElement>(null);
   const wasDraggingRef = useRef(false);
   const instanceCounterRef = useRef(1);
@@ -1411,11 +1413,27 @@ export function MoodboardCanvas({
 
             <button
               type="button"
-              onClick={() =>
-                showToast(
-                  `Checkout paket komposisi (${canvasItems.length} furnitur) aktif di Fase 3.`
-                )
-              }
+              onClick={async () => {
+                const validItems = canvasItems
+                  .filter((item) => item.variant.stock > 0)
+                  .map((item) => ({
+                    variantId: item.variant.id,
+                    quantity: 1,
+                    includeAssembly: false,
+                    productName: item.product.name,
+                  }));
+                if (validItems.length === 0) {
+                  showToast(
+                    'Stok seluruh furnitur di kanvas sedang habis.',
+                    'error'
+                  );
+                  return;
+                }
+                await addItemsBatch(validItems, {
+                  label: `Paket komposisi (${validItems.length} furnitur)`,
+                  redirectToCart: true,
+                });
+              }}
               disabled={canvasItems.length === 0}
               className="w-full py-3 px-5 rounded-2xl font-bold text-xs sm:text-sm bg-[#222222] hover:bg-[#333333] text-white transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
@@ -1436,7 +1454,6 @@ export function MoodboardCanvas({
           setQuickViewState(null);
           setArState({ product: prod, variant });
         }}
-        onFeedback={(msg) => showToast(msg)}
       />
 
       <ARViewerDynamic
@@ -1444,7 +1461,6 @@ export function MoodboardCanvas({
         initialVariant={arState?.variant}
         isOpen={arState !== null}
         onClose={() => setArState(null)}
-        onFeedback={(msg) => showToast(msg)}
       />
     </div>
   );

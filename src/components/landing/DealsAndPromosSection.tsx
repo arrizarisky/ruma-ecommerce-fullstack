@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, Heart, Maximize2, ShoppingBag, Star } from 'lucide-react';
+import { ArrowRight, Heart, Maximize2, ShoppingBag, Star } from 'lucide-react';
 import { useWishlist } from '@/components/account/WishlistContext';
+import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatRupiah } from '@/lib/formatters';
 import type { CatalogProduct } from '@/types/catalog';
@@ -15,7 +15,7 @@ interface DealsAndPromosSectionProps {
 
 export function DealsAndPromosSection({ products }: DealsAndPromosSectionProps) {
   const { isWishlisted, toggleWishlist } = useWishlist();
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const { addItem, mutatingVariantIds } = useCart();
 
   const dealProducts = products
     .filter((p) => p.originalPrice && p.originalPrice > p.defaultVariant.price)
@@ -23,24 +23,8 @@ export function DealsAndPromosSection({ products }: DealsAndPromosSectionProps) 
   const cardsToRender =
     dealProducts.length >= 2 ? dealProducts : products.slice(0, 2);
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage((prev) => (prev === msg ? null : prev));
-    }, 2400);
-  };
-
   return (
     <section className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-gray-100">
-      {toastMessage && (
-        <div className="fixed top-20 right-4 sm:right-8 z-50 bg-[#18181B] text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 max-w-sm">
-          <div className="w-5 h-5 rounded-full bg-[#1E3A2B] flex items-center justify-center text-white shrink-0">
-            <Check className="w-3 h-3 stroke-3" />
-          </div>
-          <span>{toastMessage}</span>
-        </div>
-      )}
-
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
         <div className="space-y-2 max-w-xl">
@@ -110,10 +94,19 @@ export function DealsAndPromosSection({ products }: DealsAndPromosSectionProps) 
                   <button
                     type="button"
                     title="Tambah ke Keranjang"
-                    onClick={() =>
-                      showToast('Keranjang belanja aktif di Fase 3.')
+                    disabled={
+                      product.defaultVariant.stock <= 0 ||
+                      mutatingVariantIds.includes(product.defaultVariant.id)
                     }
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-gray-900 hover:text-[#1E3A2B] transition-transform hover:scale-110 cursor-pointer border border-gray-100"
+                    onClick={() =>
+                      void addItem({
+                        variantId: product.defaultVariant.id,
+                        quantity: 1,
+                        includeAssembly: false,
+                        productName: product.name,
+                      })
+                    }
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-gray-900 hover:text-[#1E3A2B] transition-transform hover:scale-110 cursor-pointer border border-gray-100 disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </button>

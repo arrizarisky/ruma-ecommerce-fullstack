@@ -12,6 +12,7 @@ import {
   Star,
   Wrench,
 } from 'lucide-react';
+import { useCart } from '@/components/checkout/CartContext';
 import {
   calculateMonthlyInstallment,
   formatRupiah,
@@ -32,7 +33,6 @@ interface VariantSelectorProps {
   onToggleAssembly: (checked: boolean) => void;
   onToggleWishlist: () => void;
   onScrollToReviews: () => void;
-  onPhaseNotice: (message: string) => void;
 }
 
 function formatUsd(idr: number): string {
@@ -53,10 +53,12 @@ export function VariantSelector({
   onToggleAssembly,
   onToggleWishlist,
   onScrollToReviews,
-  onPhaseNotice,
 }: VariantSelectorProps) {
+  const { addItem, buyNow, mutatingVariantIds } = useCart();
   const [addedSuccess, setAddedSuccess] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
+
+  const isMutating = mutatingVariantIds.includes(selectedVariant.id);
 
   const currentPrice = selectedVariant.price;
   const maxOrderQty = Math.min(20, Math.max(1, selectedVariant.stock));
@@ -77,18 +79,28 @@ export function VariantSelector({
     ...(product.isSpaceSaver ? ['Hemat Ruang'] : []),
   ].join(', ');
 
-  const handleAddToCartClick = () => {
-    setAddedSuccess(true);
-    setTimeout(() => setAddedSuccess(false), 1800);
-    onPhaseNotice(
-      `Keranjang & checkout untuk ${quantity}× "${product.name}" (${selectedVariant.colorName})${includeAssembly ? ' + Jasa Rakit' : ''} aktif di Fase 3.`
-    );
+  const handleAddToCartClick = async () => {
+    if (isOutOfStock || isMutating) return;
+    const result = await addItem({
+      variantId: selectedVariant.id,
+      quantity,
+      includeAssembly: product.assemblyAvailable ? includeAssembly : false,
+      productName: product.name,
+    });
+    if (result.ok) {
+      setAddedSuccess(true);
+      setTimeout(() => setAddedSuccess(false), 1800);
+    }
   };
 
-  const handleBuyNowClick = () => {
-    onPhaseNotice(
-      `Checkout Midtrans Sandbox untuk ${quantity}× "${product.name}" (${selectedVariant.colorName}) aktif di Fase 3.`
-    );
+  const handleBuyNowClick = async () => {
+    if (isOutOfStock || isMutating) return;
+    await buyNow({
+      variantId: selectedVariant.id,
+      quantity,
+      includeAssembly: product.assemblyAvailable ? includeAssembly : false,
+      productName: product.name,
+    });
   };
 
   const handleCopyShareLink = () => {
@@ -263,8 +275,8 @@ export function VariantSelector({
 
         <button
           type="button"
-          onClick={handleAddToCartClick}
-          disabled={isOutOfStock}
+          onClick={() => void handleAddToCartClick()}
+          disabled={isOutOfStock || isMutating}
           id="add-to-cart-cta-btn"
           className={`px-7 sm:px-8 h-12 rounded-full font-semibold text-sm transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
             addedSuccess
@@ -275,17 +287,17 @@ export function VariantSelector({
           {addedSuccess ? (
             <>
               <Check className="w-4 h-4 text-[#F6A925]" />
-              <span>Siap di Fase 3</span>
+              <span>Ditambahkan!</span>
             </>
           ) : (
-            <span>Add To Cart</span>
+            <span>{isMutating ? 'Menyimpan...' : 'Add To Cart'}</span>
           )}
         </button>
 
         <button
           type="button"
-          onClick={handleBuyNowClick}
-          disabled={isOutOfStock}
+          onClick={() => void handleBuyNowClick()}
+          disabled={isOutOfStock || isMutating}
           id="buy-now-cta-btn"
           className="px-7 sm:px-8 h-12 rounded-full font-semibold text-sm bg-[#F6A925] hover:bg-[#e09519] text-gray-950 transition-all shadow-sm flex items-center justify-center active:scale-98 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >

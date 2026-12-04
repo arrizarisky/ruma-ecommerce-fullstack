@@ -147,7 +147,6 @@ export function CatalogView({
   const localMaxHeight =
     draggingSliders.maxHeight ?? initialFilters.maxHeight ?? 200;
 
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [quickViewState, setQuickViewState] = useState<{
     product: CatalogProduct;
     variant: CatalogVariant;
@@ -156,13 +155,6 @@ export function CatalogView({
     product: CatalogProduct;
     variant: CatalogVariant;
   } | null>(null);
-
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage((prev) => (prev === msg ? null : prev));
-    }, 2800);
-  };
 
   const navigateWithFilters = useCallback(
     (next: CatalogFilterParams) => {
@@ -770,16 +762,6 @@ export function CatalogView({
 
   return (
     <div className="min-h-screen bg-white text-[#18181B]">
-      {/* Feedback Toast */}
-      {toastMessage && (
-        <div className="fixed top-20 right-4 sm:right-8 z-50 bg-[#18181B] text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 animate-in fade-in slide-in-from-top-3 duration-200 max-w-sm">
-          <div className="w-5 h-5 rounded-full bg-[#1E3A2B] flex items-center justify-center text-white shrink-0">
-            <Check className="w-3 h-3 stroke-3" />
-          </div>
-          <span>{toastMessage}</span>
-        </div>
-      )}
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
           {/* Desktop Sticky Sidebar */}
@@ -936,7 +918,6 @@ export function CatalogView({
                     key={product.id}
                     product={product}
                     currency={currency}
-                    onFeedback={showToast}
                     onQuickView={(prod, variant) =>
                       setQuickViewState({ product: prod, variant })
                     }
@@ -1076,7 +1057,6 @@ export function CatalogView({
           setQuickViewState(null);
           setArState({ product: prod, variant });
         }}
-        onFeedback={showToast}
       />
 
       {/* AR Viewer Modal (Client-only ssr: false) */}
@@ -1085,7 +1065,6 @@ export function CatalogView({
         initialVariant={arState?.variant}
         isOpen={arState !== null}
         onClose={() => setArState(null)}
-        onFeedback={showToast}
       />
     </div>
   );

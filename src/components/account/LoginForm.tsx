@@ -17,7 +17,10 @@ import {
   Sparkles,
   Truck,
 } from 'lucide-react';
-import { sanitizeNextPath } from '@/lib/validators/auth';
+import {
+  AUTHENTICATED_HOME_PATH,
+  sanitizeNextPath,
+} from '@/lib/validators/auth';
 
 const DEMO_ACCOUNTS = {
   customer: {
@@ -38,7 +41,7 @@ interface LoginFormProps {
 
 export function LoginForm({ nextPath }: LoginFormProps) {
   const router = useRouter();
-  const safeNext = sanitizeNextPath(nextPath);
+  const safeNext = sanitizeNextPath(nextPath, AUTHENTICATED_HOME_PATH);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
