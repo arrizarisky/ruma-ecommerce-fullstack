@@ -1,0 +1,116 @@
+import Link from 'next/link';
+import { ArrowRight, BookOpen, Calendar, Clock } from 'lucide-react';
+import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
+import { formatDate } from '@/lib/formatters';
+import type { BlogPostSummary } from '@/types/catalog';
+
+interface LatestBlogsSectionProps {
+  posts: BlogPostSummary[];
+}
+
+export function LatestBlogsSection({ posts }: LatestBlogsSectionProps) {
+  return (
+    <section
+      id="news-blogs-section"
+      className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-gray-100"
+    >
+      {/* Header Row */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16">
+        <div>
+          <div className="flex items-center gap-2 mb-2 sm:mb-2.5">
+            <span className="w-5 sm:w-6 h-[2.5px] bg-[#F6A925] rounded-full inline-block" />
+            <span className="text-xs sm:text-sm font-bold text-gray-900 tracking-wide">
+              News &amp; Blogs • Ruma Journal
+            </span>
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-gray-900 tracking-tight leading-tight">
+            Our Latest <br />
+            <span className="text-[#1E3A2B]">News &amp; Blogs</span>
+          </h2>
+
+          <p className="text-xs sm:text-sm text-gray-500 mt-2.5 max-w-xl leading-relaxed">
+            Inspirasi penataan ruang kompak, tips furnitur multifungsi pintar,
+            dan panduan memilih perabotan hemat ruang untuk kos &amp; apartemen
+            studio.
+          </p>
+        </div>
+
+        <Link
+          href="/blog"
+          className="px-7 py-3 rounded-full bg-[#1E3A2B] hover:bg-[#152a1f] text-white text-sm font-bold transition-all duration-200 shadow-xs hover:shadow-md self-start sm:self-auto shrink-0 flex items-center gap-2"
+        >
+          <BookOpen className="w-4 h-4 text-[#F6A925]" />
+          <span>View All Blogs</span>
+        </Link>
+      </div>
+
+      {/* 3 Blog Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+        {posts.slice(0, 3).map((blog) => {
+          const postHref = `/blog/${blog.slug}`;
+          return (
+            <article
+              key={blog.id}
+              className="group flex flex-col justify-between"
+            >
+              <div>
+                <Link
+                  href={postHref}
+                  className="relative aspect-[16/11] w-full rounded-2xl sm:rounded-3xl overflow-visible bg-gray-100 block"
+                >
+                  <ImageWithSkeleton
+                    src={blog.coverImageUrl}
+                    alt={blog.title}
+                    objectFit="cover"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="rounded-2xl sm:rounded-3xl transition-transform duration-300 group-hover:scale-[1.02]"
+                    containerClassName="rounded-2xl sm:rounded-3xl"
+                  />
+
+                  <div className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 bg-[#F6A925] text-gray-950 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow-xs ring-4 ring-white whitespace-nowrap z-10 flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-gray-950/70" />
+                    <span>{formatDate(blog.publishedAt)}</span>
+                  </div>
+                </Link>
+
+                <div className="pt-7 sm:pt-8 flex flex-col items-start">
+                  <div className="flex items-center gap-2 mb-2 text-xs font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#EBF1EC] text-[#1E3A2B] font-bold">
+                      {blog.category}
+                    </span>
+                    <span className="text-gray-300">•</span>
+                    <span className="text-gray-500 flex items-center gap-1 font-medium">
+                      <Clock className="w-3 h-3 text-gray-400" />
+                      {blog.readTimeMinutes} min baca
+                    </span>
+                  </div>
+
+                  <Link href={postHref}>
+                    <h3 className="text-lg sm:text-xl font-bold text-gray-900 leading-snug hover:text-[#1E3A2B] transition-colors line-clamp-2">
+                      {blog.title}
+                    </h3>
+                  </Link>
+
+                  <p className="text-xs sm:text-sm text-gray-500 leading-relaxed mt-2.5 sm:mt-3 line-clamp-2">
+                    {blog.excerpt}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4 sm:mt-5">
+                <Link
+                  href={postHref}
+                  className="text-xs sm:text-sm font-bold text-gray-900 underline underline-offset-4 hover:text-[#1E3A2B] transition-colors inline-flex items-center gap-1"
+                >
+                  <span>Read More</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#F6A925]" />
+                </Link>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

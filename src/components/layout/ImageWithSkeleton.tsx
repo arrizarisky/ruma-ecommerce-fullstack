@@ -12,6 +12,7 @@ export interface ImageWithSkeletonProps {
   objectFit?: 'contain' | 'cover' | 'fill' | 'none' | 'scale-down';
   sizes?: string;
   priority?: boolean;
+  preload?: boolean;
 }
 
 const OBJECT_FIT_CLASS: Record<
@@ -36,12 +37,14 @@ export function ImageWithSkeleton({
   objectFit = 'contain',
   sizes = '(max-width: 768px) 100vw, 50vw',
   priority = false,
+  preload,
 }: ImageWithSkeletonProps) {
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const [errorSrc, setErrorSrc] = useState<string | null>(null);
 
   const isLoaded = loadedSrc === src;
   const hasError = errorSrc === src;
+  const shouldPreload = preload ?? priority;
 
   return (
     <div
@@ -67,7 +70,7 @@ export function ImageWithSkeleton({
           alt={alt}
           fill
           sizes={sizes}
-          priority={priority}
+          preload={shouldPreload}
           onLoad={() => setLoadedSrc(src)}
           onError={() => setErrorSrc(src)}
           className={`${OBJECT_FIT_CLASS[objectFit]} transition-opacity duration-400 ease-out ${

@@ -1,0 +1,143 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { ArrowRight, Minus, Plus } from 'lucide-react';
+
+const FAQ_ITEMS = [
+  {
+    id: 'faq-1',
+    question: 'What types of furniture do you offer?',
+    answer:
+      'Kami mengkhususkan diri pada furnitur multifungsi pintar (compact living furniture) yang dirancang khusus untuk kamar kos, apartemen studio, dan hunian urban berukuran kompak. Koleksi utama kami mencakup Meja Lipat Dinding Hidrolik NookDesk 3-in-1, Senja Sofa Bed dengan 3 sudut sandaran ergonomis, Meja Makan Lipat Drop-Leaf, serta Ranjang Hidrolik LiftBed 840L.',
+    actionLabel: 'Jelajahi Katalog Ruma',
+    actionHref: '/catalog',
+  },
+  {
+    id: 'faq-2',
+    question: 'What payment methods do you accept?',
+    answer:
+      'Kami menerima berbagai metode pembayaran digital resmi dan aman melalui Midtrans: Transfer Bank Virtual Account (BCA, Mandiri, BNI, BRI, Permata), QRIS instan (GoPay, OVO, Dana, ShopeePay), Kartu Kredit/Debit (Visa, MasterCard, JCB) dengan proteksi 3D-Secure, serta program cicilan 0%.',
+    actionLabel: null,
+    actionHref: null,
+  },
+  {
+    id: 'faq-3',
+    question: 'Can I track my furniture delivery?',
+    answer:
+      'Ya! Setiap pesanan di Ruma dilengkapi dengan nomor resi kargo khusus dan pelacakan multi-paket. Anda dapat memantau status pengiriman melalui halaman Lacak Pesanan pada navigasi web Ruma serta memilih opsi jasa perakitan teknisi di lokasi.',
+    actionLabel: 'Lacak Pesanan',
+    actionHref: '/track',
+  },
+  {
+    id: 'faq-4',
+    question: 'What is your return policy?',
+    answer:
+      'Kami memberikan Garansi Bebas Khawatir 14 Hari kalender sejak pesanan diterima. Jika produk mengalami cacat manufaktur atau kerusakan perjalanan, tim Customer Support Ruma siap membantu pengajuan klaim garansi berbasis video unboxing secara transparan.',
+    actionLabel: null,
+    actionHref: null,
+  },
+  {
+    id: 'faq-5',
+    question: 'What materials are used in your furniture?',
+    answer:
+      'Seluruh koleksi Ruma dibuat dari material pilihan berkualitas tinggi dan ramah lingkungan: Plywood / Multipleks Grade E0 bersertifikasi emisi rendah, finishing laminasi HPL anti-gores & tahan panas, busa High Resilience Foam, serta engsel gas-spring berstandar Jerman.',
+    actionLabel: null,
+    actionHref: null,
+  },
+  {
+    id: 'faq-6',
+    question: 'Are there any discounts or promotions available?',
+    answer:
+      'Ya, kami rutin menyediakan Diskon Paket Bundling Shop by Room (hemat 10%), promo gratis ongkir Jabodetabek, serta kode promo selamat datang bagi pelanggan baru.',
+    actionLabel: 'Coba di Denah 2D',
+    actionHref: '/moodboard',
+  },
+];
+
+export function FaqSection() {
+  const [openFaqId, setOpenFaqId] = useState<string | null>('faq-2');
+
+  return (
+    <section
+      id="faqs-section"
+      className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-gray-100 scroll-mt-20"
+    >
+      <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="inline-flex items-center gap-2 mb-3">
+          <span className="w-5 sm:w-6 h-[2.5px] bg-[#F6A925] rounded-full inline-block" />
+          <span className="text-xs sm:text-sm font-bold text-gray-900 tracking-wide">
+            Faqs
+          </span>
+        </div>
+
+        <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black tracking-tight leading-tight text-gray-900">
+          Question? <span className="text-[#1E3A2B]">Look here.</span>
+        </h2>
+      </div>
+
+      <div className="max-w-4xl mx-auto space-y-4">
+        {FAQ_ITEMS.map((faq) => {
+          const isOpen = openFaqId === faq.id;
+          return (
+            <div
+              key={faq.id}
+              className={`transition-all duration-300 rounded-2xl sm:rounded-3xl overflow-hidden ${
+                isOpen
+                  ? 'bg-[#1E3A2B] text-white border border-[#1E3A2B] shadow-md'
+                  : 'bg-white text-gray-900 border border-gray-100 hover:border-gray-200 hover:bg-[#FAFBFB] shadow-xs'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
+                aria-expanded={isOpen}
+                className="w-full text-left px-6 py-5 sm:px-8 sm:py-6 flex items-center justify-between gap-4 cursor-pointer select-none"
+              >
+                <span
+                  className={`text-base sm:text-lg font-bold transition-colors ${
+                    isOpen ? 'text-white' : 'text-gray-900'
+                  }`}
+                >
+                  {faq.question}
+                </span>
+
+                <div
+                  className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                    isOpen ? 'text-[#F6A925]' : 'text-gray-900'
+                  }`}
+                >
+                  {isOpen ? (
+                    <Minus className="w-5 h-5 stroke-[2.5]" />
+                  ) : (
+                    <Plus className="w-5 h-5 stroke-[2.5]" />
+                  )}
+                </div>
+              </button>
+
+              {isOpen && (
+                <div className="px-6 pb-6 sm:px-8 sm:pb-7 pt-0 animate-in fade-in duration-200">
+                  <p className="text-white/85 text-xs sm:text-sm md:text-base leading-relaxed">
+                    {faq.answer}
+                  </p>
+
+                  {faq.actionLabel && faq.actionHref && (
+                    <div className="mt-4 pt-4 border-t border-white/15 flex items-center gap-3">
+                      <Link
+                        href={faq.actionHref}
+                        className="px-5 py-2.5 rounded-full bg-white text-[#1E3A2B] hover:bg-gray-100 text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs"
+                      >
+                        <span>{faq.actionLabel}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { CompareProvider } from '@/components/catalog/CompareContext';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
@@ -77,7 +78,9 @@ export default async function ShopLayout({
         initialCartCount={cartCount}
         initialWishlistCount={wishlistCount}
       />
-      <main className="flex-1">{children}</main>
+      <CompareProvider>
+        <main className="flex-1">{children}</main>
+      </CompareProvider>
       <Footer />
       <BottomNav />
     </div>

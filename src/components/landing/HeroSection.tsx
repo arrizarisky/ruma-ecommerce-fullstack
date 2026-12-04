@@ -1,0 +1,369 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import {
+  Armchair,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Sparkles,
+} from 'lucide-react';
+import { motion } from 'motion/react';
+import { formatRupiah } from '@/lib/formatters';
+import type { RoomWithHotspots } from '@/types/catalog';
+
+interface HeroSectionProps {
+  rooms: RoomWithHotspots[];
+  onOpenRooms: (roomSlug?: string) => void;
+}
+
+const CUSTOMER_AVATARS = [
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80',
+  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80',
+  'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80',
+  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80',
+];
+
+export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
+  const [roomsQueue, setRoomsQueue] = useState<RoomWithHotspots[]>(rooms);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [offsetPx, setOffsetPx] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const handleNextRoom = useCallback(() => {
+    if (isTransitioning || roomsQueue.length <= 1) return;
+    const cardWidth = cardRef.current ? cardRef.current.offsetWidth : 380;
+    const gap =
+      typeof window !== 'undefined' && window.innerWidth >= 640 ? 20 : 16;
+    const step = cardWidth + gap;
+
+    setIsTransitioning(true);
+    setOffsetPx(-step);
+
+    setTimeout(() => {
+      setRoomsQueue((prev) =>
+        prev.length > 1 ? [...prev.slice(1), prev[0]] : prev
+      );
+      setIsTransitioning(false);
+      setOffsetPx(0);
+    }, 650);
+  }, [isTransitioning, roomsQueue.length]);
+
+  const handlePrevRoom = useCallback(() => {
+    if (isTransitioning || roomsQueue.length <= 1) return;
+    const cardWidth = cardRef.current ? cardRef.current.offsetWidth : 380;
+    const gap =
+      typeof window !== 'undefined' && window.innerWidth >= 640 ? 20 : 16;
+    const step = cardWidth + gap;
+
+    setRoomsQueue((prev) =>
+      prev.length > 1
+        ? [prev[prev.length - 1], ...prev.slice(0, prev.length - 1)]
+        : prev
+    );
+    setIsTransitioning(false);
+    setOffsetPx(-step);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setIsTransitioning(true);
+        setOffsetPx(0);
+        setTimeout(() => {
+          setIsTransitioning(false);
+        }, 650);
+      });
+    });
+  }, [isTransitioning, roomsQueue.length]);
+
+  useEffect(() => {
+    if (isHovered || roomsQueue.length <= 1) return;
+    const timer = setInterval(() => {
+      handleNextRoom();
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [isHovered, handleNextRoom, roomsQueue.length]);
+
+  return (
+    <section className="relative pt-8 sm:pt-14 pb-16 sm:pb-24 lg:pb-28 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto overflow-hidden">
+      {/* Subtle decorative dot pattern */}
+      <div
+        className="absolute top-4 left-1/2 -translate-x-1/2 pointer-events-none opacity-25"
+        aria-hidden="true"
+      >
+        <svg width="120" height="60" viewBox="0 0 120 60" fill="none">
+          <circle cx="25" cy="12" r="3" fill="#A1A1AA" />
+          <circle cx="45" cy="8" r="2.5" fill="#D4D4D8" />
+          <circle cx="65" cy="14" r="3" fill="#A1A1AA" />
+          <circle cx="85" cy="10" r="3" fill="#D4D4D8" />
+          <circle cx="35" cy="28" r="3.5" fill="#A1A1AA" />
+          <circle cx="55" cy="24" r="3" fill="#D4D4D8" />
+          <circle cx="75" cy="30" r="3.5" fill="#A1A1AA" />
+          <circle cx="95" cy="26" r="2.5" fill="#D4D4D8" />
+          <circle cx="40" cy="46" r="3" fill="#A1A1AA" />
+          <circle cx="60" cy="48" r="2.5" fill="#D4D4D8" />
+          <circle cx="80" cy="44" r="3" fill="#A1A1AA" />
+        </svg>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+        {/* Left Column */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="lg:col-span-5 space-y-6 sm:space-y-8"
+        >
+          {/* Pill Badge */}
+          <div className="relative inline-block">
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-gray-50/80 shadow-2xs border border-gray-200/80">
+              <span className="w-7 h-7 rounded-full bg-[#1E3A2B]/10 flex items-center justify-center text-[#1E3A2B] shrink-0">
+                <Armchair className="w-3.5 h-3.5" />
+              </span>
+              <span className="text-xs sm:text-sm font-semibold text-gray-900 tracking-tight">
+                The Best Online Furniture Store
+              </span>
+            </div>
+
+            <div
+              className="absolute -top-3 -right-3 pointer-events-none text-[#F6A925]"
+              aria-hidden="true"
+            >
+              <svg
+                className="w-6 h-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              >
+                <path d="M12 2V6M12 18V22M2 12H6M18 12H22M4.93 4.93L7.76 7.76M16.24 16.24L19.07 19.07M4.93 19.07L7.76 16.24M16.24 7.76L19.07 4.93" />
+              </svg>
+            </div>
+          </div>
+
+          {/* Main Headline */}
+          <div className="space-y-4 max-w-xl">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black text-gray-900 tracking-tight leading-[1.12]">
+              Explore Our <span className="text-[#1E3A2B]">Modern</span>
+              <br />
+              <span className="text-[#1E3A2B]">Furniture Collection</span>
+            </h1>
+            <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed font-normal">
+              Platform e-commerce furnitur spesialis apartemen studio dan kamar
+              kos. Setiap produk dirancang dengan dimensi presisi, mekanisme
+              lipat hidrolik, dan ruang simpan rahasia tanpa kompromi estetika
+              Japandi.
+            </p>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-1">
+            <Link
+              href="/catalog"
+              className="px-8 py-3.5 rounded-full bg-[#1E3A2B] hover:bg-[#152a1f] text-white font-bold text-sm sm:text-base flex items-center gap-2.5 shadow-sm hover:shadow-md transition-all active:scale-[0.98] group"
+            >
+              <span>Shop Now</span>
+              <ArrowRight className="w-4 h-4 text-[#F6A925] group-hover:translate-x-1 transition-transform" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => onOpenRooms()}
+              className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-gray-900 hover:text-[#1E3A2B] underline underline-offset-4 cursor-pointer transition-colors"
+            >
+              <Sparkles className="w-4 h-4 text-[#F6A925]" />
+              <span>Shop by Room</span>
+            </button>
+          </div>
+
+          {/* Customer Social Proof */}
+          <div className="flex items-center gap-4 pt-2">
+            <div className="flex items-center">
+              {CUSTOMER_AVATARS.map((src, idx) => (
+                <div
+                  key={src}
+                  className={`relative w-10 h-10 rounded-full border-2 border-white overflow-hidden shadow-2xs ${
+                    idx > 0 ? '-ml-2.5' : ''
+                  }`}
+                >
+                  <Image
+                    src={src}
+                    alt={`Pelanggan Ruma ${idx + 1}`}
+                    fill
+                    sizes="40px"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+              <div className="w-10 h-10 rounded-full bg-[#F6A925] text-gray-950 font-extrabold flex items-center justify-center -ml-2.5 border-2 border-white shadow-2xs text-sm relative z-10">
+                +
+              </div>
+            </div>
+
+            <div className="space-y-0.5">
+              <div className="text-base font-black text-gray-900 tracking-tight">
+                4.9 Ratings+
+              </div>
+              <div className="text-xs text-gray-500 font-medium">
+                Trusted by 50k+ Customers
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Right Column: Auto-swapping Room Carousel */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08, ease: 'easeOut' }}
+          className="lg:col-span-7 relative overflow-hidden select-none py-1"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          <div
+            className="flex items-stretch gap-4 sm:gap-5"
+            style={{
+              transform: `translateX(${offsetPx}px)`,
+              transition: isTransitioning
+                ? 'transform 650ms cubic-bezier(0.2, 0.9, 0.3, 1)'
+                : 'none',
+              willChange: 'transform',
+            }}
+          >
+            {roomsQueue.map((room, index) => {
+              const isFirst = index === 0;
+              const isSecond = index === 1;
+
+              return (
+                <div
+                  key={room.id}
+                  ref={isFirst ? cardRef : undefined}
+                  onClick={() => {
+                    if (isSecond) handleNextRoom();
+                  }}
+                  className={`w-[82%] sm:w-[68%] lg:w-[66%] shrink-0 bg-white rounded-3xl border border-gray-100 shadow-xs hover:shadow-md p-3.5 sm:p-4 relative flex flex-col justify-between transition-all ${
+                    isSecond ? 'cursor-pointer hover:border-gray-200' : ''
+                  }`}
+                >
+                  {/* Image Stage with DB Hotspots */}
+                  <div className="w-full aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden relative group/stage bg-gray-100">
+                    <Image
+                      src={room.coverImageUrl}
+                      alt={room.name}
+                      fill
+                      preload={isFirst}
+                      sizes="(max-width: 1024px) 85vw, 45vw"
+                      className="object-cover transition-transform duration-700 group-hover/stage:scale-105"
+                    />
+
+                    <div className="absolute inset-0 bg-linear-to-t from-black/25 via-transparent to-black/10 pointer-events-none" />
+
+                    {/* Hotspots from PostgreSQL */}
+                    {room.hotspots.map((spot, spotIdx) => {
+                      if (!spot.product) return null;
+                      const priceIdr =
+                        spot.variant?.price ?? spot.product.basePrice;
+                      const showCallout = spotIdx === 0;
+
+                      return (
+                        <div
+                          key={spot.id}
+                          className="absolute z-20 group/pin"
+                          style={{
+                            top: `${spot.yPercent}%`,
+                            left: `${spot.xPercent}%`,
+                          }}
+                        >
+                          <Link
+                            href={`/products/${spot.product.slug}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="w-6 sm:w-7 h-6 sm:h-7 rounded-full bg-white/45 hover:bg-white/85 backdrop-blur-xs flex items-center justify-center border-2 border-white shadow-md transition-all hover:scale-110"
+                            title={spot.note ?? spot.product.name}
+                            aria-label={`Lihat ${spot.product.name}`}
+                          >
+                            <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping absolute opacity-75" />
+                            <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-white group-hover/pin:bg-[#1E3A2B] transition-colors relative z-10" />
+                          </Link>
+
+                          {showCallout && (
+                            <Link
+                              href={`/products/${spot.product.slug}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className="hidden sm:inline-flex absolute -top-6 left-7 bg-gray-900/90 hover:bg-gray-900 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/20 shadow-md whitespace-nowrap transition-transform hover:scale-105"
+                            >
+                              {formatRupiah(priceIdr)}
+                            </Link>
+                          )}
+
+                          <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover/pin:flex flex-col items-center z-30 pointer-events-none">
+                            <div className="bg-gray-900 text-white text-[10px] font-bold py-1 px-2.5 rounded-lg whitespace-nowrap shadow-xl border border-white/10 text-center">
+                              <div>{spot.note ?? spot.product.name}</div>
+                              <div className="text-[#F6A925] font-semibold">
+                                {formatRupiah(priceIdr)}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Card Footer */}
+                  <div className="flex items-center justify-between pt-3.5 sm:pt-4 px-1">
+                    <div className="truncate pr-2">
+                      <h3 className="text-lg sm:text-xl font-black text-gray-900 tracking-tight truncate">
+                        {room.roomType}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-gray-500 font-medium mt-0.5 truncate">
+                        {room.dimensionsLabel} • {room.hotspots.length} Produk
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenRooms(room.slug);
+                      }}
+                      className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-[#1E3A2B] hover:bg-[#152a1f] text-white flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+                      title={`Jelajahi ${room.roomType}`}
+                      aria-label={`Jelajahi ${room.roomType}`}
+                    >
+                      <ArrowUpRight className="w-5 sm:w-6 h-5 sm:h-6" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Carousel Controls */}
+          <div className="flex items-center gap-3 pt-5 pl-1">
+            <button
+              type="button"
+              onClick={handlePrevRoom}
+              className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-[#1E3A2B] hover:bg-[#152a1f] text-white flex items-center justify-center shadow-xs cursor-pointer transition-all hover:scale-105 active:scale-95"
+              title="Koleksi Ruangan Sebelumnya"
+              aria-label="Previous Room"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleNextRoom}
+              className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-[#F6A925] hover:bg-[#e09519] text-gray-950 flex items-center justify-center shadow-xs cursor-pointer transition-all hover:scale-105 active:scale-95 font-black"
+              title="Koleksi Ruangan Berikutnya"
+              aria-label="Next Room"
+            >
+              <ArrowRight className="w-5 h-5 stroke-[2.5]" />
+            </button>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

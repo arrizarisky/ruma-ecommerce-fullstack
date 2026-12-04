@@ -1,0 +1,618 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  Check,
+  ChevronRight,
+  Heart,
+  Maximize2,
+  ShoppingBag,
+  Star,
+} from 'lucide-react';
+import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
+import { formatDate, formatRupiah } from '@/lib/formatters';
+import {
+  parseBlogMarkdown,
+  parseInlineFormatting,
+} from '@/lib/markdown-blog';
+import type { BlogPostDetail, BlogPostSummary } from '@/types/catalog';
+
+interface BlogArticleViewProps {
+  post: BlogPostDetail;
+  otherPosts: BlogPostSummary[];
+}
+
+const AUTHOR_AVATAR =
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80';
+
+const EDITORIAL_CATEGORIES = [
+  'Sofa',
+  'Materials',
+  'Design',
+  'Space Saving',
+];
+
+function FormattedText({ text }: { text: string }) {
+  const segments = parseInlineFormatting(text);
+  return (
+    <>
+      {segments.map((seg, idx) => {
+        if (seg.bold) {
+          return <strong key={idx}>{seg.text}</strong>;
+        }
+        if (seg.italic) {
+          return <em key={idx}>{seg.text}</em>;
+        }
+        return <span key={idx}>{seg.text}</span>;
+      })}
+    </>
+  );
+}
+
+export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const parsed = parseBlogMarkdown(post.contentMarkdown);
+  const firstChar = parsed.intro.charAt(0) || post.title.charAt(0) || 'R';
+  const introRest = parsed.intro.slice(1);
+  const alsoRead = otherPosts[0] ?? null;
+
+  const handleCopyLink = () => {
+    navigator.clipboard?.writeText(window.location.href);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2200);
+  };
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage((prev) => (prev === msg ? null : prev));
+    }, 2400);
+  };
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-white text-[#222222]">
+      {toastMessage && (
+        <div className="fixed top-20 right-4 sm:right-8 z-50 bg-[#18181B] text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 max-w-sm">
+          <div className="w-5 h-5 rounded-full bg-[#1E3A2B] flex items-center justify-center text-white shrink-0">
+            <Check className="w-3 h-3 stroke-3" />
+          </div>
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
+      {/* 1. TOP BANNER & BREADCRUMB */}
+      <div className="relative bg-[#F9FAFB] border-b border-[#F0F0F0] py-10 sm:py-16 text-center overflow-hidden">
+        <div
+          className="absolute top-4 right-10 md:right-24 opacity-35 pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <div className="grid grid-cols-4 gap-2.5">
+            {Array.from({ length: 16 }).map((_, i) => (
+              <div
+                key={`dot-tr-${i}`}
+                className="w-2 h-2 rounded-full bg-[#A1A1AA]"
+              />
+            ))}
+          </div>
+        </div>
+        <div
+          className="absolute bottom-4 left-10 md:left-24 opacity-35 pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <div className="grid grid-cols-4 gap-2.5">
+            {Array.from({ length: 16 }).map((_, i) => (
+              <div
+                key={`dot-bl-${i}`}
+                className="w-2 h-2 rounded-full bg-[#A1A1AA]"
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#18181B] tracking-tight mb-3">
+            Blog Details
+          </h1>
+          <div className="flex items-center justify-center gap-2 text-sm text-[#71717A] font-medium">
+            <Link href="/" className="hover:text-[#1E3A2B] transition-colors">
+              Home
+            </Link>
+            <span className="text-[#A1A1AA]">/</span>
+            <Link href="/blog" className="hover:text-[#1E3A2B] transition-colors">
+              Blog
+            </Link>
+            <span className="text-[#A1A1AA]">/</span>
+            <span className="text-[#18181B] font-semibold">Blog Details</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        {/* 2. MAIN HERO IMAGE & HEADER METADATA */}
+        <div className="mb-10 sm:mb-14">
+          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm aspect-[16/9] max-h-[540px] w-full bg-[#EAEAEA] mb-6 sm:mb-8">
+            <Image
+              src={post.coverImageUrl}
+              alt={post.title}
+              fill
+              preload
+              sizes="(max-width: 1152px) 100vw, 1152px"
+              className="object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-4">
+            <span className="bg-[#1E3A2B] text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-2xs">
+              {post.category}
+            </span>
+            <span className="bg-[#F4F4F5] text-[#52525B] text-xs font-semibold px-4 py-1.5 rounded-full">
+              Ruma Journal
+            </span>
+          </div>
+
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#18181B] text-center tracking-tight max-w-3xl mx-auto leading-snug mb-5">
+            {post.title}
+          </h2>
+
+          <div className="flex items-center justify-center gap-3 text-xs sm:text-sm text-[#71717A]">
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border border-[#E4E4E7] shrink-0">
+              <Image
+                src={AUTHOR_AVATAR}
+                alt={post.authorName}
+                fill
+                sizes="36px"
+                className="object-cover"
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <span className="text-[#18181B] font-semibold">
+                Written by {post.authorName}
+              </span>
+              <span className="text-[#D4D4D8]">|</span>
+              <span>{formatDate(post.publishedAt)}</span>
+              <span className="text-[#D4D4D8]">|</span>
+              <span>{post.readTimeMinutes} min Read</span>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. ARTICLE LAYOUT WITH SHARE BAR & SIDEBAR */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 relative">
+          {/* Left Sticky Share Bar */}
+          <div className="hidden lg:block lg:col-span-1">
+            <div className="sticky top-28 flex flex-col items-center gap-3">
+              <span className="text-[11px] font-bold tracking-widest text-[#71717A] uppercase mb-1">
+                SHARE
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="w-9 h-9 rounded-full bg-[#1E3A2B] text-white flex items-center justify-center hover:bg-[#2C523B] transition-transform active:scale-95 shadow-xs cursor-pointer"
+                title="Salin tautan artikel"
+                aria-label="Share ke Facebook"
+              >
+                <span className="font-bold text-sm">f</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="w-9 h-9 rounded-full bg-[#1E3A2B] text-white flex items-center justify-center hover:bg-[#2C523B] transition-transform active:scale-95 shadow-xs cursor-pointer"
+                title="Salin tautan artikel"
+                aria-label="Share ke X"
+              >
+                <span className="font-bold text-xs">𝕏</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="w-9 h-9 rounded-full bg-[#1E3A2B] text-white flex items-center justify-center hover:bg-[#2C523B] transition-transform active:scale-95 shadow-xs cursor-pointer"
+                title="Salin tautan artikel"
+                aria-label="Share ke LinkedIn"
+              >
+                <span className="font-bold text-xs">in</span>
+              </button>
+
+              {copiedLink && (
+                <div className="text-[10px] text-[#1E3A2B] font-bold bg-[#E8F1EB] px-2 py-1 rounded-md text-center mt-2">
+                  Link disalin!
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Center Main Content */}
+          <div className="lg:col-span-7 space-y-8">
+            {/* Drop-cap Intro */}
+            {parsed.intro && (
+              <div className="text-[#3F3F46] leading-relaxed text-sm sm:text-base">
+                <div className="float-left mr-3 mb-1 w-9 h-9 rounded-full bg-[#FAB836] text-[#18181B] font-black text-xl flex items-center justify-center shadow-xs select-none">
+                  {firstChar.toUpperCase()}
+                </div>
+                <p className="inline">
+                  <FormattedText text={introRest} />
+                </p>
+              </div>
+            )}
+
+            {/* Dynamic Markdown Sections */}
+            {parsed.sections.map((sec, idx) => (
+              <div key={sec.id} id={sec.id} className="scroll-mt-28 space-y-4">
+                <h3 className="text-lg sm:text-xl font-bold text-[#18181B]">
+                  {sec.title}
+                </h3>
+
+                {sec.paragraphs.map((p, pIdx) => (
+                  <p
+                    key={pIdx}
+                    className="text-[#52525B] text-sm sm:text-base leading-relaxed"
+                  >
+                    <FormattedText text={p} />
+                  </p>
+                ))}
+
+                {sec.bullets.length > 0 && (
+                  <ul className="space-y-3.5 pt-1">
+                    {sec.bullets.map((tip, tIdx) => (
+                      <li
+                        key={tIdx}
+                        className="flex items-start gap-3 text-[#52525B] text-sm sm:text-base leading-relaxed"
+                      >
+                        <div className="w-4 h-4 rounded-full bg-[#FAB836] flex items-center justify-center shrink-0 mt-1">
+                          <div className="w-2 h-2 rounded-full bg-[#1E3A2B]" />
+                        </div>
+                        <span>
+                          <FormattedText text={tip} />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {/* Showcase Sub-images after section 2 */}
+                {idx === 1 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div className="relative rounded-2xl overflow-hidden shadow-2xs aspect-[4/3] bg-[#F4F4F5]">
+                      <Image
+                        src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+                        alt="Inspirasi penataan interior ruang tamu kompak"
+                        fill
+                        sizes="(max-width: 640px) 100vw, 320px"
+                        className="object-cover hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="relative rounded-2xl overflow-hidden shadow-2xs aspect-[4/3] bg-[#F4F4F5]">
+                      <Image
+                        src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
+                        alt="Sofa minimalis berprofil ramping"
+                        fill
+                        sizes="(max-width: 640px) 100vw, 320px"
+                        className="object-cover hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {/* Also Read Callout after section 3 */}
+                {idx === 2 && alsoRead && (
+                  <div className="bg-[#1E3A2B] text-white p-5 sm:p-6 rounded-2xl shadow-sm my-6 border-l-4 border-[#FAB836]">
+                    <div className="text-xs font-bold text-[#FAB836] mb-1.5 uppercase tracking-wider">
+                      Also Read :
+                    </div>
+                    <Link
+                      href={`/blog/${alsoRead.slug}`}
+                      className="text-left font-medium text-white/95 hover:text-[#FAB836] transition-colors text-sm sm:text-base group inline-flex items-center gap-1.5"
+                    >
+                      <span>&ldquo;{alsoRead.title}&rdquo;</span>
+                      <ChevronRight className="w-4 h-4 opacity-70 group-hover:translate-x-1 transition-transform inline" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+            ))}
+
+            {/* Author Bio Card */}
+            <div className="bg-[#FAB836] text-[#18181B] p-6 rounded-2xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-8">
+              <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-white/60 shrink-0">
+                <Image
+                  src={AUTHOR_AVATAR}
+                  alt={post.authorName}
+                  fill
+                  sizes="56px"
+                  className="object-cover"
+                />
+              </div>
+              <div>
+                <h4 className="font-extrabold text-base text-[#18181B] mb-1">
+                  {post.authorName}
+                </h4>
+                <p className="text-xs sm:text-sm text-[#18181B]/85 leading-relaxed">
+                  Tim Kurasi &amp; Desain Ruang Kompak RUMA — membantu penghuni
+                  kamar kos dan apartemen urban memilih furnitur multifungsi yang
+                  awet dan presisi.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Sidebar */}
+          <aside className="lg:col-span-4 space-y-8">
+            <div className="sticky top-28 space-y-8">
+              {/* Filter by Categories */}
+              <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#EAEAEA] shadow-2xs">
+                <h3 className="text-base font-extrabold text-[#18181B] mb-4">
+                  Blog Categories
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {EDITORIAL_CATEGORIES.map((cat) => {
+                    const isSelected =
+                      post.category.toLowerCase() === cat.toLowerCase();
+                    return (
+                      <Link
+                        key={cat}
+                        href={`/blog?category=${encodeURIComponent(cat)}`}
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                          isSelected
+                            ? 'bg-[#1E3A2B] text-white shadow-2xs'
+                            : 'bg-[#F4F4F5] text-[#52525B] hover:bg-[#EAEAEA] hover:text-[#18181B]'
+                        }`}
+                      >
+                        {cat}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Table of Content */}
+              {parsed.sections.length > 0 && (
+                <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#EAEAEA] shadow-2xs">
+                  <h3 className="text-base font-extrabold text-[#18181B] mb-4">
+                    Table of Content
+                  </h3>
+                  <nav className="flex flex-col space-y-2.5 text-xs sm:text-sm">
+                    {parsed.sections.map((sec) => (
+                      <button
+                        key={sec.id}
+                        type="button"
+                        onClick={() => scrollToSection(sec.id)}
+                        className="text-left text-[#52525B] hover:text-[#1E3A2B] transition-colors cursor-pointer py-0.5"
+                      >
+                        {sec.title}
+                      </button>
+                    ))}
+                  </nav>
+                </div>
+              )}
+
+              {/* Promo Banner Card */}
+              <div className="relative rounded-2xl overflow-hidden aspect-[4/5] shadow-md group">
+                <Image
+                  src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80"
+                  alt="Modern Dining and Living Furniture"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 360px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 flex flex-col justify-end text-white">
+                  <span className="text-xs font-semibold text-white/90 mb-1">
+                    — Latest Offers
+                  </span>
+                  <h4 className="text-xl sm:text-2xl font-black mb-4 leading-snug">
+                    <span className="text-[#FAB836]">20% Off</span> on Latest
+                    Furniture
+                  </h4>
+                  <Link
+                    href="/catalog"
+                    className="inline-flex items-center justify-center gap-2 bg-[#FAB836] hover:bg-[#E5A730] text-[#18181B] font-bold text-xs sm:text-sm py-2.5 px-5 rounded-full transition-all active:scale-95 shadow-sm w-fit"
+                  >
+                    <span>Shop Now</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        {/* 4. KATALOG FURNITURE TERKAIT (dari related_product_ids DB) */}
+        {post.relatedProducts.length > 0 && (
+          <div
+            id="blog-catalog-section"
+            className="mt-16 sm:mt-24 pt-10 border-t border-[#EAEAEA] scroll-mt-28"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#18181B] tracking-tight">
+                  Katalog Furniture Terkait
+                </h3>
+              </div>
+              <Link
+                href="/catalog"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1E3A2B] hover:text-[#2C523B] transition-colors group"
+              >
+                <span>Lihat Semua Katalog</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+              {post.relatedProducts.map((prod) => {
+                const priceIdr = prod.defaultVariant.price;
+                const discountPercent =
+                  prod.originalPrice && prod.originalPrice > priceIdr
+                    ? Math.round(
+                        ((prod.originalPrice - priceIdr) / prod.originalPrice) *
+                          100
+                      )
+                    : null;
+                const detailHref = `/products/${prod.slug}`;
+
+                return (
+                  <div
+                    key={prod.id}
+                    className="bg-[#F8F9FA] rounded-[28px] p-4 sm:p-5 flex flex-col transition-all duration-300 hover:shadow-md border border-gray-100/80 group/card"
+                  >
+                    <div className="relative rounded-[22px] overflow-hidden bg-white aspect-[4/3] flex items-center justify-center">
+                      <Link href={detailHref} className="block w-full h-full">
+                        <ImageWithSkeleton
+                          src={prod.defaultVariant.imageUrl}
+                          alt={prod.name}
+                          objectFit="cover"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="group-hover/card:scale-105 transition-transform duration-500"
+                        />
+                      </Link>
+
+                      {discountPercent !== null && (
+                        <span className="absolute top-3 left-3 bg-[#1E3A2B] text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-xs tracking-tight pointer-events-none">
+                          {discountPercent}% off
+                        </span>
+                      )}
+
+                      <div className="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            showToast(
+                              `Wishlist "${prod.name}" tersedia di Fase 2C.`
+                            )
+                          }
+                          className="w-8 h-8 rounded-full bg-white text-[#27272A] hover:text-[#A31D1D] hover:bg-gray-50 flex items-center justify-center shadow-xs cursor-pointer transition-all"
+                          title="Tambah ke Wishlist"
+                          aria-label="Wishlist"
+                        >
+                          <Heart className="w-4 h-4" />
+                        </button>
+
+                        <Link
+                          href={detailHref}
+                          className="w-8 h-8 rounded-full bg-white text-[#27272A] hover:text-[#1E3A2B] hover:bg-gray-50 flex items-center justify-center shadow-xs transition-all"
+                          title="Lihat Detail Produk"
+                          aria-label="Lihat Detail Produk"
+                        >
+                          <Maximize2 className="w-4 h-4" />
+                        </Link>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            showToast('Keranjang belanja aktif di Fase 3.')
+                          }
+                          className="w-8 h-8 rounded-full bg-white text-[#27272A] hover:text-[#1E3A2B] hover:bg-gray-50 flex items-center justify-center shadow-xs cursor-pointer transition-all"
+                          title="Tambah ke Keranjang"
+                          aria-label="Tambah ke Keranjang"
+                        >
+                          <ShoppingBag className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="pt-3.5 pb-1 px-1 flex flex-col flex-1">
+                      <div className="flex items-center justify-between mb-1.5">
+                        <span className="text-xs text-[#71717A] font-medium">
+                          {prod.categoryName}
+                        </span>
+                        <div className="flex items-center gap-1">
+                          <Star className="w-3.5 h-3.5 fill-[#FAB836] text-[#FAB836]" />
+                          <span className="text-xs font-bold text-[#18181B]">
+                            {prod.rating !== null && prod.reviewCount > 0
+                              ? prod.rating.toFixed(1)
+                              : 'Baru'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <Link href={detailHref}>
+                        <h4
+                          className="font-bold text-sm sm:text-base text-[#18181B] hover:text-[#1E3A2B] transition-colors truncate mb-2"
+                          title={prod.name}
+                        >
+                          {prod.name}
+                        </h4>
+                      </Link>
+
+                      <div className="flex items-baseline gap-2 mt-auto">
+                        <span className="text-base sm:text-lg font-extrabold text-[#18181B]">
+                          {formatRupiah(priceIdr)}
+                        </span>
+                        {prod.originalPrice && prod.originalPrice > priceIdr && (
+                          <span className="text-xs sm:text-sm text-[#A1A1AA] line-through font-normal">
+                            {formatRupiah(prod.originalPrice)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* 5. LATEST RELATED NEWS & BLOGS */}
+        {otherPosts.length > 0 && (
+          <div className="mt-16 sm:mt-24 pt-10 border-t border-[#EAEAEA]">
+            <div className="text-center mb-10">
+              <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#FAB836] tracking-wider mb-2">
+                <span className="w-6 h-0.5 bg-[#FAB836]" />
+                <span className="text-[#52525B]">Related News &amp; Blogs</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#18181B] tracking-tight">
+                Latest Related{' '}
+                <span className="text-[#1E3A2B]">News &amp; Blogs</span>
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+              {otherPosts.slice(0, 3).map((rPost) => (
+                <Link
+                  key={rPost.id}
+                  href={`/blog/${rPost.slug}`}
+                  className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-[#EAEAEA] hover:shadow-md transition-all"
+                >
+                  <div className="relative aspect-[16/10] bg-[#F4F4F5] overflow-hidden">
+                    <ImageWithSkeleton
+                      src={rPost.coverImageUrl}
+                      alt={rPost.title}
+                      objectFit="cover"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span className="absolute bottom-3 left-3 bg-[#FAB836] text-[#18181B] font-bold text-xs px-3 py-1 rounded-md shadow-xs z-10">
+                      {formatDate(rPost.publishedAt)}
+                    </span>
+                  </div>
+
+                  <div className="p-5 flex flex-col flex-1">
+                    <h4 className="font-extrabold text-base sm:text-lg text-[#18181B] group-hover:text-[#1E3A2B] transition-colors mb-2 leading-snug">
+                      {rPost.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-[#71717A] leading-relaxed mb-4 flex-1 line-clamp-2">
+                      {rPost.excerpt}
+                    </p>
+                    <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E3A2B] underline underline-offset-4 group-hover:text-[#2C523B]">
+                      <span>Read More</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

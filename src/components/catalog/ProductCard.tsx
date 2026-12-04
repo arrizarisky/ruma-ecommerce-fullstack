@@ -1,0 +1,288 @@
+'use client';
+
+import { useState, type MouseEvent } from 'react';
+import Link from 'next/link';
+import {
+  Camera,
+  Check,
+  Eye,
+  Heart,
+  ShoppingCart,
+  Star,
+} from 'lucide-react';
+import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
+import {
+  calculateMonthlyInstallment,
+  formatDimensions,
+  formatRupiah,
+} from '@/lib/formatters';
+import type { CatalogProduct, CatalogVariant } from '@/types/catalog';
+import { useCompare } from './CompareContext';
+
+interface ProductCardProps {
+  product: CatalogProduct;
+  currency?: 'IDR' | 'USD';
+  onFeedback?: (message: string) => void;
+}
+
+function formatUsd(idr: number): string {
+  return `$${Math.round(idr / 15000).toFixed(2)}`;
+}
+
+export function ProductCard({
+  product,
+  currency = 'IDR',
+  onFeedback,
+}: ProductCardProps) {
+  const { isCompared, toggleCompare } = useCompare();
+  const [selectedVariant, setSelectedVariant] = useState<CatalogVariant>(
+    product.defaultVariant
+  );
+  const [justCheckedAction, setJustCheckedAction] = useState(false);
+
+  const compared = isCompared(product.id);
+  const currentPrice = selectedVariant.price;
+  const monthlyPayLater = calculateMonthlyInstallment(currentPrice, 6);
+  const discountPercent =
+    product.originalPrice && product.originalPrice > currentPrice
+      ? Math.round(
+          ((product.originalPrice - currentPrice) / product.originalPrice) * 100
+        )
+      : null;
+
+  const detailHref = `/products/${product.slug}?variant=${encodeURIComponent(
+    selectedVariant.sku
+  )}`;
+
+  const handlePendingPhaseNotice = (
+    e: MouseEvent,
+    message: string,
+    markIcon = false
+  ) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (markIcon) {
+      setJustCheckedAction(true);
+      setTimeout(() => setJustCheckedAction(false), 1400);
+    }
+    onFeedback?.(message);
+  };
+
+  return (
+    <article className="group bg-white rounded-3xl p-5 sm:p-6 border border-gray-100 hover:border-gray-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative">
+      {/* Top Media Container */}
+      <div className="relative aspect-4/3 sm:aspect-[16/11] rounded-2xl overflow-hidden bg-gray-50 mb-4 sm:mb-5">
+        <Link href={detailHref} className="block w-full h-full">
+          <ImageWithSkeleton
+            src={selectedVariant.imageUrl}
+            alt={`${product.name} - ${selectedVariant.colorName}`}
+            objectFit="cover"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="group-hover:scale-104 transition-transform duration-500 ease-out"
+            containerClassName="rounded-2xl"
+          />
+        </Link>
+
+        {/* Top Badges */}
+        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10 pointer-events-none">
+          {product.isSpaceSaver && (
+            <span className="px-2.5 py-1 rounded-lg bg-[#1E3A2B] text-white text-[10px] sm:text-[11px] font-bold backdrop-blur-xs tracking-tight whitespace-nowrap shadow-xs">
+              HEMAT RUANG
+            </span>
+          )}
+          {discountPercent !== null && (
+            <span className="px-2.5 py-1 rounded-lg bg-[#F6A925] text-gray-950 text-[10px] sm:text-[11px] font-black shadow-xs whitespace-nowrap">
+              HEMAT {discountPercent}%
+            </span>
+          )}
+        </div>
+
+        {/* Top Right Action Icons */}
+        <div className="absolute top-3 right-3 flex flex-col gap-2 z-10">
+          <button
+            type="button"
+            onClick={(e) =>
+              handlePendingPhaseNotice(
+                e,
+                `Simpan "${product.name}" ke Wishlist tersedia di halaman detail produk (Fase 2C).`
+              )
+            }
+            className="w-9 h-9 rounded-full bg-white/95 text-gray-500 hover:text-red-500 hover:bg-white shadow-xs flex items-center justify-center transition-all cursor-pointer"
+            title="Tambah ke Wishlist"
+            aria-label={`Simpan ${product.name} ke Wishlist`}
+          >
+            <Heart className="w-4.5 h-4.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) =>
+              handlePendingPhaseNotice(
+                e,
+                `Pratinjau AR "${product.name}" tersedia di detail produk (Fase 2C).`
+              )
+            }
+            className="w-9 h-9 rounded-full bg-white/95 text-gray-500 hover:text-[#1E3A2B] hover:bg-white shadow-xs flex items-center justify-center transition-all cursor-pointer"
+            title="Lihat AR di Ruanganmu"
+            aria-label={`Pratinjau AR ${product.name}`}
+          >
+            <Camera className="w-4.5 h-4.5" />
+          </button>
+        </div>
+
+        {/* Floating Quick Action Bar on Hover */}
+        <div className="absolute inset-x-3 bottom-3 z-10 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          <Link
+            href={detailHref}
+            className="flex-1 py-2.5 px-4 rounded-xl bg-white/95 text-gray-900 text-xs sm:text-sm font-bold shadow-md hover:bg-white flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+          >
+            <Eye className="w-4 h-4 text-[#1E3A2B]" />
+            <span>Lihat Detail Lengkap</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Product Content Details */}
+      <div className="flex-1 flex flex-col justify-between">
+        <div>
+          {/* Dimension pill & honest rating */}
+          <div className="flex items-center justify-between gap-2 mb-2.5">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold font-mono truncate max-w-[65%]">
+              {formatDimensions({
+                length: selectedVariant.lengthCm,
+                width: selectedVariant.widthCm,
+                height: selectedVariant.heightCm,
+              })}
+            </span>
+
+            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-gray-900 shrink-0 whitespace-nowrap font-medium">
+              <Star className="w-4 h-4 fill-[#F6A925] text-[#F6A925]" />
+              {product.rating !== null && product.reviewCount > 0 ? (
+                <>
+                  <span className="font-black">{product.rating.toFixed(1)}</span>
+                  <span className="text-gray-400 text-xs">
+                    ({product.reviewCount})
+                  </span>
+                </>
+              ) : (
+                <span className="text-[11px] font-bold text-[#1E3A2B] bg-[#1E3A2B]/10 px-2 py-0.5 rounded-full">
+                  Baru
+                </span>
+              )}
+            </div>
+          </div>
+
+          <Link href={detailHref}>
+            <h3 className="font-black text-base sm:text-lg text-gray-900 line-clamp-1 group-hover:text-[#1E3A2B] transition-colors mb-1.5 leading-snug">
+              {product.name}
+            </h3>
+          </Link>
+
+          <p className="text-xs sm:text-sm text-gray-500 line-clamp-2 leading-relaxed mb-4 min-h-[36px] sm:min-h-[40px]">
+            {product.tagline}
+          </p>
+
+          {/* Variant Swatches */}
+          <div className="flex items-center justify-between gap-2 mb-4 py-1">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-xs text-gray-500 whitespace-nowrap font-medium">
+                Warna:
+              </span>
+              <span className="text-xs font-bold text-gray-900 truncate">
+                {selectedVariant.colorName}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 p-1 shrink-0">
+              {product.variants.map((v) => {
+                const isSelected = selectedVariant.id === v.id;
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => setSelectedVariant(v)}
+                    className={`w-6 h-6 rounded-full flex items-center justify-center p-[2px] transition-all shrink-0 cursor-pointer ${
+                      isSelected
+                        ? 'ring-2 ring-[#1E3A2B] ring-offset-2 ring-offset-white shadow-xs scale-105'
+                        : 'ring-1 ring-black/15 hover:ring-black/40 hover:scale-110'
+                    }`}
+                    title={`${v.colorName} (${v.materialName})`}
+                    aria-label={`Pilih varian ${v.colorName}`}
+                  >
+                    <span
+                      className="w-full h-full rounded-full block border border-black/10 shadow-inner"
+                      style={{ backgroundColor: v.colorHex }}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Pricing & PayLater Section */}
+        <div>
+          <div className="pt-3.5 border-t border-gray-100">
+            <div className="flex items-baseline gap-2.5 flex-wrap">
+              <span className="text-lg sm:text-xl font-black text-gray-900 whitespace-nowrap">
+                {currency === 'IDR'
+                  ? formatRupiah(currentPrice)
+                  : formatUsd(currentPrice)}
+              </span>
+              {product.originalPrice && product.originalPrice > currentPrice && (
+                <span className="text-xs sm:text-sm text-gray-400 line-through whitespace-nowrap">
+                  {currency === 'IDR'
+                    ? formatRupiah(product.originalPrice)
+                    : formatUsd(product.originalPrice)}
+                </span>
+              )}
+            </div>
+            <div className="text-xs text-gray-500 mt-1.5 flex items-center gap-1.5 whitespace-nowrap overflow-hidden text-ellipsis">
+              <span className="font-medium">Cicilan 0%:</span>
+              <span className="font-bold text-[#1E3A2B]">
+                {formatRupiah(monthlyPayLater)}/bln
+              </span>
+            </div>
+          </div>
+
+          {/* Bottom Actions: Compare Checkbox & Cart Notice */}
+          <div className="mt-4 pt-3.5 flex items-center justify-between gap-3 border-t border-gray-100">
+            <label className="flex items-center gap-2 text-xs text-gray-500 hover:text-gray-900 cursor-pointer select-none whitespace-nowrap truncate font-medium">
+              <input
+                type="checkbox"
+                checked={compared}
+                onChange={() => toggleCompare(product)}
+                className="w-4 h-4 rounded text-[#1E3A2B] accent-[#1E3A2B] cursor-pointer"
+              />
+              <span className="truncate">Bandingkan</span>
+            </label>
+
+            <button
+              type="button"
+              onClick={(e) =>
+                handlePendingPhaseNotice(
+                  e,
+                  `Keranjang belanja terintegrasi akan aktif di Fase 3. Klik "${product.name}" untuk melihat spesifikasi varian.`,
+                  true
+                )
+              }
+              className={`w-10 h-10 rounded-xl transition-all flex items-center justify-center shadow-xs shrink-0 cursor-pointer ${
+                justCheckedAction
+                  ? 'bg-[#F6A925] text-gray-950 shadow-sm'
+                  : 'bg-[#1E3A2B] hover:bg-[#152a1f] text-white hover:scale-105 active:scale-95'
+              }`}
+              title="Tambah ke Keranjang"
+              aria-label={`Tambah ${product.name} ke Keranjang`}
+            >
+              {justCheckedAction ? (
+                <Check className="w-4.5 h-4.5 stroke-[2.5]" />
+              ) : (
+                <ShoppingCart className="w-4.5 h-4.5" />
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}

@@ -1,0 +1,184 @@
+'use client';
+
+import { useState, type FormEvent } from 'react';
+import Link from 'next/link';
+import { Check, Mail } from 'lucide-react';
+
+export function NewsletterSection() {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+  const [error, setError] = useState('');
+  const [copiedCoupon, setCopiedCoupon] = useState(false);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!email.trim() || !email.includes('@') || !email.includes('.')) {
+      setError('Silakan masukkan alamat email yang valid.');
+      return;
+    }
+    setError('');
+    setSubscribed(true);
+  };
+
+  return (
+    <section
+      id="newsletter-section"
+      className="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-[#F6F7F9]"
+    >
+      {/* Decorative Scatter Dots - Top Right */}
+      <div
+        className="absolute top-4 sm:top-8 right-4 sm:right-12 pointer-events-none opacity-40 select-none hidden sm:block"
+        aria-hidden="true"
+      >
+        <svg width="130" height="95" viewBox="0 0 130 95" fill="none">
+          <circle cx="20" cy="18" r="3" fill="#1E3A2B" />
+          <circle cx="48" cy="12" r="2.5" fill="#1E3A2B" />
+          <circle cx="75" cy="22" r="3.5" fill="#1E3A2B" />
+          <circle cx="102" cy="14" r="2.5" fill="#1E3A2B" />
+          <circle cx="118" cy="28" r="3" fill="#1E3A2B" />
+          <circle cx="34" cy="42" r="3.5" fill="#1E3A2B" />
+          <circle cx="62" cy="36" r="2.5" fill="#1E3A2B" />
+          <circle cx="88" cy="46" r="3.5" fill="#1E3A2B" />
+          <circle cx="114" cy="52" r="2" fill="#1E3A2B" />
+          <circle cx="18" cy="62" r="2.5" fill="#1E3A2B" />
+          <circle cx="52" cy="68" r="3.5" fill="#1E3A2B" />
+          <circle cx="82" cy="72" r="2.5" fill="#1E3A2B" />
+          <circle cx="106" cy="62" r="3" fill="#1E3A2B" />
+          <circle cx="40" cy="85" r="2" fill="#1E3A2B" />
+          <circle cx="72" cy="88" r="3" fill="#1E3A2B" />
+        </svg>
+      </div>
+
+      {/* Decorative Scatter Dots - Bottom Left */}
+      <div
+        className="absolute bottom-4 sm:bottom-8 left-4 sm:left-12 pointer-events-none opacity-40 select-none hidden sm:block"
+        aria-hidden="true"
+      >
+        <svg width="130" height="95" viewBox="0 0 130 95" fill="none">
+          <circle cx="16" cy="24" r="2.5" fill="#1E3A2B" />
+          <circle cx="42" cy="16" r="3.5" fill="#1E3A2B" />
+          <circle cx="68" cy="30" r="2" fill="#1E3A2B" />
+          <circle cx="94" cy="22" r="3" fill="#1E3A2B" />
+          <circle cx="116" cy="32" r="2.5" fill="#1E3A2B" />
+          <circle cx="28" cy="48" r="3.5" fill="#1E3A2B" />
+          <circle cx="56" cy="44" r="2.5" fill="#1E3A2B" />
+          <circle cx="82" cy="54" r="3.5" fill="#1E3A2B" />
+          <circle cx="108" cy="48" r="2" fill="#1E3A2B" />
+          <circle cx="36" cy="74" r="3.5" fill="#1E3A2B" />
+          <circle cx="70" cy="70" r="2.5" fill="#1E3A2B" />
+          <circle cx="98" cy="78" r="3" fill="#1E3A2B" />
+          <circle cx="22" cy="86" r="2" fill="#1E3A2B" />
+          <circle cx="54" cy="90" r="2.5" fill="#1E3A2B" />
+        </svg>
+      </div>
+
+      <div className="max-w-4xl mx-auto text-center relative z-10">
+        <div className="inline-flex items-center justify-center gap-2 mb-3 sm:mb-3.5">
+          <span className="w-5 sm:w-6 h-[2.5px] bg-[#F6A925] rounded-full inline-block" />
+          <span className="text-xs sm:text-sm font-bold text-gray-900 tracking-wide">
+            Our Newsletter
+          </span>
+        </div>
+
+        <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black tracking-tight leading-tight text-gray-900 max-w-3xl mx-auto">
+          Subscribe to Our Newsletter to Get{' '}
+          <span className="text-[#1E3A2B] block sm:inline">
+            Updates to Our Latest Collection
+          </span>
+        </h2>
+
+        <p className="text-xs sm:text-sm md:text-base text-gray-500 mt-3 sm:mt-4 max-w-xl mx-auto leading-relaxed">
+          Get 20% off on your first order just by subscribing to our newsletter
+        </p>
+
+        {!subscribed ? (
+          <form
+            onSubmit={handleSubmit}
+            className="mt-8 sm:mt-10 max-w-2xl mx-auto"
+          >
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full">
+              <div className="relative flex items-center bg-white rounded-full border border-gray-200 hover:border-gray-300 focus-within:border-[#1E3A2B] focus-within:ring-1 focus-within:ring-[#1E3A2B] shadow-xs p-1.5 pl-2 w-full sm:w-[420px] transition-all">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#1E3A2B] flex items-center justify-center text-white shrink-0 shadow-xs">
+                  <Mail className="w-5 h-5 text-white" />
+                </div>
+                <input
+                  type="email"
+                  id="newsletter-email-input"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (error) setError('');
+                  }}
+                  placeholder="Enter Email Address"
+                  required
+                  className="w-full bg-transparent px-3.5 sm:px-4 py-2 text-sm text-gray-900 placeholder-gray-400 outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                id="newsletter-subscribe-btn"
+                className="w-full sm:w-auto px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#F6A925] hover:bg-[#e0981e] active:scale-[0.98] text-gray-950 font-bold text-sm sm:text-base transition-all duration-200 shadow-xs hover:shadow-md cursor-pointer shrink-0 select-none"
+              >
+                Subscribe
+              </button>
+            </div>
+
+            {error && (
+              <p className="text-xs text-rose-600 mt-2 font-medium">{error}</p>
+            )}
+          </form>
+        ) : (
+          <div className="mt-8 sm:mt-10 p-6 sm:p-7 rounded-3xl bg-white border border-gray-100 shadow-sm max-w-lg mx-auto animate-in fade-in duration-300">
+            <div className="w-12 h-12 rounded-full bg-[#EBF1EC] text-[#1E3A2B] flex items-center justify-center mx-auto mb-3">
+              <Check className="w-6 h-6 stroke-[2.5]" />
+            </div>
+
+            <h3 className="text-lg font-black text-gray-900">
+              Terima Kasih Telah Berlangganan!
+            </h3>
+            <p className="text-xs sm:text-sm text-gray-500 mt-1 mb-4">
+              Kode kupon diskon 20% Anda untuk koleksi furnitur kompak Ruma:
+            </p>
+
+            <div className="flex items-center justify-center gap-2 p-3 bg-gray-50 rounded-2xl border border-dashed border-[#1E3A2B]/40 mb-4">
+              <span className="font-mono font-black text-lg text-[#1E3A2B] tracking-wider">
+                RUMA20
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard?.writeText('RUMA20');
+                  setCopiedCoupon(true);
+                  setTimeout(() => setCopiedCoupon(false), 2500);
+                }}
+                className="px-3.5 py-1.5 rounded-full bg-[#1E3A2B] text-white text-xs font-bold hover:bg-[#152a1f] transition-colors cursor-pointer"
+              >
+                {copiedCoupon ? 'Tersalin!' : 'Salin Kupon'}
+              </button>
+            </div>
+
+            <div className="flex items-center justify-center gap-3">
+              <Link
+                href="/catalog"
+                className="px-5 py-2.5 rounded-full bg-[#F6A925] hover:bg-[#e0981e] text-gray-950 text-xs font-bold transition-all shadow-xs"
+              >
+                Gunakan di Katalog
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setSubscribed(false);
+                  setEmail('');
+                }}
+                className="px-4 py-2.5 rounded-full text-xs text-gray-500 hover:text-gray-900 transition-colors cursor-pointer font-medium"
+              >
+                Daftarkan Email Lain
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
