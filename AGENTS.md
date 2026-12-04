@@ -41,8 +41,8 @@ Folder `legacy-ui/` menyimpan kode asli dari repositori `arrizarisky/rumafurnitu
 | **Rate Limit** | `@upstash/ratelimit` + `@upstash/redis` | Dilarang membiarkan rute auth, checkout, dan track tanpa rate limiter. |
 
 Aturan 3 Klien Supabase:
-* `src/lib/supabase/client.ts` — Browser client (`NEXT_PUBLIC_SUPABASE_ANON_KEY`), tunduk penuh pada RLS.
-* `src/lib/supabase/server.ts` — Server Components & API Routes terautentikasi (membaca sesi via *HttpOnly Cookies*).
+* `src/lib/supabase/client.ts` — Browser client (`NEXT_PUBLIC_SUPABASE_ANON_KEY`), tunduk penuh pada RLS (khusus pembacaan publik/anonim atau Realtime).
+* `src/lib/supabase/server.ts` — Server Components, Server Actions & API Routes terautentikasi (membaca sesi via *HttpOnly Cookies*). **Catatan Wajib (Fase 2B–4):** Karena cookie sesi memakai `httpOnly: true`, seluruh mutasi dan baca data terautentikasi (Wishlist, Cart, Moodboard, Alamat, Review, Klaim, dll.) **wajib** melalui Server Actions atau Route Handlers (`server.ts`), bukan langsung dari `client.ts`.
 * `src/lib/supabase/admin.ts` — Memakai `SUPABASE_SERVICE_ROLE_KEY`. **Hanya boleh diimpor di:**
   1. `src/app/api/webhooks/midtrans/route.ts` (setelah signature SHA-512 terverifikasi),
   2. `src/app/api/track/route.ts` (hanya mengembalikan data status/event non-PII),

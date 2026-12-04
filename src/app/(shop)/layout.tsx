@@ -1,0 +1,85 @@
+import type { ReactNode } from 'react';
+import { BottomNav } from '@/components/layout/BottomNav';
+import { Footer } from '@/components/layout/Footer';
+import { Navbar } from '@/components/layout/Navbar';
+import type { NavbarUserSummary } from '@/components/layout/navbar/nav-data';
+import { createClient } from '@/lib/supabase/server';
+
+export const dynamic = 'force-dynamic';
+
+async function loadNavbarSession(): Promise<{
+  user: NavbarUserSummary | null;
+  cartCount: number;
+  wishlistCount: number;
+}> {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      return { user: null, cartCount: 0, wishlistCount: 0 };
+    }
+
+    const [profileRes, cartRes, wishlistRes] = await Promise.all([
+      supabase
+        .from('profiles')
+        .select('id, full_name, role, avatar_url')
+        .eq('id', user.id)
+        .maybeSingle(),
+      supabase.from('cart_items').select('quantity'),
+      supabase
+        .from('wishlists')
+        .select('product_id', { count: 'exact', head: true }),
+    ]);
+
+    const fullName =
+      profileRes.data?.full_name?.trim() ||
+      (user.email ? user.email.split('@')[0] : 'Anggota');
+    const firstName = fullName.split(/\s+/)[0] || fullName;
+
+    const cartCount = (cartRes.data ?? []).reduce(
+      (sum, item) => sum + (item.quantity ?? 0),
+      0
+    );
+    const wishlistCount = wishlistRes.count ?? 0;
+
+    return {
+      user: {
+        id: user.id,
+        email: user.email ?? '',
+        fullName,
+        firstName,
+        role: profileRes.data?.role ?? 'customer',
+        avatarUrl: profileRes.data?.avatar_url ?? null,
+      },
+      cartCount,
+      wishlistCount,
+    };
+  } catch (err) {
+    console.error('[shop/layout] Failed to load SSR session:', err);
+    return { user: null, cartCount: 0, wishlistCount: 0 };
+  }
+}
+
+export default async function ShopLayout({
+  children,
+}: Readonly<{
+  children: ReactNode;
+}>) {
+  const { user, cartCount, wishlistCount } = await loadNavbarSession();
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-[#222222] pb-16 md:pb-0">
+      <Navbar
+        initialUser={user}
+        initialCartCount={cartCount}
+        initialWishlistCount={wishlistCount}
+      />
+      <main className="flex-1">{children}</main>
+      <Footer />
+      <BottomNav />
+    </div>
+  );
+}
