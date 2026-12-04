@@ -249,3 +249,42 @@ export const blogSlugParamsSchema = z.strictObject({
       error: 'Format slug artikel tidak valid.',
     }),
 });
+
+export const productSlugParamsSchema = z.strictObject({
+  slug: z
+    .string()
+    .trim()
+    .min(1)
+    .max(160)
+    .regex(/^[a-z0-9-]+$/, {
+      error: 'Format slug produk tidak valid.',
+    }),
+});
+
+export const productDetailSearchParamsSchema = z.object({
+  variant: z
+    .union([z.string(), z.array(z.string())])
+    .transform(firstString)
+    .pipe(z.string().min(1).max(80))
+    .optional(),
+  ar: z
+    .union([z.string(), z.array(z.string())])
+    .transform((val) => {
+      const first = firstString(val)?.toLowerCase();
+      return first === '1' || first === 'true';
+    })
+    .optional(),
+});
+
+export const moodboardSearchParamsSchema = z.object({
+  product: z
+    .union([z.string(), z.array(z.string())])
+    .transform(firstString)
+    .pipe(z.string().min(1).max(160))
+    .optional(),
+  variant: z
+    .union([z.string(), z.array(z.string())])
+    .transform(firstString)
+    .pipe(z.string().min(1).max(80))
+    .optional(),
+});

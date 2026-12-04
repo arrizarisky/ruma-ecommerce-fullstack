@@ -159,3 +159,49 @@ export interface CatalogFilterParams {
   page: number;
   filter?: 'dimensions';
 }
+
+export interface VerifiedProductReview {
+  id: string;
+  productId: string;
+  rating: number;
+  comment: string;
+  roomSizeTag: string | null;
+  mediaUrls: string[];
+  createdAt: string;
+  authorDisplayName: string;
+  authorInitials: string;
+  verifiedBuyer: true;
+}
+
+export interface ProductDetailResult {
+  product: CatalogProduct;
+  reviews: VerifiedProductReview[];
+  relatedProducts: CatalogProduct[];
+}
+
+export interface WishlistItemWithProduct {
+  productId: string;
+  createdAt: string;
+  product: CatalogProduct;
+}
+
+export interface MoodboardCanvasNode {
+  instanceId: string;
+  productId: string;
+  variantId: string | null;
+  x: number;
+  y: number;
+  scale: number;
+  rotation: number;
+  zIndex: number;
+}
+
+export interface UserMoodboard {
+  id: string;
+  title: string;
+  roomWidthCm: number | null;
+  roomLengthCm: number | null;
+  canvasState: MoodboardCanvasNode[];
+  createdAt: string;
+  updatedAt: string;
+}

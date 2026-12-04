@@ -1,5 +1,7 @@
 import 'server-only';
+import { cache } from 'react';
 import { createClient } from '@/lib/supabase/server';
+import { productSlugParamsSchema } from '@/lib/validators/catalog';
 import type {
   AssemblyStep,
   CatalogCategory,
@@ -7,7 +9,9 @@ import type {
   CatalogProduct,
   CatalogVariant,
   CompactDimensions,
+  ProductDetailResult,
   ProductGalleryItem,
+  VerifiedProductReview,
 } from '@/types/catalog';
 import type { Json, Tables } from '@/types/database';
 
@@ -630,3 +634,206 @@ export async function getCatalogProducts(
     };
   }
 }
+
+function maskCustomerName(fullName: string): { displayName: string; initials: string } {
+  const cleaned = fullName.trim().replace(/\s+/g, ' ');
+  if (!cleaned) {
+    return { displayName: 'Pelanggan RUMA', initials: 'PR' };
+  }
+  const parts = cleaned.split(' ');
+  const first = parts[0];
+  const lastInitial = parts.length > 1 ? `${parts[parts.length - 1].charAt(0).toUpperCase()}.` : '';
+  const initials =
+    parts.length > 1
+      ? `${first.charAt(0)}${parts[parts.length - 1].charAt(0)}`.toUpperCase()
+      : first.slice(0, 2).toUpperCase();
+  return {
+    displayName: lastInitial ? `${first} ${lastInitial}` : first,
+    initials,
+  };
+}
+
+function formatAnonymousReviewer(userId: string): {
+  displayName: string;
+  initials: string;
+} {
+  const code = userId.replace(/-/g, '').slice(0, 4).toUpperCase() || 'RUMA';
+  return {
+    displayName: `Pembeli RUMA #${code}`,
+    initials: 'PR',
+  };
+}
+
+export const getProductBySlug = cache(
+  async (rawSlug: string): Promise<ProductDetailResult | null> => {
+    const parsedSlug = productSlugParamsSchema.safeParse({ slug: rawSlug });
+    if (!parsedSlug.success) {
+      return null;
+    }
+
+    try {
+      const supabase = await createClient();
+      const { data, error } = await supabase
+        .from('products')
+        .select(
+          `
+          id,
+          category_id,
+          name,
+          slug,
+          tagline,
+          description,
+          base_price,
+          original_price,
+          room_type,
+          is_customizable,
+          is_multifunctional,
+          assembly_available,
+          assembly_fee,
+          assembly_manual_url,
+          ar_model_url,
+          features,
+          materials,
+          gallery,
+          compact_dimensions,
+          weight_capacity_kg,
+          assembly_difficulty,
+          assembly_steps,
+          is_best_seller,
+          is_space_saver,
+          is_new,
+          is_active,
+          created_at,
+          updated_at,
+          categories (
+            id,
+            name,
+            slug,
+            room_type
+          ),
+          product_variants (
+            id,
+            product_id,
+            sku,
+            color_name,
+            color_hex,
+            material_name,
+            length_cm,
+            width_cm,
+            height_cm,
+            weight_gram,
+            price,
+            stock,
+            image_url,
+            created_at
+          ),
+          reviews (
+            id,
+            user_id,
+            product_id,
+            rating,
+            comment,
+            room_size_tag,
+            media_urls,
+            created_at
+          )
+        `
+        )
+        .eq('slug', parsedSlug.data.slug)
+        .eq('is_active', true)
+        .maybeSingle();
+
+      if (error) {
+        console.error('[queries/products] Failed to load product by slug:', error.message);
+        return null;
+      }
+
+      if (!data) {
+        return null;
+      }
+
+      const rawReviews = Array.isArray(data.reviews) ? [...data.reviews] : [];
+      rawReviews.sort((a, b) => b.created_at.localeCompare(a.created_at));
+
+      // Respect RLS on `public.profiles`: only read profiles when authenticated
+      // (returns own profile or all if admin); never touch `admin.ts`.
+      const profileNameById = new Map<string, string>();
+      if (rawReviews.length > 0) {
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (user) {
+          const reviewerIds = Array.from(new Set(rawReviews.map((r) => r.user_id)));
+          const { data: profiles } = await supabase
+            .from('profiles')
+            .select('id, full_name')
+            .in('id', reviewerIds);
+          for (const p of profiles ?? []) {
+            if (p.full_name?.trim()) {
+              profileNameById.set(p.id, p.full_name);
+            }
+          }
+        }
+      }
+
+      const reviews: VerifiedProductReview[] = rawReviews.map((rev) => {
+        const knownName = profileNameById.get(rev.user_id);
+        const formatted = knownName
+          ? maskCustomerName(knownName)
+          : formatAnonymousReviewer(rev.user_id);
+        return {
+          id: rev.id,
+          productId: rev.product_id,
+          rating: rev.rating,
+          comment: rev.comment,
+          roomSizeTag: rev.room_size_tag,
+          mediaUrls: rev.media_urls ?? [],
+          createdAt: rev.created_at,
+          authorDisplayName: formatted.displayName,
+          authorInitials: formatted.initials,
+          verifiedBuyer: true,
+        };
+      });
+
+      const product = mapProductRow(data as unknown as RawProductWithRelations);
+
+      const allProducts = await getAllActiveProducts();
+      const others = allProducts.filter((p) => p.id !== product.id);
+      const sameCategory = others.filter((p) => p.categoryId === product.categoryId);
+      const sameRoom = others.filter(
+        (p) =>
+          p.categoryId !== product.categoryId &&
+          Boolean(product.roomType) &&
+          p.roomType === product.roomType
+      );
+      const spaceSavers = others.filter(
+        (p) =>
+          p.categoryId !== product.categoryId &&
+          p.roomType !== product.roomType &&
+          p.isSpaceSaver
+      );
+      const remaining = others.filter(
+        (p) =>
+          p.categoryId !== product.categoryId &&
+          p.roomType !== product.roomType &&
+          !p.isSpaceSaver
+      );
+
+      const relatedProducts = [
+        ...sameCategory,
+        ...sameRoom,
+        ...spaceSavers,
+        ...remaining,
+      ].slice(0, 8);
+
+      return {
+        product,
+        reviews,
+        relatedProducts,
+      };
+    } catch (err) {
+      console.error('[queries/products] Unexpected error in getProductBySlug:', err);
+      return null;
+    }
+  }
+);

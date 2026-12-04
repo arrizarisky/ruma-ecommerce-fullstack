@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Check, Heart, Maximize2, ShoppingBag, Star } from 'lucide-react';
+import { useWishlist } from '@/components/account/WishlistContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatRupiah } from '@/lib/formatters';
 import type { CatalogProduct } from '@/types/catalog';
@@ -13,6 +14,7 @@ interface DealsAndPromosSectionProps {
 }
 
 export function DealsAndPromosSection({ products }: DealsAndPromosSectionProps) {
+  const { isWishlisted, toggleWishlist } = useWishlist();
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const dealProducts = products
@@ -70,6 +72,7 @@ export function DealsAndPromosSection({ products }: DealsAndPromosSectionProps) 
                 )
               : null;
           const detailHref = `/products/${product.slug}`;
+          const wishlisted = isWishlisted(product.id);
 
           return (
             <div
@@ -86,15 +89,16 @@ export function DealsAndPromosSection({ products }: DealsAndPromosSectionProps) 
                 <div className="absolute top-3.5 right-3.5 z-10 flex flex-col gap-2">
                   <button
                     type="button"
-                    title="Wishlist"
-                    onClick={() =>
-                      showToast(
-                        `Wishlist untuk "${product.name}" tersedia di Fase 2C.`
-                      )
-                    }
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-gray-900 hover:text-red-500 transition-transform hover:scale-110 cursor-pointer border border-gray-100"
+                    title={wishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
+                    aria-label={wishlisted ? `Hapus ${product.name} dari Wishlist` : `Simpan ${product.name} ke Wishlist`}
+                    onClick={() => void toggleWishlist(product)}
+                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full shadow-xs hover:shadow-md flex items-center justify-center transition-transform hover:scale-110 cursor-pointer border ${
+                      wishlisted
+                        ? 'bg-red-50 text-red-500 border-red-200'
+                        : 'bg-white text-gray-900 hover:text-red-500 border-gray-100'
+                    }`}
                   >
-                    <Heart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${wishlisted ? 'fill-red-500 text-red-500' : ''}`} />
                   </button>
                   <Link
                     href={detailHref}

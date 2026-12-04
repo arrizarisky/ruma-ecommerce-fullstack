@@ -2,6 +2,7 @@
 
 import { useState, type MouseEvent } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Camera,
   Check,
@@ -10,6 +11,7 @@ import {
   ShoppingCart,
   Star,
 } from 'lucide-react';
+import { useWishlist } from '@/components/account/WishlistContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import {
   calculateMonthlyInstallment,
@@ -23,6 +25,8 @@ interface ProductCardProps {
   product: CatalogProduct;
   currency?: 'IDR' | 'USD';
   onFeedback?: (message: string) => void;
+  onQuickView?: (product: CatalogProduct, variant: CatalogVariant) => void;
+  onOpenAR?: (product: CatalogProduct, variant: CatalogVariant) => void;
 }
 
 function formatUsd(idr: number): string {
@@ -33,14 +37,19 @@ export function ProductCard({
   product,
   currency = 'IDR',
   onFeedback,
+  onQuickView,
+  onOpenAR,
 }: ProductCardProps) {
+  const router = useRouter();
   const { isCompared, toggleCompare } = useCompare();
+  const { isWishlisted, toggleWishlist } = useWishlist();
   const [selectedVariant, setSelectedVariant] = useState<CatalogVariant>(
     product.defaultVariant
   );
   const [justCheckedAction, setJustCheckedAction] = useState(false);
 
   const compared = isCompared(product.id);
+  const wishlisted = isWishlisted(product.id);
   const currentPrice = selectedVariant.price;
   const monthlyPayLater = calculateMonthlyInstallment(currentPrice, 6);
   const discountPercent =
@@ -101,27 +110,43 @@ export function ProductCard({
         <div className="absolute top-3 right-3 flex flex-col gap-2 z-10">
           <button
             type="button"
-            onClick={(e) =>
-              handlePendingPhaseNotice(
-                e,
-                `Simpan "${product.name}" ke Wishlist tersedia di halaman detail produk (Fase 2C).`
-              )
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              void toggleWishlist(product);
+            }}
+            className={`w-9 h-9 rounded-full shadow-xs flex items-center justify-center transition-all cursor-pointer ${
+              wishlisted
+                ? 'bg-red-50 text-red-500 ring-1 ring-red-200'
+                : 'bg-white/95 text-gray-500 hover:text-red-500 hover:bg-white'
+            }`}
+            title={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
+            aria-label={
+              wishlisted
+                ? `Hapus ${product.name} dari Wishlist`
+                : `Simpan ${product.name} ke Wishlist`
             }
-            className="w-9 h-9 rounded-full bg-white/95 text-gray-500 hover:text-red-500 hover:bg-white shadow-xs flex items-center justify-center transition-all cursor-pointer"
-            title="Tambah ke Wishlist"
-            aria-label={`Simpan ${product.name} ke Wishlist`}
           >
-            <Heart className="w-4.5 h-4.5" />
+            <Heart
+              className={`w-4.5 h-4.5 ${wishlisted ? 'fill-red-500 text-red-500' : ''}`}
+            />
           </button>
 
           <button
             type="button"
-            onClick={(e) =>
-              handlePendingPhaseNotice(
-                e,
-                `Pratinjau AR "${product.name}" tersedia di detail produk (Fase 2C).`
-              )
-            }
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              if (onOpenAR) {
+                onOpenAR(product, selectedVariant);
+              } else {
+                router.push(
+                  `/products/${product.slug}?variant=${encodeURIComponent(
+                    selectedVariant.sku
+                  )}&ar=1`
+                );
+              }
+            }}
             className="w-9 h-9 rounded-full bg-white/95 text-gray-500 hover:text-[#1E3A2B] hover:bg-white shadow-xs flex items-center justify-center transition-all cursor-pointer"
             title="Lihat AR di Ruanganmu"
             aria-label={`Pratinjau AR ${product.name}`}
@@ -132,13 +157,28 @@ export function ProductCard({
 
         {/* Floating Quick Action Bar on Hover */}
         <div className="absolute inset-x-3 bottom-3 z-10 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-          <Link
-            href={detailHref}
-            className="flex-1 py-2.5 px-4 rounded-xl bg-white/95 text-gray-900 text-xs sm:text-sm font-bold shadow-md hover:bg-white flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
-          >
-            <Eye className="w-4 h-4 text-[#1E3A2B]" />
-            <span>Lihat Detail Lengkap</span>
-          </Link>
+          {onQuickView ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onQuickView(product, selectedVariant);
+              }}
+              className="flex-1 py-2.5 px-3 rounded-xl bg-white/95 text-gray-900 text-xs font-bold shadow-md hover:bg-white flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <Eye className="w-4 h-4 text-[#1E3A2B]" />
+              <span>Quick View</span>
+            </button>
+          ) : (
+            <Link
+              href={detailHref}
+              className="flex-1 py-2.5 px-4 rounded-xl bg-white/95 text-gray-900 text-xs sm:text-sm font-bold shadow-md hover:bg-white flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+            >
+              <Eye className="w-4 h-4 text-[#1E3A2B]" />
+              <span>Lihat Detail Lengkap</span>
+            </Link>
+          )}
         </div>
       </div>
 

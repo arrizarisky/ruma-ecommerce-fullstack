@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { WishlistProvider } from '@/components/account/WishlistContext';
 import { CompareProvider } from '@/components/catalog/CompareContext';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { Footer } from '@/components/layout/Footer';
@@ -11,7 +12,7 @@ export const dynamic = 'force-dynamic';
 async function loadNavbarSession(): Promise<{
   user: NavbarUserSummary | null;
   cartCount: number;
-  wishlistCount: number;
+  wishlistIds: string[];
 }> {
   try {
     const supabase = await createClient();
@@ -20,7 +21,7 @@ async function loadNavbarSession(): Promise<{
     } = await supabase.auth.getUser();
 
     if (!user) {
-      return { user: null, cartCount: 0, wishlistCount: 0 };
+      return { user: null, cartCount: 0, wishlistIds: [] };
     }
 
     const [profileRes, cartRes, wishlistRes] = await Promise.all([
@@ -32,7 +33,9 @@ async function loadNavbarSession(): Promise<{
       supabase.from('cart_items').select('quantity'),
       supabase
         .from('wishlists')
-        .select('product_id', { count: 'exact', head: true }),
+        .select('product_id')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false }),
     ]);
 
     const fullName =
@@ -44,7 +47,7 @@ async function loadNavbarSession(): Promise<{
       (sum, item) => sum + (item.quantity ?? 0),
       0
     );
-    const wishlistCount = wishlistRes.count ?? 0;
+    const wishlistIds = (wishlistRes.data ?? []).map((row) => row.product_id);
 
     return {
       user: {
@@ -56,11 +59,11 @@ async function loadNavbarSession(): Promise<{
         avatarUrl: profileRes.data?.avatar_url ?? null,
       },
       cartCount,
-      wishlistCount,
+      wishlistIds,
     };
   } catch (err) {
     console.error('[shop/layout] Failed to load SSR session:', err);
-    return { user: null, cartCount: 0, wishlistCount: 0 };
+    return { user: null, cartCount: 0, wishlistIds: [] };
   }
 }
 
@@ -69,20 +72,25 @@ export default async function ShopLayout({
 }: Readonly<{
   children: ReactNode;
 }>) {
-  const { user, cartCount, wishlistCount } = await loadNavbarSession();
+  const { user, cartCount, wishlistIds } = await loadNavbarSession();
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#222222] pb-16 md:pb-0">
-      <Navbar
-        initialUser={user}
-        initialCartCount={cartCount}
-        initialWishlistCount={wishlistCount}
-      />
-      <CompareProvider>
-        <main className="flex-1">{children}</main>
-      </CompareProvider>
-      <Footer />
-      <BottomNav />
-    </div>
+    <WishlistProvider
+      initialWishlistIds={wishlistIds}
+      isAuthenticated={Boolean(user)}
+    >
+      <div className="min-h-screen flex flex-col bg-white text-[#222222] pb-16 md:pb-0">
+        <Navbar
+          initialUser={user}
+          initialCartCount={cartCount}
+          initialWishlistCount={wishlistIds.length}
+        />
+        <CompareProvider>
+          <main className="flex-1">{children}</main>
+        </CompareProvider>
+        <Footer />
+        <BottomNav />
+      </div>
+    </WishlistProvider>
   );
 }

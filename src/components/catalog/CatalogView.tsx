@@ -13,6 +13,8 @@ import {
   X,
 } from 'lucide-react';
 import { ProductGridSkeleton } from '@/components/layout/Skeleton';
+import { ARViewerDynamic } from '@/components/product/ARViewerDynamic';
+import { ProductDetailModal } from '@/components/product/ProductDetailModal';
 import { formatRupiah } from '@/lib/formatters';
 import type {
   CatalogAvailabilityOption,
@@ -20,6 +22,7 @@ import type {
   CatalogFilterParams,
   CatalogProduct,
   CatalogSortOption,
+  CatalogVariant,
 } from '@/types/catalog';
 import { ProductCard } from './ProductCard';
 import { SmartFilterModal } from './SmartFilterModal';
@@ -145,6 +148,14 @@ export function CatalogView({
     draggingSliders.maxHeight ?? initialFilters.maxHeight ?? 200;
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [quickViewState, setQuickViewState] = useState<{
+    product: CatalogProduct;
+    variant: CatalogVariant;
+  } | null>(null);
+  const [arState, setArState] = useState<{
+    product: CatalogProduct;
+    variant: CatalogVariant;
+  } | null>(null);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -926,6 +937,12 @@ export function CatalogView({
                     product={product}
                     currency={currency}
                     onFeedback={showToast}
+                    onQuickView={(prod, variant) =>
+                      setQuickViewState({ product: prod, variant })
+                    }
+                    onOpenAR={(prod, variant) =>
+                      setArState({ product: prod, variant })
+                    }
                   />
                 ))}
               </div>
@@ -1047,6 +1064,28 @@ export function CatalogView({
         categories={categories}
         onApply={(next) => navigateWithFilters(next)}
         onReset={handleResetAll}
+      />
+
+      {/* Quick View Modal */}
+      <ProductDetailModal
+        product={quickViewState?.product ?? null}
+        initialVariant={quickViewState?.variant}
+        isOpen={quickViewState !== null}
+        onClose={() => setQuickViewState(null)}
+        onOpenAR={(prod, variant) => {
+          setQuickViewState(null);
+          setArState({ product: prod, variant });
+        }}
+        onFeedback={showToast}
+      />
+
+      {/* AR Viewer Modal (Client-only ssr: false) */}
+      <ARViewerDynamic
+        product={arState?.product ?? null}
+        initialVariant={arState?.variant}
+        isOpen={arState !== null}
+        onClose={() => setArState(null)}
+        onFeedback={showToast}
       />
     </div>
   );

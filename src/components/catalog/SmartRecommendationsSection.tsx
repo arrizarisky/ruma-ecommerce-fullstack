@@ -14,6 +14,7 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
+import { useWishlist } from '@/components/account/WishlistContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatRupiah } from '@/lib/formatters';
 import type { ScoredRecommendation } from '@/types/catalog';
@@ -25,6 +26,7 @@ interface SmartRecommendationsSectionProps {
 export function SmartRecommendationsSection({
   recommendations,
 }: SmartRecommendationsSectionProps) {
+  const { isWishlisted, toggleWishlist } = useWishlist();
   const [activeFilterTab, setActiveFilterTab] = useState<
     'all' | 'compact' | 'bestseller' | 'office'
   >('all');
@@ -155,6 +157,7 @@ export function SmartRecommendationsSection({
           {currentItems.map(({ product, matchPercent, reason }) => {
             const detailHref = `/products/${product.slug}`;
             const currentPrice = product.defaultVariant.price;
+            const wishlisted = isWishlisted(product.id);
 
             return (
               <div
@@ -174,16 +177,16 @@ export function SmartRecommendationsSection({
                   <div className="absolute top-2.5 right-2.5 flex flex-col gap-1.5 z-10">
                     <button
                       type="button"
-                      onClick={() =>
-                        showToast(
-                          `Wishlist untuk "${product.name}" tersedia di Fase 2C.`
-                        )
-                      }
-                      className="w-8 h-8 rounded-full bg-white text-gray-900 hover:text-red-500 hover:scale-105 flex items-center justify-center transition-all cursor-pointer shadow-xs border border-gray-100"
-                      title="Simpan ke Wishlist"
-                      aria-label={`Simpan ${product.name}`}
+                      onClick={() => void toggleWishlist(product)}
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-xs border hover:scale-105 ${
+                        wishlisted
+                          ? 'bg-red-50 text-red-500 border-red-200'
+                          : 'bg-white text-gray-900 hover:text-red-500 border-gray-100'
+                      }`}
+                      title={wishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
+                      aria-label={wishlisted ? `Hapus ${product.name}` : `Simpan ${product.name}`}
                     >
-                      <Heart className="w-3.5 h-3.5" />
+                      <Heart className={`w-3.5 h-3.5 ${wishlisted ? 'fill-red-500 text-red-500' : ''}`} />
                     </button>
 
                     <Link

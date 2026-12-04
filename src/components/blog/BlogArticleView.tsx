@@ -12,6 +12,7 @@ import {
   ShoppingBag,
   Star,
 } from 'lucide-react';
+import { useWishlist } from '@/components/account/WishlistContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate, formatRupiah } from '@/lib/formatters';
 import {
@@ -53,6 +54,7 @@ function FormattedText({ text }: { text: string }) {
 }
 
 export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
+  const { isWishlisted, toggleWishlist } = useWishlist();
   const [copiedLink, setCopiedLink] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -458,6 +460,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                       )
                     : null;
                 const detailHref = `/products/${prod.slug}`;
+                const wishlisted = isWishlisted(prod.id);
 
                 return (
                   <div
@@ -484,16 +487,16 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                       <div className="absolute top-3 right-3 flex flex-col gap-2 z-10">
                         <button
                           type="button"
-                          onClick={() =>
-                            showToast(
-                              `Wishlist "${prod.name}" tersedia di Fase 2C.`
-                            )
-                          }
-                          className="w-8 h-8 rounded-full bg-white text-[#27272A] hover:text-[#A31D1D] hover:bg-gray-50 flex items-center justify-center shadow-xs cursor-pointer transition-all"
-                          title="Tambah ke Wishlist"
-                          aria-label="Wishlist"
+                          onClick={() => void toggleWishlist(prod)}
+                          className={`w-8 h-8 rounded-full flex items-center justify-center shadow-xs cursor-pointer transition-all ${
+                            wishlisted
+                              ? 'bg-red-50 text-red-500 ring-1 ring-red-200'
+                              : 'bg-white text-[#27272A] hover:text-[#A31D1D] hover:bg-gray-50'
+                          }`}
+                          title={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
+                          aria-label={wishlisted ? `Hapus ${prod.name} dari Wishlist` : `Simpan ${prod.name} ke Wishlist`}
                         >
-                          <Heart className="w-4 h-4" />
+                          <Heart className={`w-4 h-4 ${wishlisted ? 'fill-red-500 text-red-500' : ''}`} />
                         </button>
 
                         <Link

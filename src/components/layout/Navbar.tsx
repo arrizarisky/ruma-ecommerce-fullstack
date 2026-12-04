@@ -13,6 +13,7 @@ import {
   Truck,
   X,
 } from 'lucide-react';
+import { useWishlist } from '@/components/account/WishlistContext';
 import { POPULAR_CITIES, type NavbarUserSummary } from './navbar/nav-data';
 import { NavbarMegaMenu } from './navbar/NavbarMegaMenu';
 import { NavbarMobileDrawer } from './navbar/NavbarMobileDrawer';
@@ -33,6 +34,8 @@ export function Navbar({
 }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const { wishlistCount: liveWishlistCount, openWishlistModal } = useWishlist();
+  const wishlistCount = liveWishlistCount ?? initialWishlistCount;
 
   const [selectedCity, setSelectedCity] = useState(POPULAR_CITIES[0].name);
   const [searchQuery, setSearchQuery] = useState('');
@@ -167,10 +170,11 @@ export function Navbar({
                 />
               </button>
 
-              <Link
-                href="/wishlist"
+              <button
+                type="button"
                 id="header-action-wishlist"
-                className="p-2 sm:p-2.5 rounded-full hover:bg-gray-100/80 text-[#18181B] hover:text-[#1E3A2B] transition-colors relative flex items-center justify-center"
+                onClick={openWishlistModal}
+                className="p-2 sm:p-2.5 rounded-full hover:bg-gray-100/80 text-[#18181B] hover:text-[#1E3A2B] transition-colors relative flex items-center justify-center cursor-pointer"
                 title="Wishlist Favorit"
                 aria-label="Favorit Saya"
               >
@@ -178,12 +182,12 @@ export function Navbar({
                   className="w-5 h-5 sm:w-[22px] sm:h-[22px]"
                   strokeWidth={1.8}
                 />
-                {initialWishlistCount > 0 && (
+                {wishlistCount > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 bg-[#1E3A2B] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
-                    {initialWishlistCount}
+                    {wishlistCount}
                   </span>
                 )}
-              </Link>
+              </button>
 
               <Link
                 href="/cart"
@@ -394,7 +398,7 @@ export function Navbar({
         onSelectCity={setSelectedCity}
         user={initialUser}
         cartCount={initialCartCount}
-        wishlistCount={initialWishlistCount}
+        wishlistCount={wishlistCount}
         isLoggingOut={isLoggingOut}
         onLogout={handleLogout}
         onContactClick={handleContactClick}

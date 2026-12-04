@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Check, Heart, Maximize2, ShoppingBag, Star } from 'lucide-react';
+import { useWishlist } from '@/components/account/WishlistContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatRupiah } from '@/lib/formatters';
 import type { CatalogProduct } from '@/types/catalog';
@@ -14,6 +15,7 @@ interface FeaturedCollectionsSectionProps {
 export function FeaturedCollectionsSection({
   products,
 }: FeaturedCollectionsSectionProps) {
+  const { isWishlisted, toggleWishlist } = useWishlist();
   const [activeTab, setActiveTab] = useState<
     'all' | 'latest' | 'best-sellers' | 'featured'
   >('latest');
@@ -136,6 +138,7 @@ export function FeaturedCollectionsSection({
               : null;
           const detailHref = `/products/${product.slug}`;
           const showCountdown = index === 0;
+          const wishlisted = isWishlisted(product.id);
 
           return (
             <div key={product.id} className="flex flex-col group">
@@ -149,15 +152,16 @@ export function FeaturedCollectionsSection({
                 <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
                   <button
                     type="button"
-                    title="Simpan ke Wishlist"
-                    onClick={() =>
-                      showToast(
-                        `Wishlist untuk "${product.name}" tersedia di Fase 2C.`
-                      )
-                    }
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-gray-900 hover:text-red-500 transition-transform hover:scale-110 cursor-pointer border border-gray-100"
+                    title={wishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
+                    aria-label={wishlisted ? `Hapus ${product.name} dari Wishlist` : `Simpan ${product.name} ke Wishlist`}
+                    onClick={() => void toggleWishlist(product)}
+                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full shadow-xs hover:shadow-md flex items-center justify-center transition-transform hover:scale-110 cursor-pointer border ${
+                      wishlisted
+                        ? 'bg-red-50 text-red-500 border-red-200'
+                        : 'bg-white text-gray-900 hover:text-red-500 border-gray-100'
+                    }`}
                   >
-                    <Heart className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+                    <Heart className={`w-4 h-4 sm:w-4.5 sm:h-4.5 ${wishlisted ? 'fill-red-500 text-red-500' : ''}`} />
                   </button>
 
                   <Link
