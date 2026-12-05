@@ -63,7 +63,9 @@ export async function POST(request: NextRequest) {
     // 3. Query minimal non-PII order header fields (never select shipping_address_encrypted)
     const { data: order, error: orderError } = await admin
       .from('orders')
-      .select('id, order_code, user_id, status, courier_service, created_at')
+      .select(
+        'id, order_code, user_id, status, shipping_city_name, courier_service, created_at'
+      )
       .eq('order_code', order_code)
       .maybeSingle();
 
@@ -203,6 +205,7 @@ export async function POST(request: NextRequest) {
           tracking_number: shipment.tracking_number,
           current_status: shipment.current_status,
           estimated_delivery: shipment.estimated_delivery,
+          destination_city: order.shipping_city_name,
           created_at: shipment.created_at,
           updated_at: shipment.updated_at,
           events,

@@ -183,7 +183,7 @@ export function ProfileTab({
             </p>
             <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Nomor Telepon Terenkripsi AES-256-GCM</span>
+              <span>Nomor Telepon Terenkripsi</span>
             </div>
           </div>
         </div>

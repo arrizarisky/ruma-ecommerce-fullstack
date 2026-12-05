@@ -11,7 +11,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} ${MIDTRANS_APP}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: https://images.unsplash.com https://${supabaseHost} ${MIDTRANS_APP} ${MIDTRANS_API}`,
+  `img-src 'self' data: blob: https://images.unsplash.com https://${supabaseHost} ${MIDTRANS_APP} ${MIDTRANS_API} https://*.basemaps.cartocdn.com https://*.tile.openstreetmap.org https://tile.openstreetmap.org`,
   `media-src 'self' blob: mediastream: https://${supabaseHost}`,
   "font-src 'self'",
   `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} ${MIDTRANS_APP} ${MIDTRANS_API}`,

@@ -230,7 +230,7 @@ export function AccountShell({
                   Keluar dari Akun
                 </h2>
                 <p className="text-sm text-gray-500 leading-relaxed">
-                  Apakah Anda yakin ingin keluar dari sesi aman HttpOnly Cookie
+                  Apakah Anda yakin ingin keluar dari sesi aman
                   akun RUMA ini? Keranjang belanja, wishlist, dan alamat Anda
                   tetap tersimpan aman di database.
                 </p>

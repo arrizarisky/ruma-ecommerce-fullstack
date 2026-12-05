@@ -374,7 +374,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                             )}
                           </button>
                           <span className="text-xs sm:text-sm text-gray-600 font-medium">
-                            Tetap masuk melalui sesi aman HttpOnly Cookie
+                            Tetap masuk
                           </span>
                         </label>
                       </div>

@@ -167,6 +167,7 @@ export async function getAuthenticatedOrderDetailByCode(
       tracking_number: shipment.tracking_number,
       current_status: shipment.current_status,
       estimated_delivery: shipment.estimated_delivery,
+      destination_city: data.shipping_city_name,
       created_at: shipment.created_at,
       updated_at: shipment.updated_at,
       events,

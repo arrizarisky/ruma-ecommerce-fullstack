@@ -24,6 +24,7 @@ export interface PublicShipmentDTO {
   tracking_number: string;
   current_status: ShipmentStatus;
   estimated_delivery: string | null;
+  destination_city?: string;
   created_at: string;
   updated_at: string;
   events: PublicShipmentEventDTO[];
