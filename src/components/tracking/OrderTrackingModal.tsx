@@ -283,25 +283,26 @@ export function OrderTrackingModal({
                     Ulasan Terverifikasi &amp; Klaim Garansi Video Unboxing
                   </h3>
                   <p className="text-gray-600 leading-relaxed">
-                    Formulir Ulasan Terverifikasi dan unggah video bukti klaim
-                    garansi ke bucket privat <code>warranty-evidence</code>{' '}
-                    akan diaktifkan penuh pada <strong>Fase 4B</strong> untuk
-                    pesanan berstatus <em>delivered</em>.
+                    Untuk pesanan berstatus <em>delivered</em> atau{' '}
+                    <em>completed</em>, Anda dapat menulis ulasan terverifikasi
+                    bertag ukuran ruang di halaman detail pesanan atau
+                    mengajukan klaim garansi dengan video unboxing privat
+                    (MP4/WebM maks. 30 MB).
                   </p>
                   <div className="flex flex-wrap items-center gap-2.5 pt-1">
                     <Link
                       href={`/orders/${encodeURIComponent(orderCode)}`}
                       onClick={onClose}
-                      className="px-4 py-2 rounded-full bg-[#1E3A2B] text-white text-xs font-semibold"
+                      className="px-4 py-2 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white text-xs font-semibold transition-colors"
                     >
-                      Lihat Halaman Detail Pesanan
+                      Buka Detail Pesanan &amp; Ulasan
                     </Link>
                     <Link
                       href={`/account?tab=claims&order=${encodeURIComponent(orderCode)}`}
                       onClick={onClose}
-                      className="px-4 py-2 rounded-full border border-gray-300 bg-white text-gray-800 text-xs font-semibold"
+                      className="px-4 py-2 rounded-full border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 text-xs font-semibold transition-colors"
                     >
-                      Buka Tab Klaim Garansi
+                      Ajukan Klaim Garansi
                     </Link>
                   </div>
                 </div>

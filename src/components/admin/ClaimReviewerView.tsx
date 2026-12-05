@@ -1,0 +1,538 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import {
+  AlertCircle,
+  Check,
+  Clock,
+  ExternalLink,
+  Loader2,
+  Play,
+  RefreshCw,
+  Search,
+  ShieldAlert,
+} from 'lucide-react';
+import {
+  CLAIM_STATUS_OPTIONS,
+  getClaimStatusMeta,
+  getClaimTypeLabel,
+} from '@/lib/constants/claims';
+import { formatDate, formatRupiah } from '@/lib/formatters';
+import type { AdminWarrantyClaimDTO } from '@/types/admin-claims';
+import type { ClaimStatus } from '@/types/database';
+
+interface ClaimReviewerViewProps {
+  initialClaims: AdminWarrantyClaimDTO[];
+}
+
+interface SignedVideoState {
+  signedUrl: string;
+  expiresIn: number;
+}
+
+export function ClaimReviewerView({ initialClaims }: ClaimReviewerViewProps) {
+  const router = useRouter();
+  const claims = initialClaims;
+
+  const [statusFilter, setStatusFilter] = useState<'all' | ClaimStatus>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [drafts, setDrafts] = useState<
+    Record<string, { status: ClaimStatus; admin_notes: string }>
+  >({});
+  const [savingClaimIds, setSavingClaimIds] = useState<Record<string, boolean>>(
+    {}
+  );
+
+  const [loadingVideoIds, setLoadingVideoIds] = useState<
+    Record<string, boolean>
+  >({});
+  const [videoStates, setVideoStates] = useState<
+    Record<string, SignedVideoState>
+  >({});
+  const [videoErrors, setVideoErrors] = useState<Record<string, string>>({});
+
+  const [toast, setToast] = useState<{
+    message: string;
+    variant: 'success' | 'error';
+  } | null>(null);
+
+  const showToast = (
+    message: string,
+    variant: 'success' | 'error' = 'success'
+  ) => {
+    setToast({ message, variant });
+    setTimeout(() => {
+      setToast((prev) => (prev?.message === message ? null : prev));
+    }, 3800);
+  };
+
+  const getDraft = (claim: AdminWarrantyClaimDTO) =>
+    drafts[claim.id] ?? {
+      status: claim.status,
+      admin_notes: claim.admin_notes ?? '',
+    };
+
+  const handleLoadEvidenceVideo = async (claimId: string) => {
+    setLoadingVideoIds((prev) => ({ ...prev, [claimId]: true }));
+    setVideoErrors((prev) => {
+      const next = { ...prev };
+      delete next[claimId];
+      return next;
+    });
+
+    try {
+      const res = await fetch(
+        `/api/claims/${encodeURIComponent(claimId)}/evidence`,
+        { cache: 'no-store' }
+      );
+      const body = (await res.json().catch(() => ({}))) as {
+        signedUrl?: string;
+        expiresIn?: number;
+        data?: { signedUrl?: string; expiresIn?: number };
+        error?: string;
+      };
+
+      const signedUrl = body.data?.signedUrl ?? body.signedUrl;
+      const expiresIn = body.data?.expiresIn ?? body.expiresIn ?? 300;
+
+      if (!res.ok || !signedUrl) {
+        setVideoErrors((prev) => ({
+          ...prev,
+          [claimId]:
+            body.error ?? 'Gagal membuat tautan Signed URL video bukti.',
+        }));
+        return;
+      }
+
+      setVideoStates((prev) => ({
+        ...prev,
+        [claimId]: { signedUrl, expiresIn },
+      }));
+    } catch {
+      setVideoErrors((prev) => ({
+        ...prev,
+        [claimId]: 'Gagal menghubungi server untuk Signed URL video.',
+      }));
+    } finally {
+      setLoadingVideoIds((prev) => ({ ...prev, [claimId]: false }));
+    }
+  };
+
+  const handleSaveDecision = async (claim: AdminWarrantyClaimDTO) => {
+    const draft = getDraft(claim);
+    if (draft.status === 'rejected' && draft.admin_notes.trim().length < 5) {
+      showToast(
+        'Catatan admin minimal 5 karakter wajib diisi saat menolak klaim.',
+        'error'
+      );
+      return;
+    }
+
+    setSavingClaimIds((prev) => ({ ...prev, [claim.id]: true }));
+    try {
+      const res = await fetch('/api/admin/claims', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          claim_id: claim.id,
+          status: draft.status,
+          admin_notes: draft.admin_notes.trim() || null,
+        }),
+      });
+      const body = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        showToast(body.error ?? 'Gagal memperbarui status klaim.', 'error');
+        return;
+      }
+
+      showToast(
+        `Keputusan klaim untuk pesanan #${claim.order_code} berhasil disimpan.`,
+        'success'
+      );
+      router.refresh();
+    } catch {
+      showToast('Gagal menghubungi server.', 'error');
+    } finally {
+      setSavingClaimIds((prev) => ({ ...prev, [claim.id]: false }));
+    }
+  };
+
+  const countSubmitted = claims.filter(
+    (c) => c.status === 'submitted' || c.status === 'under_review'
+  ).length;
+  const countApproved = claims.filter(
+    (c) => c.status === 'approved' || c.status === 'resolved'
+  ).length;
+  const countRejected = claims.filter((c) => c.status === 'rejected').length;
+
+  const filteredClaims = claims.filter((claim) => {
+    if (statusFilter !== 'all' && claim.status !== statusFilter) {
+      return false;
+    }
+
+    const q = searchQuery.trim().toLowerCase();
+    if (q) {
+      const hit =
+        claim.order_code.toLowerCase().includes(q) ||
+        claim.customer_name.toLowerCase().includes(q) ||
+        claim.reason.toLowerCase().includes(q);
+      if (!hit) return false;
+    }
+
+    return true;
+  });
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+          Verifikasi Klaim Garansi &amp; Video Unboxing
+        </h1>
+        <p className="text-xs sm:text-sm text-gray-600 mt-1">
+          Tinjau bukti video privat via Signed URL 300 detik dari bucket{' '}
+          <code>warranty-evidence</code> dan tetapkan resolusi klaim pelanggan.
+        </p>
+      </div>
+
+      {toast && (
+        <div
+          role="status"
+          className={`p-4 rounded-2xl border text-xs sm:text-sm font-semibold flex items-center gap-2.5 animate-in fade-in duration-200 ${
+            toast.variant === 'error'
+              ? 'bg-rose-50 border-rose-200 text-rose-800'
+              : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+          }`}
+        >
+          {toast.variant === 'error' ? (
+            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+          ) : (
+            <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+          )}
+          <span>{toast.message}</span>
+        </div>
+      )}
+
+      {/* Metrics */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs">
+          <p className="text-xs text-gray-500 font-medium">Total Klaim</p>
+          <p className="text-2xl font-extrabold text-gray-900 mt-1">
+            {claims.length}
+          </p>
+        </div>
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs">
+          <p className="text-xs text-gray-500 font-medium">Perlu Ditinjau</p>
+          <p className="text-2xl font-extrabold text-[#B45309] mt-1">
+            {countSubmitted}
+          </p>
+        </div>
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs">
+          <p className="text-xs text-gray-500 font-medium">
+            Disetujui / Selesai
+          </p>
+          <p className="text-2xl font-extrabold text-[#1E3A2B] mt-1">
+            {countApproved}
+          </p>
+        </div>
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs">
+          <p className="text-xs text-gray-500 font-medium">Ditolak</p>
+          <p className="text-2xl font-extrabold text-rose-600 mt-1">
+            {countRejected}
+          </p>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <div className="p-4 rounded-2xl bg-white border border-gray-200/90 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setStatusFilter('all')}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+              statusFilter === 'all'
+                ? 'bg-[#1E3A2B] text-white'
+                : 'bg-[#F7F8FA] text-gray-700 hover:bg-gray-200/70'
+            }`}
+          >
+            Semua ({claims.length})
+          </button>
+          {CLAIM_STATUS_OPTIONS.map((opt) => (
+            <button
+              key={opt.value}
+              type="button"
+              onClick={() => setStatusFilter(opt.value)}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                statusFilter === opt.value
+                  ? 'bg-[#1E3A2B] text-white'
+                  : 'bg-[#F7F8FA] text-gray-700 hover:bg-gray-200/70'
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full lg:w-72">
+          <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Cari RUMA-2026-..., nama, keluhan..."
+            className="w-full pl-9 pr-3.5 py-2 rounded-full border border-gray-200 bg-[#F7F8FA] text-xs text-gray-900 focus:outline-none focus:bg-white focus:border-[#1E3A2B]"
+          />
+        </div>
+      </div>
+
+      {/* Claims List */}
+      {filteredClaims.length === 0 ? (
+        <div className="py-16 px-6 text-center rounded-3xl border border-dashed border-gray-300 bg-white space-y-2">
+          <ShieldAlert className="w-10 h-10 text-gray-300 mx-auto" />
+          <p className="text-sm font-bold text-gray-900">
+            Tidak ada klaim garansi yang cocok
+          </p>
+          <p className="text-xs text-gray-500">
+            Pengajuan klaim garansi baru dari pembeli akan tampil di sini.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-6">
+          {filteredClaims.map((claim) => {
+            const statusMeta = getClaimStatusMeta(claim.status);
+            const draft = getDraft(claim);
+            const videoState = videoStates[claim.id];
+            const isLoadingVideo = Boolean(loadingVideoIds[claim.id]);
+            const videoError = videoErrors[claim.id];
+            const isSaving = Boolean(savingClaimIds[claim.id]);
+
+            return (
+              <section
+                key={claim.id}
+                id={`admin-claim-${claim.id}`}
+                className="rounded-3xl bg-white border border-gray-200 shadow-xs overflow-hidden"
+              >
+                {/* Header Strip */}
+                <div className="p-5 sm:px-7 bg-[#FAFAFA] border-b border-gray-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="font-mono text-base sm:text-lg font-extrabold text-gray-900">
+                        #{claim.order_code}
+                      </span>
+                      <span
+                        className={`px-3 py-0.5 rounded-full text-xs font-bold border ${statusMeta.className}`}
+                      >
+                        {statusMeta.label}
+                      </span>
+                      <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-white border border-gray-200 text-[#1E3A2B]">
+                        {getClaimTypeLabel(claim.claim_type)}
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-gray-600">
+                      Pemohon: <strong>{claim.customer_name}</strong> • Tujuan:{' '}
+                      <strong>{claim.shipping_city_name}</strong> • Nilai Order:{' '}
+                      <strong>{formatRupiah(claim.order_grand_total)}</strong> •{' '}
+                      Diajukan: {formatDate(claim.created_at)}
+                    </p>
+                  </div>
+
+                  <Link
+                    href={`/orders/${encodeURIComponent(claim.order_code)}`}
+                    target="_blank"
+                    className="px-3.5 py-1.5 rounded-full border border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 inline-flex items-center gap-1.5 self-start lg:self-auto"
+                  >
+                    <span>Lihat Detail Order</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+
+                {/* Body */}
+                <div className="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  {/* Left: Reason, Order Items & Signed URL Video Player */}
+                  <div className="lg:col-span-7 space-y-4">
+                    <div className="p-4 rounded-2xl bg-[#F7F8FA] border border-gray-100 space-y-1.5">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+                        Kronologi Pelanggan
+                      </p>
+                      <p className="text-xs sm:text-sm text-gray-800 leading-relaxed">
+                        {claim.reason}
+                      </p>
+                    </div>
+
+                    {claim.order_items.length > 0 && (
+                      <div className="space-y-1.5">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+                          Item Pesanan Terkait
+                        </p>
+                        <ul className="space-y-1 text-xs text-gray-700">
+                          {claim.order_items.map((item) => (
+                            <li
+                              key={item.id}
+                              className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-gray-100"
+                            >
+                              <span className="truncate font-semibold text-gray-900">
+                                {item.product_name_snapshot}{' '}
+                                <span className="font-normal text-gray-500">
+                                  ({item.variant_label_snapshot}) × {item.quantity}
+                                </span>
+                              </span>
+                              <span className="font-semibold shrink-0">
+                                {formatRupiah(
+                                  item.unit_price_snapshot * item.quantity
+                                )}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* Private Video Evidence */}
+                    {claim.has_evidence_video && (
+                      <div className="space-y-2.5">
+                        {!videoState ? (
+                          <button
+                            type="button"
+                            onClick={() => void handleLoadEvidenceVideo(claim.id)}
+                            disabled={isLoadingVideo}
+                            className="px-4 py-2.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                          >
+                            {isLoadingVideo ? (
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                            ) : (
+                              <Play className="w-4 h-4 text-[#FAB836]" />
+                            )}
+                            <span>
+                              {isLoadingVideo
+                                ? 'Membuat Signed URL...'
+                                : 'Putar Video Bukti (Signed URL 5 Menit)'}
+                            </span>
+                          </button>
+                        ) : (
+                          <div className="rounded-2xl border border-gray-200 bg-[#F7F8FA] p-3.5 space-y-2.5">
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-600">
+                              <span className="inline-flex items-center gap-1.5 font-semibold text-[#1E3A2B]">
+                                <Clock className="w-3.5 h-3.5" />
+                                <span>
+                                  Signed URL privat aktif ({videoState.expiresIn}{' '}
+                                  detik)
+                                </span>
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  void handleLoadEvidenceVideo(claim.id)
+                                }
+                                disabled={isLoadingVideo}
+                                className="inline-flex items-center gap-1 font-semibold text-gray-700 hover:text-[#1E3A2B] cursor-pointer"
+                              >
+                                <RefreshCw
+                                  className={`w-3 h-3 ${
+                                    isLoadingVideo ? 'animate-spin' : ''
+                                  }`}
+                                />
+                                <span>Segarkan</span>
+                              </button>
+                            </div>
+                            <video
+                              controls
+                              playsInline
+                              preload="metadata"
+                              src={videoState.signedUrl}
+                              className="w-full max-h-72 rounded-xl bg-black"
+                            />
+                          </div>
+                        )}
+
+                        {videoError && (
+                          <p className="text-xs text-rose-600 font-semibold">
+                            {videoError}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Right: Admin Decision Form */}
+                  <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-[#F7F8FA] border border-gray-200/80 space-y-4 self-start">
+                    <h3 className="text-xs sm:text-sm font-bold text-gray-900">
+                      Keputusan Verifikator RUMA
+                    </h3>
+
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-semibold text-gray-700">
+                        Status Klaim
+                      </label>
+                      <select
+                        value={draft.status}
+                        onChange={(e) =>
+                          setDrafts((prev) => ({
+                            ...prev,
+                            [claim.id]: {
+                              ...draft,
+                              status: e.target.value as ClaimStatus,
+                            },
+                          }))
+                        }
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm font-semibold text-gray-900 focus:outline-none focus:border-[#1E3A2B]"
+                      >
+                        {CLAIM_STATUS_OPTIONS.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-semibold text-gray-700">
+                        Catatan Keputusan Admin
+                        {draft.status === 'rejected' && (
+                          <span className="text-rose-600">
+                            {' '}
+                            (Wajib min. 5 karakter)
+                          </span>
+                        )}
+                      </label>
+                      <textarea
+                        rows={4}
+                        maxLength={1500}
+                        value={draft.admin_notes}
+                        onChange={(e) =>
+                          setDrafts((prev) => ({
+                            ...prev,
+                            [claim.id]: {
+                              ...draft,
+                              admin_notes: e.target.value,
+                            },
+                          }))
+                        }
+                        placeholder="Contoh: Penggantian engsel gas-spring dikirim terpisah via JNE Trucking paling lambat besok..."
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs text-gray-900 focus:outline-none focus:border-[#1E3A2B] resize-none leading-relaxed"
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={isSaving}
+                      onClick={() => void handleSaveDecision(claim)}
+                      className="w-full py-2.5 px-5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      {isSaving && <Loader2 className="w-4 h-4 animate-spin" />}
+                      <span>
+                        {isSaving ? 'Menyimpan...' : 'Simpan Keputusan Klaim'}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -52,6 +52,9 @@ export default async function ProductDetailPage(
   const initialOpenAR = parsedSearch.success
     ? Boolean(parsedSearch.data.ar)
     : false;
+  const initialTab = parsedSearch.success
+    ? parsedSearch.data.tab ?? 'description'
+    : 'description';
 
   const initialVariant =
     (variantSku
@@ -67,6 +70,7 @@ export default async function ProductDetailPage(
       relatedProducts={detail.relatedProducts}
       initialVariant={initialVariant}
       initialOpenAR={initialOpenAR}
+      initialTab={initialTab}
     />
   );
 }

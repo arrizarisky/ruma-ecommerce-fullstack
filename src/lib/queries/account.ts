@@ -292,6 +292,7 @@ export async function getUserWarrantyClaims(
       user_id,
       claim_type,
       reason,
+      unboxing_video_url,
       status,
       admin_notes,
       created_at,
@@ -321,6 +322,9 @@ export async function getUserWarrantyClaims(
         reason: row.reason,
         status: row.status,
         adminNotes: row.admin_notes,
+        hasEvidenceVideo: Boolean(
+          row.unboxing_video_url && row.unboxing_video_url.trim().length > 0
+        ),
         createdAt: row.created_at,
         updatedAt: row.updated_at,
       };

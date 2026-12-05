@@ -74,7 +74,7 @@ export function VerifiedReviews({ reviews }: VerifiedReviewsProps) {
           <p className="text-xs sm:text-sm text-gray-500 max-w-md mx-auto leading-relaxed">
             Ulasan bertag ukuran ruangan hanya dapat dikirim oleh pembeli yang
             pesanannya telah berstatus <strong>Delivered / Completed</strong>{' '}
-            (formulir ulasan purna jual aktif di Fase 4).
+            melalui halaman detail pesanan Anda.
           </p>
         </div>
       </div>

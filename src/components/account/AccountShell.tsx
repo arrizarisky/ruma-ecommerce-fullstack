@@ -211,7 +211,18 @@ export function AccountShell({
               />
             )}
 
-            {activeMenu === 'claims' && <ClaimsTab claims={initialClaims} />}
+            {activeMenu === 'claims' && (
+              <ClaimsTab
+                initialClaims={initialClaims}
+                eligibleOrders={initialOrders.filter(
+                  (order) =>
+                    order.status === 'delivered' ||
+                    order.status === 'completed'
+                )}
+                preselectedOrderCode={highlightOrderCode}
+                onFeedback={showToast}
+              />
+            )}
 
             {activeMenu === 'logout' && (
               <div className="space-y-3 animate-in fade-in duration-200 max-w-lg py-2">

@@ -274,6 +274,11 @@ export const productDetailSearchParamsSchema = z.object({
       return first === '1' || first === 'true';
     })
     .optional(),
+  tab: z
+    .union([z.string(), z.array(z.string())])
+    .transform(firstString)
+    .pipe(z.enum(['description', 'additional', 'review']))
+    .optional(),
 });
 
 export const moodboardSearchParamsSchema = z.object({

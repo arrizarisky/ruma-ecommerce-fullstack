@@ -86,6 +86,7 @@ export interface AccountWarrantyClaimSummary {
   reason: string;
   status: ClaimStatus;
   adminNotes: string | null;
+  hasEvidenceVideo: boolean;
   createdAt: string;
   updatedAt: string;
 }

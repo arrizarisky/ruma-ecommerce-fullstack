@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -20,10 +21,14 @@ import {
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate, formatRupiah } from '@/lib/formatters';
 import type { OrderStatus } from '@/types/database';
-import type { AuthenticatedOrderDetailDTO } from '@/types/tracking';
+import type {
+  AuthenticatedOrderDetailDTO,
+  AuthenticatedOrderItemDetailDTO,
+} from '@/types/tracking';
 import { OrderInvoiceModal } from './OrderInvoiceModal';
 import { ShipmentPackageTimeline } from './ShipmentPackageTimeline';
 import { TrackingProgressStepper } from './TrackingProgressStepper';
+import { WriteReviewModal } from './WriteReviewModal';
 
 interface OrderTrackingDetailViewProps {
   initialOrder: AuthenticatedOrderDetailDTO;
@@ -83,16 +88,38 @@ function getOrderStatusLabel(status: OrderStatus): {
 export function OrderTrackingDetailView({
   initialOrder,
 }: OrderTrackingDetailViewProps) {
+  const router = useRouter();
   const [order, setOrder] = useState<AuthenticatedOrderDetailDTO>(initialOrder);
   const [selectedShipmentId, setSelectedShipmentId] = useState<string | null>(
     initialOrder.shipments[0]?.id ?? null
   );
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [refreshError, setRefreshError] = useState<string | null>(null);
+  const [reviewSuccessMessage, setReviewSuccessMessage] = useState<string | null>(
+    null
+  );
   const [showInvoiceModal, setShowInvoiceModal] = useState(false);
+  const [reviewingItem, setReviewingItem] =
+    useState<AuthenticatedOrderItemDetailDTO | null>(null);
   const [expandedManualItemId, setExpandedManualItemId] = useState<
     string | null
   >(null);
+
+  const isParentOrderDelivered =
+    order.status === 'delivered' || order.status === 'completed';
+
+  const handleReviewSubmitted = (orderItemId: string) => {
+    setOrder((prev) => ({
+      ...prev,
+      order_items: prev.order_items.map((it) =>
+        it.id === orderItemId ? { ...it, has_review: true } : it
+      ),
+    }));
+    setReviewSuccessMessage(
+      'Terima kasih! Ulasan terverifikasi Anda telah diterbitkan di halaman produk.'
+    );
+    router.refresh();
+  };
 
   const statusMeta = getOrderStatusLabel(order.status);
   const earliestEta =
@@ -194,6 +221,16 @@ export function OrderTrackingDetailView({
         {refreshError && (
           <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
             {refreshError}
+          </div>
+        )}
+
+        {reviewSuccessMessage && (
+          <div
+            role="status"
+            className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2"
+          >
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>{reviewSuccessMessage}</span>
           </div>
         )}
 
@@ -406,18 +443,35 @@ export function OrderTrackingDetailView({
                               </button>
                             )}
 
-                            {item.product_slug && (
-                              <Link
-                                href={`/products/${encodeURIComponent(item.product_slug)}#reviews`}
-                                className="px-3.5 py-2 rounded-xl border border-[#7A907C]/40 bg-[#7A907C]/10 hover:bg-[#7A907C]/15 text-[#1E3A2B] text-xs font-semibold inline-flex items-center gap-1.5"
-                              >
-                                <Star className="w-3.5 h-3.5" />
+                            {isParentOrderDelivered ? (
+                              item.has_review ? (
+                                item.product_slug && (
+                                  <Link
+                                    href={`/products/${encodeURIComponent(item.product_slug)}?tab=review#product-tabs-section`}
+                                    className="px-3.5 py-2 rounded-xl border border-[#7A907C]/40 bg-[#7A907C]/10 hover:bg-[#7A907C]/15 text-[#1E3A2B] text-xs font-semibold inline-flex items-center gap-1.5"
+                                  >
+                                    <Star className="w-3.5 h-3.5 fill-[#FAB836] text-[#FAB836]" />
+                                    <span>Lihat Ulasan Anda</span>
+                                  </Link>
+                                )
+                              ) : (
+                                <button
+                                  type="button"
+                                  id={`write-review-btn-${item.id}`}
+                                  onClick={() => setReviewingItem(item)}
+                                  className="px-3.5 py-2 rounded-xl border border-[#FAB836] bg-[#FFFBF0] hover:bg-[#FEF3C7] text-[#92400E] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                                >
+                                  <Star className="w-3.5 h-3.5 fill-[#FAB836] text-[#FAB836]" />
+                                  <span>Tulis Ulasan Pembeli</span>
+                                </button>
+                              )
+                            ) : (
+                              <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gray-100 text-gray-500 text-[11px] font-medium">
+                                <Lock className="w-3 h-3" />
                                 <span>
-                                  {item.has_review
-                                    ? 'Lihat Ulasan Anda'
-                                    : 'Tulis Ulasan (Fase 4B)'}
+                                  Ulasan terbuka saat semua paket tiba
                                 </span>
-                              </Link>
+                              </span>
                             )}
                           </div>
                         ) : (
@@ -534,9 +588,9 @@ export function OrderTrackingDetailView({
                 <span>Pusat Purna Jual &amp; Klaim Garansi</span>
               </div>
               <p className="text-xs text-gray-600 leading-relaxed">
-                Menemukan kekurangan baut atau kerusakan kargo saat paket tiba?
-                Ajukan klaim berbasis video unboxing melalui menu Klaim Garansi
-                (diaktifkan penuh pada Fase 4B).
+                {isParentOrderDelivered
+                  ? 'Menemukan kekurangan baut atau kerusakan kargo saat paket tiba? Unggah video unboxing (MP4/WebM maks. 30 MB) untuk mengajukan klaim garansi resmi.'
+                  : 'Pengajuan klaim garansi berbasis video unboxing terbuka otomatis setelah seluruh paket pesanan berstatus tiba (delivered).'}
               </p>
               <Link
                 href={`/account?tab=claims&order=${encodeURIComponent(order.order_code)}`}
@@ -553,6 +607,13 @@ export function OrderTrackingDetailView({
         order={order}
         isOpen={showInvoiceModal}
         onClose={() => setShowInvoiceModal(false)}
+      />
+
+      <WriteReviewModal
+        key={reviewingItem?.id ?? 'closed'}
+        item={reviewingItem}
+        onClose={() => setReviewingItem(null)}
+        onSubmitted={handleReviewSubmitted}
       />
     </div>
   );

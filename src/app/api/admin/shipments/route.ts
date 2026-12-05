@@ -7,7 +7,7 @@ import {
 } from '@/lib/constants/shipment-simulator';
 import { readBoundedJsonBody } from '@/lib/http/read-json-body';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { createClient } from '@/lib/supabase/server';
+import { verifyAdminSession } from '@/lib/supabase/verify-admin';
 import {
   advanceShipmentBodySchema,
   createShipmentBodySchema,
@@ -20,59 +20,6 @@ const FULFILLABLE_ORDER_STATUSES = new Set<OrderStatus>([
   'partially_shipped',
   'shipped',
 ]);
-
-type AdminVerificationResult =
-  | { ok: true; adminUserId: string }
-  | { ok: false; response: NextResponse };
-
-async function verifyAdminSession(): Promise<AdminVerificationResult> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    return {
-      ok: false,
-      response: NextResponse.json(
-        { error: 'Autentikasi diperlukan.' },
-        { status: 401 }
-      ),
-    };
-  }
-
-  const { data: profile, error: profileError } = await supabase
-    .from('profiles')
-    .select('role')
-    .eq('id', user.id)
-    .maybeSingle();
-
-  if (profileError) {
-    console.error(
-      '[api/admin/shipments] Role verification error:',
-      profileError.message
-    );
-    return {
-      ok: false,
-      response: NextResponse.json(
-        { error: 'Gagal memverifikasi izin administrator.' },
-        { status: 500 }
-      ),
-    };
-  }
-
-  if (profile?.role !== 'admin') {
-    return {
-      ok: false,
-      response: NextResponse.json(
-        { error: 'Akses ditolak. Khusus administrator.' },
-        { status: 403 }
-      ),
-    };
-  }
-
-  return { ok: true, adminUserId: user.id };
-}
 
 async function syncOrderStatusFromPackages(
   admin: ReturnType<typeof createAdminClient>,

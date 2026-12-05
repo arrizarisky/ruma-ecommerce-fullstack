@@ -34,6 +34,7 @@ interface ProductDetailViewProps {
   relatedProducts: CatalogProduct[];
   initialVariant: CatalogVariant;
   initialOpenAR?: boolean;
+  initialTab?: 'description' | 'additional' | 'review';
 }
 
 function formatUsd(idr: number): string {
@@ -46,6 +47,7 @@ export function ProductDetailView({
   relatedProducts,
   initialVariant,
   initialOpenAR = false,
+  initialTab = 'description',
 }: ProductDetailViewProps) {
   const { isWishlisted, toggleWishlist } = useWishlist();
   const { isCompared, toggleCompare } = useCompare();
@@ -58,7 +60,7 @@ export function ProductDetailView({
   const [includeAssembly, setIncludeAssembly] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<
     'description' | 'additional' | 'review'
-  >('description');
+  >(initialTab);
   const [isAROpen, setIsAROpen] = useState<boolean>(initialOpenAR);
 
   // Sync variant selection when user navigates between products
@@ -336,7 +338,11 @@ export function ProductDetailView({
             />
           )}
 
-          {activeTab === 'review' && <VerifiedReviews reviews={reviews} />}
+          {activeTab === 'review' && (
+            <div id="reviews">
+              <VerifiedReviews reviews={reviews} />
+            </div>
+          )}
         </div>
 
         {/* Related Products Carousel */}

@@ -41,6 +41,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: {
+    proxyClientMaxBodySize: '32mb',
+  },
   turbopack: {
     rules: {
       '*.css': {

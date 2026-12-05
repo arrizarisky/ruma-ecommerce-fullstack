@@ -78,6 +78,7 @@ export default async function AccountPage({
 
   return (
     <AccountShell
+      key={`${initialTab}-${highlightOrderCode ?? 'none'}`}
       initialTab={initialTab}
       highlightOrderCode={highlightOrderCode}
       initialProfile={safeProfile}
