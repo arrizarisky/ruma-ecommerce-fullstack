@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
       for (const key of formData.keys()) {
         if (!ALLOWED_REVIEW_FORM_KEYS.has(key)) {
           return NextResponse.json(
-            { error: `Field "${key}" tidak diizinkan.` },
+            { error: 'Terdapat field formulir ulasan yang tidak diizinkan.' },
             { status: 400 }
           );
         }

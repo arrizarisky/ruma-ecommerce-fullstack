@@ -107,7 +107,7 @@ export async function POST(request: NextRequest) {
     for (const key of formData.keys()) {
       if (!ALLOWED_CLAIM_FORM_KEYS.has(key)) {
         return NextResponse.json(
-          { error: `Field "${key}" tidak diizinkan.` },
+          { error: 'Terdapat field formulir klaim yang tidak diizinkan.' },
           { status: 400 }
         );
       }

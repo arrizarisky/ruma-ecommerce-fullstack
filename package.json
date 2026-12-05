@@ -12,8 +12,8 @@
     "test:checkout": "tsx --conditions=react-server scripts/test-checkout-core.ts",
     "test:tracking": "tsx --conditions=react-server scripts/test-phase4a-tracking.ts",
     "test:aftersales": "tsx --conditions=react-server scripts/test-phase4b-aftersales.ts",
-    "webhook:simulate": "tsx --env-file=.env.local --conditions=react-server scripts/simulate-midtrans-webhook.ts",
-    "seed:generate": "tsx scripts/legacy/generate-seed.ts"
+    "test:security": "tsx --conditions=react-server scripts/test-phase5-security.ts",
+    "webhook:simulate": "tsx --env-file=.env.local --conditions=react-server scripts/simulate-midtrans-webhook.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

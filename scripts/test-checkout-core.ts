@@ -4,7 +4,9 @@ import { findShippingCityById } from '../src/lib/constants/cities';
 async function main() {
   process.env.MIDTRANS_SERVER_KEY = 'unit-test-dummy-key-fixture';
   delete process.env.MIDTRANS_SIGNATURE_SECRET_KEY;
-  delete process.env.NEXT_PUBLIC_SITE_URL;
+  delete process.env.SITE_URL;
+  delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  delete process.env.VERCEL_URL;
 
   const {
     buildSnapPayload,
@@ -103,7 +105,7 @@ async function main() {
   );
   assert.equal(sumItems, 1_550_000);
 
-  process.env.NEXT_PUBLIC_SITE_URL = 'https://ruma-store.vercel.app/ignored-path';
+  process.env.SITE_URL = 'https://ruma-store.vercel.app/ignored-path';
   const prodPayload = buildSnapPayload({
     orderCode,
     grandTotal: 1_550_000,

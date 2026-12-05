@@ -1,12 +1,20 @@
 import { NextResponse } from 'next/server';
 import { encryptPII } from '@/lib/crypto';
+import { readBoundedJsonBody } from '@/lib/http/read-json-body';
 import { createClient } from '@/lib/supabase/server';
 import { registerSchema } from '@/lib/validators/auth';
 
 export async function POST(request: Request) {
   try {
-    const rawBody: unknown = await request.json();
-    const parsed = registerSchema.safeParse(rawBody);
+    const bodyResult = await readBoundedJsonBody(request, { maxBytes: 8_192 });
+    if (!bodyResult.ok) {
+      return NextResponse.json(
+        { error: bodyResult.error },
+        { status: bodyResult.status }
+      );
+    }
+
+    const parsed = registerSchema.safeParse(bodyResult.data);
 
     if (!parsed.success) {
       const firstError =

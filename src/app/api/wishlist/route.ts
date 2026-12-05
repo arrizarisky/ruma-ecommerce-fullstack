@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { readBoundedJsonBody } from '@/lib/http/read-json-body';
 import { getUserWishlistItems } from '@/lib/queries/wishlist';
 import { createClient } from '@/lib/supabase/server';
 import { cleanSearchParams } from '@/lib/validators/catalog';
@@ -64,17 +65,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    let rawBody: unknown;
-    try {
-      rawBody = await request.json();
-    } catch {
+    const bodyResult = await readBoundedJsonBody(request, { maxBytes: 4_096 });
+    if (!bodyResult.ok) {
       return NextResponse.json(
-        { error: 'Payload JSON tidak valid.' },
-        { status: 400 }
+        { error: bodyResult.error },
+        { status: bodyResult.status }
       );
     }
 
-    const parsed = wishlistUpsertBodySchema.safeParse(rawBody);
+    const parsed = wishlistUpsertBodySchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       return NextResponse.json(
         { error: parsed.error.issues[0]?.message ?? 'Data wishlist tidak valid.' },
@@ -164,34 +163,37 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    const rawText = await request.text();
-    let parsedBody: ReturnType<typeof wishlistDeleteBodySchema.safeParse> | null =
-      null;
+    const queryProductId = queryParsed.data.productId;
+    const contentLength = request.headers.get('content-length');
 
-    if (rawText.trim().length > 0) {
-      let jsonBody: unknown;
-      try {
-        jsonBody = JSON.parse(rawText);
-      } catch {
+    let bodyData: { productId?: string; clearAll?: true } | null = null;
+    if (!queryProductId || (contentLength !== null && contentLength !== '0')) {
+      const bodyResult = await readBoundedJsonBody(request, {
+        maxBytes: 4_096,
+        allowEmpty: Boolean(queryProductId),
+      });
+      if (!bodyResult.ok) {
         return NextResponse.json(
-          { error: 'Payload JSON tidak valid.' },
-          { status: 400 }
+          { error: bodyResult.error },
+          { status: bodyResult.status }
         );
       }
-      parsedBody = wishlistDeleteBodySchema.safeParse(jsonBody);
-      if (!parsedBody.success) {
-        return NextResponse.json(
-          {
-            error:
-              parsedBody.error.issues[0]?.message ??
-              'Payload penghapusan wishlist tidak valid.',
-          },
-          { status: 400 }
-        );
+
+      if (!bodyResult.isEmpty && bodyResult.data !== null) {
+        const parsedBody = wishlistDeleteBodySchema.safeParse(bodyResult.data);
+        if (!parsedBody.success) {
+          return NextResponse.json(
+            {
+              error:
+                parsedBody.error.issues[0]?.message ??
+                'Payload penghapusan wishlist tidak valid.',
+            },
+            { status: 400 }
+          );
+        }
+        bodyData = parsedBody.data;
       }
     }
-
-    const bodyData = parsedBody?.success ? parsedBody.data : null;
 
     if (bodyData && 'clearAll' in bodyData && bodyData.clearAll) {
       const { error } = await supabase

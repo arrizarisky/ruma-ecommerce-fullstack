@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Albert_Sans, Plus_Jakarta_Sans } from 'next/font/google';
+import { getSiteUrl } from '@/lib/site-url';
 import './globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -18,6 +19,7 @@ const albertSans = Albert_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: 'Ruma. — Furnitur Multifungsi untuk Hunian Kompak',
   description:
     'Platform e-commerce furnitur multifungsi hemat ruang dengan Smart Dimension Filter, kustomisasi material, kalkulator ongkir kargo, jasa perakitan, dan AR preview.',

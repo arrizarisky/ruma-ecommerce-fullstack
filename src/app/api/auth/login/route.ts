@@ -1,11 +1,19 @@
 import { NextResponse } from 'next/server';
+import { readBoundedJsonBody } from '@/lib/http/read-json-body';
 import { createClient } from '@/lib/supabase/server';
 import { loginSchema } from '@/lib/validators/auth';
 
 export async function POST(request: Request) {
   try {
-    const rawBody: unknown = await request.json();
-    const parsed = loginSchema.safeParse(rawBody);
+    const bodyResult = await readBoundedJsonBody(request, { maxBytes: 4_096 });
+    if (!bodyResult.ok) {
+      return NextResponse.json(
+        { error: bodyResult.error },
+        { status: bodyResult.status }
+      );
+    }
+
+    const parsed = loginSchema.safeParse(bodyResult.data);
 
     if (!parsed.success) {
       const firstError =

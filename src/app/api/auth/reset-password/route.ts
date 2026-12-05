@@ -1,31 +1,20 @@
 import { NextResponse } from 'next/server';
+import { readBoundedJsonBody } from '@/lib/http/read-json-body';
+import { getSiteUrl } from '@/lib/site-url';
 import { createClient } from '@/lib/supabase/server';
 import { resetPasswordSchema } from '@/lib/validators/auth';
 
-function getTrustedSiteOrigin(): string {
-  const configured =
-    process.env.SITE_URL?.trim() ||
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL.trim()}` : '');
-
-  if (configured) {
-    try {
-      const parsed = new URL(configured);
-      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-        return parsed.origin;
-      }
-    } catch {
-      console.warn('[api/auth/reset-password] Invalid SITE_URL env; using fallback.');
-    }
-  }
-
-  return 'http://localhost:3000';
-}
-
 export async function POST(request: Request) {
   try {
-    const rawBody: unknown = await request.json();
-    const parsed = resetPasswordSchema.safeParse(rawBody);
+    const bodyResult = await readBoundedJsonBody(request, { maxBytes: 4_096 });
+    if (!bodyResult.ok) {
+      return NextResponse.json(
+        { error: bodyResult.error },
+        { status: bodyResult.status }
+      );
+    }
+
+    const parsed = resetPasswordSchema.safeParse(bodyResult.data);
 
     if (!parsed.success) {
       const firstError =
@@ -33,7 +22,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: firstError }, { status: 400 });
     }
 
-    const origin = getTrustedSiteOrigin();
+    const origin = getSiteUrl();
     const supabase = await createClient();
 
     const { error } = await supabase.auth.resetPasswordForEmail(

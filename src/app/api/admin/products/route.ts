@@ -131,7 +131,7 @@ export async function POST(request: NextRequest) {
       for (const key of formData.keys()) {
         if (!ALLOWED_PRODUCT_IMAGE_FORM_KEYS.has(key)) {
           return NextResponse.json(
-            { error: `Field "${key}" tidak diizinkan.` },
+            { error: 'Terdapat field formulir gambar yang tidak diizinkan.' },
             { status: 400 }
           );
         }

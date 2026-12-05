@@ -1,6 +1,7 @@
 import 'server-only';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
+import { getSiteUrl } from '@/lib/site-url';
 
 const SNAP_TRANSACTIONS_URL =
   'https://app.sandbox.midtrans.com/snap/v1/transactions';
@@ -87,17 +88,7 @@ function getSignatureSecretKey(): string {
 }
 
 function getSiteOrigin(): string {
-  const raw = (
-    process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
-  ).trim();
-  if (!raw) {
-    return 'http://localhost:3000';
-  }
-  try {
-    return new URL(raw).origin;
-  } catch {
-    return 'http://localhost:3000';
-  }
+  return getSiteUrl();
 }
 
 function truncateMidtransName(value: string, maxLength = 50): string {
