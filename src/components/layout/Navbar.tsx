@@ -1,13 +1,19 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   ChevronDown,
   Heart,
   Menu,
-  Search,
   ShoppingCart,
   SlidersHorizontal,
   Truck,
@@ -16,11 +22,57 @@ import {
 import { useWishlist } from '@/components/account/WishlistContext';
 import { useCart } from '@/components/checkout/CartContext';
 import { POPULAR_CITIES, type NavbarUserSummary } from './navbar/nav-data';
+import {
+  DEFAULT_NAVBAR_DIMENSION_FILTERS,
+  NavbarDimensionPopover,
+  type NavbarDimensionFilterValues,
+} from './navbar/NavbarDimensionPopover';
 import { NavbarMegaMenu } from './navbar/NavbarMegaMenu';
 import { NavbarMobileDrawer } from './navbar/NavbarMobileDrawer';
 import { NavbarSearchBar } from './navbar/NavbarSearchBar';
 import { NavbarTopStrip } from './navbar/NavbarTopStrip';
 import { NavbarUserMenu } from './navbar/NavbarUserMenu';
+
+function NavbarUrlSync({
+  onSync,
+}: {
+  onSync: (q: string, filters: NavbarDimensionFilterValues) => void;
+}) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const q = searchParams.get('q') ?? '';
+    const maxLength = Number(searchParams.get('maxLength'));
+    const maxWidth = Number(searchParams.get('maxWidth'));
+    const maxHeight = Number(searchParams.get('maxHeight'));
+    const maxPrice = Number(searchParams.get('maxPrice'));
+
+    onSync(q, {
+      maxLength:
+        Number.isFinite(maxLength) && maxLength > 0
+          ? maxLength
+          : DEFAULT_NAVBAR_DIMENSION_FILTERS.maxLength,
+      maxWidth:
+        Number.isFinite(maxWidth) && maxWidth > 0
+          ? maxWidth
+          : DEFAULT_NAVBAR_DIMENSION_FILTERS.maxWidth,
+      maxHeight:
+        Number.isFinite(maxHeight) && maxHeight > 0
+          ? maxHeight
+          : DEFAULT_NAVBAR_DIMENSION_FILTERS.maxHeight,
+      category: searchParams.get('category') ?? '',
+      maxPrice:
+        Number.isFinite(maxPrice) && maxPrice > 0
+          ? maxPrice
+          : DEFAULT_NAVBAR_DIMENSION_FILTERS.maxPrice,
+      color: searchParams.get('color') ?? '',
+      spaceSaver: searchParams.get('spaceSaver') === 'true',
+      assembly: searchParams.get('assembly') === 'true',
+    });
+  }, [searchParams, onSync]);
+
+  return null;
+}
 
 export interface NavbarProps {
   initialUser: NavbarUserSummary | null;
@@ -42,12 +94,64 @@ export function Navbar({
 
   const [selectedCity, setSelectedCity] = useState(POPULAR_CITIES[0].name);
   const [searchQuery, setSearchQuery] = useState('');
+  const [urlFilters, setUrlFilters] = useState<NavbarDimensionFilterValues>(
+    DEFAULT_NAVBAR_DIMENSION_FILTERS
+  );
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const categoriesTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
     null
   );
+
+  const handleUrlSync = useCallback(
+    (q: string, filters: NavbarDimensionFilterValues) => {
+      setSearchQuery(q);
+      setUrlFilters(filters);
+    },
+    []
+  );
+
+  const hasActiveFilters =
+    urlFilters.category !== '' ||
+    urlFilters.maxLength < 220 ||
+    urlFilters.maxWidth < 130 ||
+    urlFilters.maxHeight < 180 ||
+    urlFilters.maxPrice < 5_000_000 ||
+    urlFilters.color !== '' ||
+    urlFilters.spaceSaver ||
+    urlFilters.assembly;
+
+  // Close dimension filter popover on click-outside or Escape
+  useEffect(() => {
+    if (!isFilterOpen) return;
+
+    const handlePointerDown = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (
+        target.closest('#navbar-dimension-popover') ||
+        target.closest('[data-dimension-filter-trigger="true"]')
+      ) {
+        return;
+      }
+      setIsFilterOpen(false);
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsFilterOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isFilterOpen]);
 
   // Lock background scroll when mobile drawer is open
   useEffect(() => {
@@ -71,6 +175,7 @@ export function Navbar({
       clearTimeout(categoriesTimeoutRef.current);
       categoriesTimeoutRef.current = null;
     }
+    setIsFilterOpen(false);
     setIsCategoriesOpen(true);
   };
 
@@ -85,7 +190,39 @@ export function Navbar({
 
   const handleSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
+    setIsFilterOpen(false);
     const trimmed = searchQuery.trim();
+    router.push(
+      trimmed ? `/catalog?q=${encodeURIComponent(trimmed)}` : '/catalog'
+    );
+  };
+
+  const handleToggleFilter = () => {
+    setIsCategoriesOpen(false);
+    setIsFilterOpen((prev) => !prev);
+  };
+
+  const handleApplyDimensionFilters = (values: NavbarDimensionFilterValues) => {
+    const sp = new URLSearchParams();
+    const trimmed = searchQuery.trim();
+    if (trimmed) sp.set('q', trimmed);
+    if (values.category) sp.set('category', values.category);
+    if (values.maxLength < 250) sp.set('maxLength', String(values.maxLength));
+    if (values.maxWidth < 150) sp.set('maxWidth', String(values.maxWidth));
+    if (values.maxHeight < 200) sp.set('maxHeight', String(values.maxHeight));
+    if (values.maxPrice < 5_000_000) sp.set('maxPrice', String(values.maxPrice));
+    if (values.color) sp.set('color', values.color);
+    if (values.spaceSaver) sp.set('spaceSaver', 'true');
+    if (values.assembly) sp.set('assembly', 'true');
+
+    setIsFilterOpen(false);
+    const qs = sp.toString();
+    router.push(qs ? `/catalog?${qs}` : '/catalog');
+  };
+
+  const handleResetDimensionFilters = () => {
+    const trimmed = searchQuery.trim();
+    setIsFilterOpen(false);
     router.push(
       trimmed ? `/catalog?q=${encodeURIComponent(trimmed)}` : '/catalog'
     );
@@ -122,8 +259,22 @@ export function Navbar({
   const isOrders =
     pathname.startsWith('/track') || pathname.startsWith('/orders');
 
+  const dimensionPopoverNode = (
+    <NavbarDimensionPopover
+      isOpen={isFilterOpen}
+      initialValues={urlFilters}
+      onClose={() => setIsFilterOpen(false)}
+      onApply={handleApplyDimensionFilters}
+      onReset={handleResetDimensionFilters}
+    />
+  );
+
   return (
     <>
+      <Suspense fallback={null}>
+        <NavbarUrlSync onSync={handleUrlSync} />
+      </Suspense>
+
       <header className="sticky top-0 z-40 bg-white shadow-xs border-b border-[#EAEAEA] transition-all">
         {/* Top Promo & Announcement Strip */}
         <NavbarTopStrip
@@ -152,29 +303,14 @@ export function Navbar({
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
               onSubmitSearch={handleSearchSubmit}
+              isFilterOpen={isFilterOpen}
+              hasActiveFilters={hasActiveFilters}
+              onToggleFilter={handleToggleFilter}
+              filterPopover={dimensionPopoverNode}
             />
 
             {/* Right Action Icons */}
             <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-              <button
-                type="button"
-                id="header-action-search"
-                onClick={() => {
-                  const input =
-                    document.getElementById('header-desktop-search-input') ??
-                    document.getElementById('header-mobile-search-input');
-                  input?.focus();
-                }}
-                className="p-2 sm:p-2.5 rounded-full hover:bg-gray-100/80 text-[#18181B] hover:text-[#1E3A2B] transition-colors relative flex items-center justify-center cursor-pointer"
-                title="Cari Produk"
-                aria-label="Cari Produk"
-              >
-                <Search
-                  className="w-5 h-5 sm:w-[22px] sm:h-[22px]"
-                  strokeWidth={1.8}
-                />
-              </button>
-
               <Link
                 href="/wishlist"
                 id="header-action-wishlist"
@@ -248,6 +384,10 @@ export function Navbar({
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             onSubmitSearch={handleSearchSubmit}
+            isFilterOpen={isFilterOpen}
+            hasActiveFilters={hasActiveFilters}
+            onToggleFilter={handleToggleFilter}
+            filterPopover={dimensionPopoverNode}
           />
         </div>
 
@@ -292,7 +432,10 @@ export function Navbar({
                     type="button"
                     id="nav-link-categories"
                     aria-expanded={isCategoriesOpen}
-                    onClick={() => setIsCategoriesOpen((prev) => !prev)}
+                    onClick={() => {
+                      setIsFilterOpen(false);
+                      setIsCategoriesOpen((prev) => !prev);
+                    }}
                     className={`flex items-center gap-1.5 text-sm sm:text-base font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       isCategoriesOpen
                         ? 'text-[#1E3A2B] font-bold'
@@ -315,7 +458,7 @@ export function Navbar({
                   id="nav-link-about-us"
                   className={`text-sm sm:text-base font-semibold transition-colors whitespace-nowrap py-1 ${
                     isAbout
-                      ? 'text-[#1E3A2B] font-bold underline underline-offset-4 decoration-2 decoration-[#1E3A2B]'
+                      ? 'text-[#1E3A2B] font-bold'
                       : 'text-[#27272A] hover:text-[#1E3A2B]'
                   }`}
                 >
@@ -379,14 +522,22 @@ export function Navbar({
                   <span>Lacak Pesanan</span>
                 </Link>
                 <span className="text-[#D4D4D8]">|</span>
-                <Link
-                  href="/catalog?filter=dimensions"
+                <button
+                  type="button"
                   id="nav-link-room-dimension"
-                  className="hover:text-[#1E3A2B] transition-colors flex items-center gap-1.5"
+                  data-dimension-filter-trigger="true"
+                  aria-expanded={isFilterOpen}
+                  aria-controls="navbar-dimension-popover"
+                  onClick={handleToggleFilter}
+                  className={`transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    isFilterOpen || hasActiveFilters
+                      ? 'text-[#1E3A2B] font-bold'
+                      : 'hover:text-[#1E3A2B]'
+                  }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 text-[#1E3A2B]" />
                   <span>Cek Dimensi</span>
-                </Link>
+                </button>
               </div>
             </div>
 
@@ -414,6 +565,8 @@ export function Navbar({
         isLoggingOut={isLoggingOut}
         onLogout={handleLogout}
         onContactClick={handleContactClick}
+        onOpenDimensionFilter={() => setIsFilterOpen(true)}
+        hasActiveFilters={hasActiveFilters}
       />
     </>
   );

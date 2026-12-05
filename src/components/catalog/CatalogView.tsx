@@ -25,7 +25,6 @@ import type {
   CatalogVariant,
 } from '@/types/catalog';
 import { ProductCard } from './ProductCard';
-import { SmartFilterModal } from './SmartFilterModal';
 
 interface CatalogViewProps {
   products: CatalogProduct[];
@@ -108,9 +107,6 @@ export function CatalogView({
 
   const [currency, setCurrency] = useState<'IDR' | 'USD'>('IDR');
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
-  const [isSmartModalOpen, setIsSmartModalOpen] = useState(
-    initialFilters.filter === 'dimensions'
-  );
   const [prevFilterParam, setPrevFilterParam] = useState(initialFilters.filter);
   const [isDimensionOpen, setIsDimensionOpen] = useState(
     initialFilters.filter === 'dimensions' ||
@@ -123,7 +119,6 @@ export function CatalogView({
     setPrevFilterParam(initialFilters.filter);
     if (initialFilters.filter === 'dimensions') {
       setIsDimensionOpen(true);
-      setIsSmartModalOpen(true);
     }
   }
 
@@ -345,22 +340,6 @@ export function CatalogView({
           </button>
         )}
       </div>
-
-      {/* Smart Filter Modal Trigger Banner */}
-      <button
-        type="button"
-        id="open-smart-filter-btn"
-        onClick={() => setIsSmartModalOpen(true)}
-        className="w-full p-3.5 rounded-2xl bg-[#1E3A2B] hover:bg-[#152a1f] text-white flex items-center justify-between gap-2 text-xs font-bold shadow-xs transition-all cursor-pointer"
-      >
-        <div className="flex items-center gap-2">
-          <Ruler className="w-4 h-4 text-[#F6A925]" />
-          <span>Smart Dimension Filter</span>
-        </div>
-        <span className="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-semibold">
-          Preset Ruang
-        </span>
-      </button>
 
       {/* 1. Room / Category Section */}
       <div className="space-y-3">
@@ -1036,16 +1015,6 @@ export function CatalogView({
           </div>
         </div>
       )}
-
-      {/* Smart Dimension Filter Modal */}
-      <SmartFilterModal
-        isOpen={isSmartModalOpen}
-        onClose={() => setIsSmartModalOpen(false)}
-        filters={initialFilters}
-        categories={categories}
-        onApply={(next) => navigateWithFilters(next)}
-        onReset={handleResetAll}
-      />
 
       {/* Quick View Modal */}
       <ProductDetailModal

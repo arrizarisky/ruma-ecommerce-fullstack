@@ -393,11 +393,11 @@ export default function AboutUsPage() {
             <div className="w-full max-w-[340px] sm:max-w-[370px] mx-auto">
               <div className="relative aspect-[4/4.8] rounded-[28px] sm:rounded-[32px] overflow-hidden bg-[#EDEDED] shadow-xs group">
                 <Image
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85"
+                  src="/images/ceo-image.webp"
                   alt="Muhammad Arriza Risky - CEO, Furniture"
                   fill
                   sizes="370px"
-                  className="object-cover object-top group-hover:scale-102 transition-transform duration-500 ease-out"
+                  className="object-cover object-[50%_20%] group-hover:scale-102 transition-transform duration-500 ease-out"
                 />
               </div>
 

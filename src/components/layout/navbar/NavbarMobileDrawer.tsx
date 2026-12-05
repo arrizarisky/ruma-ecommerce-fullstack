@@ -43,6 +43,8 @@ interface NavbarMobileDrawerProps {
   isLoggingOut: boolean;
   onLogout: () => Promise<void>;
   onContactClick: () => void;
+  onOpenDimensionFilter: () => void;
+  hasActiveFilters: boolean;
 }
 
 export function NavbarMobileDrawer({
@@ -59,6 +61,8 @@ export function NavbarMobileDrawer({
   isLoggingOut,
   onLogout,
   onContactClick,
+  onOpenDimensionFilter,
+  hasActiveFilters,
 }: NavbarMobileDrawerProps) {
   const pathname = usePathname();
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
@@ -534,16 +538,23 @@ export function NavbarMobileDrawer({
                   Fitur Unggulan &amp; Pintasan
                 </div>
                 <div className="grid grid-cols-3 gap-2">
-                  <Link
-                    href="/catalog?filter=dimensions"
-                    onClick={onClose}
-                    className="p-2.5 rounded-xl border border-[#EAEAEA] hover:border-[#7A907C] hover:bg-[#FAFAFA] text-[#222222] flex flex-col items-center justify-center text-center transition-all"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenDimensionFilter();
+                    }}
+                    className={`p-2.5 rounded-xl border flex flex-col items-center justify-center text-center transition-all cursor-pointer ${
+                      hasActiveFilters
+                        ? 'border-[#7A907C] bg-[#7A907C]/10 text-[#627764]'
+                        : 'border-[#EAEAEA] hover:border-[#7A907C] hover:bg-[#FAFAFA] text-[#222222]'
+                    }`}
                   >
                     <SlidersHorizontal className="w-4 h-4 text-[#7A907C] mb-1" />
                     <span className="text-[11px] font-semibold leading-tight whitespace-nowrap">
                       Filter Dimensi
                     </span>
-                  </Link>
+                  </button>
 
                   <Link
                     href="/catalog"
