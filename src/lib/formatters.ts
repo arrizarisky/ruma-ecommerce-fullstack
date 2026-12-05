@@ -44,3 +44,15 @@ export const formatDate = (date: string | Date): string => {
     year: 'numeric',
   }).format(parsed);
 };
+
+export const formatDateTime = (date: string | Date): string => {
+  const parsed = typeof date === 'string' ? new Date(date) : date;
+  return new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Asia/Jakarta',
+  }).format(parsed);
+};

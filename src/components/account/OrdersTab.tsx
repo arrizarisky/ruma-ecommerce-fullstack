@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronDown,
   CreditCard,
+  Eye,
   FileText,
   Printer,
   ShoppingBag,
@@ -14,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
+import { OrderTrackingModal } from '@/components/tracking/OrderTrackingModal';
 import { formatDate, formatRupiah } from '@/lib/formatters';
 import type { AccountOrderSummary } from '@/types/account';
 import type { OrderStatus } from '@/types/database';
@@ -81,6 +83,7 @@ export function OrdersTab({
   const [statusFilter, setStatusFilter] = useState<OrderFilterValue>('all');
   const [selectedInvoiceOrder, setSelectedInvoiceOrder] =
     useState<AccountOrderSummary | null>(null);
+  const [previewOrderCode, setPreviewOrderCode] = useState<string | null>(null);
 
   useEffect(() => {
     if (!highlightOrderCode || typeof document === 'undefined') return;
@@ -343,8 +346,17 @@ export function OrdersTab({
                         className="py-2.5 px-6 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white font-semibold text-xs sm:text-sm transition-all shadow-xs inline-flex items-center gap-2"
                       >
                         <Truck className="w-3.5 h-3.5" />
-                        <span>Lacak Paket</span>
+                        <span>Lacak Pengiriman</span>
                       </Link>
+
+                      <button
+                        type="button"
+                        onClick={() => setPreviewOrderCode(order.orderCode)}
+                        className="py-2.5 px-5 rounded-full border border-gray-300 hover:border-[#1E3A2B] hover:bg-gray-50 text-gray-800 font-semibold text-xs sm:text-sm transition-all cursor-pointer inline-flex items-center gap-1.5"
+                      >
+                        <Eye className="w-3.5 h-3.5 text-[#1E3A2B]" />
+                        <span>Preview Lacak</span>
+                      </button>
 
                       <button
                         type="button"
@@ -537,6 +549,13 @@ export function OrdersTab({
           </div>
         </div>
       )}
+
+      <OrderTrackingModal
+        key={previewOrderCode ?? 'closed'}
+        orderCode={previewOrderCode}
+        isOpen={previewOrderCode !== null}
+        onClose={() => setPreviewOrderCode(null)}
+      />
     </div>
   );
 }
