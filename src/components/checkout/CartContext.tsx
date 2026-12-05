@@ -333,7 +333,7 @@ export function CartProvider({
     async (input: AddToCartInput): Promise<AddToCartResult> => {
       const result = await addItem(input);
       if (result.ok) {
-        router.push('/cart');
+        router.push('/checkout');
       }
       return result;
     },

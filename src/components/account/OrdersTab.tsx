@@ -1,9 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
+  CheckCircle2,
   ChevronDown,
+  CreditCard,
   FileText,
   Printer,
   ShoppingBag,
@@ -18,6 +20,7 @@ import type { OrderStatus } from '@/types/database';
 
 interface OrdersTabProps {
   orders: AccountOrderSummary[];
+  highlightOrderCode?: string | null;
 }
 
 type OrderFilterValue =
@@ -71,10 +74,25 @@ function getOrderStatusDisplay(status: OrderStatus): {
   }
 }
 
-export function OrdersTab({ orders }: OrdersTabProps) {
+export function OrdersTab({
+  orders,
+  highlightOrderCode = null,
+}: OrdersTabProps) {
   const [statusFilter, setStatusFilter] = useState<OrderFilterValue>('all');
   const [selectedInvoiceOrder, setSelectedInvoiceOrder] =
     useState<AccountOrderSummary | null>(null);
+
+  useEffect(() => {
+    if (!highlightOrderCode || typeof document === 'undefined') return;
+    const target = document.getElementById(`order-card-${highlightOrderCode}`);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [highlightOrderCode]);
+
+  const highlightedOrder = highlightOrderCode
+    ? orders.find((o) => o.orderCode === highlightOrderCode) ?? null
+    : null;
 
   const filteredOrders = orders.filter((order) => {
     if (statusFilter === 'all') return true;
@@ -131,6 +149,26 @@ export function OrdersTab({ orders }: OrdersTabProps) {
         </div>
       </div>
 
+      {/* Highlight Banner when redirected back from Checkout/Midtrans */}
+      {highlightedOrder && (
+        <div
+          role="status"
+          className="p-4 sm:p-5 rounded-2xl border border-[#1E3A2B]/30 bg-[#1E3A2B]/6 text-[#1E3A2B] flex items-start gap-3 text-xs sm:text-sm"
+        >
+          <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <p className="font-bold">
+              Pesanan #{highlightedOrder.orderCode} berhasil tercatat.
+            </p>
+            <p className="text-xs text-gray-700">
+              {highlightedOrder.status === 'pending_payment'
+                ? 'Status pembayaran akan diperbarui otomatis setelah notifikasi webhook Midtrans diterima.'
+                : 'Pembayaran telah dikonfirmasi dan pesanan Anda siap diproses.'}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Empty State */}
       {filteredOrders.length === 0 ? (
         <div className="py-16 px-6 text-center text-gray-500 space-y-4 bg-gray-50/70 rounded-3xl border border-dashed border-gray-200">
@@ -170,11 +208,17 @@ export function OrdersTab({ orders }: OrdersTabProps) {
         <div className="space-y-6 sm:space-y-8">
           {filteredOrders.map((order) => {
             const statusInfo = getOrderStatusDisplay(order.status);
+            const isHighlighted = highlightOrderCode === order.orderCode;
 
             return (
               <div
                 key={order.id}
-                className="rounded-2xl sm:rounded-3xl overflow-hidden border border-gray-200/90 bg-white shadow-xs transition-shadow hover:shadow-sm"
+                id={`order-card-${order.orderCode}`}
+                className={`rounded-2xl sm:rounded-3xl overflow-hidden border bg-white shadow-xs transition-shadow hover:shadow-sm ${
+                  isHighlighted
+                    ? 'border-[#1E3A2B] ring-2 ring-[#1E3A2B]/30'
+                    : 'border-gray-200/90'
+                }`}
               >
                 {/* Golden Header Strip matching legacy MyAccountPage */}
                 <div className="bg-[#FAB836] p-4 sm:p-5 px-5 sm:px-8">
@@ -281,6 +325,19 @@ export function OrdersTab({ orders }: OrdersTabProps) {
                   {/* Actions */}
                   <div className="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100">
                     <div className="flex flex-wrap items-center gap-3">
+                      {order.status === 'pending_payment' &&
+                        order.snapRedirectUrl && (
+                          <a
+                            href={order.snapRedirectUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="py-2.5 px-6 rounded-full bg-[#FAB836] hover:bg-[#e5a624] text-gray-950 font-bold text-xs sm:text-sm transition-all shadow-xs inline-flex items-center gap-2"
+                          >
+                            <CreditCard className="w-3.5 h-3.5" />
+                            <span>Bayar Sekarang</span>
+                          </a>
+                        )}
+
                       <Link
                         href={`/orders/${encodeURIComponent(order.orderCode)}`}
                         className="py-2.5 px-6 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white font-semibold text-xs sm:text-sm transition-all shadow-xs inline-flex items-center gap-2"

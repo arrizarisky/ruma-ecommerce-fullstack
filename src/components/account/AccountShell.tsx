@@ -24,6 +24,7 @@ export type AccountTabKey =
 
 interface AccountShellProps {
   initialTab?: AccountTabKey;
+  highlightOrderCode?: string | null;
   initialProfile: UserProfileDTO;
   initialAddresses: UserAddressDTO[];
   initialOrders: AccountOrderSummary[];
@@ -40,6 +41,7 @@ const MENU_ITEMS: { key: AccountTabKey; label: string }[] = [
 
 export function AccountShell({
   initialTab = 'profile',
+  highlightOrderCode = null,
   initialProfile,
   initialAddresses,
   initialOrders,
@@ -195,7 +197,12 @@ export function AccountShell({
               />
             )}
 
-            {activeMenu === 'orders' && <OrdersTab orders={initialOrders} />}
+            {activeMenu === 'orders' && (
+              <OrdersTab
+                orders={initialOrders}
+                highlightOrderCode={highlightOrderCode}
+              />
+            )}
 
             {activeMenu === 'addresses' && (
               <AddressesTab

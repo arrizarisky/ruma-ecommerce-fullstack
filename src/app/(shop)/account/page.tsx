@@ -30,10 +30,16 @@ function normalizeTabParam(tab?: string): AccountTabKey {
   return 'profile';
 }
 
+function normalizeOrderCodeParam(order?: string): string | null {
+  if (!order) return null;
+  const trimmed = order.trim().toUpperCase();
+  return /^RUMA-\d{4}-[A-Z0-9]{6}$/.test(trimmed) ? trimmed : null;
+}
+
 export default async function AccountPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; order?: string }>;
 }) {
   const supabase = await createClient();
   const {
@@ -45,7 +51,12 @@ export default async function AccountPage({
   }
 
   const sp = await searchParams;
-  const initialTab = normalizeTabParam(sp.tab);
+  const highlightOrderCode = normalizeOrderCodeParam(sp.order);
+  const initialTab = sp.tab
+    ? normalizeTabParam(sp.tab)
+    : highlightOrderCode
+      ? 'orders'
+      : 'profile';
 
   const [profile, addresses, orders, claims] = await Promise.all([
     getUserProfile(user.id, user.email ?? ''),
@@ -68,6 +79,7 @@ export default async function AccountPage({
   return (
     <AccountShell
       initialTab={initialTab}
+      highlightOrderCode={highlightOrderCode}
       initialProfile={safeProfile}
       initialAddresses={addresses}
       initialOrders={orders}

@@ -194,7 +194,8 @@ export async function getUserOrdersSummary(
       ),
       payments (
         payment_type,
-        transaction_status
+        transaction_status,
+        snap_redirect_url
       ),
       shipments (
         id,
@@ -267,6 +268,7 @@ export async function getUserOrdersSummary(
         courierService: row.courier_service,
         paymentType: paymentObj?.payment_type ?? null,
         paymentStatus: paymentObj?.transaction_status ?? null,
+        snapRedirectUrl: paymentObj?.snap_redirect_url ?? null,
         shipmentCount: shipmentsList.length,
         latestTrackingNumber: latestShipment?.tracking_number ?? null,
         latestShipmentStatus: latestShipment?.current_status ?? null,

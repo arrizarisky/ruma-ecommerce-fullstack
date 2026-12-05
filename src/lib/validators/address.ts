@@ -13,7 +13,7 @@ const phoneSchema = z
       'Nomor telepon hanya boleh berisi angka dan simbol +, -, (), atau spasi.',
   });
 
-const cityIdSchema = z
+export const cityIdSchema = z
   .string()
   .trim()
   .min(1, { error: 'Kota tujuan pengiriman wajib dipilih.' })

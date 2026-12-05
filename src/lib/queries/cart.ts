@@ -1,4 +1,5 @@
 import 'server-only';
+import { calculateItemCargoWeight } from '@/lib/shipping';
 import { createClient } from '@/lib/supabase/server';
 import {
   EMPTY_CART_SUMMARY,
@@ -111,13 +112,7 @@ export async function getUserCartWithSummary(
       ? product.categories[0]
       : product.categories;
 
-    const actualWeightKg = variant.weight_gram / 1000;
-    const volumetricWeightKg =
-      (variant.length_cm * variant.width_cm * variant.height_cm) / 4000;
-    const unitChargeableWeightKg = Math.ceil(
-      Math.max(actualWeightKg, volumetricWeightKg)
-    );
-    const lineChargeableWeightKg = unitChargeableWeightKg * row.quantity;
+    const cargoWeight = calculateItemCargoWeight(variant, row.quantity);
     const effectiveAssembly =
       Boolean(row.include_assembly) && Boolean(product.assembly_available);
     const lineSubtotal = variant.price * row.quantity;
@@ -149,10 +144,10 @@ export async function getUserCartWithSummary(
       imageUrl: variant.image_url,
       quantity: row.quantity,
       includeAssembly: effectiveAssembly,
-      actualWeightKg: Math.round(actualWeightKg * 10) / 10,
-      volumetricWeightKg: Math.round(volumetricWeightKg * 10) / 10,
-      unitChargeableWeightKg,
-      lineChargeableWeightKg,
+      actualWeightKg: cargoWeight.actualWeightKg,
+      volumetricWeightKg: cargoWeight.volumetricWeightKg,
+      unitChargeableWeightKg: cargoWeight.unitChargeableWeightKg,
+      lineChargeableWeightKg: cargoWeight.lineChargeableWeightKg,
       lineSubtotal,
       lineAssemblyFee,
       updatedAt: row.updated_at,

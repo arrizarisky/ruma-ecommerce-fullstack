@@ -9,6 +9,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:crypto": "tsx --conditions=react-server scripts/test-crypto.ts",
+    "test:checkout": "tsx --conditions=react-server scripts/test-checkout-core.ts",
+    "webhook:simulate": "tsx --env-file=.env.local --conditions=react-server scripts/simulate-midtrans-webhook.ts",
     "seed:generate": "tsx scripts/legacy/generate-seed.ts"
   },
   "dependencies": {
