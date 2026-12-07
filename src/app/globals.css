@@ -149,3 +149,14 @@ body {
   background: #ffffff;
   border: 1px solid #e5e7eb;
 }
+
+/* Modern muted warm-minimalist styling applied only to OSM tiles (markers/routes stay crisp) */
+.ruma-map-modern .leaflet-tile-pane {
+  filter: saturate(0.42) contrast(0.95) brightness(1.04) sepia(0.08);
+  transition: filter 220ms ease;
+}
+
+.ruma-map-osm .leaflet-tile-pane {
+  filter: none;
+  transition: filter 220ms ease;
+}

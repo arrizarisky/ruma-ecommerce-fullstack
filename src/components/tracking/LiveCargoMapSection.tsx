@@ -1,9 +1,16 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Check, Clock, Copy, MapPin, Phone, Truck } from 'lucide-react';
-import { resolveCargoMapRoute } from '@/lib/constants/indonesia-geo';
+import {
+  resolveCargoMapRoute,
+  type RoadRouteInput,
+} from '@/lib/constants/indonesia-geo';
+import {
+  buildRoadRouteCacheKey,
+  fetchOsrmRoadRoute,
+} from '@/lib/geo/osrm-routing';
 import type { OrderStatus } from '@/types/database';
 import type { PublicShipmentDTO } from '@/types/tracking';
 
@@ -46,6 +53,9 @@ export function LiveCargoMapSection({
   destinationCityName,
 }: LiveCargoMapSectionProps) {
   const [copiedResi, setCopiedResi] = useState(false);
+  const [roadRoutesByKey, setRoadRoutesByKey] = useState<
+    Record<string, RoadRouteInput>
+  >({});
 
   const activeShipment = useMemo(() => {
     if (shipments.length === 0) return null;
@@ -56,7 +66,7 @@ export function LiveCargoMapSection({
     return shipments[0];
   }, [shipments, selectedShipmentId]);
 
-  const mapState = useMemo(
+  const baseMapState = useMemo(
     () =>
       resolveCargoMapRoute({
         orderCode,
@@ -67,6 +77,69 @@ export function LiveCargoMapSection({
         destinationCityName,
       }),
     [
+      orderCode,
+      orderStatus,
+      courierService,
+      activeShipment,
+      shipments,
+      destinationCityName,
+    ]
+  );
+
+  const routingKey = useMemo(
+    () => buildRoadRouteCacheKey(baseMapState.routingWaypoints),
+    [baseMapState.routingWaypoints]
+  );
+
+  useEffect(() => {
+    if (
+      !baseMapState.hasKnownDestination ||
+      baseMapState.routingWaypoints.length < 2 ||
+      !routingKey ||
+      roadRoutesByKey[routingKey]
+    ) {
+      return;
+    }
+
+    const controller = new AbortController();
+    void fetchOsrmRoadRoute(
+      baseMapState.routingWaypoints,
+      controller.signal
+    ).then((roadRoute) => {
+      if (controller.signal.aborted || !roadRoute) return;
+      setRoadRoutesByKey((prev) =>
+        prev[routingKey] ? prev : { ...prev, [routingKey]: roadRoute }
+      );
+    });
+
+    return () => {
+      controller.abort();
+    };
+  }, [
+    baseMapState.hasKnownDestination,
+    baseMapState.routingWaypoints,
+    routingKey,
+    roadRoutesByKey,
+  ]);
+
+  const activeRoadRoute = routingKey ? (roadRoutesByKey[routingKey] ?? null) : null;
+
+  const mapState = useMemo(
+    () =>
+      activeRoadRoute
+        ? resolveCargoMapRoute({
+            orderCode,
+            orderStatus,
+            courierService,
+            activeShipment,
+            allShipments: shipments,
+            destinationCityName,
+            roadRoute: activeRoadRoute,
+          })
+        : baseMapState,
+    [
+      activeRoadRoute,
+      baseMapState,
       orderCode,
       orderStatus,
       courierService,

@@ -530,6 +530,12 @@ export interface CargoFleetMeta {
   trafficStatus: string;
 }
 
+export interface RoadRouteInput {
+  points: readonly LatLngTuple[];
+  explicitHubRatio?: number;
+  roadDistanceKm?: number;
+}
+
 export interface ResolvedCargoMapState {
   originLabel: string;
   originSubtitle: string;
@@ -538,6 +544,8 @@ export interface ResolvedCargoMapState {
   destinationSubtitle: string;
   destinationCoords: LatLngTuple;
   hasKnownDestination: boolean;
+  routingWaypoints: LatLngTuple[];
+  isRoadRouted: boolean;
   truckCoords: LatLngTuple;
   truckFacing: 'east' | 'west';
   isLiveMoving: boolean;
@@ -674,13 +682,34 @@ function resolveDestinationPlace(
   };
 }
 
+function snapPointToPolyline(
+  path: readonly LatLngTuple[],
+  target: LatLngTuple,
+  maxDistanceKm = 40
+): LatLngTuple {
+  if (path.length === 0) return target;
+  let bestPoint = path[0];
+  let bestDist = haversineDistanceKm(path[0], target);
+
+  for (let i = 1; i < path.length; i += 1) {
+    const dist = haversineDistanceKm(path[i], target);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestPoint = path[i];
+    }
+  }
+
+  return bestDist <= maxDistanceKm ? bestPoint : target;
+}
+
 function resolveEventCoords(
   event: PublicShipmentEventDTO,
   corridor: readonly LatLngTuple[],
-  destinationKey: string
+  destinationKey: string,
+  hasRoadGeometry: boolean
 ): LatLngTuple {
   if (event.status === 'packed') {
-    return RUMA_WAREHOUSE_ORIGIN.coords;
+    return corridor[0] ?? RUMA_WAREHOUSE_ORIGIN.coords;
   }
   if (event.status === 'picked_up') {
     return splitPolylineAtRatio(corridor, 0.16).currentCoords;
@@ -700,7 +729,9 @@ function resolveEventCoords(
     matched.key !== 'tangerang' &&
     matched.key !== 'warehouse_tangerang'
   ) {
-    return matched.coords;
+    return hasRoadGeometry
+      ? snapPointToPolyline(corridor, matched.coords)
+      : matched.coords;
   }
 
   return splitPolylineAtRatio(corridor, 0.58).currentCoords;
@@ -713,6 +744,7 @@ export function resolveCargoMapRoute(params: {
   activeShipment: PublicShipmentDTO | null;
   allShipments: readonly PublicShipmentDTO[];
   destinationCityName?: string;
+  roadRoute?: RoadRouteInput | null;
 }): ResolvedCargoMapState {
   const {
     orderCode,
@@ -721,17 +753,23 @@ export function resolveCargoMapRoute(params: {
     activeShipment,
     allShipments,
     destinationCityName,
+    roadRoute,
   } = params;
 
   const { place: destPlace, known: hasKnownDestination } =
     resolveDestinationPlace(activeShipment, allShipments, destinationCityName);
 
-  const corridor: readonly LatLngTuple[] =
+  const fallbackCorridor: readonly LatLngTuple[] =
     CORRIDOR_WAYPOINTS[destPlace.key] ?? [
       RUMA_WAREHOUSE_ORIGIN.coords,
       TANGERANG_SORT_HUB.coords,
       destPlace.coords,
     ];
+
+  const hasRoadGeometry = Boolean(roadRoute && roadRoute.points.length >= 2);
+  const corridor: readonly LatLngTuple[] = hasRoadGeometry
+    ? roadRoute!.points
+    : fallbackCorridor;
 
   const effectiveStatus: ShipmentStatus | null = activeShipment
     ? activeShipment.current_status
@@ -748,8 +786,10 @@ export function resolveCargoMapRoute(params: {
 
   // Standby mode before any shipment package is created by Admin/Warehouse
   if (!activeShipment) {
+    const rawStandbyDist =
+      roadRoute?.roadDistanceKm ?? splitPolylineAtRatio(corridor, 0).totalDistanceKm;
     const standbyDist = hasKnownDestination
-      ? Math.round(splitPolylineAtRatio(corridor, 0).totalDistanceKm * 10) / 10
+      ? Math.round(rawStandbyDist * 10) / 10
       : 0;
 
     return {
@@ -767,6 +807,10 @@ export function resolveCargoMapRoute(params: {
         : 'Rute aktif setelah paket dikemas gudang',
       destinationCoords: destPlace.coords,
       hasKnownDestination,
+      routingWaypoints: hasKnownDestination
+        ? [RUMA_WAREHOUSE_ORIGIN.coords, destPlace.coords]
+        : [],
+      isRoadRouted: hasRoadGeometry,
       truckCoords: RUMA_WAREHOUSE_ORIGIN.coords,
       truckFacing: 'east',
       isLiveMoving: false,
@@ -798,28 +842,42 @@ export function resolveCargoMapRoute(params: {
     };
   }
 
-  const stageRatio = getStageProgressRatio(activeShipment.current_status);
-  const split = splitPolylineAtRatio(corridor, stageRatio);
-
-  // If latest event names a specific intermediate transit city during `in_transit`, snap truck there
   const latestEvent = activeShipment.events[0] ?? null;
+  const matchedExplicitHub =
+    activeShipment.current_status === 'in_transit' && latestEvent
+      ? matchGeoPlaceFromText(latestEvent.location)
+      : null;
+  const explicitHub =
+    matchedExplicitHub &&
+    matchedExplicitHub.key !== destPlace.key &&
+    matchedExplicitHub.key !== 'tangerang' &&
+    matchedExplicitHub.key !== 'warehouse_tangerang'
+      ? matchedExplicitHub
+      : null;
+
+  const routingWaypoints: LatLngTuple[] = explicitHub
+    ? [RUMA_WAREHOUSE_ORIGIN.coords, explicitHub.coords, destPlace.coords]
+    : [RUMA_WAREHOUSE_ORIGIN.coords, destPlace.coords];
+
+  const stageRatio = getStageProgressRatio(activeShipment.current_status);
+  const splitRatio =
+    hasRoadGeometry && roadRoute?.explicitHubRatio !== undefined
+      ? roadRoute.explicitHubRatio
+      : stageRatio;
+
+  const split = splitPolylineAtRatio(corridor, splitRatio);
+
   let truckCoords = split.currentCoords;
   let traveledPath = split.traveledPath;
   let remainingPath = split.remainingPath;
   let remainingDistanceKm = split.remainingDistanceKm;
 
-  if (activeShipment.current_status === 'in_transit' && latestEvent) {
-    const explicitHub = matchGeoPlaceFromText(latestEvent.location);
-    if (
-      explicitHub &&
-      explicitHub.key !== destPlace.key &&
-      explicitHub.key !== 'tangerang'
-    ) {
-      truckCoords = explicitHub.coords;
-      traveledPath = [RUMA_WAREHOUSE_ORIGIN.coords, TANGERANG_SORT_HUB.coords, explicitHub.coords];
-      remainingPath = [explicitHub.coords, destPlace.coords];
-      remainingDistanceKm = haversineDistanceKm(explicitHub.coords, destPlace.coords);
-    }
+  // Fallback straight-hub placement only while OSRM road geometry is not yet available
+  if (!hasRoadGeometry && explicitHub) {
+    truckCoords = explicitHub.coords;
+    traveledPath = [RUMA_WAREHOUSE_ORIGIN.coords, TANGERANG_SORT_HUB.coords, explicitHub.coords];
+    remainingPath = [explicitHub.coords, destPlace.coords];
+    remainingDistanceKm = haversineDistanceKm(explicitHub.coords, destPlace.coords);
   }
 
   const checkpoints: CargoMapCheckpoint[] = [...activeShipment.events]
@@ -830,7 +888,7 @@ export function resolveCargoMapRoute(params: {
       location: ev.location,
       description: ev.description,
       eventTime: ev.event_time,
-      coords: resolveEventCoords(ev, corridor, destPlace.key),
+      coords: resolveEventCoords(ev, corridor, destPlace.key, hasRoadGeometry),
     }));
 
   const isDelivered = activeShipment.current_status === 'delivered';
@@ -868,6 +926,8 @@ export function resolveCargoMapRoute(params: {
     destinationSubtitle: destPlace.label,
     destinationCoords: destPlace.coords,
     hasKnownDestination,
+    routingWaypoints,
+    isRoadRouted: hasRoadGeometry,
     truckCoords,
     truckFacing: split.facing,
     isLiveMoving,

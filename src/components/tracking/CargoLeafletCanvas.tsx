@@ -14,27 +14,14 @@ interface CargoLeafletCanvasProps {
   mapState: ResolvedCargoMapState;
 }
 
-type BasemapStyle = 'voyager' | 'osm';
+type MapVisualStyle = 'modern' | 'osm';
 
-const BASEMAP_TILES: Record<
-  BasemapStyle,
-  { url: string; attribution: string; subdomains?: string; label: string }
-> = {
-  voyager: {
-    url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>',
-    subdomains: 'abcd',
-    label: 'Peta Modern',
-  },
-  osm: {
-    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
-    subdomains: 'abc',
-    label: 'OpenStreetMap',
-  },
-};
+const OSM_TILE_CONFIG = {
+  url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  attribution:
+    '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+  subdomains: 'abc',
+} as const;
 
 function escapeHtml(raw: string): string {
   return raw
@@ -191,9 +178,11 @@ function coordsTooClose(a: LatLngTuple, b: LatLngTuple): boolean {
 export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
-  const tileLayerRef = useRef<L.TileLayer | null>(null);
   const overlayGroupRef = useRef<L.LayerGroup | null>(null);
-  const [basemap, setBasemap] = useState<BasemapStyle>('voyager');
+  const lastFittedKeyRef = useRef<string | null>(null);
+  const lastFittedRoadRef = useRef<boolean>(false);
+  const userDraggedRef = useRef<boolean>(false);
+  const [mapStyle, setMapStyle] = useState<MapVisualStyle>('modern');
 
   // 1. Initialize Leaflet Map once on mount (StrictMode-safe cleanup via map.remove())
   useEffect(() => {
@@ -210,18 +199,20 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-    const tileCfg = BASEMAP_TILES.voyager;
-    const tileLayer = L.tileLayer(tileCfg.url, {
-      attribution: tileCfg.attribution,
-      subdomains: tileCfg.subdomains ?? 'abc',
+    L.tileLayer(OSM_TILE_CONFIG.url, {
+      attribution: OSM_TILE_CONFIG.attribution,
+      subdomains: OSM_TILE_CONFIG.subdomains,
       maxZoom: 19,
     }).addTo(map);
 
     const overlayGroup = L.layerGroup().addTo(map);
 
     mapRef.current = map;
-    tileLayerRef.current = tileLayer;
     overlayGroupRef.current = overlayGroup;
+
+    map.on('dragstart', () => {
+      userDraggedRef.current = true;
+    });
 
     const resizeObserver = new ResizeObserver(() => {
       map.invalidateSize({ animate: false });
@@ -232,30 +223,12 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
       resizeObserver.disconnect();
       map.remove();
       mapRef.current = null;
-      tileLayerRef.current = null;
       overlayGroupRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 2. Switch Tile Layer when basemap toggle changes
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-
-    if (tileLayerRef.current) {
-      map.removeLayer(tileLayerRef.current);
-    }
-
-    const tileCfg = BASEMAP_TILES[basemap];
-    tileLayerRef.current = L.tileLayer(tileCfg.url, {
-      attribution: tileCfg.attribution,
-      subdomains: tileCfg.subdomains ?? 'abc',
-      maxZoom: 19,
-    }).addTo(map);
-  }, [basemap]);
-
-  // 3. Synchronize route polylines, checkpoints, origin/destination, and Mobil Box marker
+  // 2. Synchronize route polylines, checkpoints, origin/destination, and Mobil Box marker
   useEffect(() => {
     const map = mapRef.current;
     const overlayGroup = overlayGroupRef.current;
@@ -401,26 +374,46 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
       })
       .addTo(overlayGroup);
 
-    // Fit map view cleanly to route or center on Warehouse Tangerang
-    const boundsPoints: LatLngTuple[] = [
-      mapState.originCoords,
-      mapState.truckCoords,
-      ...(mapState.hasKnownDestination ? [mapState.destinationCoords] : []),
-    ];
+    // Fit map view cleanly when route/shipment changes (and once when road geometry arrives if user hasn't panned)
+    const viewportKey = `${mapState.originCoords.join(',')}|${mapState.destinationCoords.join(',')}|${mapState.hasKnownDestination}|${mapState.packageLabel}|${mapState.truckStatusBadge}`;
+    const isNewViewportKey = lastFittedKeyRef.current !== viewportKey;
+    const isFirstRoadUpgrade =
+      mapState.isRoadRouted && !lastFittedRoadRef.current && !userDraggedRef.current;
 
-    if (
-      boundsPoints.length >= 2 &&
-      !coordsTooClose(boundsPoints[0], boundsPoints[boundsPoints.length - 1])
-    ) {
-      const bounds = L.latLngBounds(boundsPoints);
-      map.fitBounds(bounds, {
-        paddingTopLeft: [70, 95],
-        paddingBottomRight: [70, 75],
-        maxZoom: 13,
-        animate: true,
-      });
-    } else {
-      map.setView(mapState.truckCoords, 13, { animate: true });
+    if (isNewViewportKey) {
+      userDraggedRef.current = false;
+      lastFittedRoadRef.current = false;
+    }
+
+    if (isNewViewportKey || isFirstRoadUpgrade) {
+      const boundsPoints: LatLngTuple[] =
+        mapState.hasKnownDestination && fullRoutePoints.length >= 2
+          ? fullRoutePoints
+          : [
+              mapState.originCoords,
+              mapState.truckCoords,
+              ...(mapState.hasKnownDestination ? [mapState.destinationCoords] : []),
+            ];
+
+      if (
+        boundsPoints.length >= 2 &&
+        !coordsTooClose(boundsPoints[0], boundsPoints[boundsPoints.length - 1])
+      ) {
+        const bounds = L.latLngBounds(boundsPoints);
+        map.fitBounds(bounds, {
+          paddingTopLeft: [70, 95],
+          paddingBottomRight: [70, 75],
+          maxZoom: 13,
+          animate: true,
+        });
+      } else {
+        map.setView(mapState.truckCoords, 13, { animate: true });
+      }
+
+      lastFittedKeyRef.current = viewportKey;
+      if (mapState.isRoadRouted) {
+        lastFittedRoadRef.current = true;
+      }
     }
   }, [mapState]);
 
@@ -435,11 +428,18 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
   const handleFitFullRoute = () => {
     const map = mapRef.current;
     if (!map) return;
-    const pts: LatLngTuple[] = [
-      mapState.originCoords,
-      mapState.truckCoords,
-      ...(mapState.hasKnownDestination ? [mapState.destinationCoords] : []),
+    const routePts: LatLngTuple[] = [
+      ...mapState.traveledPath,
+      ...mapState.remainingPath.slice(1),
     ];
+    const pts: LatLngTuple[] =
+      mapState.hasKnownDestination && routePts.length >= 2
+        ? routePts
+        : [
+            mapState.originCoords,
+            mapState.truckCoords,
+            ...(mapState.hasKnownDestination ? [mapState.destinationCoords] : []),
+          ];
     if (pts.length >= 2) {
       map.flyToBounds(L.latLngBounds(pts), {
         paddingTopLeft: [70, 95],
@@ -459,8 +459,12 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
       : 'Standby di Warehouse Tangerang';
 
   return (
-    <div className="relative w-full h-80 sm:h-96 rounded-xl overflow-hidden border border-[#E5E7EB] bg-[#FCFBF8] isolate z-0">
-      {/* Real Interactive Leaflet Map Mount Node */}
+    <div
+      className={`relative w-full h-80 sm:h-96 rounded-xl overflow-hidden border border-[#E5E7EB] bg-[#FCFBF8] isolate z-0 ${
+        mapStyle === 'modern' ? 'ruma-map-modern' : 'ruma-map-osm'
+      }`}
+    >
+      {/* Real Interactive Leaflet Map Mount Node (keep className static so Leaflet classes stay intact) */}
       <div
         ref={containerRef}
         id="ruma-cargo-leaflet-map"
@@ -495,13 +499,14 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
         <button
           type="button"
           onClick={() =>
-            setBasemap((prev) => (prev === 'voyager' ? 'osm' : 'voyager'))
+            setMapStyle((prev) => (prev === 'modern' ? 'osm' : 'modern'))
           }
-          title="Ganti gaya peta (CARTO Voyager / OpenStreetMap)"
+          title="Ganti gaya peta (OSM Modern / OSM Standar)"
+          aria-pressed={mapStyle === 'modern'}
           className="px-2.5 py-1.5 rounded-lg bg-white/95 hover:bg-white text-[#4B5563] border border-[#E5E7EB] shadow-sm text-[11px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
         >
           <Layers className="w-3.5 h-3.5 text-[#97A87A]" />
-          <span>{basemap === 'voyager' ? 'Modern' : 'OSM'}</span>
+          <span>{mapStyle === 'modern' ? 'Modern' : 'OSM'}</span>
         </button>
       </div>
 
