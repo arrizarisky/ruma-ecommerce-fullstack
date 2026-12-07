@@ -23,7 +23,7 @@ export function NewsletterSection() {
   return (
     <section
       id="newsletter-section"
-      className="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-white"
+      className="relative overflow-hidden py-7 sm:py-12 md:py-28 px-3 sm:px-6 md:px-8 lg:px-12 bg-white"
     >
       {/* Decorative Scatter Dots - Top Right */}
       <div
@@ -73,33 +73,33 @@ export function NewsletterSection() {
       </div>
 
       <div className="max-w-4xl mx-auto text-center relative z-10">
-        <div className="inline-flex items-center justify-center gap-2 mb-3 sm:mb-3.5">
-          <span className="w-5 sm:w-6 h-[2.5px] bg-[#DB9558] rounded-full inline-block" />
-          <span className="text-xs sm:text-sm font-bold text-[#DB9558] tracking-wide">
+        <div className="inline-flex items-center justify-center gap-2 mb-1.5 md:mb-3.5">
+          <span className="w-4 md:w-6 h-[2.5px] bg-[#DB9558] rounded-full inline-block" />
+          <span className="text-xs md:text-sm font-bold text-[#DB9558] tracking-wide">
             Our Newsletter
           </span>
         </div>
 
-        <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black tracking-tight leading-tight text-[#1A241E] max-w-3xl mx-auto">
+        <h2 className="text-lg sm:text-2xl md:text-4xl lg:text-[44px] font-black tracking-tight leading-tight text-[#1A241E] max-w-3xl mx-auto">
           Subscribe to Our Newsletter to Get{' '}
           <span className="text-[#1A241E] block sm:inline">
             Updates to Our Latest Collection
           </span>
         </h2>
 
-        <p className="text-xs sm:text-sm md:text-base text-[#6B7280] mt-3 sm:mt-4 max-w-xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm md:text-base text-[#6B7280] mt-2 md:mt-4 max-w-xl mx-auto leading-relaxed">
           Get 20% off on your first order just by subscribing to our newsletter
         </p>
 
         {!subscribed ? (
           <form
             onSubmit={handleSubmit}
-            className="mt-8 sm:mt-10 max-w-2xl mx-auto"
+            className="mt-5 sm:mt-8 md:mt-10 max-w-2xl mx-auto"
           >
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full">
-              <div className="relative flex items-center bg-[#F9FAFB] rounded-full border border-[#E5E7EB] hover:border-[#D1D5DB] focus-within:border-[#1A241E] focus-within:ring-1 focus-within:ring-[#1A241E] shadow-xs p-1.5 pl-2 w-full sm:w-[420px] transition-all">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#1A241E] flex items-center justify-center text-white shrink-0 shadow-xs">
-                  <Mail className="w-5 h-5 text-white" />
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 md:gap-4 w-full">
+              <div className="relative flex items-center bg-[#F9FAFB] rounded-full border border-[#E5E7EB] hover:border-[#D1D5DB] focus-within:border-[#1A241E] focus-within:ring-1 focus-within:ring-[#1A241E] shadow-xs p-1 pl-1.5 md:p-1.5 md:pl-2 w-full sm:w-[420px] transition-all">
+                <div className="w-8 h-8 md:w-11 md:h-11 rounded-full bg-[#1A241E] flex items-center justify-center text-white shrink-0 shadow-xs">
+                  <Mail className="w-4 h-4 md:w-5 md:h-5 text-white" />
                 </div>
                 <input
                   type="email"
@@ -111,14 +111,14 @@ export function NewsletterSection() {
                   }}
                   placeholder="Enter Email Address"
                   required
-                  className="w-full bg-transparent px-3.5 sm:px-4 py-2 text-sm text-[#1A241E] placeholder-[#9CA3AF] outline-none"
+                  className="w-full bg-transparent px-2.5 md:px-4 py-1.5 md:py-2 text-xs md:text-sm text-[#1A241E] placeholder-[#9CA3AF] outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 id="newsletter-subscribe-btn"
-                className="w-full sm:w-auto px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 active:scale-[0.98] text-white font-bold text-sm sm:text-base transition-all duration-200 shadow-xs hover:shadow-md cursor-pointer shrink-0 select-none"
+                className="w-full sm:w-auto px-6 py-2.5 md:px-9 md:py-4 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 active:scale-[0.98] text-white font-bold text-xs md:text-base transition-all duration-200 shadow-xs hover:shadow-md cursor-pointer shrink-0 select-none"
               >
                 Subscribe
               </button>

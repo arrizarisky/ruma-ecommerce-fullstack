@@ -63,27 +63,27 @@ export function FaqSection() {
       id="faqs-section"
       className="w-full bg-[#FAFAF7] border-b border-[#F3F4F6] scroll-mt-20"
     >
-      <div className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-5 sm:w-6 h-[2.5px] bg-[#DB9558] rounded-full inline-block" />
-            <span className="text-xs sm:text-sm font-bold text-[#DB9558] tracking-wide">
+      <div className="py-7 sm:py-12 md:py-24 px-3 sm:px-6 md:px-8 lg:px-12 max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10 md:mb-16">
+          <div className="inline-flex items-center gap-2 mb-1.5 md:mb-3">
+            <span className="w-4 md:w-6 h-[2.5px] bg-[#DB9558] rounded-full inline-block" />
+            <span className="text-xs md:text-sm font-bold text-[#DB9558] tracking-wide">
               Faqs
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black tracking-tight leading-tight text-[#1A241E]">
+          <h2 className="text-lg sm:text-2xl md:text-4xl lg:text-[44px] font-black tracking-tight leading-tight text-[#1A241E]">
             Question? <span className="text-[#1A241E]">Look here.</span>
           </h2>
         </div>
 
-        <div className="max-w-4xl mx-auto space-y-4">
+        <div className="max-w-4xl mx-auto space-y-2.5 md:space-y-4">
           {FAQ_ITEMS.map((faq) => {
             const isOpen = openFaqId === faq.id;
             return (
               <div
                 key={faq.id}
-                className={`transition-all duration-300 rounded-2xl sm:rounded-3xl overflow-hidden ${
+                className={`transition-all duration-300 rounded-2xl md:rounded-3xl overflow-hidden ${
                   isOpen
                     ? 'bg-[#1A241E] text-white border border-[#1A241E] shadow-md'
                     : 'bg-white text-[#1A241E] border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#FCFBF8] shadow-xs'
@@ -93,10 +93,10 @@ export function FaqSection() {
                   type="button"
                   onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
                   aria-expanded={isOpen}
-                  className="w-full text-left px-6 py-5 sm:px-8 sm:py-6 flex items-center justify-between gap-4 cursor-pointer select-none"
+                  className="w-full text-left px-4 py-3.5 sm:px-6 sm:py-5 md:px-8 md:py-6 flex items-center justify-between gap-3 md:gap-4 cursor-pointer select-none"
                 >
                   <span
-                    className={`text-base sm:text-lg font-bold transition-colors ${
+                    className={`text-xs sm:text-sm md:text-lg font-bold transition-colors ${
                       isOpen ? 'text-white' : 'text-[#1A241E]'
                     }`}
                   >
@@ -104,29 +104,29 @@ export function FaqSection() {
                   </span>
 
                   <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                    className={`w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
                       isOpen ? 'text-[#DB9558]' : 'text-[#1A241E]'
                     }`}
                   >
                     {isOpen ? (
-                      <Minus className="w-5 h-5 stroke-[2.5]" />
+                      <Minus className="w-4 h-4 md:w-5 md:h-5 stroke-[2.5]" />
                     ) : (
-                      <Plus className="w-5 h-5 stroke-[2.5]" />
+                      <Plus className="w-4 h-4 md:w-5 md:h-5 stroke-[2.5]" />
                     )}
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 sm:px-8 sm:pb-7 pt-0 animate-in fade-in duration-200">
-                    <p className="text-[#D1D5DB] text-xs sm:text-sm md:text-base leading-relaxed">
+                  <div className="px-4 pb-4 sm:px-6 sm:pb-6 md:px-8 md:pb-7 pt-0 animate-in fade-in duration-200">
+                    <p className="text-[#D1D5DB] text-xs md:text-base leading-relaxed">
                       {faq.answer}
                     </p>
 
                     {faq.actionLabel && faq.actionHref && (
-                      <div className="mt-4 pt-4 border-t border-white/15 flex items-center gap-3">
+                      <div className="mt-3 md:mt-4 pt-3 md:pt-4 border-t border-white/15 flex items-center gap-3">
                         <Link
                           href={faq.actionHref}
-                          className="px-5 py-2.5 rounded-full bg-white text-[#1A241E] hover:bg-[#FCF9EA] text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs"
+                          className="px-4 py-2 md:px-5 md:py-2.5 rounded-full bg-white text-[#1A241E] hover:bg-[#FCF9EA] text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs"
                         >
                           <span>{faq.actionLabel}</span>
                           <ArrowRight className="w-3.5 h-3.5 text-[#DB9558]" />

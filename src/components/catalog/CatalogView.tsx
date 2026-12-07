@@ -741,8 +741,8 @@ export function CatalogView({
 
   return (
     <div className="min-h-screen bg-white text-[#1A241E]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 md:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-8 lg:gap-10">
           {/* Desktop Sticky Sidebar */}
           <aside className="hidden lg:block lg:col-span-3 pr-2">
             <div className="sticky top-28">{renderFilterSidebar()}</div>
@@ -891,7 +891,7 @@ export function CatalogView({
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:gap-7 lg:grid-cols-3">
                 {products.map((product) => (
                   <ProductCard
                     key={product.id}

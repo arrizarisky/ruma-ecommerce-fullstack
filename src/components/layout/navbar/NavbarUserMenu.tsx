@@ -60,7 +60,7 @@ export function NavbarUserMenu({
         <Link
           href="/login"
           id="header-my-account-btn"
-          className={`sm:hidden p-2 rounded-full transition-colors relative flex items-center justify-center ${
+          className={`md:hidden p-1.5 rounded-full transition-colors relative flex items-center justify-center ${
             isLogin || isRegister
               ? 'text-[#1A241E] bg-[#1A241E]/10'
               : 'text-[#1A241E] hover:text-[#1A241E] hover:bg-[#F3F4F6]'
@@ -72,7 +72,7 @@ export function NavbarUserMenu({
         </Link>
 
         {/* Desktop & Tablet Clean Auth Links */}
-        <div className="hidden sm:flex items-center gap-2 pl-2 ml-1 border-l border-[#E5E7EB] shrink-0">
+        <div className="hidden md:flex items-center gap-2 pl-2 ml-1 border-l border-[#E5E7EB] shrink-0">
           <Link
             href="/login"
             id="header-login-btn"
@@ -111,7 +111,7 @@ export function NavbarUserMenu({
         aria-expanded={isOpen}
         aria-haspopup="menu"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full transition-colors relative flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
+        className={`p-1 md:px-3.5 md:py-2 rounded-full transition-colors relative flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
           isAccountActive || isOpen
             ? 'text-[#1A241E] bg-[#1A241E]/10'
             : 'text-[#1A241E] hover:text-[#1A241E] hover:bg-[#F3F4F6]'
@@ -126,7 +126,7 @@ export function NavbarUserMenu({
           {user.firstName}
         </span>
         <ChevronDown
-          className={`hidden sm:block w-3.5 h-3.5 text-[#6B7280] transition-transform duration-150 ${
+          className={`hidden md:block w-3.5 h-3.5 text-[#6B7280] transition-transform duration-150 ${
             isOpen ? 'rotate-180 text-[#1A241E]' : ''
           }`}
         />

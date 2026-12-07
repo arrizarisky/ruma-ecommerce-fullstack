@@ -33,7 +33,7 @@ export function Skeleton({
  */
 export function ProductCardSkeleton({ subtle = false }: { subtle?: boolean }) {
   return (
-    <div className="bg-[#FCFBF8] rounded-[24px] p-4 sm:p-4.5 border border-[#F3F4F6] flex flex-col justify-between relative select-none">
+    <div className="bg-[#FCFBF8] rounded-2xl md:rounded-[24px] p-2.5 sm:p-4 border border-[#F3F4F6] flex flex-col justify-between relative select-none">
       {/* Upper Image Container Skeleton */}
       <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-white/80 p-3 mb-3.5 flex items-center justify-center">
         <div
@@ -81,7 +81,7 @@ export function ProductCardSkeleton({ subtle = false }: { subtle?: boolean }) {
  */
 export function ProductGridSkeleton({ count = 6 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:gap-7 lg:grid-cols-3">
       {Array.from({ length: count }).map((_, index) => (
         <ProductCardSkeleton key={`prod-skeleton-${index}`} />
       ))}

@@ -127,7 +127,7 @@ function NavbarDimensionPopoverContent({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -4 }}
       transition={{ duration: 0.16 }}
-      className="absolute left-0 right-0 top-full mt-2.5 z-50"
+      className="absolute left-3 right-3 md:left-0 md:right-0 top-full mt-1.5 md:mt-2.5 z-50"
     >
           <div className="w-full bg-white rounded-3xl shadow-2xl border border-[#F3F4F6] flex flex-col overflow-hidden">
             {/* Header */}

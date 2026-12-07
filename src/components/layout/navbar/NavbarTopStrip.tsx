@@ -16,7 +16,7 @@ export function NavbarTopStrip({
   isAuthenticated,
 }: NavbarTopStripProps) {
   return (
-    <div className="bg-[#1A241E] text-white text-xs py-2 px-3 sm:px-6 border-b border-[#1F2937]">
+    <div className="hidden md:block bg-[#1A241E] text-white text-xs py-2 px-3 sm:px-6 border-b border-[#1F2937]">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
         {/* Left: Call Us */}
         <div className="flex items-center gap-2 text-[11px] sm:text-xs text-[#D1D5DB] shrink-0">

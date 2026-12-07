@@ -78,17 +78,17 @@ export function NavbarSearchBar({
   }
 
   return (
-    <div className="mt-3 md:hidden relative">
+    <div className="flex-1 min-w-0 md:hidden">
       <form onSubmit={onSubmitSearch}>
         <div className="relative flex items-center">
-          <Search className="w-4 h-4 absolute left-3.5 text-[#9CA3AF] pointer-events-none" />
+          <Search className="w-3.5 h-3.5 absolute left-2.5 text-[#9CA3AF] pointer-events-none" />
           <input
             id="header-mobile-search-input"
             type="text"
-            placeholder="Cari furnitur hemat ruang..."
+            placeholder="Cari furnitur..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-10 pr-24 py-2.5 text-xs bg-[#F9FAFB] text-[#1A241E] rounded-2xl border border-[#E5E7EB] focus:border-[#DB9558] focus:bg-white focus:outline-none transition-all placeholder:text-[#9CA3AF]"
+            className="w-full h-9 pl-8 pr-9 min-[360px]:pr-20 text-xs bg-[#F9FAFB] text-[#1A241E] rounded-full border border-[#E5E7EB] focus:border-[#DB9558] focus:bg-white focus:outline-none transition-all placeholder:text-[#9CA3AF]"
           />
           <button
             type="button"
@@ -97,19 +97,20 @@ export function NavbarSearchBar({
             aria-expanded={isFilterOpen}
             aria-controls="navbar-dimension-popover"
             onClick={onToggleFilter}
-            className={`absolute right-1.5 px-2.5 py-1.5 text-xs rounded-xl flex items-center gap-1 transition-all cursor-pointer ${
+            className={`absolute right-1 h-7 px-2 text-xs rounded-full flex items-center gap-1 transition-all cursor-pointer ${
               isHighlighted
                 ? 'bg-[#1A241E] text-white font-medium shadow-xs'
                 : 'bg-[#FCF9EA] text-[#1A241E] hover:bg-[#FEF3C7] border border-[#FDE68A]'
             }`}
             title="Filter Dimensi Ruangan"
+            aria-label="Filter Dimensi"
           >
             <SlidersHorizontal
-              className={`w-3 h-3 ${
+              className={`w-3 h-3 shrink-0 ${
                 isHighlighted ? 'text-white' : 'text-[#DB9558]'
               }`}
             />
-            <span className="text-[10px] font-semibold whitespace-nowrap">
+            <span className="hidden min-[360px]:inline text-[10px] font-semibold whitespace-nowrap">
               Dimensi
             </span>
           </button>

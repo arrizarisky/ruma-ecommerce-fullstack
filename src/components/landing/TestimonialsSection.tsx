@@ -130,35 +130,35 @@ export function TestimonialsSection() {
       id="testimonials-section"
       className="w-full bg-[#FAFAF7] border-b border-[#F3F4F6]"
     >
-      <div className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div className="flex items-center justify-center gap-2 mb-2.5 sm:mb-3">
-            <span className="w-5 sm:w-6 h-[2.5px] bg-[#DB9558] rounded-full inline-block" />
-            <span className="text-xs sm:text-sm font-bold text-[#DB9558] tracking-wide">
+      <div className="py-7 sm:py-12 md:py-24 px-3 sm:px-6 md:px-8 lg:px-12 max-w-7xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10 md:mb-16">
+          <div className="flex items-center justify-center gap-2 mb-1.5 sm:mb-3">
+            <span className="w-4 md:w-6 h-[2.5px] bg-[#DB9558] rounded-full inline-block" />
+            <span className="text-xs md:text-sm font-bold text-[#DB9558] tracking-wide">
               Testimonial
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-black text-[#1A241E] tracking-tight leading-tight">
+          <h2 className="text-lg sm:text-2xl md:text-4xl lg:text-[44px] font-black text-[#1A241E] tracking-tight leading-tight">
             What <span className="text-[#1A241E]">Our Clients Say</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-3 px-3 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 md:overflow-visible md:grid md:grid-cols-2 md:gap-6 lg:gap-8 no-scrollbar">
           {TESTIMONIAL_SLIDES[activePage].testimonials.map((item) => (
             <div
               key={item.id}
-              className="relative bg-white rounded-3xl border border-[#F3F4F6] p-6 sm:p-8 pt-7 sm:pt-8 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+              className="w-[78vw] sm:w-[320px] md:w-auto shrink-0 snap-start relative bg-white rounded-2xl md:rounded-3xl border border-[#F3F4F6] p-4 sm:p-6 md:p-8 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
             >
               <div
-                className="absolute top-0 left-0 w-28 sm:w-32 h-28 sm:h-32 bg-[#1A241E] rounded-br-[60px] sm:rounded-br-[70px] pointer-events-none z-0"
+                className="absolute top-0 left-0 w-20 h-20 md:w-32 md:h-32 bg-[#1A241E] rounded-br-[44px] md:rounded-br-[70px] pointer-events-none z-0"
                 aria-hidden="true"
               />
 
               <div>
-                <div className="relative z-10 flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-4 sm:gap-5">
-                    <div className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-full overflow-hidden ring-4 ring-white bg-[#1A241E] text-white shadow-xs shrink-0">
+                <div className="relative z-10 flex items-start justify-between gap-2.5 md:gap-4">
+                  <div className="flex items-center gap-3 md:gap-5 min-w-0">
+                    <div className="relative w-12 h-12 md:w-18 md:h-18 rounded-full overflow-hidden ring-3 md:ring-4 ring-white bg-[#1A241E] text-white shadow-xs shrink-0">
                       <Image
                         src={item.avatar}
                         alt={item.name}
@@ -168,35 +168,35 @@ export function TestimonialsSection() {
                       />
                     </div>
 
-                    <div className="space-y-1">
-                      <h3 className="text-base sm:text-lg font-black text-[#1A241E] leading-snug">
+                    <div className="space-y-0.5 md:space-y-1 min-w-0">
+                      <h3 className="text-sm md:text-lg font-black text-[#1A241E] leading-snug truncate">
                         {item.name}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#6B7280] font-medium">
+                      <p className="text-[11px] md:text-sm text-[#6B7280] font-medium truncate">
                         {item.role}
                       </p>
-                      <div className="flex items-center gap-1.5 pt-0.5">
+                      <div className="flex items-center gap-1 md:gap-1.5 pt-0.5">
                         <div className="flex items-center gap-0.5 text-[#F59E0B]">
                           {Array.from({ length: 5 }).map((_, i) => (
                             <Star
                               key={i}
-                              className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#F59E0B] text-[#F59E0B]"
+                              className="w-3 h-3 md:w-4 md:h-4 fill-[#F59E0B] text-[#F59E0B]"
                             />
                           ))}
                         </div>
-                        <span className="text-xs sm:text-sm font-black text-[#1A241E] ml-1">
+                        <span className="text-[11px] md:text-sm font-black text-[#1A241E] ml-0.5 md:ml-1">
                           {item.rating.toFixed(1)}
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#FCF9EA] flex items-center justify-center shrink-0 shadow-xs">
-                    <Quote className="w-4 h-4 sm:w-5 sm:h-5 text-[#DB9558] fill-[#DB9558]" />
+                  <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-[#FCF9EA] flex items-center justify-center shrink-0 shadow-xs">
+                    <Quote className="w-3.5 h-3.5 md:w-5 md:h-5 text-[#DB9558] fill-[#DB9558]" />
                   </div>
                 </div>
 
-                <p className="relative z-10 text-sm sm:text-base text-[#4B5563] leading-relaxed mt-6 sm:mt-7 font-normal">
+                <p className="relative z-10 text-xs md:text-base text-[#4B5563] leading-relaxed mt-3.5 md:mt-7 font-normal line-clamp-4 md:line-clamp-none">
                   {item.text}
                 </p>
               </div>
@@ -205,7 +205,7 @@ export function TestimonialsSection() {
         </div>
 
         {/* 5 Pagination Dots */}
-        <div className="flex items-center justify-center gap-2 mt-10 sm:mt-12">
+        <div className="flex items-center justify-center gap-2 mt-5 md:mt-12">
           {TESTIMONIAL_SLIDES.map((slide, idx) => (
             <button
               key={slide.page}

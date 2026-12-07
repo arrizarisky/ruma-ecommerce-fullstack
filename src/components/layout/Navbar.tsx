@@ -13,11 +13,9 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   ChevronDown,
   Heart,
-  Menu,
   ShoppingCart,
   SlidersHorizontal,
   Truck,
-  X,
 } from 'lucide-react';
 import { useWishlist } from '@/components/account/WishlistContext';
 import { useCart } from '@/components/checkout/CartContext';
@@ -28,7 +26,6 @@ import {
   type NavbarDimensionFilterValues,
 } from './navbar/NavbarDimensionPopover';
 import { NavbarMegaMenu } from './navbar/NavbarMegaMenu';
-import { NavbarMobileDrawer } from './navbar/NavbarMobileDrawer';
 import { NavbarSearchBar } from './navbar/NavbarSearchBar';
 import { NavbarTopStrip } from './navbar/NavbarTopStrip';
 import { NavbarUserMenu } from './navbar/NavbarUserMenu';
@@ -98,7 +95,6 @@ export function Navbar({
     DEFAULT_NAVBAR_DIMENSION_FILTERS
   );
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const categoriesTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
@@ -152,14 +148,6 @@ export function Navbar({
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isFilterOpen]);
-
-  // Lock background scroll when mobile drawer is open
-  useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isMobileMenuOpen]);
 
   // Clear pending mega-menu hover timer on unmount
   useEffect(() => {
@@ -284,15 +272,15 @@ export function Navbar({
         />
 
         {/* Upper Navbar Layer: Brand + Search + Action Icons */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-3.5 sm:py-5">
-          <div className="flex items-center justify-between gap-4 sm:gap-6 md:gap-8">
+        <div className="max-w-7xl mx-auto px-3 py-2 md:px-8 lg:px-12 md:py-5 relative">
+          <div className="flex items-center justify-between gap-2 md:gap-8">
             {/* Brand Title */}
             <Link
               href="/"
-              className="text-left group focus:outline-none shrink-0 py-1"
+              className="text-left group focus:outline-none shrink-0 py-0.5 md:py-1"
               aria-label="Ruma. Beranda"
             >
-              <span className="font-brand font-black text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#1A241E] group-hover:text-[#1A241E]/85 transition-colors leading-none select-none inline-block">
+              <span className="font-brand font-bold md:font-black text-xl md:text-3xl lg:text-4xl tracking-tight text-[#1A241E] group-hover:text-[#1A241E]/85 transition-colors leading-none select-none inline-block">
                 Ruma<span className="text-[#DB9558]">.</span>
               </span>
             </Link>
@@ -309,12 +297,24 @@ export function Navbar({
               filterPopover={dimensionPopoverNode}
             />
 
+            {/* Mobile Compact 1-Row Search & Dimension Filter */}
+            <NavbarSearchBar
+              variant="mobile"
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              onSubmitSearch={handleSearchSubmit}
+              isFilterOpen={isFilterOpen}
+              hasActiveFilters={hasActiveFilters}
+              onToggleFilter={handleToggleFilter}
+              filterPopover={dimensionPopoverNode}
+            />
+
             {/* Right Action Icons */}
-            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-1 md:gap-3 shrink-0">
               <Link
                 href="/wishlist"
                 id="header-action-wishlist"
-                className={`p-2 sm:p-2.5 rounded-full transition-colors relative flex items-center justify-center ${
+                className={`p-1.5 md:p-2.5 rounded-full transition-colors relative flex items-center justify-center ${
                   isWishlist
                     ? 'bg-[#1A241E]/10 text-[#1A241E]'
                     : 'hover:bg-[#F3F4F6] text-[#1A241E] hover:text-[#1A241E]'
@@ -323,7 +323,7 @@ export function Navbar({
                 aria-label="Favorit Saya"
               >
                 <Heart
-                  className="w-5 h-5 sm:w-[22px] sm:h-[22px]"
+                  className="w-5 h-5 md:w-[22px] md:h-[22px]"
                   strokeWidth={1.8}
                 />
                 {wishlistCount > 0 && (
@@ -336,7 +336,7 @@ export function Navbar({
               <Link
                 href="/cart"
                 id="header-action-cart"
-                className={`p-2 sm:p-2.5 rounded-full transition-colors relative flex items-center justify-center ${
+                className={`p-1.5 md:p-2.5 rounded-full transition-colors relative flex items-center justify-center ${
                   isCart
                     ? 'bg-[#1A241E]/10 text-[#1A241E]'
                     : 'hover:bg-[#F3F4F6] text-[#1A241E] hover:text-[#1A241E]'
@@ -345,7 +345,7 @@ export function Navbar({
                 aria-label="Keranjang Belanja"
               >
                 <ShoppingCart
-                  className="w-5 h-5 sm:w-[22px] sm:h-[22px]"
+                  className="w-5 h-5 md:w-[22px] md:h-[22px]"
                   strokeWidth={1.8}
                 />
                 {cartCount > 0 && (
@@ -361,38 +361,12 @@ export function Navbar({
                 isLoggingOut={isLoggingOut}
                 onLogout={handleLogout}
               />
-
-              {/* Mobile Drawer Toggle */}
-              <button
-                type="button"
-                onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-                className="md:hidden flex items-center gap-1.5 p-2 rounded-full text-[#1A241E] hover:bg-[#F3F4F6] active:scale-95 transition-all focus:outline-none ml-1 cursor-pointer"
-                aria-label="Buka Menu"
-              >
-                {isMobileMenuOpen ? (
-                  <X className="w-5 h-5" strokeWidth={1.8} />
-                ) : (
-                  <Menu className="w-5 h-5" strokeWidth={1.8} />
-                )}
-              </button>
             </div>
           </div>
-
-          {/* Mobile Search Bar */}
-          <NavbarSearchBar
-            variant="mobile"
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            onSubmitSearch={handleSearchSubmit}
-            isFilterOpen={isFilterOpen}
-            hasActiveFilters={hasActiveFilters}
-            onToggleFilter={handleToggleFilter}
-            filterPopover={dimensionPopoverNode}
-          />
         </div>
 
-        {/* Lower Navbar Layer: Primary Links & Mega Menu */}
-        <div className="border-t border-[#F3F4F6] bg-[#FCFBF8] relative">
+        {/* Lower Navbar Layer: Primary Links & Mega Menu (Desktop Only) */}
+        <div className="hidden md:block border-t border-[#F3F4F6] bg-[#FCFBF8] relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 relative">
             <div className="flex items-center justify-between gap-4 py-3 sm:py-3.5">
               <nav
@@ -552,24 +526,6 @@ export function Navbar({
           </div>
         </div>
       </header>
-
-      <NavbarMobileDrawer
-        isOpen={isMobileMenuOpen}
-        onClose={() => setIsMobileMenuOpen(false)}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onSubmitSearch={handleSearchSubmit}
-        selectedCity={selectedCity}
-        onSelectCity={setSelectedCity}
-        user={initialUser}
-        cartCount={cartCount}
-        wishlistCount={wishlistCount}
-        isLoggingOut={isLoggingOut}
-        onLogout={handleLogout}
-        onContactClick={handleContactClick}
-        onOpenDimensionFilter={() => setIsFilterOpen(true)}
-        hasActiveFilters={hasActiveFilters}
-      />
     </>
   );
 }

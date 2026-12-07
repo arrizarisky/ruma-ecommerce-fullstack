@@ -41,6 +41,15 @@ body {
   background: #D1D5DB;
 }
 
+/* Hide scrollbars on horizontal mobile snap carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Modern smooth shimmer animation for skeleton loaders */
 @keyframes shimmerWave {
   0% {
