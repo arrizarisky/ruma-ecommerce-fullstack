@@ -254,7 +254,7 @@ export function ProfileTab({
             className="w-full px-5 py-3.5 rounded-full border border-[#E5E7EB] bg-[#F3F4F6] text-[#6B7280] text-sm cursor-not-allowed"
           />
           <p className="text-[11px] text-[#9CA3AF] px-2">
-            Email terikat pada sesi autentikasi Supabase HttpOnly Cookie.
+            Email terikat pada sesi autentikasi kuat.
           </p>
         </div>
 

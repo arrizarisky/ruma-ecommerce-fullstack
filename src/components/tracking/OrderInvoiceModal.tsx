@@ -87,6 +87,9 @@ export function OrderInvoiceModal({
               <div className="text-[#047857] font-semibold text-xs mt-0.5">
                 {order.payment?.payment_type ?? 'Midtrans Snap'} •{' '}
                 {isPaid ? 'LUNAS' : order.status}
+                {order.payment?.installmentTerm
+                  ? ` • Cicilan 0% (${order.payment.installmentTerm}x)`
+                  : ''}
               </div>
             </div>
 

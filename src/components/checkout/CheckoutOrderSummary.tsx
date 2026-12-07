@@ -1,17 +1,24 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
+  Calculator,
   ExternalLink,
   Loader2,
   PackageCheck,
   Truck,
 } from 'lucide-react';
-import { formatRupiah } from '@/lib/formatters';
+import {
+  calculateInstallmentPerMonth,
+  formatRupiah,
+  INSTALLMENT_MIN_AMOUNT,
+} from '@/lib/formatters';
 import type { CartSummary } from '@/types/cart';
 import type { CheckoutSuccessResponse } from '@/types/checkout';
 import type { ShippingQuoteOption } from '@/types/shipping';
+import { InstallmentPreviewModal } from './InstallmentPreviewModal';
 
 interface CheckoutOrderSummaryProps {
   summary: CartSummary;
@@ -36,6 +43,8 @@ export function CheckoutOrderSummary({
   onPayNow,
   onResumeSnap,
 }: CheckoutOrderSummaryProps) {
+  const [isInstallmentModalOpen, setIsInstallmentModalOpen] = useState(false);
+
   const shippingCost = pendingSession
     ? pendingSession.totals.shipping_cost
     : (selectedCourier?.cost ?? null);
@@ -105,6 +114,34 @@ export function CheckoutOrderSummary({
           </span>
         </div>
       </div>
+
+      <button
+        type="button"
+        id="checkout-installment-preview-btn"
+        onClick={() => setIsInstallmentModalOpen(true)}
+        className="w-full p-3 rounded-2xl bg-[#FCF9EA] hover:bg-[#FCF9EA]/80 border border-[#FDE68A] flex items-center justify-between gap-2.5 text-left transition-colors cursor-pointer group"
+      >
+        <div className="flex items-center gap-2 min-w-0">
+          <Calculator className="w-4 h-4 text-[#DB9558] shrink-0" />
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-[#1A241E] truncate">
+              {grandTotal >= INSTALLMENT_MIN_AMOUNT
+                ? `Cicilan 0% mulai ${formatRupiah(
+                    calculateInstallmentPerMonth(grandTotal, 12)
+                  )}/bln`
+                : 'Simulasi Cicilan 0%'}
+            </div>
+            <div className="text-[11px] text-[#6B7280] truncate">
+              {grandTotal >= INSTALLMENT_MIN_AMOUNT
+                ? 'Tersedia tenor 3x, 6x, 12x di Midtrans Snap'
+                : 'Tersedia mulai transaksi min. Rp 500.000'}
+            </div>
+          </div>
+        </div>
+        <span className="px-2.5 py-1 rounded-full bg-white border border-[#E5E7EB] group-hover:border-[#1A241E] text-[11px] font-bold text-[#1A241E] shrink-0">
+          Simulasi
+        </span>
+      </button>
 
       {pendingSession ? (
         <div className="space-y-2.5">
@@ -181,6 +218,17 @@ export function CheckoutOrderSummary({
           <span>Mendukung pelacakan resi multi-koli resmi</span>
         </div>
       </div>
+
+      <InstallmentPreviewModal
+        totalAmount={grandTotal}
+        isOpen={isInstallmentModalOpen}
+        onClose={() => setIsInstallmentModalOpen(false)}
+        contextLabel={
+          pendingSession
+            ? `Total tagihan Pesanan #${pendingSession.order_code}`
+            : 'Total tagihan live (produk, rakit & ongkir terpilih)'
+        }
+      />
     </div>
   );
 }

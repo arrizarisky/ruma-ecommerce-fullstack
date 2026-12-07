@@ -69,6 +69,7 @@ export interface AccountOrderSummary {
   courierService: string;
   paymentType: string | null;
   paymentStatus: string | null;
+  installmentTerm?: string | null;
   snapRedirectUrl: string | null;
   shipmentCount: number;
   latestTrackingNumber: string | null;

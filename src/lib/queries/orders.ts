@@ -1,5 +1,6 @@
 import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { extractInstallmentTermFromPayload } from '@/lib/midtrans';
 import { parseShippingAddressSnapshot } from '@/lib/queries/account';
 import type { AssemblyStep } from '@/types/catalog';
 import type { Database, Json, ShipmentStatus } from '@/types/database';
@@ -32,7 +33,7 @@ function parseAssemblySteps(json: Json | null | undefined): AssemblyStep[] {
 /**
  * Loads full authenticated order details strictly through RLS (`server.ts`, 0 `admin.ts`).
  * Decrypts `shipping_address_encrypted` only after RLS guarantees ownership or admin role,
- * and omits `payments.raw_webhook_payload`.
+ * extracts only `installmentTerm` server-side, and omits `payments.raw_webhook_payload`.
  */
 export async function getAuthenticatedOrderDetailByCode(
   supabase: SupabaseClient<Database>,
@@ -110,6 +111,7 @@ export async function getAuthenticatedOrderDetailByCode(
         gross_amount,
         transaction_status,
         fraud_status,
+        raw_webhook_payload,
         paid_at,
         updated_at
       )
@@ -270,6 +272,9 @@ export async function getAuthenticatedOrderDetailByCode(
           gross_amount: paymentRow.gross_amount,
           transaction_status: paymentRow.transaction_status,
           fraud_status: paymentRow.fraud_status,
+          installmentTerm: extractInstallmentTermFromPayload(
+            paymentRow.raw_webhook_payload
+          ),
           paid_at: paymentRow.paid_at,
           updated_at: paymentRow.updated_at,
         }

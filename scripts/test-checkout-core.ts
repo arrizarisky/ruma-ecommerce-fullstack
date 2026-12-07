@@ -11,9 +11,13 @@ async function main() {
   const {
     buildSnapPayload,
     computeMidtransSignature,
+    extractInstallmentTermFromPayload,
     generateOrderCode,
     verifyMidtransSignature,
   } = await import('../src/lib/midtrans');
+  const {
+    calculateInstallmentPerMonth,
+  } = await import('../src/lib/formatters');
   const {
     buildMatrixShippingQuotes,
     calculateItemCargoWeight,
@@ -118,7 +122,76 @@ async function main() {
     prodPayload.callbacks.finish,
     `https://ruma-store.vercel.app/account?tab=orders&order=${orderCode}`
   );
-  console.log('PASS 2: Snap payload expiry (24h), item_details sum & callbacks.finish');
+
+  // Installment threshold checks on buildSnapPayload (>= 500_000 vs < 500_000)
+  const expectedInstallmentConfig = {
+    required: false,
+    terms: {
+      bca: [3, 6, 12],
+      bni: [3, 6, 12],
+      mandiri: [3, 6, 12],
+      bri: [3, 6, 12],
+      cimb: [3, 6, 12],
+      maybank: [3, 6, 12],
+      offline: [3, 6, 12],
+    },
+  };
+  assert.deepEqual(defaultPayload.credit_card, {
+    secure: true,
+    installment: expectedInstallmentConfig,
+  });
+
+  const exactThresholdPayload = buildSnapPayload({
+    orderCode,
+    grandTotal: 500_000,
+    shippingCost: 0,
+    courierLabel: 'Pickup',
+    customerName: 'Arriza Customer',
+    orderItems: [],
+  });
+  assert.deepEqual(exactThresholdPayload.credit_card, {
+    secure: true,
+    installment: expectedInstallmentConfig,
+  });
+
+  const belowThresholdPayload = buildSnapPayload({
+    orderCode,
+    grandTotal: 499_999,
+    shippingCost: 0,
+    courierLabel: 'Pickup',
+    customerName: 'Arriza Customer',
+    orderItems: [],
+  });
+  assert.deepEqual(belowThresholdPayload.credit_card, { secure: true });
+  assert.equal('installment' in belowThresholdPayload.credit_card, false);
+
+  // Safe server-side installment_term extraction & Math.ceil calculator
+  assert.equal(
+    extractInstallmentTermFromPayload({ installment_term: '6', bank: 'bca' }),
+    '6'
+  );
+  assert.equal(
+    extractInstallmentTermFromPayload({ installment_term: 12 }),
+    '12'
+  );
+  for (const invalid of [
+    null,
+    undefined,
+    [],
+    {},
+    { installment_term: '0' },
+    { installment_term: -3 },
+    { installment_term: '<script>' },
+  ]) {
+    assert.equal(extractInstallmentTermFromPayload(invalid), null);
+  }
+  assert.equal(calculateInstallmentPerMonth(1_000_000, 3), 333_334);
+  assert.equal(calculateInstallmentPerMonth(1_000_000, 6), 166_667);
+  assert.equal(calculateInstallmentPerMonth(1_000_000, 12), 83_334);
+
+  console.log(
+    'PASS 2: Snap payload expiry (24h), item_details sum, callbacks.finish & 0% installment rules'
+  );
 
   // 3. Order code generator format & uniqueness
   const codePattern = /^RUMA-\d{4}-[A-HJ-NP-Z2-9]{6}$/;

@@ -17,6 +17,24 @@ export class MidtransApiError extends Error {
   }
 }
 
+export type MidtransInstallmentTerm = 3 | 6 | 12;
+
+export const MIDTRANS_INSTALLMENT_MIN_AMOUNT = 500_000;
+export const MIDTRANS_INSTALLMENT_TERMS: MidtransInstallmentTerm[] = [3, 6, 12];
+
+export interface SnapInstallmentConfig {
+  required: false;
+  terms: {
+    bca: MidtransInstallmentTerm[];
+    bni: MidtransInstallmentTerm[];
+    mandiri: MidtransInstallmentTerm[];
+    bri: MidtransInstallmentTerm[];
+    cimb: MidtransInstallmentTerm[];
+    maybank: MidtransInstallmentTerm[];
+    offline: MidtransInstallmentTerm[];
+  };
+}
+
 export interface SnapItemDetail {
   id: string;
   price: number;
@@ -37,6 +55,7 @@ export interface SnapTransactionPayload {
   };
   credit_card: {
     secure: true;
+    installment?: SnapInstallmentConfig;
   };
   expiry: {
     unit: 'hours';
@@ -220,6 +239,22 @@ export function buildSnapPayload(
     },
     credit_card: {
       secure: true,
+      ...(input.grandTotal >= MIDTRANS_INSTALLMENT_MIN_AMOUNT
+        ? {
+            installment: {
+              required: false,
+              terms: {
+                bca: [...MIDTRANS_INSTALLMENT_TERMS],
+                bni: [...MIDTRANS_INSTALLMENT_TERMS],
+                mandiri: [...MIDTRANS_INSTALLMENT_TERMS],
+                bri: [...MIDTRANS_INSTALLMENT_TERMS],
+                cimb: [...MIDTRANS_INSTALLMENT_TERMS],
+                maybank: [...MIDTRANS_INSTALLMENT_TERMS],
+                offline: [...MIDTRANS_INSTALLMENT_TERMS],
+              },
+            },
+          }
+        : {}),
     },
     expiry: {
       unit: 'hours',
@@ -229,6 +264,32 @@ export function buildSnapPayload(
       finish: finishUrl,
     },
   };
+}
+
+/**
+ * Safely extracts Midtrans `installment_term` (e.g. "3", "6", "12") from
+ * persisted `payments.raw_webhook_payload` without exposing raw webhook data.
+ */
+export function extractInstallmentTermFromPayload(
+  rawPayload: unknown
+): string | null {
+  if (!rawPayload || typeof rawPayload !== 'object' || Array.isArray(rawPayload)) {
+    return null;
+  }
+
+  const rawTerm = (rawPayload as Record<string, unknown>).installment_term;
+  if (typeof rawTerm === 'number' && Number.isInteger(rawTerm) && rawTerm > 0) {
+    return String(rawTerm);
+  }
+
+  if (typeof rawTerm === 'string') {
+    const trimmed = rawTerm.trim();
+    if (/^[1-9]\d{0,2}$/.test(trimmed)) {
+      return trimmed;
+    }
+  }
+
+  return null;
 }
 
 export async function createSnapTransaction(

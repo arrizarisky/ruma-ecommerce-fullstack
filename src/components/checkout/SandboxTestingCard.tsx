@@ -46,6 +46,16 @@ export function SandboxTestingCard() {
           <span className="text-[#9CA3AF]">OTP:</span> 112233
         </div>
       </div>
+
+      <p className="text-[11px] text-[#4B5563] leading-relaxed bg-white/75 px-3 py-2 rounded-xl border border-[#D1FAE5]">
+        <strong className="text-[#1A241E]">Uji Cicilan 0%:</strong> Pilih
+        metode <strong>Kartu Kredit</strong>, gunakan nomor kartu uji Midtrans (
+        <span className="font-mono font-semibold text-[#1A241E]">
+          4811 1111 1111 1114
+        </span>
+        ), lalu pilih tenor <strong>3 / 6 / 12 Bulan</strong> di dalam popup
+        Snap (min. transaksi Rp 500.000).
+      </p>
     </div>
   );
 }

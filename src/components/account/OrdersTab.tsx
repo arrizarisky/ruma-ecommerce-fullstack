@@ -314,12 +314,18 @@ export function OrdersTab({
                   </div>
 
                   {/* Status Pill */}
-                  <div className="pt-3 flex flex-wrap items-center gap-3">
+                  <div className="pt-3 flex flex-wrap items-center gap-2.5 sm:gap-3">
                     <span
                       className={`inline-flex items-center px-3.5 py-0.5 rounded-full text-xs font-semibold border ${statusInfo.pillClass}`}
                     >
                       {statusInfo.badge}
                     </span>
+                    {order.installmentTerm && (
+                      <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-xs font-bold border border-[#FDE68A] bg-[#FCF9EA] text-[#92400E]">
+                        <CreditCard className="w-3 h-3 text-[#DB9558]" />
+                        <span>Cicilan 0% ({order.installmentTerm}x)</span>
+                      </span>
+                    )}
                     <span className="text-xs sm:text-sm font-medium text-[#4B5563]">
                       {statusInfo.headline}
                     </span>
@@ -453,6 +459,9 @@ export function OrdersTab({
                   <div className="text-[#047857] font-semibold text-xs mt-0.5">
                     {selectedInvoiceOrder.paymentType ?? 'Midtrans Snap'} •{' '}
                     {selectedInvoiceOrder.paymentStatus ?? selectedInvoiceOrder.status}
+                    {selectedInvoiceOrder.installmentTerm
+                      ? ` • Cicilan 0% (${selectedInvoiceOrder.installmentTerm}x)`
+                      : ''}
                   </div>
                 </div>
 

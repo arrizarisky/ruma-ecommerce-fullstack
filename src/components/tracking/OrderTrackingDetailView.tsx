@@ -142,6 +142,12 @@ export function OrderTrackingDetailView({
                 >
                   {statusBadge.label}
                 </span>
+                {order.payment?.installmentTerm && (
+                  <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-xs font-bold border border-[#FDE68A] bg-[#FCF9EA] text-[#92400E]">
+                    <CreditCard className="w-3 h-3 text-[#DB9558]" />
+                    <span>Cicilan 0% ({order.payment.installmentTerm}x)</span>
+                  </span>
+                )}
               </div>
               <p className="text-sm sm:text-base font-semibold text-[#4B5563] font-mono">
                 Order ID : #{order.order_code}
@@ -478,6 +484,15 @@ export function OrderTrackingDetailView({
                     {formatRupiah(order.grand_total)}
                   </span>
                 </div>
+                {order.payment?.installmentTerm && (
+                  <div className="flex justify-between items-center text-xs pt-1 text-[#92400E]">
+                    <span className="font-medium">Skema Pembayaran</span>
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FCF9EA] border border-[#FDE68A] font-bold">
+                      <CreditCard className="w-3 h-3 text-[#DB9558]" />
+                      <span>Cicilan 0% ({order.payment.installmentTerm}x)</span>
+                    </span>
+                  </div>
+                )}
               </div>
 
               <div className="pt-3 border-t border-[#F3F4F6] flex flex-wrap items-center justify-between gap-2">

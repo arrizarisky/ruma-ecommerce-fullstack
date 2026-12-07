@@ -1,5 +1,6 @@
 import 'server-only';
 import { decryptPII } from '@/lib/crypto';
+import { extractInstallmentTermFromPayload } from '@/lib/midtrans';
 import { createClient } from '@/lib/supabase/server';
 import type {
   AccountOrderItemSummary,
@@ -195,7 +196,8 @@ export async function getUserOrdersSummary(
       payments (
         payment_type,
         transaction_status,
-        snap_redirect_url
+        snap_redirect_url,
+        raw_webhook_payload
       ),
       shipments (
         id,
@@ -268,6 +270,9 @@ export async function getUserOrdersSummary(
         courierService: row.courier_service,
         paymentType: paymentObj?.payment_type ?? null,
         paymentStatus: paymentObj?.transaction_status ?? null,
+        installmentTerm: extractInstallmentTermFromPayload(
+          paymentObj?.raw_webhook_payload
+        ),
         snapRedirectUrl: paymentObj?.snap_redirect_url ?? null,
         shipmentCount: shipmentsList.length,
         latestTrackingNumber: latestShipment?.tracking_number ?? null,

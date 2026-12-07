@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowRight,
+  Calculator,
   Lock,
   LogIn,
   Minus,
@@ -19,12 +20,14 @@ import {
 } from 'lucide-react';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import {
-  calculateMonthlyInstallment,
+  calculateInstallmentPerMonth,
   formatDimensions,
   formatRupiah,
+  INSTALLMENT_MIN_AMOUNT,
 } from '@/lib/formatters';
 import { EMPTY_CART_SUMMARY, type CartPayload } from '@/types/cart';
 import { useCart } from './CartContext';
+import { InstallmentPreviewModal } from './InstallmentPreviewModal';
 
 interface CartViewProps {
   initialCart: CartPayload | null;
@@ -47,6 +50,7 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
   } = useCart();
 
   const [currency, setCurrency] = useState<'IDR' | 'USD'>('IDR');
+  const [isInstallmentModalOpen, setIsInstallmentModalOpen] = useState(false);
 
   useEffect(() => {
     if (isAuthenticated && initialCart) {
@@ -496,16 +500,27 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                       {formatPrice(activeSummary.estimatedTotalBeforeShipping)}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#6B7280] text-right mt-1">
-                    atau cicilan 0% mulai{' '}
-                    {formatPrice(
-                      calculateMonthlyInstallment(
-                        activeSummary.estimatedTotalBeforeShipping,
-                        6
-                      )
-                    )}
-                    /bln (6x)
-                  </p>
+                  <div className="mt-1.5 flex justify-end">
+                    <button
+                      type="button"
+                      id="cart-installment-preview-btn"
+                      onClick={() => setIsInstallmentModalOpen(true)}
+                      className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#6B7280] hover:text-[#1A241E] transition-colors cursor-pointer group"
+                    >
+                      <Calculator className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
+                      <span className="underline decoration-[#DB9558]/50 underline-offset-2 group-hover:decoration-[#1A241E]">
+                        {activeSummary.estimatedTotalBeforeShipping >=
+                        INSTALLMENT_MIN_AMOUNT
+                          ? `atau cicilan 0% mulai ${formatPrice(
+                              calculateInstallmentPerMonth(
+                                activeSummary.estimatedTotalBeforeShipping,
+                                12
+                              )
+                            )}/bln (3x–12x)`
+                          : `Simulasi cicilan 0% (min. ${formatPrice(INSTALLMENT_MIN_AMOUNT)})`}
+                      </span>
+                    </button>
+                  </div>
                 </div>
 
                 {hasStockIssue ? (
@@ -555,6 +570,13 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
           </div>
         )}
       </div>
+
+      <InstallmentPreviewModal
+        totalAmount={activeSummary.estimatedTotalBeforeShipping}
+        isOpen={isInstallmentModalOpen}
+        onClose={() => setIsInstallmentModalOpen(false)}
+        contextLabel="Estimasi keranjang belanja (sebelum ongkir kargo)"
+      />
     </div>
   );
 }

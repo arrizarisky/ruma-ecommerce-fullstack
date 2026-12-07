@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import {
+  Calculator,
   Check,
   Heart,
   Layers,
@@ -13,9 +14,11 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useCart } from '@/components/checkout/CartContext';
+import { InstallmentPreviewModal } from '@/components/checkout/InstallmentPreviewModal';
 import {
-  calculateMonthlyInstallment,
+  calculateInstallmentPerMonth,
   formatRupiah,
+  INSTALLMENT_MIN_AMOUNT,
 } from '@/lib/formatters';
 import type { CatalogProduct, CatalogVariant } from '@/types/catalog';
 
@@ -57,13 +60,19 @@ export function VariantSelector({
   const { addItem, buyNow, mutatingVariantIds } = useCart();
   const [addedSuccess, setAddedSuccess] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
+  const [isInstallmentModalOpen, setIsInstallmentModalOpen] = useState(false);
 
   const isMutating = mutatingVariantIds.includes(selectedVariant.id);
 
   const currentPrice = selectedVariant.price;
   const maxOrderQty = Math.min(20, Math.max(1, selectedVariant.stock));
   const isOutOfStock = selectedVariant.stock <= 0;
-  const monthlyInstallment = calculateMonthlyInstallment(currentPrice, 6);
+  const configuredTotal =
+    currentPrice * quantity +
+    (product.assemblyAvailable && includeAssembly
+      ? product.assemblyFee * quantity
+      : 0);
+  const monthlyInstallment = calculateInstallmentPerMonth(configuredTotal, 12);
 
   const discountPercent =
     product.originalPrice && product.originalPrice > currentPrice
@@ -194,9 +203,19 @@ export function VariantSelector({
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280]">
           <span>Cicilan 0%:</span>
-          <span className="px-2 py-0.5 rounded-md bg-[#FCF9EA] border border-[#FDE68A] text-[#1A241E] font-bold">
-            {formatRupiah(monthlyInstallment)}/bln (6x PayLater / Kartu Kredit)
-          </span>
+          <button
+            type="button"
+            id="product-installment-preview-btn"
+            onClick={() => setIsInstallmentModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FCF9EA] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[#1A241E] font-bold transition-colors cursor-pointer"
+          >
+            <Calculator className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
+            <span>
+              {configuredTotal >= INSTALLMENT_MIN_AMOUNT
+                ? `Mulai ${formatRupiah(monthlyInstallment)}/bln (3x / 6x / 12x)`
+                : 'Simulasi Cicilan 0% (Min. Rp 500.000)'}
+            </span>
+          </button>
         </div>
       </div>
 
@@ -391,6 +410,17 @@ export function VariantSelector({
         <Layers className="w-3.5 h-3.5 text-[#DB9558]" />
         <span>Coba Simulasi Tata Letak di Kanvas Moodboard Ruma</span>
       </Link>
+
+      <InstallmentPreviewModal
+        totalAmount={configuredTotal}
+        isOpen={isInstallmentModalOpen}
+        onClose={() => setIsInstallmentModalOpen(false)}
+        contextLabel={`${product.name} (${selectedVariant.colorName})${
+          quantity > 1 ? ` × ${quantity}` : ''
+        }${
+          product.assemblyAvailable && includeAssembly ? ' + Jasa Rakit' : ''
+        }`}
+      />
     </div>
   );
 }

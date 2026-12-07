@@ -88,6 +88,7 @@ export interface AuthenticatedPaymentSummaryDTO {
   gross_amount: number;
   transaction_status: string;
   fraud_status: string | null;
+  installmentTerm?: string | null;
   paid_at: string | null;
   updated_at: string;
 }

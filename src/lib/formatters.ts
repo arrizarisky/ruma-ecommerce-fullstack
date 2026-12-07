@@ -29,11 +29,25 @@ export const formatDimensions = (dimensions: {
   return `${dimensions.length} × ${dimensions.width} × ${dimensions.height} cm`;
 };
 
+export const INSTALLMENT_MIN_AMOUNT = 500_000;
+export const INSTALLMENT_TENORS = [3, 6, 12] as const;
+export type InstallmentTenor = (typeof INSTALLMENT_TENORS)[number];
+
 export const calculateMonthlyInstallment = (
   price: number,
   months: number = 6
 ): number => {
   return Math.round(price / months);
+};
+
+export const calculateInstallmentPerMonth = (
+  totalAmount: number,
+  tenor: number
+): number => {
+  if (!Number.isFinite(totalAmount) || totalAmount <= 0 || tenor <= 0) {
+    return 0;
+  }
+  return Math.ceil(totalAmount / tenor);
 };
 
 export const formatDate = (date: string | Date): string => {
