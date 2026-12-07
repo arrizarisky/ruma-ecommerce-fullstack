@@ -6,7 +6,6 @@ import {
   ExternalLink,
   Loader2,
   PackageCheck,
-  ShieldCheck,
   Truck,
 } from 'lucide-react';
 import { formatRupiah } from '@/lib/formatters';

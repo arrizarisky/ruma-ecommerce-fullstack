@@ -18,7 +18,6 @@ import {
   Copy,
   Eye,
   FolderPlus,
-  GripVertical,
   Info,
   Layers,
   Loader2,
@@ -31,6 +30,7 @@ import {
   Plus,
   RotateCcw,
   RotateCw,
+  Ruler,
   Save,
   ShoppingBag,
   Sparkles,
@@ -43,17 +43,36 @@ import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { ARViewerDynamic } from '@/components/product/ARViewerDynamic';
 import { ProductDetailModal } from '@/components/product/ProductDetailModal';
 import { formatRupiah } from '@/lib/formatters';
+import {
+  clampNodeToFloorplan,
+  computeFloorplanGeometry,
+  DEFAULT_FLOORPLAN_CONFIG,
+  extractFloorplanFromMoodboard,
+  inferPresetKeyFromFloorplan,
+  mapClientPointToLocal,
+  mapPointerDeltaToCanvas,
+  normalizeFloorplanConfig,
+  ROOM_PRESETS,
+  snapCm,
+  type FloorplanGeometry,
+} from '@/lib/moodboard/floorplan';
 import { MAX_MOODBOARD_ITEMS } from '@/lib/validators/moodboard';
 import type {
   CatalogProduct,
   CatalogVariant,
   MoodboardCanvasNode,
+  MoodboardFloorplanConfig,
   UserMoodboard,
 } from '@/types/catalog';
 import {
   MoodboardCatalogContent,
   MoodboardCatalogDrawer,
 } from './MoodboardCatalogDrawer';
+import { MoodboardFloorplanDrawer } from './MoodboardFloorplanDrawer';
+import {
+  MoodboardFloorplanSurface,
+  type WallHandleKind,
+} from './MoodboardFloorplanSurface';
 
 interface MoodboardCanvasProps {
   products: CatalogProduct[];
@@ -74,13 +93,13 @@ interface HydratedCanvasItem {
   zIndex: number;
 }
 
-interface DraggingCanvasItem {
-  instanceId: string;
-  startX: number;
-  startY: number;
-  origX: number;
-  origY: number;
-  hasMoved: boolean;
+interface ActiveWallDragSnapshot {
+  handle: WallHandleKind;
+  lockedPxPerCm: number;
+  lockedOffsetX: number;
+  lockedOffsetY: number;
+  lockedStageW: number;
+  lockedStageH: number;
 }
 
 type ScreenOrientationWithLock = ScreenOrientation & {
@@ -88,25 +107,33 @@ type ScreenOrientationWithLock = ScreenOrientation & {
   unlock?: () => void;
 };
 
-type RoomPresetKey = 'kos' | 'studio' | 'free';
-
-const ROOM_PRESETS: Record<
-  RoomPresetKey,
-  { label: string; widthCm: number | null; lengthCm: number | null }
-> = {
-  kos: { label: 'Kos 3×3 m', widthCm: 300, lengthCm: 300 },
-  studio: { label: 'Studio 21 m²', widthCm: 350, lengthCm: 600 },
-  free: { label: 'Kanvas Bebas', widthCm: null, lengthCm: null },
-};
-
-function inferPresetFromDimensions(
-  widthCm: number | null,
-  lengthCm: number | null
-): RoomPresetKey {
-  if (widthCm === 300 && lengthCm === 300) return 'kos';
-  if (widthCm === 350 && lengthCm === 600) return 'studio';
-  if (widthCm === null && lengthCm === null) return 'free';
-  return 'kos';
+function clampItemsList(
+  items: HydratedCanvasItem[],
+  config: MoodboardFloorplanConfig,
+  geometry?: FloorplanGeometry
+): HydratedCanvasItem[] {
+  const geo = geometry ?? computeFloorplanGeometry(config);
+  let changed = false;
+  const next = items.map((item) => {
+    const clamped = clampNodeToFloorplan(
+      {
+        x: item.x,
+        y: item.y,
+        lengthCm: item.variant.lengthCm,
+        widthCm: item.variant.widthCm,
+        scale: item.scale,
+        rotation: item.rotation,
+      },
+      config,
+      geo
+    );
+    if (clamped.x !== item.x || clamped.y !== item.y) {
+      changed = true;
+      return { ...item, x: clamped.x, y: clamped.y };
+    }
+    return item;
+  });
+  return changed ? next : items;
 }
 
 function buildInitialSampleItems(
@@ -134,8 +161,8 @@ function buildInitialSampleItems(
         instanceId: 'mb-init-1',
         product: preselectedProduct,
         variant: chosenVariant,
-        x: 80,
-        y: 80,
+        x: 20,
+        y: 20,
         scale: 1,
         rotation: 0,
         zIndex: 10,
@@ -146,29 +173,29 @@ function buildInitialSampleItems(
         instanceId: 'mb-init-2',
         product: companion,
         variant: companion.defaultVariant,
-        x: 320,
-        y: 120,
+        x: 160,
+        y: 40,
         scale: 1,
         rotation: 0,
         zIndex: 11,
       });
     }
-    return items;
+    return clampItemsList(items, DEFAULT_FLOORPLAN_CONFIG);
   }
 
   const slots = [
-    { product: products[0], x: 60, y: 60, scale: 1, zIndex: 10 },
-    { product: products[1] ?? products[0], x: 320, y: 80, scale: 1.05, zIndex: 11 },
+    { product: products[0], x: 20, y: 20, scale: 1, zIndex: 10 },
+    { product: products[1] ?? products[0], x: 140, y: 20, scale: 1, zIndex: 11 },
     {
       product: products[5] ?? products[2] ?? products[0],
-      x: 100,
-      y: 260,
-      scale: 0.95,
+      x: 20,
+      y: 160,
+      scale: 1,
       zIndex: 12,
     },
   ];
 
-  return slots.map((slot, index) => ({
+  const rawItems = slots.map((slot, index) => ({
     instanceId: `mb-init-${index + 1}`,
     product: slot.product,
     variant: slot.product.defaultVariant,
@@ -178,6 +205,8 @@ function buildInitialSampleItems(
     rotation: 0,
     zIndex: slot.zIndex,
   }));
+
+  return clampItemsList(rawItems, DEFAULT_FLOORPLAN_CONFIG);
 }
 
 function hydrateNodes(
@@ -230,6 +259,7 @@ export function MoodboardCanvas({
   const { addItemsBatch } = useCart();
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
+  const floorRef = useRef<HTMLDivElement>(null);
   const canvasScrollRef = useRef<HTMLDivElement>(null);
   const wasDraggingRef = useRef(false);
   const suppressFullscreenChangeRef = useRef(false);
@@ -246,20 +276,22 @@ export function MoodboardCanvas({
     ? initialMoodboards[0] ?? null
     : null;
 
+  const initialFloorplan = useMemo(
+    () =>
+      firstSavedBoard
+        ? extractFloorplanFromMoodboard(firstSavedBoard)
+        : DEFAULT_FLOORPLAN_CONFIG,
+    [firstSavedBoard]
+  );
+
   const [activeMoodboardId, setActiveMoodboardId] = useState<string | null>(
     firstSavedBoard?.id ?? null
   );
   const [boardTitle, setBoardTitle] = useState<string>(
     firstSavedBoard?.title ?? 'Denah Ruangan Saya'
   );
-  const [roomPreset, setRoomPreset] = useState<RoomPresetKey>(() =>
-    firstSavedBoard
-      ? inferPresetFromDimensions(
-          firstSavedBoard.roomWidthCm,
-          firstSavedBoard.roomLengthCm
-        )
-      : 'kos'
-  );
+  const [floorplan, setFloorplan] =
+    useState<MoodboardFloorplanConfig>(initialFloorplan);
 
   const sampleItems = useMemo(
     () =>
@@ -273,7 +305,10 @@ export function MoodboardCanvas({
 
   const [canvasItems, setCanvasItems] = useState<HydratedCanvasItem[]>(() =>
     firstSavedBoard
-      ? hydrateNodes(firstSavedBoard.canvasState, productsById)
+      ? clampItemsList(
+          hydrateNodes(firstSavedBoard.canvasState, productsById),
+          initialFloorplan
+        )
       : sampleItems
   );
   const [selectedItemId, setSelectedItemId] = useState<string | null>(
@@ -284,9 +319,17 @@ export function MoodboardCanvas({
   const [isCssLandscapeFallback, setIsCssLandscapeFallback] =
     useState<boolean>(false);
   const [isCatalogDrawerOpen, setIsCatalogDrawerOpen] = useState<boolean>(false);
+  const [isFloorplanDrawerOpen, setIsFloorplanDrawerOpen] =
+    useState<boolean>(false);
   const [canvasZoom, setCanvasZoom] = useState<number>(1);
   const [nextZIndex, setNextZIndex] = useState<number>(30);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState<boolean>(false);
+
+  // Viewport stage size measured via ResizeObserver for proportional fit-to-stage scale
+  const [stageSize, setStageSize] = useState<{ width: number; height: number }>({
+    width: 760,
+    height: 600,
+  });
 
   // Save/Delete async state
   const [isSaving, setIsSaving] = useState(false);
@@ -296,12 +339,16 @@ export function MoodboardCanvas({
   const [sidebarSearch, setSidebarSearch] = useState('');
   const [sidebarCategory, setSidebarCategory] = useState<string>('Semua');
 
-  // Drag state
+  // Drag state (refs hold high-frequency coordinates so mobile drag stays 60fps)
   const [draggedSidebarProduct, setDraggedSidebarProduct] =
     useState<CatalogProduct | null>(null);
   const [isCanvasDragOver, setIsCanvasDragOver] = useState(false);
-  const [activeItemDrag, setActiveItemDrag] =
-    useState<DraggingCanvasItem | null>(null);
+  const [draggingItemId, setDraggingItemId] = useState<string | null>(null);
+  const [activeWallDrag, setActiveWallDrag] =
+    useState<ActiveWallDragSnapshot | null>(null);
+
+  const floorplanRef = useRef(floorplan);
+  const nextZIndexRef = useRef(nextZIndex);
 
   // Modals & notifications
   const [quickViewState, setQuickViewState] = useState<{
@@ -313,6 +360,102 @@ export function MoodboardCanvas({
     variant: CatalogVariant;
   } | null>(null);
 
+  // --- Memoized Floorplan Geometry & Proportional Stage Layout ---
+  const floorGeometry = useMemo(
+    () => computeFloorplanGeometry(floorplan),
+    [floorplan]
+  );
+  const floorGeometryRef = useRef(floorGeometry);
+
+  useEffect(() => {
+    floorplanRef.current = floorplan;
+    floorGeometryRef.current = floorGeometry;
+  }, [floorplan, floorGeometry]);
+
+  useEffect(() => {
+    nextZIndexRef.current = nextZIndex;
+  }, [nextZIndex]);
+
+  const activePresetKey = useMemo(
+    () => inferPresetKeyFromFloorplan(floorplan),
+    [floorplan]
+  );
+
+  const stageLayout = useMemo(() => {
+    const padX = isFullscreen ? 44 : 52;
+    const padY = isFullscreen ? 42 : 52;
+    const availW = Math.max(180, stageSize.width - padX * 2);
+    const availH = Math.max(160, stageSize.height - padY * 2);
+    const basePxPerCm = Math.min(
+      availW / floorplan.widthCm,
+      availH / floorplan.lengthCm
+    );
+    const pxPerCm = activeWallDrag
+      ? activeWallDrag.lockedPxPerCm
+      : basePxPerCm * canvasZoom;
+    const floorPxW = Math.round(floorplan.widthCm * pxPerCm);
+    const floorPxH = Math.round(floorplan.lengthCm * pxPerCm);
+    const stagePxW = activeWallDrag
+      ? Math.max(activeWallDrag.lockedStageW, floorPxW + padX * 2)
+      : Math.max(stageSize.width, floorPxW + padX * 2);
+    const stagePxH = activeWallDrag
+      ? Math.max(activeWallDrag.lockedStageH, floorPxH + padY * 2)
+      : Math.max(stageSize.height, floorPxH + padY * 2);
+    const floorOffsetX = activeWallDrag
+      ? activeWallDrag.lockedOffsetX
+      : Math.max(padX, Math.round((stagePxW - floorPxW) / 2));
+    const floorOffsetY = activeWallDrag
+      ? activeWallDrag.lockedOffsetY
+      : Math.max(padY, Math.round((stagePxH - floorPxH) / 2));
+
+    return {
+      pxPerCm,
+      floorPxW,
+      floorPxH,
+      stagePxW,
+      stagePxH,
+      floorOffsetX,
+      floorOffsetY,
+    };
+  }, [
+    activeWallDrag,
+    canvasZoom,
+    floorplan.lengthCm,
+    floorplan.widthCm,
+    isFullscreen,
+    stageSize.height,
+    stageSize.width,
+  ]);
+
+  // Measure scrollable stage container cleanly via ResizeObserver
+  useEffect(() => {
+    const el = canvasScrollRef.current;
+    if (!el) return;
+
+    const updateSize = () => {
+      const nextW = Math.round(el.clientWidth);
+      const nextH = Math.round(el.clientHeight);
+      if (nextW > 0 && nextH > 0) {
+        setStageSize((prev) =>
+          prev.width === nextW && prev.height === nextH
+            ? prev
+            : { width: nextW, height: nextH }
+        );
+      }
+    };
+
+    updateSize();
+    const observer = new ResizeObserver(() => {
+      updateSize();
+    });
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [isFullscreen, isCssLandscapeFallback]);
+
+  // --- Fullscreen & Orientation Lock (Preserved Intact) ---
   const unlockScreenOrientation = useCallback(() => {
     try {
       const orientation = screen.orientation as
@@ -382,6 +525,7 @@ export function MoodboardCanvas({
     setIsFullscreen(false);
     setIsCssLandscapeFallback(false);
     setIsCatalogDrawerOpen(false);
+    setIsFloorplanDrawerOpen(false);
     unlockScreenOrientation();
 
     if (
@@ -396,7 +540,6 @@ export function MoodboardCanvas({
     }
   }, [unlockScreenOrientation]);
 
-  // Sync state when user exits native fullscreen via hardware/browser controls
   useEffect(() => {
     const handleFullscreenChange = () => {
       if (suppressFullscreenChangeRef.current) return;
@@ -404,6 +547,7 @@ export function MoodboardCanvas({
         setIsFullscreen(false);
         setIsCssLandscapeFallback(false);
         setIsCatalogDrawerOpen(false);
+        setIsFloorplanDrawerOpen(false);
         unlockScreenOrientation();
       }
     };
@@ -414,7 +558,6 @@ export function MoodboardCanvas({
     };
   }, [unlockScreenOrientation]);
 
-  // Prevent double rotation if user physically rotates device while CSS fallback is active
   useEffect(() => {
     if (!isCssLandscapeFallback) return;
 
@@ -432,7 +575,6 @@ export function MoodboardCanvas({
     };
   }, [isCssLandscapeFallback]);
 
-  // Ensure orientation lock & native fullscreen are released on unmount
   useEffect(() => {
     return () => {
       unlockScreenOrientation();
@@ -446,9 +588,9 @@ export function MoodboardCanvas({
     };
   }, [unlockScreenOrientation]);
 
-  // Lock body scroll & handle Escape in fullscreen studio or drawer mode
+  // Lock body scroll & handle Escape in fullscreen studio or drawer modes
   useEffect(() => {
-    if (!isFullscreen && !isCatalogDrawerOpen) return;
+    if (!isFullscreen && !isCatalogDrawerOpen && !isFloorplanDrawerOpen) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -456,6 +598,10 @@ export function MoodboardCanvas({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       if (quickViewState || arState) return;
+      if (isFloorplanDrawerOpen) {
+        setIsFloorplanDrawerOpen(false);
+        return;
+      }
       if (isCatalogDrawerOpen) {
         setIsCatalogDrawerOpen(false);
         return;
@@ -473,6 +619,7 @@ export function MoodboardCanvas({
   }, [
     isFullscreen,
     isCatalogDrawerOpen,
+    isFloorplanDrawerOpen,
     quickViewState,
     arState,
     exitFullscreen,
@@ -515,7 +662,12 @@ export function MoodboardCanvas({
     () =>
       canvasItems.reduce(
         (sum, item) =>
-          sum + (item.variant.lengthCm * item.variant.widthCm) / 10000,
+          sum +
+          (item.variant.lengthCm *
+            item.variant.widthCm *
+            item.scale *
+            item.scale) /
+            10000,
         0
       ),
     [canvasItems]
@@ -533,6 +685,57 @@ export function MoodboardCanvas({
     },
     []
   );
+
+  // Unified floorplan config updater with automatic furniture clamping
+  const applyFloorplanUpdate = useCallback(
+    (patch: Partial<MoodboardFloorplanConfig>, markDirty = true) => {
+      const prev = floorplanRef.current;
+      const next = normalizeFloorplanConfig({ ...prev, ...patch });
+
+      if (
+        next.widthCm === prev.widthCm &&
+        next.lengthCm === prev.lengthCm &&
+        next.shape === prev.shape &&
+        next.cutoutCorner === prev.cutoutCorner &&
+        next.cutoutWidthCm === prev.cutoutWidthCm &&
+        next.cutoutLengthCm === prev.cutoutLengthCm
+      ) {
+        return;
+      }
+
+      floorplanRef.current = next;
+      const nextGeo = computeFloorplanGeometry(next);
+      floorGeometryRef.current = nextGeo;
+
+      setFloorplan(next);
+      setCanvasItems((curr) => clampItemsList(curr, next, nextGeo));
+      if (markDirty) {
+        setHasUnsavedChanges(true);
+      }
+    },
+    []
+  );
+
+  const handleApplyPreset = useCallback(
+    (widthCm: number, lengthCm: number) => {
+      applyFloorplanUpdate({
+        widthCm,
+        lengthCm,
+        shape: 'rectangle',
+      });
+    },
+    [applyFloorplanUpdate]
+  );
+
+  const openCatalogDrawer = useCallback(() => {
+    setIsFloorplanDrawerOpen(false);
+    setIsCatalogDrawerOpen(true);
+  }, []);
+
+  const openFloorplanDrawer = useCallback(() => {
+    setIsCatalogDrawerOpen(false);
+    setIsFloorplanDrawerOpen(true);
+  }, []);
 
   // --- Drag & Drop from Sidebar ---
   const handleSidebarDragStart = (
@@ -561,8 +764,8 @@ export function MoodboardCanvas({
     }
   };
 
-  const addProductAtCoords = useCallback(
-    (product: CatalogProduct, rawX: number, rawY: number): boolean => {
+  const addProductAtCmCoords = useCallback(
+    (product: CatalogProduct, rawXCm: number, rawYCm: number): boolean => {
       if (canvasItems.length >= MAX_MOODBOARD_ITEMS) {
         showToast(
           `Maksimal ${MAX_MOODBOARD_ITEMS} furnitur dalam satu kanvas moodboard.`,
@@ -571,36 +774,52 @@ export function MoodboardCanvas({
         return false;
       }
 
-      const finalX = snapToGrid ? Math.round(rawX / 20) * 20 : Math.round(rawX);
-      const finalY = snapToGrid ? Math.round(rawY / 20) * 20 : Math.round(rawY);
+      const variant = product.defaultVariant;
+      const snappedX = snapToGrid ? snapCm(rawXCm, 20) : Math.round(rawXCm);
+      const snappedY = snapToGrid ? snapCm(rawYCm, 20) : Math.round(rawYCm);
+
+      const clamped = clampNodeToFloorplan(
+        {
+          x: snappedX,
+          y: snappedY,
+          lengthCm: variant.lengthCm,
+          widthCm: variant.widthCm,
+          scale: 1,
+          rotation: 0,
+        },
+        floorplanRef.current,
+        floorGeometryRef.current
+      );
+
       const seq = instanceCounterRef.current++;
       const instanceId = `mb-item-${seq}`;
+      const z = nextZIndexRef.current;
 
       const newItem: HydratedCanvasItem = {
         instanceId,
         product,
-        variant: product.defaultVariant,
-        x: finalX,
-        y: finalY,
+        variant,
+        x: clamped.x,
+        y: clamped.y,
         scale: 1,
         rotation: 0,
-        zIndex: nextZIndex,
+        zIndex: z,
       };
 
-      setNextZIndex((z) => z + 1);
+      setNextZIndex((curr) => curr + 1);
       applyCanvasChange((prev) => [...prev, newItem]);
       setSelectedItemId(instanceId);
       return true;
     },
-    [applyCanvasChange, canvasItems.length, nextZIndex, showToast, snapToGrid]
+    [applyCanvasChange, canvasItems.length, showToast, snapToGrid]
   );
 
   const handleCanvasDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setIsCanvasDragOver(false);
 
-    const canvasEl = canvasRef.current;
-    if (!canvasEl) return;
+    const floorEl = floorRef.current;
+    if (!floorEl) return;
 
     const productId = e.dataTransfer.getData('text/plain');
     const productToAdd =
@@ -608,70 +827,47 @@ export function MoodboardCanvas({
 
     if (!productToAdd) return;
 
-    const rect = canvasEl.getBoundingClientRect();
-    const cardWidth = 176;
-    const cardHeight = 160;
-    const localClientX = isCssLandscapeFallback
-      ? e.clientY - rect.top
-      : e.clientX - rect.left;
-    const localClientY = isCssLandscapeFallback
-      ? rect.right - e.clientX
-      : e.clientY - rect.top;
-    let rawX = localClientX / canvasZoom - cardWidth / 2;
-    let rawY = localClientY / canvasZoom - cardHeight / 2;
-    rawX = Math.max(10, Math.min(canvasEl.clientWidth - cardWidth - 10, rawX));
-    rawY = Math.max(10, Math.min(canvasEl.clientHeight - cardHeight - 10, rawY));
+    const rect = floorEl.getBoundingClientRect();
+    const { localX, localY } = mapClientPointToLocal(
+      e.clientX,
+      e.clientY,
+      rect,
+      isCssLandscapeFallback
+    );
 
-    addProductAtCoords(productToAdd, rawX, rawY);
+    const dropCmX =
+      localX / stageLayout.pxPerCm - productToAdd.defaultVariant.lengthCm / 2;
+    const dropCmY =
+      localY / stageLayout.pxPerCm - productToAdd.defaultVariant.widthCm / 2;
+
+    addProductAtCmCoords(productToAdd, dropCmX, dropCmY);
     setDraggedSidebarProduct(null);
   };
 
   const handleAddProductClick = (product: CatalogProduct) => {
-    const canvasEl = canvasRef.current;
-    const scrollEl = canvasScrollRef.current;
-    const cardW = 176;
-    const cardH = 180;
-
-    const visibleCenterX = scrollEl
-      ? (scrollEl.scrollLeft + scrollEl.clientWidth / 2) / canvasZoom
-      : canvasEl
-        ? canvasEl.clientWidth / 2
-        : 340;
-    const visibleCenterY = scrollEl
-      ? (scrollEl.scrollTop + scrollEl.clientHeight / 2) / canvasZoom
-      : canvasEl
-        ? canvasEl.clientHeight / 2
-        : 260;
-
     const step = canvasItems.length;
-    const staggerOffsets = [
+    const staggerOffsetsCm = [
       { dx: 0, dy: 0 },
-      { dx: 36, dy: -28 },
-      { dx: -36, dy: 28 },
-      { dx: 48, dy: 32 },
-      { dx: -48, dy: -28 },
+      { dx: 20, dy: -20 },
+      { dx: -20, dy: 20 },
+      { dx: 40, dy: 20 },
+      { dx: -40, dy: -20 },
     ];
-    const offset = staggerOffsets[step % staggerOffsets.length];
-    const maxW = canvasEl ? Math.max(20, canvasEl.clientWidth - cardW - 12) : 600;
-    const maxH = canvasEl ? Math.max(20, canvasEl.clientHeight - cardH - 12) : 450;
+    const offset = staggerOffsetsCm[step % staggerOffsetsCm.length];
+    const activeFp = floorplanRef.current;
+    const centerCmX =
+      activeFp.widthCm / 2 - product.defaultVariant.lengthCm / 2 + offset.dx;
+    const centerCmY =
+      activeFp.lengthCm / 2 - product.defaultVariant.widthCm / 2 + offset.dy;
 
-    const targetX = Math.max(
-      12,
-      Math.min(maxW, visibleCenterX - cardW / 2 + offset.dx)
-    );
-    const targetY = Math.max(
-      12,
-      Math.min(maxH, visibleCenterY - cardH / 2 + offset.dy)
-    );
-
-    if (addProductAtCoords(product, targetX, targetY)) {
-      showToast(`${product.name} dimuat ke tengah kanvas.`);
+    if (addProductAtCmCoords(product, centerCmX, centerCmY)) {
+      showToast(`${product.name} dimuat ke denah ruangan.`);
     }
   };
 
   const handleCanvasZoom = (delta: number) => {
     setCanvasZoom((prev) =>
-      Math.max(0.7, Math.min(1.4, Number((prev + delta).toFixed(2))))
+      Math.max(0.7, Math.min(1.8, Number((prev + delta).toFixed(2))))
     );
   };
 
@@ -697,7 +893,24 @@ export function MoodboardCanvas({
     });
   };
 
-  // --- Pointer Drag on Canvas ---
+  // --- Pointer Drag for Furniture Items (rAF-coalesced 60fps + CSS Landscape Remap) ---
+  const itemDragRef = useRef<{
+    instanceId: string;
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+    lastX: number;
+    lastY: number;
+    pxPerCm: number;
+    lengthCm: number;
+    widthCm: number;
+    scale: number;
+    rotation: number;
+    hasMoved: boolean;
+    zRaised: boolean;
+  } | null>(null);
+
   const handleItemPointerDown = (
     e: ReactPointerEvent<HTMLDivElement>,
     item: HydratedCanvasItem
@@ -706,73 +919,119 @@ export function MoodboardCanvas({
     e.stopPropagation();
     wasDraggingRef.current = false;
 
-    setActiveItemDrag({
+    itemDragRef.current = {
       instanceId: item.instanceId,
       startX: e.clientX,
       startY: e.clientY,
       origX: item.x,
       origY: item.y,
+      lastX: item.x,
+      lastY: item.y,
+      pxPerCm: stageLayout.pxPerCm,
+      lengthCm: item.variant.lengthCm,
+      widthCm: item.variant.widthCm,
+      scale: item.scale,
+      rotation: item.rotation,
       hasMoved: false,
-    });
+      zRaised: false,
+    };
+    setDraggingItemId(item.instanceId);
   };
 
   useEffect(() => {
-    if (!activeItemDrag) return;
+    if (!draggingItemId) return;
 
-    const handlePointerMove = (e: PointerEvent) => {
-      const rawDeltaX = e.clientX - activeItemDrag.startX;
-      const rawDeltaY = e.clientY - activeItemDrag.startY;
-      const canvasDeltaX = isCssLandscapeFallback ? rawDeltaY : rawDeltaX;
-      const canvasDeltaY = isCssLandscapeFallback ? -rawDeltaX : rawDeltaY;
-      const dx = canvasDeltaX / canvasZoom;
-      const dy = canvasDeltaY / canvasZoom;
+    let rafId: number | null = null;
+    let latestClientX = itemDragRef.current?.startX ?? 0;
+    let latestClientY = itemDragRef.current?.startY ?? 0;
 
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
-        if (!activeItemDrag.hasMoved) {
-          activeItemDrag.hasMoved = true;
+    const commitPointerPosition = () => {
+      rafId = null;
+      const drag = itemDragRef.current;
+      if (!drag) return;
+
+      const rawDeltaX = latestClientX - drag.startX;
+      const rawDeltaY = latestClientY - drag.startY;
+      const { deltaX, deltaY } = mapPointerDeltaToCanvas(
+        rawDeltaX,
+        rawDeltaY,
+        isCssLandscapeFallback
+      );
+
+      if (Math.abs(deltaX) > 4 || Math.abs(deltaY) > 4) {
+        if (!drag.hasMoved) {
+          drag.hasMoved = true;
           wasDraggingRef.current = true;
-          setSelectedItemId(activeItemDrag.instanceId);
-          setCanvasItems((prev) =>
-            prev.map((item) =>
-              item.instanceId === activeItemDrag.instanceId
-                ? { ...item, zIndex: nextZIndex }
-                : item
-            )
-          );
-          setNextZIndex((z) => z + 1);
+          setSelectedItemId(drag.instanceId);
         }
       }
 
-      if (!activeItemDrag.hasMoved) return;
+      if (!drag.hasMoved) return;
 
-      const canvasEl = canvasRef.current;
-      const cardEl = canvasEl?.querySelector<HTMLElement>(
-        `[data-canvas-item="${activeItemDrag.instanceId}"]`
+      const dxCm = deltaX / drag.pxPerCm;
+      const dyCm = deltaY / drag.pxPerCm;
+      const rawX = drag.origX + dxCm;
+      const rawY = drag.origY + dyCm;
+      const targetX = snapToGrid ? snapCm(rawX, 20) : Math.round(rawX);
+      const targetY = snapToGrid ? snapCm(rawY, 20) : Math.round(rawY);
+
+      const clamped = clampNodeToFloorplan(
+        {
+          x: targetX,
+          y: targetY,
+          lengthCm: drag.lengthCm,
+          widthCm: drag.widthCm,
+          scale: drag.scale,
+          rotation: drag.rotation,
+        },
+        floorplanRef.current,
+        floorGeometryRef.current
       );
-      const cardW = cardEl ? cardEl.offsetWidth : 176;
-      const cardH = cardEl ? cardEl.offsetHeight : 185;
-      const maxWidth = canvasEl ? Math.max(20, canvasEl.clientWidth - cardW - 8) : 700;
-      const maxHeight = canvasEl ? Math.max(20, canvasEl.clientHeight - cardH - 8) : 450;
 
-      let newX = Math.max(8, Math.min(maxWidth, activeItemDrag.origX + dx));
-      let newY = Math.max(8, Math.min(maxHeight, activeItemDrag.origY + dy));
+      const shouldRaiseZ = !drag.zRaised;
+      const coordsChanged =
+        clamped.x !== drag.lastX || clamped.y !== drag.lastY;
 
-      if (snapToGrid) {
-        newX = Math.round(newX / 20) * 20;
-        newY = Math.round(newY / 20) * 20;
+      if (!coordsChanged && !shouldRaiseZ) {
+        return;
       }
 
-      applyCanvasChange((prev) =>
-        prev.map((item) =>
-          item.instanceId === activeItemDrag.instanceId
-            ? { ...item, x: newX, y: newY }
-            : item
-        )
+      const raisedZ = nextZIndexRef.current;
+      if (shouldRaiseZ) {
+        drag.zRaised = true;
+        setNextZIndex((z) => z + 1);
+      }
+      drag.lastX = clamped.x;
+      drag.lastY = clamped.y;
+
+      setCanvasItems((prev) =>
+        prev.map((item) => {
+          if (item.instanceId !== drag.instanceId) return item;
+          const nextZ = shouldRaiseZ ? raisedZ : item.zIndex;
+          return { ...item, x: clamped.x, y: clamped.y, zIndex: nextZ };
+        })
       );
+
+      if (clamped.x !== drag.origX || clamped.y !== drag.origY) {
+        setHasUnsavedChanges(true);
+      }
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      latestClientX = e.clientX;
+      latestClientY = e.clientY;
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(commitPointerPosition);
+      }
     };
 
     const handlePointerUp = () => {
-      setActiveItemDrag(null);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        commitPointerPosition();
+      }
+      itemDragRef.current = null;
+      setDraggingItemId(null);
     };
 
     window.addEventListener('pointermove', handlePointerMove);
@@ -780,18 +1039,139 @@ export function MoodboardCanvas({
     window.addEventListener('pointercancel', handlePointerUp);
 
     return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerup', handlePointerUp);
       window.removeEventListener('pointercancel', handlePointerUp);
     };
-  }, [
-    activeItemDrag,
-    applyCanvasChange,
-    canvasZoom,
-    isCssLandscapeFallback,
-    nextZIndex,
-    snapToGrid,
-  ]);
+  }, [draggingItemId, isCssLandscapeFallback, snapToGrid]);
+
+  // --- Pointer Drag for Interactive Wall & Cutout Resize Handles (10 cm snap) ---
+  const wallDragRef = useRef<{
+    handle: WallHandleKind;
+    startX: number;
+    startY: number;
+    origFloorplan: MoodboardFloorplanConfig;
+    lockedPxPerCm: number;
+  } | null>(null);
+
+  const handleWallHandlePointerDown = useCallback(
+    (e: ReactPointerEvent<HTMLButtonElement>, handle: WallHandleKind) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.stopPropagation();
+      e.preventDefault();
+
+      wallDragRef.current = {
+        handle,
+        startX: e.clientX,
+        startY: e.clientY,
+        origFloorplan: floorplanRef.current,
+        lockedPxPerCm: stageLayout.pxPerCm,
+      };
+      setActiveWallDrag({
+        handle,
+        lockedPxPerCm: stageLayout.pxPerCm,
+        lockedOffsetX: stageLayout.floorOffsetX,
+        lockedOffsetY: stageLayout.floorOffsetY,
+        lockedStageW: stageLayout.stagePxW,
+        lockedStageH: stageLayout.stagePxH,
+      });
+    },
+    [
+      stageLayout.floorOffsetX,
+      stageLayout.floorOffsetY,
+      stageLayout.pxPerCm,
+      stageLayout.stagePxH,
+      stageLayout.stagePxW,
+    ]
+  );
+
+  useEffect(() => {
+    if (!activeWallDrag) return;
+
+    let rafId: number | null = null;
+    let latestClientX = wallDragRef.current?.startX ?? 0;
+    let latestClientY = wallDragRef.current?.startY ?? 0;
+
+    const commitWallDrag = () => {
+      rafId = null;
+      const drag = wallDragRef.current;
+      if (!drag) return;
+
+      const rawDeltaX = latestClientX - drag.startX;
+      const rawDeltaY = latestClientY - drag.startY;
+      const { deltaX, deltaY } = mapPointerDeltaToCanvas(
+        rawDeltaX,
+        rawDeltaY,
+        isCssLandscapeFallback
+      );
+
+      const deltaCmX = snapCm(deltaX / drag.lockedPxPerCm, 10);
+      const deltaCmY = snapCm(deltaY / drag.lockedPxPerCm, 10);
+
+      const orig = drag.origFloorplan;
+      const patch: Partial<MoodboardFloorplanConfig> = {};
+
+      if (drag.handle === 'east' || drag.handle === 'southeast') {
+        patch.widthCm = orig.widthCm + deltaCmX;
+      }
+      if (drag.handle === 'south' || drag.handle === 'southeast') {
+        patch.lengthCm = orig.lengthCm + deltaCmY;
+      }
+      if (
+        drag.handle === 'cutout-width' ||
+        drag.handle === 'cutout-corner'
+      ) {
+        const isRightSide =
+          orig.cutoutCorner === 'top-right' ||
+          orig.cutoutCorner === 'bottom-right';
+        patch.cutoutWidthCm = isRightSide
+          ? orig.cutoutWidthCm - deltaCmX
+          : orig.cutoutWidthCm + deltaCmX;
+      }
+      if (
+        drag.handle === 'cutout-length' ||
+        drag.handle === 'cutout-corner'
+      ) {
+        const isBottomSide =
+          orig.cutoutCorner === 'bottom-left' ||
+          orig.cutoutCorner === 'bottom-right';
+        patch.cutoutLengthCm = isBottomSide
+          ? orig.cutoutLengthCm - deltaCmY
+          : orig.cutoutLengthCm + deltaCmY;
+      }
+
+      applyFloorplanUpdate(patch, true);
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      latestClientX = e.clientX;
+      latestClientY = e.clientY;
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(commitWallDrag);
+      }
+    };
+
+    const handlePointerUp = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        commitWallDrag();
+      }
+      wallDragRef.current = null;
+      setActiveWallDrag(null);
+    };
+
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerUp);
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerUp);
+    };
+  }, [activeWallDrag, applyFloorplanUpdate, isCssLandscapeFallback]);
 
   const handleItemClick = (
     e: ReactMouseEvent<HTMLDivElement>,
@@ -808,41 +1188,67 @@ export function MoodboardCanvas({
     setSelectedItemId((prev) => {
       const next = prev === item.instanceId ? null : item.instanceId;
       if (next === item.instanceId) {
+        const z = nextZIndexRef.current;
         setCanvasItems((curr) =>
           curr.map((i) =>
-            i.instanceId === item.instanceId ? { ...i, zIndex: nextZIndex } : i
+            i.instanceId === item.instanceId ? { ...i, zIndex: z } : i
           )
         );
-        setNextZIndex((z) => z + 1);
+        setNextZIndex((curr) => curr + 1);
       }
       return next;
     });
   };
 
-  // --- Item Controls ---
+  // --- Item Controls (All Clamp Automatically to Active Room Shape) ---
   const handleRotate = (instanceId: string, deltaDeg = 45) => {
+    const fp = floorplanRef.current;
+    const geo = floorGeometryRef.current;
     applyCanvasChange((prev) =>
-      prev.map((item) =>
-        item.instanceId === instanceId
-          ? { ...item, rotation: (item.rotation + deltaDeg) % 360 }
-          : item
-      )
+      prev.map((item) => {
+        if (item.instanceId !== instanceId) return item;
+        const nextRot = (item.rotation + deltaDeg) % 360;
+        const clamped = clampNodeToFloorplan(
+          {
+            x: item.x,
+            y: item.y,
+            lengthCm: item.variant.lengthCm,
+            widthCm: item.variant.widthCm,
+            scale: item.scale,
+            rotation: nextRot,
+          },
+          fp,
+          geo
+        );
+        return { ...item, rotation: nextRot, x: clamped.x, y: clamped.y };
+      })
     );
   };
 
   const handleScale = (instanceId: string, delta: number) => {
+    const fp = floorplanRef.current;
+    const geo = floorGeometryRef.current;
     applyCanvasChange((prev) =>
-      prev.map((item) =>
-        item.instanceId === instanceId
-          ? {
-              ...item,
-              scale: Math.max(
-                0.6,
-                Math.min(1.8, Number((item.scale + delta).toFixed(2)))
-              ),
-            }
-          : item
-      )
+      prev.map((item) => {
+        if (item.instanceId !== instanceId) return item;
+        const nextScale = Math.max(
+          0.6,
+          Math.min(1.8, Number((item.scale + delta).toFixed(2)))
+        );
+        const clamped = clampNodeToFloorplan(
+          {
+            x: item.x,
+            y: item.y,
+            lengthCm: item.variant.lengthCm,
+            widthCm: item.variant.widthCm,
+            scale: nextScale,
+            rotation: item.rotation,
+          },
+          fp,
+          geo
+        );
+        return { ...item, scale: nextScale, x: clamped.x, y: clamped.y };
+      })
     );
   };
 
@@ -858,12 +1264,25 @@ export function MoodboardCanvas({
     if (!target) return;
 
     const newId = `mb-item-${instanceCounterRef.current++}`;
+    const clamped = clampNodeToFloorplan(
+      {
+        x: target.x + 20,
+        y: target.y + 20,
+        lengthCm: target.variant.lengthCm,
+        widthCm: target.variant.widthCm,
+        scale: target.scale,
+        rotation: target.rotation,
+      },
+      floorplanRef.current,
+      floorGeometryRef.current
+    );
+
     const duplicated: HydratedCanvasItem = {
       ...target,
       instanceId: newId,
-      x: target.x + 30,
-      y: target.y + 30,
-      zIndex: nextZIndex,
+      x: clamped.x,
+      y: clamped.y,
+      zIndex: nextZIndexRef.current,
     };
     setNextZIndex((z) => z + 1);
     applyCanvasChange((prev) => [...prev, duplicated]);
@@ -871,10 +1290,25 @@ export function MoodboardCanvas({
   };
 
   const handleSelectVariant = (instanceId: string, variant: CatalogVariant) => {
+    const fp = floorplanRef.current;
+    const geo = floorGeometryRef.current;
     applyCanvasChange((prev) =>
-      prev.map((item) =>
-        item.instanceId === instanceId ? { ...item, variant } : item
-      )
+      prev.map((item) => {
+        if (item.instanceId !== instanceId) return item;
+        const clamped = clampNodeToFloorplan(
+          {
+            x: item.x,
+            y: item.y,
+            lengthCm: variant.lengthCm,
+            widthCm: variant.widthCm,
+            scale: item.scale,
+            rotation: item.rotation,
+          },
+          fp,
+          geo
+        );
+        return { ...item, variant, x: clamped.x, y: clamped.y };
+      })
     );
   };
 
@@ -888,8 +1322,13 @@ export function MoodboardCanvas({
   };
 
   const handleResetCanvas = () => {
-    applyCanvasChange(() => sampleItems);
-    setSelectedItemId(sampleItems[0]?.instanceId ?? null);
+    const clamped = clampItemsList(
+      sampleItems,
+      floorplanRef.current,
+      floorGeometryRef.current
+    );
+    applyCanvasChange(() => clamped);
+    setSelectedItemId(clamped[0]?.instanceId ?? null);
   };
 
   // --- Database Moodboard Persistence ---
@@ -897,7 +1336,8 @@ export function MoodboardCanvas({
     if (!boardId) {
       setActiveMoodboardId(null);
       setBoardTitle('Denah Ruangan Baru');
-      setRoomPreset('kos');
+      floorplanRef.current = DEFAULT_FLOORPLAN_CONFIG;
+      setFloorplan(DEFAULT_FLOORPLAN_CONFIG);
       setCanvasItems([]);
       setSelectedItemId(null);
       setHasUnsavedChanges(false);
@@ -907,12 +1347,15 @@ export function MoodboardCanvas({
     const found = savedMoodboards.find((b) => b.id === boardId);
     if (!found) return;
 
+    const loadedFp = extractFloorplanFromMoodboard(found);
+    floorplanRef.current = loadedFp;
     setActiveMoodboardId(found.id);
     setBoardTitle(found.title);
-    setRoomPreset(
-      inferPresetFromDimensions(found.roomWidthCm, found.roomLengthCm)
+    setFloorplan(loadedFp);
+    const hydrated = clampItemsList(
+      hydrateNodes(found.canvasState, productsById),
+      loadedFp
     );
-    const hydrated = hydrateNodes(found.canvasState, productsById);
     setCanvasItems(hydrated);
     setSelectedItemId(hydrated[0]?.instanceId ?? null);
     setHasUnsavedChanges(false);
@@ -921,7 +1364,8 @@ export function MoodboardCanvas({
   const handleNewBoard = () => {
     setActiveMoodboardId(null);
     setBoardTitle(`Denah Ruangan #${savedMoodboards.length + 1}`);
-    setRoomPreset('kos');
+    floorplanRef.current = DEFAULT_FLOORPLAN_CONFIG;
+    setFloorplan(DEFAULT_FLOORPLAN_CONFIG);
     setCanvasItems(sampleItems);
     setSelectedItemId(sampleItems[0]?.instanceId ?? null);
     setHasUnsavedChanges(true);
@@ -935,12 +1379,18 @@ export function MoodboardCanvas({
     }
 
     const trimmedTitle = boardTitle.trim() || 'Denah Ruangan Saya';
-    const presetCfg = ROOM_PRESETS[roomPreset];
+    const currentFp = normalizeFloorplanConfig(floorplanRef.current);
     const payload = {
       title: trimmedTitle,
-      room_width_cm: presetCfg.widthCm,
-      room_length_cm: presetCfg.lengthCm,
-      canvas_state: serializeItems(canvasItems),
+      room_width_cm: currentFp.widthCm,
+      room_length_cm: currentFp.lengthCm,
+      canvas_state: {
+        nodes: serializeItems(canvasItems),
+        roomShape: currentFp.shape,
+        cutoutCorner: currentFp.cutoutCorner,
+        cutoutWidthCm: currentFp.cutoutWidthCm,
+        cutoutLengthCm: currentFp.cutoutLengthCm,
+      },
     };
 
     setIsSaving(true);
@@ -972,8 +1422,11 @@ export function MoodboardCanvas({
       }
 
       const saved = json.data;
+      const savedFp = extractFloorplanFromMoodboard(saved);
+      floorplanRef.current = savedFp;
       setActiveMoodboardId(saved.id);
       setBoardTitle(saved.title);
+      setFloorplan(savedFp);
       setSavedMoodboards((prev) => [
         saved,
         ...prev.filter((b) => b.id !== saved.id),
@@ -1007,20 +1460,22 @@ export function MoodboardCanvas({
       setSavedMoodboards(remaining);
       if (remaining[0]) {
         const nextBoard = remaining[0];
+        const nextFp = extractFloorplanFromMoodboard(nextBoard);
+        floorplanRef.current = nextFp;
         setActiveMoodboardId(nextBoard.id);
         setBoardTitle(nextBoard.title);
-        setRoomPreset(
-          inferPresetFromDimensions(
-            nextBoard.roomWidthCm,
-            nextBoard.roomLengthCm
-          )
+        setFloorplan(nextFp);
+        const hydrated = clampItemsList(
+          hydrateNodes(nextBoard.canvasState, productsById),
+          nextFp
         );
-        const hydrated = hydrateNodes(nextBoard.canvasState, productsById);
         setCanvasItems(hydrated);
         setSelectedItemId(hydrated[0]?.instanceId ?? null);
       } else {
         setActiveMoodboardId(null);
         setBoardTitle('Denah Ruangan Saya');
+        floorplanRef.current = DEFAULT_FLOORPLAN_CONFIG;
+        setFloorplan(DEFAULT_FLOORPLAN_CONFIG);
         setCanvasItems(sampleItems);
       }
       setHasUnsavedChanges(false);
@@ -1031,6 +1486,15 @@ export function MoodboardCanvas({
       setIsDeleting(false);
     }
   };
+
+  const roomSummaryLabel = `${(floorplan.widthCm / 100).toFixed(1)}×${(
+    floorplan.lengthCm / 100
+  ).toFixed(1)} m (${floorGeometry.areaM2.toFixed(1)} m²)`;
+
+  const occupancyPct =
+    floorGeometry.areaM2 > 0
+      ? Math.round((totalAreaM2 / floorGeometry.areaM2) * 100)
+      : 0;
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-6 space-y-4 sm:space-y-5">
@@ -1066,9 +1530,8 @@ export function MoodboardCanvas({
               Drag &amp; Drop Furnitur ke Denah Ruangan
             </h1>
             <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed line-clamp-2 sm:line-clamp-none">
-              Tarik produk nyata dari katalog RUMA ke dalam kanvas. Geser posisi
-              dengan magnet grid, putar sudut, ganti warna varian, lalu simpan
-              desain Anda ke akun.
+              Atur ukuran dan bentuk denah (Persegi Panjang atau Bentuk L), lalu
+              tarik furnitur RUMA berskala nyata ke dalam ruangan Anda.
             </p>
           </div>
 
@@ -1079,7 +1542,7 @@ export function MoodboardCanvas({
               className="px-3 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-semibold text-[#6B7280] hover:text-[#DC2626] hover:bg-[#DC2626]/10 border border-[#E5E7EB] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset Denah</span>
+              <span>Reset Furnitur</span>
             </button>
 
             <button
@@ -1095,24 +1558,41 @@ export function MoodboardCanvas({
               <span>Magnet 20cm: {snapToGrid ? 'Aktif' : 'Bebas'}</span>
             </button>
 
-            <div className="flex items-center gap-1 bg-[#F3F4F6] p-1 rounded-xl sm:rounded-2xl border border-[#F3F4F6]">
-              {(['kos', 'studio', 'free'] as RoomPresetKey[]).map((key) => (
+            <div className="flex items-center gap-1 bg-[#F3F4F6] p-1 rounded-xl sm:rounded-2xl border border-[#F3F4F6] overflow-x-auto max-w-full no-scrollbar">
+              {ROOM_PRESETS.map((preset) => (
                 <button
-                  key={key}
+                  key={preset.key}
                   type="button"
-                  onClick={() => {
-                    setRoomPreset(key);
-                    setHasUnsavedChanges(true);
-                  }}
+                  onClick={() =>
+                    handleApplyPreset(preset.widthCm, preset.lengthCm)
+                  }
                   className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                    roomPreset === key
+                    activePresetKey === preset.key
                       ? 'bg-[#1A241E] text-white shadow-xs'
                       : 'text-[#4B5563] hover:text-[#1A241E]'
                   }`}
                 >
-                  {ROOM_PRESETS[key].label}
+                  {preset.label}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={openFloorplanDrawer}
+                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1 ${
+                  activePresetKey === 'custom'
+                    ? 'bg-[#DB9558] text-white shadow-xs'
+                    : 'bg-white text-[#1A241E] hover:bg-[#FCFBF8]'
+                }`}
+              >
+                <Ruler className="w-3 h-3" />
+                <span>
+                  {activePresetKey === 'custom'
+                    ? floorplan.shape === 'l-shape'
+                      ? 'Bentuk L'
+                      : 'Kustom'
+                    : 'Kustom'}
+                </span>
+              </button>
             </div>
           </div>
         </div>
@@ -1244,16 +1724,26 @@ export function MoodboardCanvas({
         {/* Fullscreen Studio Top HUD */}
         {isFullscreen && (
           <div className="bg-white/95 backdrop-blur-md border-b border-[#E5E7EB] px-2 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between gap-1.5 sm:gap-2 shrink-0 shadow-xs overflow-x-auto no-scrollbar">
-            {/* Left HUD: Hamburger Furnitur + Toggle Normal */}
+            {/* Left HUD: Hamburger Furnitur + Atur Denah + Toggle Normal */}
             <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               <button
                 type="button"
-                onClick={() => setIsCatalogDrawerOpen(true)}
+                onClick={openCatalogDrawer}
                 className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 shadow-2xs cursor-pointer transition-colors whitespace-nowrap"
                 aria-label="Buka Koleksi Furnitur"
               >
                 <Menu className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#DB9558]" />
                 <span>Furnitur</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={openFloorplanDrawer}
+                className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] text-[#047857] text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+                aria-label="Atur Ukuran dan Bentuk Denah"
+              >
+                <Ruler className="w-3.5 h-3.5 text-[#047857]" />
+                <span>Atur Denah</span>
               </button>
 
               <button
@@ -1268,27 +1758,17 @@ export function MoodboardCanvas({
               </button>
             </div>
 
-            {/* Center HUD: Preset Ukuran Ruangan, Magnet & Zoom */}
+            {/* Center HUD: Ringkasan Denah, Magnet & Zoom */}
             <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-              <div className="flex items-center gap-0.5 bg-[#F3F4F6] p-0.5 rounded-xl">
-                {(['kos', 'studio', 'free'] as RoomPresetKey[]).map((key) => (
-                  <button
-                    key={`hud-${key}`}
-                    type="button"
-                    onClick={() => {
-                      setRoomPreset(key);
-                      setHasUnsavedChanges(true);
-                    }}
-                    className={`px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                      roomPreset === key
-                        ? 'bg-[#1A241E] text-white shadow-2xs'
-                        : 'text-[#4B5563] hover:text-[#1A241E]'
-                    }`}
-                  >
-                    {ROOM_PRESETS[key].label}
-                  </button>
-                ))}
-              </div>
+              <button
+                type="button"
+                onClick={openFloorplanDrawer}
+                className="px-2 py-1 rounded-xl bg-[#F3F4F6] hover:bg-[#E5E7EB] text-[10px] sm:text-[11px] font-mono font-bold text-[#1A241E] cursor-pointer whitespace-nowrap"
+                title="Klik untuk ubah ukuran & bentuk denah"
+              >
+                {roomSummaryLabel}
+                {floorplan.shape === 'l-shape' ? ' • L' : ''}
+              </button>
 
               <button
                 type="button"
@@ -1326,7 +1806,7 @@ export function MoodboardCanvas({
                 <button
                   type="button"
                   onClick={() => handleCanvasZoom(0.1)}
-                  disabled={canvasZoom >= 1.4}
+                  disabled={canvasZoom >= 1.8}
                   aria-label="Perbesar Zoom Kanvas"
                   className="p-1 rounded-lg text-[#1A241E] hover:bg-white disabled:opacity-40 cursor-pointer"
                 >
@@ -1381,7 +1861,7 @@ export function MoodboardCanvas({
               : 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px] gap-4 sm:gap-5 xl:gap-6 items-start w-full'
           }
         >
-          {/* Left / Fullscreen: Spacious Interactive Canvas */}
+          {/* Left / Fullscreen: Spacious Interactive Floorplan Canvas */}
           <div
             id="moodboard-canvas-panel"
             className={
@@ -1401,14 +1881,30 @@ export function MoodboardCanvas({
                   </span>
                   <span className="text-[#D1D5DB]">|</span>
                   <span className="text-[#6B7280] text-[11px] sm:text-xs">
-                    Tapak:{' '}
-                    <strong className="text-[#1A241E] font-mono text-xs sm:text-sm">
-                      {totalAreaM2.toFixed(2)} m²
+                    Denah:{' '}
+                    <strong className="text-[#1A241E] font-mono text-xs">
+                      {roomSummaryLabel}
                     </strong>
+                    {floorplan.shape === 'l-shape' && (
+                      <span className="ml-1 text-[10px] font-bold text-[#B45309] bg-[#FFFBEB] border border-[#FDE68A] px-1.5 py-0.5 rounded-md">
+                        Bentuk L
+                      </span>
+                    )}
                   </span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  {/* Atur Denah Button */}
+                  <button
+                    type="button"
+                    onClick={openFloorplanDrawer}
+                    className="px-2.5 py-1.5 text-[11px] sm:text-xs rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer font-bold border bg-[#ECFDF5] text-[#047857] border-[#A7F3D0] hover:bg-[#D1FAE5]"
+                    aria-label="Atur Ukuran dan Bentuk Denah"
+                  >
+                    <Ruler className="w-3.5 h-3.5 text-[#047857]" />
+                    <span>Atur Denah</span>
+                  </button>
+
                   {/* Zoom Controls */}
                   <div className="flex items-center gap-0.5 bg-[#F3F4F6] p-0.5 rounded-xl">
                     <button
@@ -1431,7 +1927,7 @@ export function MoodboardCanvas({
                     <button
                       type="button"
                       onClick={() => handleCanvasZoom(0.1)}
-                      disabled={canvasZoom >= 1.4}
+                      disabled={canvasZoom >= 1.8}
                       aria-label="Perbesar Zoom Kanvas"
                       className="p-1 rounded-lg text-[#1A241E] hover:bg-white disabled:opacity-40 cursor-pointer"
                     >
@@ -1460,10 +1956,10 @@ export function MoodboardCanvas({
                     <span className="hidden sm:inline">Bersihkan</span>
                   </button>
 
-                  {/* Hamburger Furnitur Drawer Trigger (Mobile < 1024px) right next to Fullscreen */}
+                  {/* Hamburger Furnitur Drawer Trigger (Mobile < 1024px) */}
                   <button
                     type="button"
-                    onClick={() => setIsCatalogDrawerOpen(true)}
+                    onClick={openCatalogDrawer}
                     className="inline-flex lg:hidden px-2.5 py-1.5 text-[11px] bg-[#1A241E] text-white rounded-xl items-center gap-1.5 font-bold cursor-pointer shadow-2xs"
                     aria-label="Buka Koleksi Furnitur"
                   >
@@ -1491,9 +1987,9 @@ export function MoodboardCanvas({
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="w-2 h-2 rounded-full bg-[#97A87A] animate-pulse shrink-0" />
                   <span className="truncate sm:whitespace-normal">
-                    <strong>Tarik &amp; Geser:</strong> Drag dari palet kanan ke
-                    kanvas, atau tekan <strong>Layar Penuh</strong> untuk ruang
-                    kerja bebas gangguan.
+                    <strong>Skala Proporsional 1:1:</strong> Geser garis dinding
+                    hitam/oranye untuk ubah ukuran denah, atau klik{' '}
+                    <strong>Atur Denah</strong>.
                   </span>
                 </div>
                 <span className="hidden sm:inline text-[11px] font-mono text-[#9CA3AF] shrink-0">
@@ -1506,43 +2002,31 @@ export function MoodboardCanvas({
             <div
               ref={canvasScrollRef}
               className={`${
-                isFullscreen ? 'flex-1 min-h-0' : 'mt-3 h-[500px] sm:h-[620px] lg:h-[700px] xl:h-[740px]'
-              } overflow-auto overscroll-contain rounded-2xl border transition-all ${
+                isFullscreen
+                  ? 'flex-1 min-h-0'
+                  : 'mt-3 h-[500px] sm:h-[600px] lg:h-[680px] xl:h-[720px]'
+              } overflow-auto overscroll-contain rounded-2xl border transition-all bg-[#F3F2EE] ${
                 isCanvasDragOver
                   ? 'border-2 border-dashed border-[#97A87A] ring-4 ring-[#97A87A]/15 bg-[#ECFDF5]/60'
                   : 'border-[#E5E7EB]'
               }`}
             >
-              {/* Zoom Sizing Frame */}
+              {/* Outer Stage Background */}
               <div
-                className={`relative ${
-                  isFullscreen
-                    ? 'min-w-[640px] md:min-w-full min-h-[420px] md:min-h-full'
-                    : 'min-w-[680px] md:min-w-full min-h-full'
-                }`}
+                ref={canvasRef}
+                onDragOver={handleCanvasDragOver}
+                onDragLeave={handleCanvasDragLeave}
+                onDrop={handleCanvasDrop}
+                onClick={() => setSelectedItemId(null)}
+                className="relative select-none"
                 style={{
-                  width: canvasZoom > 1 ? `${canvasZoom * 100}%` : '100%',
-                  height: canvasZoom > 1 ? `${canvasZoom * 100}%` : '100%',
+                  width: `${stageLayout.stagePxW}px`,
+                  height: `${stageLayout.stagePxH}px`,
+                  backgroundImage:
+                    'radial-gradient(#CBD5E1 1px, transparent 1px)',
+                  backgroundSize: '20px 20px',
                 }}
               >
-                {/* Canvas Area */}
-                <div
-                  ref={canvasRef}
-                  onDragOver={handleCanvasDragOver}
-                  onDragLeave={handleCanvasDragLeave}
-                  onDrop={handleCanvasDrop}
-                  onClick={() => setSelectedItemId(null)}
-                  className="relative bg-[#FAFAF7] overflow-hidden select-none"
-                  style={{
-                    width: `${100 / canvasZoom}%`,
-                    height: `${100 / canvasZoom}%`,
-                    transform: `scale(${canvasZoom})`,
-                    transformOrigin: 'top left',
-                    backgroundImage:
-                      'radial-gradient(#D1D5DB 1.5px, transparent 1.5px)',
-                    backgroundSize: '24px 24px',
-                  }}
-                >
                 {isCanvasDragOver && (
                   <div className="absolute inset-0 bg-[#97A87A]/10 backdrop-blur-2xs flex flex-col items-center justify-center pointer-events-none z-50">
                     <div className="bg-white/95 px-5 py-3 rounded-2xl shadow-xl border border-[#97A87A] flex items-center gap-3">
@@ -1554,231 +2038,299 @@ export function MoodboardCanvas({
                         <div className="text-xs text-[#6B7280]">
                           {draggedSidebarProduct
                             ? draggedSidebarProduct.name
-                            : 'Letakkan furnitur pada kanvas'}
+                            : 'Letakkan furnitur pada denah'}
                         </div>
                       </div>
                     </div>
                   </div>
                 )}
 
-                {roomPreset === 'kos' && (
-                  <div className="absolute inset-6 sm:inset-8 border-2 border-dashed border-[#97A87A]/60 rounded-2xl pointer-events-none flex items-start justify-end p-2.5 sm:p-3">
-                    <span className="text-[11px] sm:text-xs font-bold text-[#047857] bg-white/95 px-2.5 sm:px-3 py-1 rounded-xl shadow-xs border border-[#D1FAE5]">
-                      Batas Kamar Kos 3 × 3 m (9 m²)
-                    </span>
-                  </div>
-                )}
-                {roomPreset === 'studio' && (
-                  <div className="absolute inset-4 sm:inset-5 border-2 border-dashed border-[#DB9558]/60 rounded-2xl pointer-events-none flex items-start justify-end p-2.5 sm:p-3">
-                    <span className="text-[11px] sm:text-xs font-bold text-[#DB9558] bg-white/95 px-2.5 sm:px-3 py-1 rounded-xl shadow-xs border border-[#FDE68A]">
-                      Batas Apartemen Studio 3.5 × 6 m (21 m²)
-                    </span>
-                  </div>
-                )}
+                {/* Proportional Interactive Room Floorplan Container */}
+                <div
+                  ref={floorRef}
+                  className="absolute"
+                  style={{
+                    left: `${stageLayout.floorOffsetX}px`,
+                    top: `${stageLayout.floorOffsetY}px`,
+                    width: `${stageLayout.floorPxW}px`,
+                    height: `${stageLayout.floorPxH}px`,
+                  }}
+                >
+                  <MoodboardFloorplanSurface
+                    floorplan={floorplan}
+                    geometry={floorGeometry}
+                    pxPerCm={stageLayout.pxPerCm}
+                    floorPxW={stageLayout.floorPxW}
+                    floorPxH={stageLayout.floorPxH}
+                    snapToGrid={snapToGrid}
+                    activeWallHandle={activeWallDrag?.handle ?? null}
+                    onWallHandlePointerDown={handleWallHandlePointerDown}
+                  />
 
-                {canvasItems.map((item) => {
-                  const isSelected = selectedItemId === item.instanceId;
-                  const isBeingDragged =
-                    activeItemDrag?.instanceId === item.instanceId;
-                  const showToolbarBelow = item.y < 58;
-                  const alignToolbarLeft = item.x < 40;
+                  {/* Proportionally Scaled Furniture Nodes */}
+                  {canvasItems.map((item) => {
+                    const isSelected = selectedItemId === item.instanceId;
+                    const isBeingDragged = draggingItemId === item.instanceId;
 
-                  return (
-                    <div
-                      key={item.instanceId}
-                      data-canvas-item={item.instanceId}
-                      onPointerDown={(e) => handleItemPointerDown(e, item)}
-                      onClick={(e) => handleItemClick(e, item)}
-                      className={`absolute touch-none select-none transition-shadow ${
-                        isBeingDragged
-                          ? 'cursor-grabbing z-40 scale-105 shadow-2xl'
-                          : 'cursor-grab hover:shadow-lg'
-                      }`}
-                      style={{
-                        left: `${item.x}px`,
-                        top: `${item.y}px`,
-                        zIndex: item.zIndex || 10,
-                        transform: `rotate(${item.rotation}deg) scale(${item.scale})`,
-                        transformOrigin: 'center center',
-                      }}
-                    >
+                    const itemCmW = item.variant.lengthCm * item.scale;
+                    const itemCmH = item.variant.widthCm * item.scale;
+                    const pixelW = Math.max(
+                      12,
+                      itemCmW * stageLayout.pxPerCm
+                    );
+                    const pixelH = Math.max(
+                      12,
+                      itemCmH * stageLayout.pxPerCm
+                    );
+                    const isCompact = pixelW < 84 || pixelH < 52;
+                    const isTiny = pixelW < 48 || pixelH < 30;
+                    const needsHitPadding = Math.min(pixelW, pixelH) < 32;
+
+                    const showToolbarBelow =
+                      item.y * stageLayout.pxPerCm < 74;
+                    const alignToolbarClass =
+                      item.x < floorplan.widthCm * 0.25
+                        ? 'left-0'
+                        : item.x > floorplan.widthCm * 0.68
+                          ? 'right-0'
+                          : 'left-1/2 -translate-x-1/2';
+
+                    return (
                       <div
-                        className={`bg-white p-2 sm:p-2.5 rounded-2xl border transition-all w-36 sm:w-44 lg:w-48 ${
-                          isSelected
-                            ? 'border-[#DB9558] ring-3 ring-[#DB9558]/25 shadow-xl'
-                            : 'border-[#F3F4F6] shadow-md hover:border-[#97A87A]/50'
+                        key={item.instanceId}
+                        data-canvas-item={item.instanceId}
+                        onPointerDown={(e) => handleItemPointerDown(e, item)}
+                        onClick={(e) => handleItemClick(e, item)}
+                        className={`absolute touch-none select-none ${
+                          isBeingDragged ? 'cursor-grabbing' : 'cursor-grab'
                         }`}
+                        style={{
+                          left: `${item.x * stageLayout.pxPerCm}px`,
+                          top: `${item.y * stageLayout.pxPerCm}px`,
+                          width: `${pixelW}px`,
+                          height: `${pixelH}px`,
+                          zIndex: isBeingDragged ? 45 : item.zIndex || 10,
+                        }}
                       >
-                        <div className="relative aspect-4/3 rounded-xl overflow-hidden bg-[#F3F4F6] mb-1.5 sm:mb-2">
+                        {needsHitPadding && (
+                          <div
+                            className="absolute -inset-2.5"
+                            aria-hidden="true"
+                          />
+                        )}
+
+                        {/* Rotated Physical Footprint Box */}
+                        <div
+                          className={`relative w-full h-full rounded-lg overflow-hidden bg-white transition-shadow ${
+                            isSelected
+                              ? 'border-2 border-[#DB9558] ring-3 ring-[#DB9558]/25 shadow-xl'
+                              : isBeingDragged
+                                ? 'border-2 border-[#97A87A] shadow-2xl'
+                                : 'border border-[#1A241E]/35 shadow-sm hover:border-[#97A87A]'
+                          }`}
+                          style={{
+                            transform: `rotate(${item.rotation}deg)`,
+                            transformOrigin: 'center center',
+                          }}
+                        >
                           <ImageWithSkeleton
                             src={item.variant.imageUrl}
                             alt={item.product.name}
                             objectFit="cover"
-                            sizes="192px"
-                            className="pointer-events-none"
+                            sizes="240px"
+                            className="pointer-events-none opacity-85"
                           />
 
-                          <div className="absolute top-1.5 left-1.5 bg-[#1A241E]/75 text-white p-1 rounded-md flex items-center gap-0.5 text-[9px] font-mono pointer-events-none backdrop-blur-xs">
-                            <GripVertical className="w-3 h-3 text-white/80" />
-                            <span>GESER</span>
-                          </div>
+                          <div
+                            className="absolute inset-0 bg-gradient-to-t from-[#1A241E]/75 via-[#1A241E]/15 to-white/20 pointer-events-none"
+                            aria-hidden="true"
+                          />
 
-                          <button
-                            type="button"
-                            onPointerDown={(e) => e.stopPropagation()}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setQuickViewState({
-                                product: item.product,
-                                variant: item.variant,
-                              });
-                            }}
-                            className="absolute top-1.5 right-1.5 p-1.5 bg-white/90 hover:bg-white text-[#1A241E] rounded-lg shadow-xs transition-colors cursor-pointer"
-                            title="Quick View Furnitur"
-                            aria-label={`Quick View ${item.product.name}`}
-                          >
-                            <Eye className="w-3.5 h-3.5 text-[#97A87A]" />
-                          </button>
+                          {/* Front Orientation Marker */}
+                          <span
+                            className="absolute top-0.5 left-1/2 -translate-x-1/2 h-1 w-1/3 max-w-8 rounded-full bg-[#97A87A] pointer-events-none"
+                            aria-hidden="true"
+                          />
 
-                          {isBeingDragged && (
-                            <div className="absolute bottom-1.5 inset-x-1.5 bg-[#1A241E]/90 text-white text-[10px] text-center font-mono py-0.5 rounded backdrop-blur-xs">
-                              X: {Math.round(item.x)} | Y: {Math.round(item.y)}
+                          {/* Color Swatch Dot for Tiny Footprints */}
+                          {isTiny && (
+                            <span
+                              className="absolute bottom-0.5 right-0.5 w-2 h-2 rounded-full border border-white shadow-2xs pointer-events-none"
+                              style={{
+                                backgroundColor: item.variant.colorHex,
+                              }}
+                            />
+                          )}
+
+                          {/* Compact Dimension Pill */}
+                          {!isTiny && isCompact && (
+                            <div className="absolute inset-x-0.5 bottom-0.5 flex justify-center pointer-events-none">
+                              <span className="px-1 py-0.2 rounded bg-[#1A241E]/85 text-white text-[8px] font-mono font-semibold truncate max-w-full">
+                                {Math.round(itemCmW)}×{Math.round(itemCmH)}
+                              </span>
+                            </div>
+                          )}
+
+                          {/* Full Label when Footprint has Room */}
+                          {!isCompact && (
+                            <div className="absolute inset-x-1.5 bottom-1 pointer-events-none space-y-0.5">
+                              <div className="text-[10px] font-bold text-white leading-tight truncate drop-shadow-xs">
+                                {item.product.name}
+                              </div>
+                              <div className="flex items-center justify-between gap-1 text-[9px] font-mono text-white/90">
+                                <span>
+                                  {Math.round(itemCmW)}×{Math.round(itemCmH)} cm
+                                </span>
+                                {item.scale !== 1 && (
+                                  <span className="px-1 rounded bg-[#DB9558] text-white font-bold">
+                                    {item.scale}×
+                                  </span>
+                                )}
+                              </div>
                             </div>
                           )}
                         </div>
 
-                        <div className="space-y-1">
-                          <div
-                            className="text-[11px] sm:text-xs font-bold text-[#1A241E] truncate"
-                            title={item.product.name}
-                          >
-                            {item.product.name}
+                        {/* Live Drag Readout Pill */}
+                        {isBeingDragged && (
+                          <div className="absolute -top-7 left-1/2 -translate-x-1/2 z-50 pointer-events-none px-2 py-0.5 rounded-md bg-[#1A241E]/95 text-white text-[10px] font-mono whitespace-nowrap shadow-md">
+                            {item.product.name} • X:{Math.round(item.x)} Y:
+                            {Math.round(item.y)} cm
                           </div>
+                        )}
 
-                          <div className="flex items-center justify-between text-[10px] text-[#6B7280] font-mono">
-                            <span>
-                              {item.variant.lengthCm}×{item.variant.widthCm} cm
-                            </span>
-                            <span className="font-semibold text-[#97A87A]">
-                              {(
-                                (item.variant.lengthCm * item.variant.widthCm) /
-                                10000
-                              ).toFixed(2)}{' '}
-                              m²
-                            </span>
-                          </div>
-
-                          <div className="flex items-center justify-between pt-1 border-t border-[#F3F4F6]">
-                            <span className="text-[11px] sm:text-xs font-extrabold text-[#DB9558]">
-                              {formatRupiah(item.variant.price)}
-                            </span>
-
-                            <div
-                              className="flex items-center gap-1"
-                              onPointerDown={(e) => e.stopPropagation()}
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              {item.product.variants.map((v) => (
-                                <button
-                                  key={v.id}
-                                  type="button"
-                                  onClick={() =>
-                                    handleSelectVariant(item.instanceId, v)
-                                  }
-                                  className={`w-3.5 h-3.5 rounded-full border transition-all cursor-pointer ${
-                                    item.variant.id === v.id
-                                      ? 'ring-2 ring-[#DB9558] scale-110'
-                                      : 'border-black/20 hover:scale-105'
-                                  }`}
-                                  style={{ backgroundColor: v.colorHex }}
-                                  title={v.colorName}
-                                  aria-label={`Pilih warna ${v.colorName}`}
-                                />
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-
-                        {isSelected && (
+                        {/* Upright Floating Toolbar & Variant Inspector (Not Rotated!) */}
+                        {isSelected && !isBeingDragged && (
                           <div
                             className={`absolute ${
-                              showToolbarBelow ? 'top-full mt-2' : '-top-12'
-                            } ${
-                              alignToolbarLeft
-                                ? 'left-0'
-                                : 'left-1/2 -translate-x-1/2'
-                            } bg-[#1A241E] text-white rounded-xl p-1.5 flex items-center gap-1.5 shadow-2xl z-50 border border-white/10`}
+                              showToolbarBelow ? 'top-full mt-2' : 'bottom-full mb-2'
+                            } ${alignToolbarClass} bg-[#1A241E] text-white rounded-xl p-1.5 shadow-2xl z-50 border border-white/10 min-w-[220px] max-w-[270px] space-y-1.5`}
                             onPointerDown={(e) => e.stopPropagation()}
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <button
-                              type="button"
-                              onClick={() => handleRotate(item.instanceId, 45)}
-                              className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
-                              title="Putar 45°"
-                              aria-label="Putar 45 derajat"
-                            >
-                              <RotateCw className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleScale(item.instanceId, 0.1)}
-                              className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
-                              title="Perbesar"
-                              aria-label="Perbesar ukuran"
-                            >
-                              <ZoomIn className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleScale(item.instanceId, -0.1)}
-                              className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
-                              title="Perkecil"
-                              aria-label="Perkecil ukuran"
-                            >
-                              <ZoomOut className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleDuplicate(item.instanceId)}
-                              className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
-                              title="Duplikat"
-                              aria-label="Duplikat furnitur"
-                            >
-                              <Copy className="w-3.5 h-3.5" />
-                            </button>
-                            <span className="w-px h-4 bg-white/20 mx-0.5" />
-                            <button
-                              type="button"
-                              onClick={() => handleRemoveItem(item.instanceId)}
-                              className="p-1.5 hover:bg-red-600 rounded-lg text-red-400 hover:text-white transition-colors cursor-pointer"
-                              title="Hapus"
-                              aria-label="Hapus dari kanvas"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
+                            <div className="flex items-center justify-between gap-2 px-1 border-b border-white/10 pb-1">
+                              <div className="min-w-0">
+                                <div className="text-[11px] font-bold truncate">
+                                  {item.product.name}
+                                </div>
+                                <div className="text-[9px] font-mono text-white/75">
+                                  {Math.round(itemCmW)}×{Math.round(itemCmH)} cm
+                                  • {formatRupiah(item.variant.price)}
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-1 shrink-0">
+                                {item.product.variants.map((v) => (
+                                  <button
+                                    key={v.id}
+                                    type="button"
+                                    onClick={() =>
+                                      handleSelectVariant(item.instanceId, v)
+                                    }
+                                    className={`w-3.5 h-3.5 rounded-full border transition-transform cursor-pointer ${
+                                      item.variant.id === v.id
+                                        ? 'ring-2 ring-[#DB9558] scale-110 border-white'
+                                        : 'border-white/30 hover:scale-105'
+                                    }`}
+                                    style={{ backgroundColor: v.colorHex }}
+                                    title={v.colorName}
+                                    aria-label={`Pilih warna ${v.colorName}`}
+                                  />
+                                ))}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between gap-1">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setQuickViewState({
+                                    product: item.product,
+                                    variant: item.variant,
+                                  })
+                                }
+                                className="p-1.5 hover:bg-white/10 rounded-lg text-[#97A87A] transition-colors cursor-pointer"
+                                title="Quick View Furnitur"
+                                aria-label={`Quick View ${item.product.name}`}
+                              >
+                                <Eye className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleRotate(item.instanceId, 45)
+                                }
+                                className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
+                                title="Putar 45°"
+                                aria-label="Putar 45 derajat"
+                              >
+                                <RotateCw className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleScale(item.instanceId, 0.1)
+                                }
+                                className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
+                                title="Perbesar Skala"
+                                aria-label="Perbesar ukuran"
+                              >
+                                <ZoomIn className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleScale(item.instanceId, -0.1)
+                                }
+                                className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
+                                title="Perkecil Skala"
+                                aria-label="Perkecil ukuran"
+                              >
+                                <ZoomOut className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDuplicate(item.instanceId)}
+                                className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
+                                title="Duplikat"
+                                aria-label="Duplikat furnitur"
+                              >
+                                <Copy className="w-3.5 h-3.5" />
+                              </button>
+                              <span className="w-px h-4 bg-white/20 mx-0.5" />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleRemoveItem(item.instanceId)
+                                }
+                                className="p-1.5 hover:bg-red-600 rounded-lg text-red-400 hover:text-white transition-colors cursor-pointer"
+                                title="Hapus"
+                                aria-label="Hapus dari kanvas"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
                           </div>
                         )}
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
 
-                {canvasItems.length === 0 && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-[#9CA3AF] pointer-events-none p-6 text-center">
-                    <div className="w-16 h-16 rounded-3xl bg-white border border-[#F3F4F6] flex items-center justify-center mb-3 shadow-xs">
-                      <Move className="w-8 h-8 text-[#97A87A]" />
+                  {canvasItems.length === 0 && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-[#9CA3AF] pointer-events-none p-4 text-center">
+                      <div className="w-12 h-12 rounded-2xl bg-white/90 border border-[#E5E7EB] flex items-center justify-center mb-2 shadow-xs">
+                        <Move className="w-6 h-6 text-[#97A87A]" />
+                      </div>
+                      <h3 className="font-bold text-[#1A241E] text-sm mb-0.5">
+                        Denah Kosong
+                      </h3>
+                      <p className="text-[11px] max-w-xs text-[#6B7280] leading-relaxed">
+                        Tarik furnitur dari katalog atau klik tombol
+                        &ldquo;+&rdquo; untuk menata ruangan berskala nyata.
+                      </p>
                     </div>
-                    <h3 className="font-bold text-[#1A241E] text-base mb-1">
-                      Kanvas Kosong
-                    </h3>
-                    <p className="text-xs max-w-sm text-[#6B7280] leading-relaxed">
-                      Tarik (drag) furnitur dari katalog sebelah kanan atau klik
-                      tombol &ldquo;+&rdquo; untuk mulai menyusun denah ruangan.
-                    </p>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -1787,12 +2339,13 @@ export function MoodboardCanvas({
                 <div className="flex items-center gap-2">
                   <Info className="w-4 h-4 text-[#97A87A] shrink-0" />
                   <span>
-                    Klik kartu furnitur di kanvas untuk memutar, mengubah skala,
-                    duplikasi, atau mengganti warna varian.
+                    Tap furnitur untuk putar 45°, ganti warna varian, atau Quick
+                    View; tarik handle di dinding untuk ubah ukuran ruangan.
                   </span>
                 </div>
                 <div className="font-mono text-[11px] text-[#9CA3AF] shrink-0">
-                  Objek aktif: {canvasItems.length}
+                  Okupansi: {occupancyPct}% ({totalAreaM2.toFixed(2)} /{' '}
+                  {floorGeometry.areaM2.toFixed(2)} m²)
                 </div>
               </div>
             )}
@@ -1815,7 +2368,7 @@ export function MoodboardCanvas({
                     </span>
                   </div>
                   <p className="text-xs text-[#6B7280]">
-                    Seret kartu ke kanvas atau klik tombol +:
+                    Seret kartu ke denah atau klik tombol +:
                   </p>
                 </div>
 
@@ -1840,12 +2393,19 @@ export function MoodboardCanvas({
                     <span>Ringkasan Komposisi Ruangan</span>
                   </div>
                   <p className="text-xs text-[#6B7280]">
-                    Estimasi total investasi seluruh furnitur yang sedang Anda
-                    tata di kanvas.
+                    Estimasi kebutuhan ruang &amp; total investasi seluruh
+                    furnitur di denah Anda.
                   </p>
                 </div>
 
                 <div className="text-xs space-y-2 pt-2 border-t border-[#F3F4F6]">
+                  <div className="flex justify-between text-[#6B7280]">
+                    <span>Luas Denah Ruangan:</span>
+                    <span className="font-bold text-[#1A241E] font-mono">
+                      {floorGeometry.areaM2.toFixed(2)} m² (
+                      {floorplan.shape === 'l-shape' ? 'Bentuk L' : 'Persegi'})
+                    </span>
+                  </div>
                   <div className="flex justify-between text-[#6B7280]">
                     <span>Total Item di Kanvas:</span>
                     <span className="font-bold text-[#1A241E]">
@@ -1854,8 +2414,14 @@ export function MoodboardCanvas({
                   </div>
                   <div className="flex justify-between text-[#6B7280]">
                     <span>Estimasi Tapak Lantai:</span>
-                    <span className="font-bold text-[#97A87A]">
-                      {totalAreaM2.toFixed(2)} m²
+                    <span
+                      className={`font-bold ${
+                        totalAreaM2 > floorGeometry.areaM2
+                          ? 'text-[#DC2626]'
+                          : 'text-[#97A87A]'
+                      }`}
+                    >
+                      {totalAreaM2.toFixed(2)} m² ({occupancyPct}%)
                     </span>
                   </div>
                   <div className="flex justify-between font-extrabold text-[#1A241E] text-sm pt-2 border-t border-[#F3F4F6]">
@@ -1896,6 +2462,15 @@ export function MoodboardCanvas({
           canvasCount={canvasItems.length}
           maxItems={MAX_MOODBOARD_ITEMS}
           isDraggingProduct={draggedSidebarProduct !== null}
+        />
+
+        {/* Slide-Over "Atur Denah" Drawer (Inside containerRef for Normal, Fullscreen & CSS Landscape Fallback) */}
+        <MoodboardFloorplanDrawer
+          isOpen={isFloorplanDrawerOpen}
+          onClose={() => setIsFloorplanDrawerOpen(false)}
+          floorplan={floorplan}
+          onUpdateFloorplan={(patch) => applyFloorplanUpdate(patch, true)}
+          onApplyPreset={handleApplyPreset}
         />
 
         {/* Quick View & AR Modals (Inside containerRef for Native Fullscreen & iOS CSS Rotation) */}

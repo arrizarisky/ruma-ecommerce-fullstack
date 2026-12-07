@@ -196,11 +196,32 @@ export interface MoodboardCanvasNode {
   zIndex: number;
 }
 
+export type MoodboardRoomShape = 'rectangle' | 'l-shape';
+
+export type MoodboardCutoutCorner =
+  | 'top-left'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-right';
+
+export interface MoodboardFloorplanConfig {
+  widthCm: number;
+  lengthCm: number;
+  shape: MoodboardRoomShape;
+  cutoutCorner: MoodboardCutoutCorner;
+  cutoutWidthCm: number;
+  cutoutLengthCm: number;
+}
+
 export interface UserMoodboard {
   id: string;
   title: string;
   roomWidthCm: number | null;
   roomLengthCm: number | null;
+  roomShape: MoodboardRoomShape;
+  cutoutCorner: MoodboardCutoutCorner;
+  cutoutWidthCm: number;
+  cutoutLengthCm: number;
   canvasState: MoodboardCanvasNode[];
   createdAt: string;
   updatedAt: string;

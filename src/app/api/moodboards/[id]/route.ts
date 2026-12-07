@@ -1,10 +1,14 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { MIN_ARM_CM } from '@/lib/moodboard/floorplan';
 import {
   readBoundedJsonBody,
   syncMoodboardItemsTable,
   validateCanvasReferences,
 } from '@/lib/queries/moodboard-mutations';
-import { mapMoodboardRow } from '@/lib/queries/moodboards';
+import {
+  mapMoodboardRow,
+  parseSafeCanvasState,
+} from '@/lib/queries/moodboards';
 import { createClient } from '@/lib/supabase/server';
 import {
   moodboardIdParamsSchema,
@@ -119,7 +123,7 @@ export async function PATCH(
 
     const { data: existing, error: fetchError } = await supabase
       .from('moodboards')
-      .select('id')
+      .select('id, room_width_cm, room_length_cm, canvas_state')
       .eq('id', paramParsed.data.id)
       .eq('user_id', user.id)
       .maybeSingle();
@@ -139,10 +143,52 @@ export async function PATCH(
       );
     }
 
+    const effectiveWidthCm =
+      parsed.data.room_width_cm !== undefined
+        ? parsed.data.room_width_cm
+        : existing.room_width_cm;
+    const effectiveLengthCm =
+      parsed.data.room_length_cm !== undefined
+        ? parsed.data.room_length_cm
+        : existing.room_length_cm;
+    const effectiveCanvasState =
+      parsed.data.canvas_state ?? parseSafeCanvasState(existing.canvas_state);
+
+    if (effectiveCanvasState.roomShape === 'l-shape') {
+      if (effectiveWidthCm === null || effectiveLengthCm === null) {
+        return NextResponse.json(
+          {
+            error:
+              'Lebar dan panjang ruangan wajib diisi untuk denah Bentuk L.',
+          },
+          { status: 400 }
+        );
+      }
+      if (effectiveCanvasState.cutoutWidthCm > effectiveWidthCm - MIN_ARM_CM) {
+        return NextResponse.json(
+          {
+            error: `Lebar potongan L maksimal ${effectiveWidthCm - MIN_ARM_CM} cm untuk ruangan lebar ${effectiveWidthCm} cm.`,
+          },
+          { status: 400 }
+        );
+      }
+      if (
+        effectiveCanvasState.cutoutLengthCm >
+        effectiveLengthCm - MIN_ARM_CM
+      ) {
+        return NextResponse.json(
+          {
+            error: `Panjang potongan L maksimal ${effectiveLengthCm - MIN_ARM_CM} cm untuk ruangan panjang ${effectiveLengthCm} cm.`,
+          },
+          { status: 400 }
+        );
+      }
+    }
+
     if (parsed.data.canvas_state !== undefined) {
       const refCheck = await validateCanvasReferences(
         supabase,
-        parsed.data.canvas_state
+        parsed.data.canvas_state.nodes
       );
       if (!refCheck.valid) {
         return NextResponse.json({ error: refCheck.error }, { status: 400 });
@@ -194,7 +240,7 @@ export async function PATCH(
       await syncMoodboardItemsTable(
         supabase,
         updated.id,
-        parsed.data.canvas_state
+        parsed.data.canvas_state.nodes
       );
     }
 

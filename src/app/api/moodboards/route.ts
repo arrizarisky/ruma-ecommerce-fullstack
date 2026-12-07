@@ -106,7 +106,7 @@ export async function POST(request: NextRequest) {
 
     const refCheck = await validateCanvasReferences(
       supabase,
-      parsed.data.canvas_state
+      parsed.data.canvas_state.nodes
     );
     if (!refCheck.valid) {
       return NextResponse.json({ error: refCheck.error }, { status: 400 });
@@ -137,7 +137,7 @@ export async function POST(request: NextRequest) {
     await syncMoodboardItemsTable(
       supabase,
       created.id,
-      parsed.data.canvas_state
+      parsed.data.canvas_state.nodes
     );
 
     return NextResponse.json(
