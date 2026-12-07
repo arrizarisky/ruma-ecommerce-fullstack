@@ -16,7 +16,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navigasi Mobile"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#F3F4F6] px-1 py-1 shadow-lg"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-[35] bg-white/95 backdrop-blur-md border-t border-[#F3F4F6] px-1 py-1 shadow-lg"
     >
       <div className="grid grid-cols-5 items-center justify-around text-center">
         {/* Beranda */}

@@ -24,12 +24,14 @@ import {
   Loader2,
   Lock,
   Magnet,
+  Maximize2,
+  Menu,
+  Minimize2,
   Move,
   Plus,
   RotateCcw,
   RotateCw,
   Save,
-  Search,
   ShoppingBag,
   Sparkles,
   Trash2,
@@ -48,6 +50,10 @@ import type {
   MoodboardCanvasNode,
   UserMoodboard,
 } from '@/types/catalog';
+import {
+  MoodboardCatalogContent,
+  MoodboardCatalogDrawer,
+} from './MoodboardCatalogDrawer';
 
 interface MoodboardCanvasProps {
   products: CatalogProduct[];
@@ -76,6 +82,11 @@ interface DraggingCanvasItem {
   origY: number;
   hasMoved: boolean;
 }
+
+type ScreenOrientationWithLock = ScreenOrientation & {
+  lock?: (orientation: 'landscape' | 'portrait' | 'any') => Promise<void>;
+  unlock?: () => void;
+};
 
 type RoomPresetKey = 'kos' | 'studio' | 'free';
 
@@ -217,8 +228,11 @@ export function MoodboardCanvas({
 }: MoodboardCanvasProps) {
   const router = useRouter();
   const { addItemsBatch } = useCart();
+  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
+  const canvasScrollRef = useRef<HTMLDivElement>(null);
   const wasDraggingRef = useRef(false);
+  const suppressFullscreenChangeRef = useRef(false);
   const instanceCounterRef = useRef(1);
 
   const productsById = useMemo(
@@ -266,6 +280,11 @@ export function MoodboardCanvas({
     () => canvasItems[0]?.instanceId ?? null
   );
   const [snapToGrid, setSnapToGrid] = useState<boolean>(true);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [isCssLandscapeFallback, setIsCssLandscapeFallback] =
+    useState<boolean>(false);
+  const [isCatalogDrawerOpen, setIsCatalogDrawerOpen] = useState<boolean>(false);
+  const [canvasZoom, setCanvasZoom] = useState<number>(1);
   const [nextZIndex, setNextZIndex] = useState<number>(30);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState<boolean>(false);
 
@@ -293,6 +312,172 @@ export function MoodboardCanvas({
     product: CatalogProduct;
     variant: CatalogVariant;
   } | null>(null);
+
+  const unlockScreenOrientation = useCallback(() => {
+    try {
+      const orientation = screen.orientation as
+        | ScreenOrientationWithLock
+        | undefined;
+      orientation?.unlock?.();
+    } catch {
+      // Ignore if screen.orientation.unlock is unsupported
+    }
+  }, []);
+
+  const enterFullscreen = useCallback(async () => {
+    setIsFullscreen(true);
+    let nativeLandscapeLocked = false;
+
+    try {
+      if (!document.fullscreenElement) {
+        if (typeof containerRef.current?.requestFullscreen === 'function') {
+          await containerRef.current.requestFullscreen();
+        } else if (
+          typeof document.documentElement.requestFullscreen === 'function'
+        ) {
+          await document.documentElement.requestFullscreen();
+        }
+      }
+
+      const orientation = screen.orientation as
+        | ScreenOrientationWithLock
+        | undefined;
+      if (typeof orientation?.lock === 'function') {
+        await orientation.lock('landscape');
+        nativeLandscapeLocked = true;
+      }
+    } catch {
+      nativeLandscapeLocked = false;
+    }
+
+    const isPortraitMobile =
+      typeof window !== 'undefined' &&
+      window.innerWidth < 768 &&
+      window.innerHeight > window.innerWidth;
+
+    const shouldUseCssFallback = !nativeLandscapeLocked && isPortraitMobile;
+
+    if (shouldUseCssFallback && document.fullscreenElement) {
+      // Exit native :fullscreen layer before CSS 90deg rotation so UA :fullscreen
+      // width/max-width: 100% and black ::backdrop do not cut the rotated canvas in half.
+      suppressFullscreenChangeRef.current = true;
+      try {
+        if (typeof document.exitFullscreen === 'function') {
+          await document.exitFullscreen();
+        }
+      } catch {
+        // Ignore if already exited
+      } finally {
+        setTimeout(() => {
+          suppressFullscreenChangeRef.current = false;
+        }, 150);
+      }
+    }
+
+    setIsCssLandscapeFallback(shouldUseCssFallback);
+  }, []);
+
+  const exitFullscreen = useCallback(async () => {
+    suppressFullscreenChangeRef.current = false;
+    setIsFullscreen(false);
+    setIsCssLandscapeFallback(false);
+    setIsCatalogDrawerOpen(false);
+    unlockScreenOrientation();
+
+    if (
+      document.fullscreenElement &&
+      typeof document.exitFullscreen === 'function'
+    ) {
+      try {
+        await document.exitFullscreen();
+      } catch {
+        // Ignore if fullscreen already exited
+      }
+    }
+  }, [unlockScreenOrientation]);
+
+  // Sync state when user exits native fullscreen via hardware/browser controls
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      if (suppressFullscreenChangeRef.current) return;
+      if (!document.fullscreenElement) {
+        setIsFullscreen(false);
+        setIsCssLandscapeFallback(false);
+        setIsCatalogDrawerOpen(false);
+        unlockScreenOrientation();
+      }
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, [unlockScreenOrientation]);
+
+  // Prevent double rotation if user physically rotates device while CSS fallback is active
+  useEffect(() => {
+    if (!isCssLandscapeFallback) return;
+
+    const handleResize = () => {
+      if (window.innerWidth >= 768 || window.innerWidth >= window.innerHeight) {
+        setIsCssLandscapeFallback(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleResize);
+    };
+  }, [isCssLandscapeFallback]);
+
+  // Ensure orientation lock & native fullscreen are released on unmount
+  useEffect(() => {
+    return () => {
+      unlockScreenOrientation();
+      if (
+        typeof document !== 'undefined' &&
+        document.fullscreenElement &&
+        typeof document.exitFullscreen === 'function'
+      ) {
+        void document.exitFullscreen().catch(() => undefined);
+      }
+    };
+  }, [unlockScreenOrientation]);
+
+  // Lock body scroll & handle Escape in fullscreen studio or drawer mode
+  useEffect(() => {
+    if (!isFullscreen && !isCatalogDrawerOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (quickViewState || arState) return;
+      if (isCatalogDrawerOpen) {
+        setIsCatalogDrawerOpen(false);
+        return;
+      }
+      if (isFullscreen) {
+        void exitFullscreen();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [
+    isFullscreen,
+    isCatalogDrawerOpen,
+    quickViewState,
+    arState,
+    exitFullscreen,
+  ]);
+
   const [toast, setToast] = useState<{
     message: string;
     variant: 'success' | 'error';
@@ -377,13 +562,13 @@ export function MoodboardCanvas({
   };
 
   const addProductAtCoords = useCallback(
-    (product: CatalogProduct, rawX: number, rawY: number) => {
+    (product: CatalogProduct, rawX: number, rawY: number): boolean => {
       if (canvasItems.length >= MAX_MOODBOARD_ITEMS) {
         showToast(
           `Maksimal ${MAX_MOODBOARD_ITEMS} furnitur dalam satu kanvas moodboard.`,
           'error'
         );
-        return;
+        return false;
       }
 
       const finalX = snapToGrid ? Math.round(rawX / 20) * 20 : Math.round(rawX);
@@ -405,6 +590,7 @@ export function MoodboardCanvas({
       setNextZIndex((z) => z + 1);
       applyCanvasChange((prev) => [...prev, newItem]);
       setSelectedItemId(instanceId);
+      return true;
     },
     [applyCanvasChange, canvasItems.length, nextZIndex, showToast, snapToGrid]
   );
@@ -425,10 +611,16 @@ export function MoodboardCanvas({
     const rect = canvasEl.getBoundingClientRect();
     const cardWidth = 176;
     const cardHeight = 160;
-    let rawX = e.clientX - rect.left - cardWidth / 2;
-    let rawY = e.clientY - rect.top - cardHeight / 2;
-    rawX = Math.max(10, Math.min(rect.width - cardWidth - 10, rawX));
-    rawY = Math.max(10, Math.min(rect.height - cardHeight - 10, rawY));
+    const localClientX = isCssLandscapeFallback
+      ? e.clientY - rect.top
+      : e.clientX - rect.left;
+    const localClientY = isCssLandscapeFallback
+      ? rect.right - e.clientX
+      : e.clientY - rect.top;
+    let rawX = localClientX / canvasZoom - cardWidth / 2;
+    let rawY = localClientY / canvasZoom - cardHeight / 2;
+    rawX = Math.max(10, Math.min(canvasEl.clientWidth - cardWidth - 10, rawX));
+    rawY = Math.max(10, Math.min(canvasEl.clientHeight - cardHeight - 10, rawY));
 
     addProductAtCoords(productToAdd, rawX, rawY);
     setDraggedSidebarProduct(null);
@@ -436,12 +628,73 @@ export function MoodboardCanvas({
 
   const handleAddProductClick = (product: CatalogProduct) => {
     const canvasEl = canvasRef.current;
-    const width = canvasEl ? canvasEl.clientWidth : 700;
-    const height = canvasEl ? canvasEl.clientHeight : 450;
+    const scrollEl = canvasScrollRef.current;
+    const cardW = 176;
+    const cardH = 180;
+
+    const visibleCenterX = scrollEl
+      ? (scrollEl.scrollLeft + scrollEl.clientWidth / 2) / canvasZoom
+      : canvasEl
+        ? canvasEl.clientWidth / 2
+        : 340;
+    const visibleCenterY = scrollEl
+      ? (scrollEl.scrollTop + scrollEl.clientHeight / 2) / canvasZoom
+      : canvasEl
+        ? canvasEl.clientHeight / 2
+        : 260;
+
     const step = canvasItems.length;
-    const offsetX = 40 + ((step * 44) % Math.max(120, width - 260));
-    const offsetY = 40 + ((step * 36) % Math.max(100, height - 240));
-    addProductAtCoords(product, offsetX, offsetY);
+    const staggerOffsets = [
+      { dx: 0, dy: 0 },
+      { dx: 36, dy: -28 },
+      { dx: -36, dy: 28 },
+      { dx: 48, dy: 32 },
+      { dx: -48, dy: -28 },
+    ];
+    const offset = staggerOffsets[step % staggerOffsets.length];
+    const maxW = canvasEl ? Math.max(20, canvasEl.clientWidth - cardW - 12) : 600;
+    const maxH = canvasEl ? Math.max(20, canvasEl.clientHeight - cardH - 12) : 450;
+
+    const targetX = Math.max(
+      12,
+      Math.min(maxW, visibleCenterX - cardW / 2 + offset.dx)
+    );
+    const targetY = Math.max(
+      12,
+      Math.min(maxH, visibleCenterY - cardH / 2 + offset.dy)
+    );
+
+    if (addProductAtCoords(product, targetX, targetY)) {
+      showToast(`${product.name} dimuat ke tengah kanvas.`);
+    }
+  };
+
+  const handleCanvasZoom = (delta: number) => {
+    setCanvasZoom((prev) =>
+      Math.max(0.7, Math.min(1.4, Number((prev + delta).toFixed(2))))
+    );
+  };
+
+  const handleBuyBundle = async () => {
+    const validItems = canvasItems
+      .filter((item) => item.variant.stock > 0)
+      .map((item) => ({
+        variantId: item.variant.id,
+        quantity: 1,
+        includeAssembly: false,
+        productName: item.product.name,
+      }));
+    if (validItems.length === 0) {
+      showToast('Stok seluruh furnitur di kanvas sedang habis.', 'error');
+      return;
+    }
+    if (isFullscreen) {
+      await exitFullscreen();
+    }
+    await addItemsBatch(validItems, {
+      label: `Paket komposisi (${validItems.length} furnitur)`,
+      redirectToCart: true,
+    });
   };
 
   // --- Pointer Drag on Canvas ---
@@ -449,7 +702,7 @@ export function MoodboardCanvas({
     e: ReactPointerEvent<HTMLDivElement>,
     item: HydratedCanvasItem
   ) => {
-    if (e.button !== 0) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     e.stopPropagation();
     wasDraggingRef.current = false;
 
@@ -467,8 +720,12 @@ export function MoodboardCanvas({
     if (!activeItemDrag) return;
 
     const handlePointerMove = (e: PointerEvent) => {
-      const dx = e.clientX - activeItemDrag.startX;
-      const dy = e.clientY - activeItemDrag.startY;
+      const rawDeltaX = e.clientX - activeItemDrag.startX;
+      const rawDeltaY = e.clientY - activeItemDrag.startY;
+      const canvasDeltaX = isCssLandscapeFallback ? rawDeltaY : rawDeltaX;
+      const canvasDeltaY = isCssLandscapeFallback ? -rawDeltaX : rawDeltaY;
+      const dx = canvasDeltaX / canvasZoom;
+      const dy = canvasDeltaY / canvasZoom;
 
       if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
         if (!activeItemDrag.hasMoved) {
@@ -489,11 +746,16 @@ export function MoodboardCanvas({
       if (!activeItemDrag.hasMoved) return;
 
       const canvasEl = canvasRef.current;
-      const maxWidth = canvasEl ? canvasEl.clientWidth - 150 : 700;
-      const maxHeight = canvasEl ? canvasEl.clientHeight - 140 : 450;
+      const cardEl = canvasEl?.querySelector<HTMLElement>(
+        `[data-canvas-item="${activeItemDrag.instanceId}"]`
+      );
+      const cardW = cardEl ? cardEl.offsetWidth : 176;
+      const cardH = cardEl ? cardEl.offsetHeight : 185;
+      const maxWidth = canvasEl ? Math.max(20, canvasEl.clientWidth - cardW - 8) : 700;
+      const maxHeight = canvasEl ? Math.max(20, canvasEl.clientHeight - cardH - 8) : 450;
 
-      let newX = Math.max(-20, Math.min(maxWidth, activeItemDrag.origX + dx));
-      let newY = Math.max(-20, Math.min(maxHeight, activeItemDrag.origY + dy));
+      let newX = Math.max(8, Math.min(maxWidth, activeItemDrag.origX + dx));
+      let newY = Math.max(8, Math.min(maxHeight, activeItemDrag.origY + dy));
 
       if (snapToGrid) {
         newX = Math.round(newX / 20) * 20;
@@ -522,7 +784,14 @@ export function MoodboardCanvas({
       window.removeEventListener('pointerup', handlePointerUp);
       window.removeEventListener('pointercancel', handlePointerUp);
     };
-  }, [activeItemDrag, applyCanvasChange, nextZIndex, snapToGrid]);
+  }, [
+    activeItemDrag,
+    applyCanvasChange,
+    canvasZoom,
+    isCssLandscapeFallback,
+    nextZIndex,
+    snapToGrid,
+  ]);
 
   const handleItemClick = (
     e: ReactMouseEvent<HTMLDivElement>,
@@ -764,45 +1033,19 @@ export function MoodboardCanvas({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 space-y-8">
-      {toast && (
-        <div
-          role="status"
-          className={`fixed top-20 right-4 sm:right-8 z-60 px-4 py-3 rounded-2xl shadow-xl border flex items-center gap-2.5 text-xs sm:text-sm font-semibold max-w-sm animate-in fade-in slide-in-from-top-3 duration-200 ${
-            toast.variant === 'error'
-              ? 'bg-[#DC2626] text-white border-red-400/30'
-              : 'bg-[#1A241E] text-white border-white/10'
-          }`}
-        >
-          <div
-            className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
-              toast.variant === 'error'
-                ? 'bg-white/20 text-white'
-                : 'bg-[#97A87A] text-[#1A241E]'
-            }`}
-          >
-            {toast.variant === 'error' ? (
-              <AlertCircle className="w-3.5 h-3.5" />
-            ) : (
-              <Check className="w-3 h-3 stroke-3" />
-            )}
-          </div>
-          <span>{toast.message}</span>
-        </div>
-      )}
-
+    <div className="max-w-[1600px] mx-auto px-2.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-5">
       {/* Header Banner + DB Controls */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#F3F4F6] space-y-6 shadow-xs">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857] text-xs font-bold">
-                <Layers className="w-3.5 h-3.5 text-[#97A87A]" />
+      <div className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#F3F4F6] space-y-3 sm:space-y-4 shadow-xs">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857] text-[11px] sm:text-xs font-bold">
+                <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#97A87A]" />
                 <span>Studio Moodboard 2D Interaktif</span>
               </div>
               {isAuthenticated ? (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCF9EA] border border-[#FDE68A] text-[#1A241E] text-xs font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#DB9558]" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#FCF9EA] border border-[#FDE68A] text-[#1A241E] text-[11px] sm:text-xs font-bold">
+                  <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#DB9558]" />
                   <span>
                     {hasUnsavedChanges
                       ? 'Perubahan belum disimpan'
@@ -812,28 +1055,28 @@ export function MoodboardCanvas({
                   </span>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A] text-xs font-bold">
-                  <Lock className="w-3.5 h-3.5 text-[#DB9558]" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A] text-[11px] sm:text-xs font-bold">
+                  <Lock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#DB9558]" />
                   <span>Mode Tamu — Masuk untuk Menyimpan</span>
                 </div>
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A241E] tracking-tight leading-tight">
+            <h1 className="text-lg sm:text-2xl font-extrabold text-[#1A241E] tracking-tight leading-tight">
               Drag &amp; Drop Furnitur ke Denah Ruangan
             </h1>
-            <p className="text-sm text-[#6B7280] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed line-clamp-2 sm:line-clamp-none">
               Tarik produk nyata dari katalog RUMA ke dalam kanvas. Geser posisi
               dengan magnet grid, putar sudut, ganti warna varian, lalu simpan
               desain Anda ke akun.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handleResetCanvas}
-              className="px-3.5 py-2 rounded-2xl text-xs font-semibold text-[#6B7280] hover:text-[#DC2626] hover:bg-[#DC2626]/10 border border-[#E5E7EB] transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-semibold text-[#6B7280] hover:text-[#DC2626] hover:bg-[#DC2626]/10 border border-[#E5E7EB] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Denah</span>
@@ -842,17 +1085,17 @@ export function MoodboardCanvas({
             <button
               type="button"
               onClick={() => setSnapToGrid((prev) => !prev)}
-              className={`px-3.5 py-2 rounded-2xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer border ${
+              className={`px-3 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border ${
                 snapToGrid
                   ? 'bg-[#97A87A] text-white border-[#97A87A] shadow-xs'
                   : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-[#FCFBF8]'
               }`}
             >
               <Magnet className="w-3.5 h-3.5" />
-              <span>Magnet Grid (20cm): {snapToGrid ? 'Aktif' : 'Bebas'}</span>
+              <span>Magnet 20cm: {snapToGrid ? 'Aktif' : 'Bebas'}</span>
             </button>
 
-            <div className="flex items-center gap-1 bg-[#F3F4F6] p-1 rounded-2xl border border-[#F3F4F6]">
+            <div className="flex items-center gap-1 bg-[#F3F4F6] p-1 rounded-xl sm:rounded-2xl border border-[#F3F4F6]">
               {(['kos', 'studio', 'free'] as RoomPresetKey[]).map((key) => (
                 <button
                   key={key}
@@ -861,7 +1104,7 @@ export function MoodboardCanvas({
                     setRoomPreset(key);
                     setHasUnsavedChanges(true);
                   }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                     roomPreset === key
                       ? 'bg-[#1A241E] text-white shadow-xs'
                       : 'text-[#4B5563] hover:text-[#1A241E]'
@@ -875,14 +1118,14 @@ export function MoodboardCanvas({
         </div>
 
         {/* Save / Load Toolbar */}
-        <div className="pt-5 border-t border-[#F3F4F6] flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2.5 flex-1">
+        <div className="pt-3 sm:pt-4 border-t border-[#F3F4F6] flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2 flex-1">
             {isAuthenticated && savedMoodboards.length > 0 && (
               <select
                 aria-label="Pilih moodboard tersimpan"
                 value={activeMoodboardId ?? ''}
                 onChange={(e) => handleSelectSavedBoard(e.target.value)}
-                className="px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-xs font-semibold text-[#1A241E] focus:outline-none focus:border-[#1A241E] cursor-pointer max-w-[220px]"
+                className="px-3 py-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-xs font-semibold text-[#1A241E] focus:outline-none focus:border-[#1A241E] cursor-pointer max-w-[220px]"
               >
                 <option value="">+ Kanvas Baru</option>
                 {savedMoodboards.map((mb) => (
@@ -903,14 +1146,14 @@ export function MoodboardCanvas({
               maxLength={80}
               placeholder="Judul Moodboard..."
               aria-label="Judul Moodboard"
-              className="flex-1 min-w-[200px] max-w-xs px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-xs font-semibold text-[#1A241E] focus:outline-none focus:border-[#1A241E]"
+              className="flex-1 min-w-[160px] max-w-xs px-3 py-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-xs font-semibold text-[#1A241E] focus:outline-none focus:border-[#1A241E]"
             />
 
             {isAuthenticated && (
               <button
                 type="button"
                 onClick={handleNewBoard}
-                className="px-3.5 py-2 rounded-xl border border-[#E5E7EB] hover:bg-[#FCFBF8] text-xs font-semibold text-[#1A241E] flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-2 rounded-xl border border-[#E5E7EB] hover:bg-[#FCFBF8] text-xs font-semibold text-[#1A241E] flex items-center gap-1.5 cursor-pointer"
               >
                 <FolderPlus className="w-3.5 h-3.5 text-[#DB9558]" />
                 <span>Moodboard Baru</span>
@@ -918,13 +1161,13 @@ export function MoodboardCanvas({
             )}
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             {isAuthenticated && activeMoodboardId && (
               <button
                 type="button"
                 onClick={() => void handleDeleteActiveMoodboard()}
                 disabled={isDeleting}
-                className="px-3.5 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-3 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {isDeleting ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -940,7 +1183,7 @@ export function MoodboardCanvas({
               id="save-moodboard-btn"
               onClick={() => void handleSaveMoodboard()}
               disabled={isSaving}
-              className="px-5 py-2.5 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-bold shadow-xs flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+              className="flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-bold shadow-xs flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
             >
               {isSaving ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -959,509 +1202,721 @@ export function MoodboardCanvas({
         </div>
       </div>
 
-      {/* Main Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left 8 cols: Interactive Canvas */}
-        <div className="lg:col-span-8 bg-white rounded-3xl border border-[#F3F4F6] shadow-xs p-5 sm:p-7 flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#F3F4F6] text-xs">
-            <div className="flex items-center gap-3">
-              <span className="font-bold text-[#1A241E] flex items-center gap-1.5 text-sm">
-                <Move className="w-4 h-4 text-[#97A87A]" />
-                <span>
-                  {canvasItems.length}/{MAX_MOODBOARD_ITEMS} Furnitur di Kanvas
-                </span>
-              </span>
-              <span className="text-[#D1D5DB]">|</span>
-              <span className="text-[#6B7280] text-xs">
-                Tapak Lantai:{' '}
-                <strong className="text-[#1A241E] font-mono text-sm">
-                  {totalAreaM2.toFixed(2)} m²
-                </strong>
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleResetCanvas}
-                className="px-3 py-1.5 text-xs text-[#4B5563] hover:text-[#1A241E] hover:bg-[#F3F4F6] rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer font-medium"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Tata Ulang</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  applyCanvasChange(() => []);
-                  setSelectedItemId(null);
-                }}
-                className="px-3 py-1.5 text-xs text-[#DC2626] hover:bg-red-50 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer font-medium"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-                <span>Bersihkan Kanvas</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="py-2.5 px-4 bg-[#FCFBF8] rounded-2xl border border-[#F3F4F6] mt-4 flex items-center justify-between gap-2 text-xs text-[#6B7280]">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#97A87A] animate-pulse" />
-              <span>
-                <strong>Tarik &amp; Geser:</strong> Drag furnitur dari palet kanan
-                ke kanvas, lalu geser posisinya dengan mouse atau sentuhan.
-              </span>
-            </div>
-            <span className="hidden sm:inline text-[11px] font-mono text-[#9CA3AF]">
-              Grid = 20×20 cm
-            </span>
-          </div>
-
-          {/* Canvas Area */}
+      {/* Main Workspace (Normal vs Native Fullscreen vs CSS Landscape Fallback) */}
+      <div
+        ref={containerRef}
+        className={
+          isFullscreen
+            ? isCssLandscapeFallback
+              ? 'fixed top-0 left-0 z-40 w-[100dvh] h-[100vw] origin-top-left translate-x-[100vw] rotate-90 bg-[#FAFAF7] flex flex-col overflow-hidden overscroll-none'
+              : 'fixed inset-0 z-40 w-screen h-[100dvh] bg-[#FAFAF7] flex flex-col overflow-hidden overscroll-none'
+            : ''
+        }
+      >
+        {toast && (
           <div
-            ref={canvasRef}
-            onDragOver={handleCanvasDragOver}
-            onDragLeave={handleCanvasDragLeave}
-            onDrop={handleCanvasDrop}
-            onClick={() => setSelectedItemId(null)}
-            className={`relative w-full h-[520px] sm:h-[600px] bg-[#FAFAF7] rounded-2xl overflow-hidden mt-4 border transition-all select-none ${
-              isCanvasDragOver
-                ? 'border-2 border-dashed border-[#97A87A] ring-4 ring-[#97A87A]/15 bg-[#ECFDF5]/60'
-                : 'border-[#F3F4F6]'
+            role="status"
+            className={`fixed ${
+              isFullscreen ? 'top-14 right-3 sm:right-6' : 'top-20 right-4 sm:right-8'
+            } z-60 px-4 py-3 rounded-2xl shadow-xl border flex items-center gap-2.5 text-xs sm:text-sm font-semibold max-w-sm animate-in fade-in slide-in-from-top-3 duration-200 ${
+              toast.variant === 'error'
+                ? 'bg-[#DC2626] text-white border-red-400/30'
+                : 'bg-[#1A241E] text-white border-white/10'
             }`}
-            style={{
-              backgroundImage:
-                'radial-gradient(#D1D5DB 1.5px, transparent 1.5px)',
-              backgroundSize: '24px 24px',
-            }}
           >
-            {isCanvasDragOver && (
-              <div className="absolute inset-0 bg-[#97A87A]/10 backdrop-blur-2xs flex flex-col items-center justify-center pointer-events-none z-50">
-                <div className="bg-white/95 px-5 py-3 rounded-2xl shadow-xl border border-[#97A87A] flex items-center gap-3">
-                  <Plus className="w-5 h-5 text-[#97A87A] animate-bounce" />
-                  <div>
-                    <div className="text-sm font-bold text-[#1A241E]">
-                      Lepaskan di Sini!
-                    </div>
-                    <div className="text-xs text-[#6B7280]">
-                      {draggedSidebarProduct
-                        ? draggedSidebarProduct.name
-                        : 'Letakkan furnitur pada kanvas'}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {roomPreset === 'kos' && (
-              <div className="absolute inset-10 border-2 border-dashed border-[#97A87A]/60 rounded-2xl pointer-events-none flex items-start justify-end p-3">
-                <span className="text-xs font-bold text-[#047857] bg-white/95 px-3 py-1 rounded-xl shadow-xs border border-[#D1FAE5]">
-                  Batas Kamar Kos 3 × 3 m (9 m²)
-                </span>
-              </div>
-            )}
-            {roomPreset === 'studio' && (
-              <div className="absolute inset-5 border-2 border-dashed border-[#DB9558]/60 rounded-2xl pointer-events-none flex items-start justify-end p-3">
-                <span className="text-xs font-bold text-[#DB9558] bg-white/95 px-3 py-1 rounded-xl shadow-xs border border-[#FDE68A]">
-                  Batas Apartemen Studio 3.5 × 6 m (21 m²)
-                </span>
-              </div>
-            )}
-
-            {canvasItems.map((item) => {
-              const isSelected = selectedItemId === item.instanceId;
-              const isBeingDragged =
-                activeItemDrag?.instanceId === item.instanceId;
-
-              return (
-                <div
-                  key={item.instanceId}
-                  onPointerDown={(e) => handleItemPointerDown(e, item)}
-                  onClick={(e) => handleItemClick(e, item)}
-                  className={`absolute touch-none transition-shadow ${
-                    isBeingDragged
-                      ? 'cursor-grabbing z-40 scale-105 shadow-2xl'
-                      : 'cursor-grab hover:shadow-lg'
-                  }`}
-                  style={{
-                    left: `${item.x}px`,
-                    top: `${item.y}px`,
-                    zIndex: item.zIndex || 10,
-                    transform: `rotate(${item.rotation}deg) scale(${item.scale})`,
-                    transformOrigin: 'center center',
-                  }}
-                >
-                  <div
-                    className={`bg-white p-3 rounded-2xl border transition-all w-44 sm:w-52 ${
-                      isSelected
-                        ? 'border-[#DB9558] ring-3 ring-[#DB9558]/25 shadow-xl'
-                        : 'border-[#F3F4F6] shadow-md hover:border-[#97A87A]/50'
-                    }`}
-                  >
-                    <div className="relative aspect-4/3 rounded-xl overflow-hidden bg-[#F3F4F6] mb-2">
-                      <ImageWithSkeleton
-                        src={item.variant.imageUrl}
-                        alt={item.product.name}
-                        objectFit="cover"
-                        sizes="208px"
-                        className="pointer-events-none"
-                      />
-
-                      <div className="absolute top-1.5 left-1.5 bg-[#1A241E]/75 text-white p-1 rounded-md flex items-center gap-0.5 text-[9px] font-mono pointer-events-none backdrop-blur-xs">
-                        <GripVertical className="w-3 h-3 text-white/80" />
-                        <span>GESER</span>
-                      </div>
-
-                      <button
-                        type="button"
-                        onPointerDown={(e) => e.stopPropagation()}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setQuickViewState({
-                            product: item.product,
-                            variant: item.variant,
-                          });
-                        }}
-                        className="absolute top-1.5 right-1.5 p-1.5 bg-white/90 hover:bg-white text-[#1A241E] rounded-lg shadow-xs transition-colors cursor-pointer"
-                        title="Quick View Furnitur"
-                        aria-label={`Quick View ${item.product.name}`}
-                      >
-                        <Eye className="w-3.5 h-3.5 text-[#97A87A]" />
-                      </button>
-
-                      {isBeingDragged && (
-                        <div className="absolute bottom-1.5 inset-x-1.5 bg-[#1A241E]/90 text-white text-[10px] text-center font-mono py-0.5 rounded backdrop-blur-xs">
-                          X: {Math.round(item.x)} | Y: {Math.round(item.y)}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="space-y-1">
-                      <div
-                        className="text-xs font-bold text-[#1A241E] truncate"
-                        title={item.product.name}
-                      >
-                        {item.product.name}
-                      </div>
-
-                      <div className="flex items-center justify-between text-[10px] text-[#6B7280] font-mono">
-                        <span>
-                          {item.variant.lengthCm}×{item.variant.widthCm} cm
-                        </span>
-                        <span className="font-semibold text-[#97A87A]">
-                          {(
-                            (item.variant.lengthCm * item.variant.widthCm) /
-                            10000
-                          ).toFixed(2)}{' '}
-                          m²
-                        </span>
-                      </div>
-
-                      <div className="flex items-center justify-between pt-1 border-t border-[#F3F4F6]">
-                        <span className="text-xs font-extrabold text-[#DB9558]">
-                          {formatRupiah(item.variant.price)}
-                        </span>
-
-                        <div
-                          className="flex items-center gap-1"
-                          onPointerDown={(e) => e.stopPropagation()}
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          {item.product.variants.map((v) => (
-                            <button
-                              key={v.id}
-                              type="button"
-                              onClick={() =>
-                                handleSelectVariant(item.instanceId, v)
-                              }
-                              className={`w-3.5 h-3.5 rounded-full border transition-all cursor-pointer ${
-                                item.variant.id === v.id
-                                  ? 'ring-2 ring-[#DB9558] scale-110'
-                                  : 'border-black/20 hover:scale-105'
-                              }`}
-                              style={{ backgroundColor: v.colorHex }}
-                              title={v.colorName}
-                              aria-label={`Pilih warna ${v.colorName}`}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    {isSelected && (
-                      <div
-                        className="absolute -top-12 left-1/2 -translate-x-1/2 bg-[#1A241E] text-white rounded-xl p-1.5 flex items-center gap-1.5 shadow-2xl z-50 border border-white/10"
-                        onPointerDown={(e) => e.stopPropagation()}
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => handleRotate(item.instanceId, 45)}
-                          className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
-                          title="Putar 45°"
-                          aria-label="Putar 45 derajat"
-                        >
-                          <RotateCw className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleScale(item.instanceId, 0.1)}
-                          className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
-                          title="Perbesar"
-                          aria-label="Perbesar ukuran"
-                        >
-                          <ZoomIn className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleScale(item.instanceId, -0.1)}
-                          className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
-                          title="Perkecil"
-                          aria-label="Perkecil ukuran"
-                        >
-                          <ZoomOut className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDuplicate(item.instanceId)}
-                          className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
-                          title="Duplikat"
-                          aria-label="Duplikat furnitur"
-                        >
-                          <Copy className="w-3.5 h-3.5" />
-                        </button>
-                        <span className="w-px h-4 bg-white/20 mx-0.5" />
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveItem(item.instanceId)}
-                          className="p-1.5 hover:bg-red-600 rounded-lg text-red-400 hover:text-white transition-colors cursor-pointer"
-                          title="Hapus"
-                          aria-label="Hapus dari kanvas"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-
-            {canvasItems.length === 0 && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-[#9CA3AF] pointer-events-none p-6 text-center">
-                <div className="w-16 h-16 rounded-3xl bg-white border border-[#F3F4F6] flex items-center justify-center mb-3 shadow-xs">
-                  <Move className="w-8 h-8 text-[#97A87A]" />
-                </div>
-                <h3 className="font-bold text-[#1A241E] text-base mb-1">
-                  Kanvas Kosong
-                </h3>
-                <p className="text-xs max-w-sm text-[#6B7280] leading-relaxed">
-                  Tarik (drag) furnitur dari katalog sebelah kanan atau klik
-                  tombol &ldquo;+&rdquo; untuk mulai menyusun denah ruangan.
-                </p>
-              </div>
-            )}
+            <div
+              className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
+                toast.variant === 'error'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-[#97A87A] text-[#1A241E]'
+              }`}
+            >
+              {toast.variant === 'error' ? (
+                <AlertCircle className="w-3.5 h-3.5" />
+              ) : (
+                <Check className="w-3 h-3 stroke-3" />
+              )}
+            </div>
+            <span>{toast.message}</span>
           </div>
+        )}
 
-          <div className="mt-4 pt-3 border-t border-[#F3F4F6] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#6B7280]">
-            <div className="flex items-center gap-2">
-              <Info className="w-4 h-4 text-[#97A87A] shrink-0" />
-              <span>
-                Klik kartu furnitur di kanvas untuk memutar, mengubah skala,
-                duplikasi, atau mengganti warna varian.
-              </span>
-            </div>
-            <div className="font-mono text-[11px] text-[#9CA3AF] shrink-0">
-              Objek aktif: {canvasItems.length}
-            </div>
-          </div>
-        </div>
+        {/* Fullscreen Studio Top HUD */}
+        {isFullscreen && (
+          <div className="bg-white/95 backdrop-blur-md border-b border-[#E5E7EB] px-2 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between gap-1.5 sm:gap-2 shrink-0 shadow-xs overflow-x-auto no-scrollbar">
+            {/* Left HUD: Hamburger Furnitur + Toggle Normal */}
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsCatalogDrawerOpen(true)}
+                className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 shadow-2xs cursor-pointer transition-colors whitespace-nowrap"
+                aria-label="Buka Koleksi Furnitur"
+              >
+                <Menu className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#DB9558]" />
+                <span>Furnitur</span>
+              </button>
 
-        {/* Right 4 cols: Palette & Composition Summary */}
-        <div className="lg:col-span-4 space-y-6">
-          <div className="bg-white p-6 sm:p-7 rounded-3xl border border-[#F3F4F6] shadow-xs space-y-4">
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <h3 className="font-bold text-base text-[#1A241E] flex items-center gap-2">
-                  <span>Koleksi Furnitur</span>
-                  <span className="text-xs font-normal text-[#6B7280]">
-                    ({filteredSidebarProducts.length})
-                  </span>
-                </h3>
-                <span className="text-[11px] font-bold text-[#047857] bg-[#ECFDF5] border border-[#D1FAE5] px-2 py-0.5 rounded-full">
-                  Katalog DB
-                </span>
-              </div>
-              <p className="text-xs text-[#6B7280]">
-                Seret kartu ke kanvas atau klik tombol +:
-              </p>
+              <button
+                type="button"
+                onClick={() => void exitFullscreen()}
+                className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#FCF9EA] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[#1A241E] text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+                title="Kembali ke Tampilan Normal (Esc)"
+                aria-label="Kembali ke Mode Normal"
+              >
+                <Minimize2 className="w-3.5 h-3.5 text-[#DB9558]" />
+                <span>Normal</span>
+              </button>
             </div>
 
-            <div className="space-y-2.5">
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
-                <input
-                  type="text"
-                  placeholder="Cari meja, kursi, sofa bed..."
-                  value={sidebarSearch}
-                  onChange={(e) => setSidebarSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] focus:border-[#97A87A] focus:bg-white focus:outline-none transition-all text-[#1A241E] placeholder:text-[#9CA3AF]"
-                />
-              </div>
-
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                {sidebarCategories.map((cat) => (
+            {/* Center HUD: Preset Ukuran Ruangan, Magnet & Zoom */}
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+              <div className="flex items-center gap-0.5 bg-[#F3F4F6] p-0.5 rounded-xl">
+                {(['kos', 'studio', 'free'] as RoomPresetKey[]).map((key) => (
                   <button
-                    key={cat}
+                    key={`hud-${key}`}
                     type="button"
-                    onClick={() => setSidebarCategory(cat)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                      sidebarCategory === cat
-                        ? 'bg-[#1A241E] text-white'
-                        : 'bg-[#F3F4F6] text-[#6B7280] hover:bg-[#E5E7EB]'
+                    onClick={() => {
+                      setRoomPreset(key);
+                      setHasUnsavedChanges(true);
+                    }}
+                    className={`px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                      roomPreset === key
+                        ? 'bg-[#1A241E] text-white shadow-2xs'
+                        : 'text-[#4B5563] hover:text-[#1A241E]'
                     }`}
                   >
-                    {cat}
+                    {ROOM_PRESETS[key].label}
                   </button>
                 ))}
               </div>
+
+              <button
+                type="button"
+                onClick={() => setSnapToGrid((prev) => !prev)}
+                className={`px-1.5 sm:px-2 py-1 rounded-xl text-[10px] sm:text-[11px] font-semibold flex items-center gap-1 cursor-pointer border whitespace-nowrap ${
+                  snapToGrid
+                    ? 'bg-[#97A87A] text-white border-[#97A87A]'
+                    : 'bg-white text-[#4B5563] border-[#E5E7EB]'
+                }`}
+                title="Toggle Magnet Grid 20cm"
+                aria-label="Toggle Magnet Grid"
+              >
+                <Magnet className="w-3 h-3" />
+                <span className="hidden md:inline">Grid</span>
+              </button>
+
+              <div className="flex items-center gap-0.5 bg-[#F3F4F6] p-0.5 rounded-xl border border-[#E5E7EB]">
+                <button
+                  type="button"
+                  onClick={() => handleCanvasZoom(-0.1)}
+                  disabled={canvasZoom <= 0.7}
+                  aria-label="Perkecil Zoom Kanvas"
+                  className="p-1 rounded-lg text-[#1A241E] hover:bg-white disabled:opacity-40 cursor-pointer"
+                >
+                  <ZoomOut className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCanvasZoom(1)}
+                  className="px-1 sm:px-1.5 text-[10px] sm:text-[11px] font-mono font-bold text-[#1A241E] cursor-pointer"
+                  title="Reset Zoom 100%"
+                >
+                  {Math.round(canvasZoom * 100)}%
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleCanvasZoom(0.1)}
+                  disabled={canvasZoom >= 1.4}
+                  aria-label="Perbesar Zoom Kanvas"
+                  className="p-1 rounded-lg text-[#1A241E] hover:bg-white disabled:opacity-40 cursor-pointer"
+                >
+                  <ZoomIn className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                </button>
+              </div>
             </div>
 
-            <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
-              {filteredSidebarProducts.map((p) => (
-                <div
-                  key={p.id}
-                  draggable
-                  onDragStart={(e) => handleSidebarDragStart(e, p)}
-                  onDragEnd={handleSidebarDragEnd}
-                  className="p-3 rounded-2xl border border-[#F3F4F6] hover:border-[#97A87A] hover:shadow-sm bg-white flex items-center justify-between gap-3 text-xs transition-all cursor-grab active:cursor-grabbing group select-none"
-                >
-                  <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-[#F3F4F6] shrink-0 border border-[#F3F4F6]">
-                    <ImageWithSkeleton
-                      src={p.defaultVariant.imageUrl}
-                      alt={p.name}
-                      objectFit="cover"
-                      sizes="56px"
-                    />
-                  </div>
+            {/* Right HUD: Ringkasan Harga, Simpan & Beli Paket */}
+            <div className="flex items-center gap-1 sm:gap-2 ml-auto shrink-0">
+              <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-[#FCFBF8] border border-[#F3F4F6] text-[11px] whitespace-nowrap">
+                <span className="text-[#6B7280] font-medium">
+                  {canvasItems.length} item • {totalAreaM2.toFixed(1)}m²
+                </span>
+                <span className="font-extrabold text-[#DB9558]">
+                  {formatRupiah(totalPrice)}
+                </span>
+              </div>
 
-                  <div className="flex-1 min-w-0">
-                    <div className="font-bold text-xs text-[#1A241E] truncate group-hover:text-[#DB9558] transition-colors">
-                      {p.name}
-                    </div>
-                    <div className="text-[11px] text-[#6B7280] font-mono mt-0.5">
-                      {p.defaultVariant.lengthCm}×{p.defaultVariant.widthCm}×
-                      {p.defaultVariant.heightCm} cm
-                    </div>
-                    <div className="text-xs font-bold text-[#DB9558] mt-0.5">
-                      {formatRupiah(p.defaultVariant.price)}
-                    </div>
+              <button
+                type="button"
+                onClick={() => void handleSaveMoodboard()}
+                disabled={isSaving}
+                className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-white hover:bg-[#FCFBF8] border border-[#E5E7EB] text-[#1A241E] text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 cursor-pointer disabled:opacity-60 whitespace-nowrap"
+              >
+                {isSaving ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Save className="w-3.5 h-3.5 text-[#DB9558]" />
+                )}
+                <span>{isSaving ? 'Simpan...' : 'Simpan'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleBuyBundle()}
+                disabled={canvasItems.length === 0}
+                className="px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 cursor-pointer disabled:opacity-50 whitespace-nowrap"
+              >
+                <ShoppingBag className="w-3.5 h-3.5 text-[#DB9558]" />
+                <span className="hidden md:inline">Beli Paket</span>
+                <span className="md:hidden">Beli</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div
+          className={
+            isFullscreen
+              ? 'flex-1 min-h-0 flex flex-col p-2 sm:p-3 overflow-hidden'
+              : 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] gap-4 sm:gap-5 xl:gap-6 items-start max-w-[1600px] mx-auto'
+          }
+        >
+          {/* Left / Fullscreen: Spacious Interactive Canvas */}
+          <div
+            id="moodboard-canvas-panel"
+            className={
+              isFullscreen
+                ? 'bg-white rounded-2xl border border-[#E5E7EB] shadow-xs p-2 sm:p-3 flex flex-col flex-1 min-h-0'
+                : 'bg-white rounded-2xl sm:rounded-3xl border border-[#F3F4F6] shadow-xs p-3 sm:p-5 flex flex-col min-w-0'
+            }
+          >
+            {!isFullscreen && (
+              <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 pb-3 border-b border-[#F3F4F6] text-xs">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  <span className="font-bold text-[#1A241E] flex items-center gap-1.5 text-xs sm:text-sm">
+                    <Move className="w-4 h-4 text-[#97A87A]" />
+                    <span>
+                      {canvasItems.length}/{MAX_MOODBOARD_ITEMS} Furnitur
+                    </span>
+                  </span>
+                  <span className="text-[#D1D5DB]">|</span>
+                  <span className="text-[#6B7280] text-[11px] sm:text-xs">
+                    Tapak:{' '}
+                    <strong className="text-[#1A241E] font-mono text-xs sm:text-sm">
+                      {totalAreaM2.toFixed(2)} m²
+                    </strong>
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  {/* Zoom Controls */}
+                  <div className="flex items-center gap-0.5 bg-[#F3F4F6] p-0.5 rounded-xl">
+                    <button
+                      type="button"
+                      onClick={() => handleCanvasZoom(-0.1)}
+                      disabled={canvasZoom <= 0.7}
+                      aria-label="Perkecil Zoom Kanvas"
+                      className="p-1 rounded-lg text-[#1A241E] hover:bg-white disabled:opacity-40 cursor-pointer"
+                    >
+                      <ZoomOut className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCanvasZoom(1)}
+                      className="px-1.5 text-[11px] font-mono font-bold text-[#1A241E] cursor-pointer"
+                      title="Reset Zoom 100%"
+                    >
+                      {Math.round(canvasZoom * 100)}%
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleCanvasZoom(0.1)}
+                      disabled={canvasZoom >= 1.4}
+                      aria-label="Perbesar Zoom Kanvas"
+                      className="p-1 rounded-lg text-[#1A241E] hover:bg-white disabled:opacity-40 cursor-pointer"
+                    >
+                      <ZoomIn className="w-3.5 h-3.5" />
+                    </button>
                   </div>
 
                   <button
                     type="button"
-                    onClick={() => handleAddProductClick(p)}
-                    className="p-2 rounded-xl bg-[#F3F4F6] hover:bg-[#1A241E] hover:text-white text-[#1A241E] transition-colors cursor-pointer shrink-0"
-                    title="Tambah ke Kanvas"
-                    aria-label={`Tambah ${p.name} ke Kanvas`}
+                    onClick={handleResetCanvas}
+                    className="px-2 py-1.5 text-[11px] sm:text-xs text-[#4B5563] hover:text-[#1A241E] hover:bg-[#F3F4F6] rounded-xl transition-colors flex items-center gap-1 cursor-pointer font-medium"
                   >
-                    <Plus className="w-4 h-4" />
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Tata Ulang</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      applyCanvasChange(() => []);
+                      setSelectedItemId(null);
+                    }}
+                    className="px-2 py-1.5 text-[11px] sm:text-xs text-[#DC2626] hover:bg-red-50 rounded-xl transition-colors flex items-center gap-1 cursor-pointer font-medium"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Bersihkan</span>
+                  </button>
+
+                  {/* Hamburger Furnitur Drawer Trigger (Mobile < 1024px) right next to Fullscreen */}
+                  <button
+                    type="button"
+                    onClick={() => setIsCatalogDrawerOpen(true)}
+                    className="inline-flex lg:hidden px-2.5 py-1.5 text-[11px] bg-[#1A241E] text-white rounded-xl items-center gap-1.5 font-bold cursor-pointer shadow-2xs"
+                    aria-label="Buka Koleksi Furnitur"
+                  >
+                    <Menu className="w-3.5 h-3.5 text-[#DB9558]" />
+                    <span>Furnitur</span>
+                  </button>
+
+                  {/* Fullscreen Toggle Button */}
+                  <button
+                    type="button"
+                    onClick={() => void enterFullscreen()}
+                    className="px-2.5 py-1.5 text-[11px] sm:text-xs rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer font-semibold border bg-[#FCFBF8] text-[#1A241E] border-[#E5E7EB] hover:bg-[#F3F4F6]"
+                    title="Buka Mode Layar Penuh"
+                    aria-label="Buka Mode Layar Penuh"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5 text-[#DB9558]" />
+                    <span>Layar Penuh</span>
                   </button>
                 </div>
-              ))}
+              </div>
+            )}
 
-              {filteredSidebarProducts.length === 0 && (
-                <div className="text-center py-8 text-xs text-[#9CA3AF]">
-                  Tidak ada furnitur yang cocok dengan pencarian.
+            {!isFullscreen && (
+              <div className="py-2 px-3 bg-[#FCFBF8] rounded-xl sm:rounded-2xl border border-[#F3F4F6] mt-3 flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#6B7280]">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-2 h-2 rounded-full bg-[#97A87A] animate-pulse shrink-0" />
+                  <span className="truncate sm:whitespace-normal">
+                    <strong>Tarik &amp; Geser:</strong> Drag dari palet kanan ke
+                    kanvas, atau tekan <strong>Layar Penuh</strong> untuk ruang
+                    kerja bebas gangguan.
+                  </span>
                 </div>
-              )}
-            </div>
-          </div>
-
-          <div className="bg-[#FCFBF8] p-6 rounded-3xl border border-[#F3F4F6] space-y-4">
-            <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-[#1A241E] mb-1">
-                <Sparkles className="w-4 h-4 text-[#DB9558]" />
-                <span>Ringkasan Komposisi Ruangan</span>
-              </div>
-              <p className="text-xs text-[#6B7280]">
-                Estimasi total investasi seluruh furnitur yang sedang Anda tata
-                di kanvas.
-              </p>
-            </div>
-
-            <div className="text-xs space-y-2 pt-2 border-t border-[#F3F4F6]">
-              <div className="flex justify-between text-[#6B7280]">
-                <span>Total Item di Kanvas:</span>
-                <span className="font-bold text-[#1A241E]">
-                  {canvasItems.length} produk
+                <span className="hidden sm:inline text-[11px] font-mono text-[#9CA3AF] shrink-0">
+                  Grid = 20×20 cm
                 </span>
               </div>
-              <div className="flex justify-between text-[#6B7280]">
-                <span>Estimasi Tapak Lantai:</span>
-                <span className="font-bold text-[#97A87A]">
-                  {totalAreaM2.toFixed(2)} m²
-                </span>
-              </div>
-              <div className="flex justify-between font-extrabold text-[#1A241E] text-sm pt-2 border-t border-[#F3F4F6]">
-                <span>Total Estimasi:</span>
-                <span className="text-[#DB9558] text-base">
-                  {formatRupiah(totalPrice)}
-                </span>
-              </div>
-            </div>
+            )}
 
-            <button
-              type="button"
-              onClick={async () => {
-                const validItems = canvasItems
-                  .filter((item) => item.variant.stock > 0)
-                  .map((item) => ({
-                    variantId: item.variant.id,
-                    quantity: 1,
-                    includeAssembly: false,
-                    productName: item.product.name,
-                  }));
-                if (validItems.length === 0) {
-                  showToast(
-                    'Stok seluruh furnitur di kanvas sedang habis.',
-                    'error'
-                  );
-                  return;
-                }
-                await addItemsBatch(validItems, {
-                  label: `Paket komposisi (${validItems.length} furnitur)`,
-                  redirectToCart: true,
-                });
-              }}
-              disabled={canvasItems.length === 0}
-              className="w-full py-3 px-5 rounded-2xl font-bold text-xs sm:text-sm bg-[#1A241E] hover:bg-[#1A241E]/90 text-white transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            {/* Scrollable Floorplan Stage Wrapper */}
+            <div
+              ref={canvasScrollRef}
+              className={`${
+                isFullscreen ? 'flex-1 min-h-0' : 'mt-3 h-[500px] sm:h-[620px] lg:h-[700px] xl:h-[740px]'
+              } overflow-auto overscroll-contain rounded-2xl border transition-all ${
+                isCanvasDragOver
+                  ? 'border-2 border-dashed border-[#97A87A] ring-4 ring-[#97A87A]/15 bg-[#ECFDF5]/60'
+                  : 'border-[#E5E7EB]'
+              }`}
             >
-              <ShoppingBag className="w-4 h-4 text-[#DB9558]" />
-              <span>Beli Paket Komposisi ({canvasItems.length} Item)</span>
-            </button>
+              {/* Zoom Sizing Frame */}
+              <div
+                className={`relative ${
+                  isFullscreen
+                    ? 'min-w-[640px] md:min-w-full min-h-[420px] md:min-h-full'
+                    : 'min-w-[680px] md:min-w-full min-h-full'
+                }`}
+                style={{
+                  width: canvasZoom > 1 ? `${canvasZoom * 100}%` : '100%',
+                  height: canvasZoom > 1 ? `${canvasZoom * 100}%` : '100%',
+                }}
+              >
+                {/* Canvas Area */}
+                <div
+                  ref={canvasRef}
+                  onDragOver={handleCanvasDragOver}
+                  onDragLeave={handleCanvasDragLeave}
+                  onDrop={handleCanvasDrop}
+                  onClick={() => setSelectedItemId(null)}
+                  className="relative bg-[#FAFAF7] overflow-hidden select-none"
+                  style={{
+                    width: `${100 / canvasZoom}%`,
+                    height: `${100 / canvasZoom}%`,
+                    transform: `scale(${canvasZoom})`,
+                    transformOrigin: 'top left',
+                    backgroundImage:
+                      'radial-gradient(#D1D5DB 1.5px, transparent 1.5px)',
+                    backgroundSize: '24px 24px',
+                  }}
+                >
+                {isCanvasDragOver && (
+                  <div className="absolute inset-0 bg-[#97A87A]/10 backdrop-blur-2xs flex flex-col items-center justify-center pointer-events-none z-50">
+                    <div className="bg-white/95 px-5 py-3 rounded-2xl shadow-xl border border-[#97A87A] flex items-center gap-3">
+                      <Plus className="w-5 h-5 text-[#97A87A] animate-bounce" />
+                      <div>
+                        <div className="text-sm font-bold text-[#1A241E]">
+                          Lepaskan di Sini!
+                        </div>
+                        <div className="text-xs text-[#6B7280]">
+                          {draggedSidebarProduct
+                            ? draggedSidebarProduct.name
+                            : 'Letakkan furnitur pada kanvas'}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {roomPreset === 'kos' && (
+                  <div className="absolute inset-6 sm:inset-8 border-2 border-dashed border-[#97A87A]/60 rounded-2xl pointer-events-none flex items-start justify-end p-2.5 sm:p-3">
+                    <span className="text-[11px] sm:text-xs font-bold text-[#047857] bg-white/95 px-2.5 sm:px-3 py-1 rounded-xl shadow-xs border border-[#D1FAE5]">
+                      Batas Kamar Kos 3 × 3 m (9 m²)
+                    </span>
+                  </div>
+                )}
+                {roomPreset === 'studio' && (
+                  <div className="absolute inset-4 sm:inset-5 border-2 border-dashed border-[#DB9558]/60 rounded-2xl pointer-events-none flex items-start justify-end p-2.5 sm:p-3">
+                    <span className="text-[11px] sm:text-xs font-bold text-[#DB9558] bg-white/95 px-2.5 sm:px-3 py-1 rounded-xl shadow-xs border border-[#FDE68A]">
+                      Batas Apartemen Studio 3.5 × 6 m (21 m²)
+                    </span>
+                  </div>
+                )}
+
+                {canvasItems.map((item) => {
+                  const isSelected = selectedItemId === item.instanceId;
+                  const isBeingDragged =
+                    activeItemDrag?.instanceId === item.instanceId;
+                  const showToolbarBelow = item.y < 58;
+                  const alignToolbarLeft = item.x < 40;
+
+                  return (
+                    <div
+                      key={item.instanceId}
+                      data-canvas-item={item.instanceId}
+                      onPointerDown={(e) => handleItemPointerDown(e, item)}
+                      onClick={(e) => handleItemClick(e, item)}
+                      className={`absolute touch-none select-none transition-shadow ${
+                        isBeingDragged
+                          ? 'cursor-grabbing z-40 scale-105 shadow-2xl'
+                          : 'cursor-grab hover:shadow-lg'
+                      }`}
+                      style={{
+                        left: `${item.x}px`,
+                        top: `${item.y}px`,
+                        zIndex: item.zIndex || 10,
+                        transform: `rotate(${item.rotation}deg) scale(${item.scale})`,
+                        transformOrigin: 'center center',
+                      }}
+                    >
+                      <div
+                        className={`bg-white p-2 sm:p-2.5 rounded-2xl border transition-all w-36 sm:w-44 lg:w-48 ${
+                          isSelected
+                            ? 'border-[#DB9558] ring-3 ring-[#DB9558]/25 shadow-xl'
+                            : 'border-[#F3F4F6] shadow-md hover:border-[#97A87A]/50'
+                        }`}
+                      >
+                        <div className="relative aspect-4/3 rounded-xl overflow-hidden bg-[#F3F4F6] mb-1.5 sm:mb-2">
+                          <ImageWithSkeleton
+                            src={item.variant.imageUrl}
+                            alt={item.product.name}
+                            objectFit="cover"
+                            sizes="192px"
+                            className="pointer-events-none"
+                          />
+
+                          <div className="absolute top-1.5 left-1.5 bg-[#1A241E]/75 text-white p-1 rounded-md flex items-center gap-0.5 text-[9px] font-mono pointer-events-none backdrop-blur-xs">
+                            <GripVertical className="w-3 h-3 text-white/80" />
+                            <span>GESER</span>
+                          </div>
+
+                          <button
+                            type="button"
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setQuickViewState({
+                                product: item.product,
+                                variant: item.variant,
+                              });
+                            }}
+                            className="absolute top-1.5 right-1.5 p-1.5 bg-white/90 hover:bg-white text-[#1A241E] rounded-lg shadow-xs transition-colors cursor-pointer"
+                            title="Quick View Furnitur"
+                            aria-label={`Quick View ${item.product.name}`}
+                          >
+                            <Eye className="w-3.5 h-3.5 text-[#97A87A]" />
+                          </button>
+
+                          {isBeingDragged && (
+                            <div className="absolute bottom-1.5 inset-x-1.5 bg-[#1A241E]/90 text-white text-[10px] text-center font-mono py-0.5 rounded backdrop-blur-xs">
+                              X: {Math.round(item.x)} | Y: {Math.round(item.y)}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="space-y-1">
+                          <div
+                            className="text-[11px] sm:text-xs font-bold text-[#1A241E] truncate"
+                            title={item.product.name}
+                          >
+                            {item.product.name}
+                          </div>
+
+                          <div className="flex items-center justify-between text-[10px] text-[#6B7280] font-mono">
+                            <span>
+                              {item.variant.lengthCm}×{item.variant.widthCm} cm
+                            </span>
+                            <span className="font-semibold text-[#97A87A]">
+                              {(
+                                (item.variant.lengthCm * item.variant.widthCm) /
+                                10000
+                              ).toFixed(2)}{' '}
+                              m²
+                            </span>
+                          </div>
+
+                          <div className="flex items-center justify-between pt-1 border-t border-[#F3F4F6]">
+                            <span className="text-[11px] sm:text-xs font-extrabold text-[#DB9558]">
+                              {formatRupiah(item.variant.price)}
+                            </span>
+
+                            <div
+                              className="flex items-center gap-1"
+                              onPointerDown={(e) => e.stopPropagation()}
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              {item.product.variants.map((v) => (
+                                <button
+                                  key={v.id}
+                                  type="button"
+                                  onClick={() =>
+                                    handleSelectVariant(item.instanceId, v)
+                                  }
+                                  className={`w-3.5 h-3.5 rounded-full border transition-all cursor-pointer ${
+                                    item.variant.id === v.id
+                                      ? 'ring-2 ring-[#DB9558] scale-110'
+                                      : 'border-black/20 hover:scale-105'
+                                  }`}
+                                  style={{ backgroundColor: v.colorHex }}
+                                  title={v.colorName}
+                                  aria-label={`Pilih warna ${v.colorName}`}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        {isSelected && (
+                          <div
+                            className={`absolute ${
+                              showToolbarBelow ? 'top-full mt-2' : '-top-12'
+                            } ${
+                              alignToolbarLeft
+                                ? 'left-0'
+                                : 'left-1/2 -translate-x-1/2'
+                            } bg-[#1A241E] text-white rounded-xl p-1.5 flex items-center gap-1.5 shadow-2xl z-50 border border-white/10`}
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => handleRotate(item.instanceId, 45)}
+                              className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
+                              title="Putar 45°"
+                              aria-label="Putar 45 derajat"
+                            >
+                              <RotateCw className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleScale(item.instanceId, 0.1)}
+                              className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
+                              title="Perbesar"
+                              aria-label="Perbesar ukuran"
+                            >
+                              <ZoomIn className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleScale(item.instanceId, -0.1)}
+                              className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
+                              title="Perkecil"
+                              aria-label="Perkecil ukuran"
+                            >
+                              <ZoomOut className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDuplicate(item.instanceId)}
+                              className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
+                              title="Duplikat"
+                              aria-label="Duplikat furnitur"
+                            >
+                              <Copy className="w-3.5 h-3.5" />
+                            </button>
+                            <span className="w-px h-4 bg-white/20 mx-0.5" />
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveItem(item.instanceId)}
+                              className="p-1.5 hover:bg-red-600 rounded-lg text-red-400 hover:text-white transition-colors cursor-pointer"
+                              title="Hapus"
+                              aria-label="Hapus dari kanvas"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {canvasItems.length === 0 && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-[#9CA3AF] pointer-events-none p-6 text-center">
+                    <div className="w-16 h-16 rounded-3xl bg-white border border-[#F3F4F6] flex items-center justify-center mb-3 shadow-xs">
+                      <Move className="w-8 h-8 text-[#97A87A]" />
+                    </div>
+                    <h3 className="font-bold text-[#1A241E] text-base mb-1">
+                      Kanvas Kosong
+                    </h3>
+                    <p className="text-xs max-w-sm text-[#6B7280] leading-relaxed">
+                      Tarik (drag) furnitur dari katalog sebelah kanan atau klik
+                      tombol &ldquo;+&rdquo; untuk mulai menyusun denah ruangan.
+                    </p>
+                  </div>
+                )}
+              </div>
+              </div>
+            </div>
+
+            {!isFullscreen && (
+              <div className="mt-3 pt-3 border-t border-[#F3F4F6] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6B7280]">
+                <div className="flex items-center gap-2">
+                  <Info className="w-4 h-4 text-[#97A87A] shrink-0" />
+                  <span>
+                    Klik kartu furnitur di kanvas untuk memutar, mengubah skala,
+                    duplikasi, atau mengganti warna varian.
+                  </span>
+                </div>
+                <div className="font-mono text-[11px] text-[#9CA3AF] shrink-0">
+                  Objek aktif: {canvasItems.length}
+                </div>
+              </div>
+            )}
           </div>
+
+          {/* Right Column (Normal Mode): Desktop Static Palette + Composition Summary */}
+          {!isFullscreen && (
+            <div id="moodboard-palette" className="space-y-4 sm:space-y-5 min-w-0">
+              <div className="hidden lg:flex lg:flex-col bg-white p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#F3F4F6] shadow-xs space-y-3.5">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <h3 className="font-bold text-sm sm:text-base text-[#1A241E] flex items-center gap-2">
+                      <span>Koleksi Furnitur</span>
+                      <span className="text-xs font-normal text-[#6B7280]">
+                        ({filteredSidebarProducts.length})
+                      </span>
+                    </h3>
+                    <span className="text-[11px] font-bold text-[#047857] bg-[#ECFDF5] border border-[#D1FAE5] px-2 py-0.5 rounded-full">
+                      Katalog DB
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#6B7280]">
+                    Seret kartu ke kanvas atau klik tombol +:
+                  </p>
+                </div>
+
+                <MoodboardCatalogContent
+                  products={filteredSidebarProducts}
+                  categories={sidebarCategories}
+                  searchQuery={sidebarSearch}
+                  onSearchChange={setSidebarSearch}
+                  selectedCategory={sidebarCategory}
+                  onSelectCategory={setSidebarCategory}
+                  onDragStartProduct={handleSidebarDragStart}
+                  onDragEndProduct={handleSidebarDragEnd}
+                  onAddProduct={handleAddProductClick}
+                  listMaxHeightClass="max-h-[480px] xl:max-h-[520px]"
+                />
+              </div>
+
+              <div className="bg-[#FCFBF8] p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#F3F4F6] space-y-3.5">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#1A241E] mb-1">
+                    <Sparkles className="w-4 h-4 text-[#DB9558]" />
+                    <span>Ringkasan Komposisi Ruangan</span>
+                  </div>
+                  <p className="text-xs text-[#6B7280]">
+                    Estimasi total investasi seluruh furnitur yang sedang Anda
+                    tata di kanvas.
+                  </p>
+                </div>
+
+                <div className="text-xs space-y-2 pt-2 border-t border-[#F3F4F6]">
+                  <div className="flex justify-between text-[#6B7280]">
+                    <span>Total Item di Kanvas:</span>
+                    <span className="font-bold text-[#1A241E]">
+                      {canvasItems.length} produk
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-[#6B7280]">
+                    <span>Estimasi Tapak Lantai:</span>
+                    <span className="font-bold text-[#97A87A]">
+                      {totalAreaM2.toFixed(2)} m²
+                    </span>
+                  </div>
+                  <div className="flex justify-between font-extrabold text-[#1A241E] text-sm pt-2 border-t border-[#F3F4F6]">
+                    <span>Total Estimasi:</span>
+                    <span className="text-[#DB9558] text-base">
+                      {formatRupiah(totalPrice)}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => void handleBuyBundle()}
+                  disabled={canvasItems.length === 0}
+                  className="w-full py-3 px-5 rounded-2xl font-bold text-xs sm:text-sm bg-[#1A241E] hover:bg-[#1A241E]/90 text-white transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <ShoppingBag className="w-4 h-4 text-[#DB9558]" />
+                  <span>Beli Paket Komposisi ({canvasItems.length} Item)</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
+
+        {/* Slide-Over Hamburger Catalog Drawer (Inside containerRef for Native Fullscreen & iOS CSS Rotation) */}
+        <MoodboardCatalogDrawer
+          isOpen={isCatalogDrawerOpen}
+          onClose={() => setIsCatalogDrawerOpen(false)}
+          products={filteredSidebarProducts}
+          categories={sidebarCategories}
+          searchQuery={sidebarSearch}
+          onSearchChange={setSidebarSearch}
+          selectedCategory={sidebarCategory}
+          onSelectCategory={setSidebarCategory}
+          onDragStartProduct={handleSidebarDragStart}
+          onDragEndProduct={handleSidebarDragEnd}
+          onAddProduct={handleAddProductClick}
+          canvasCount={canvasItems.length}
+          maxItems={MAX_MOODBOARD_ITEMS}
+          isDraggingProduct={draggedSidebarProduct !== null}
+        />
+
+        {/* Quick View & AR Modals (Inside containerRef for Native Fullscreen & iOS CSS Rotation) */}
+        <ProductDetailModal
+          product={quickViewState?.product ?? null}
+          initialVariant={quickViewState?.variant}
+          isOpen={quickViewState !== null}
+          onClose={() => setQuickViewState(null)}
+          onOpenAR={(prod, variant) => {
+            setQuickViewState(null);
+            setArState({ product: prod, variant });
+          }}
+        />
+
+        <ARViewerDynamic
+          product={arState?.product ?? null}
+          initialVariant={arState?.variant}
+          isOpen={arState !== null}
+          onClose={() => setArState(null)}
+        />
       </div>
-
-      {/* Quick View & AR Modals */}
-      <ProductDetailModal
-        product={quickViewState?.product ?? null}
-        initialVariant={quickViewState?.variant}
-        isOpen={quickViewState !== null}
-        onClose={() => setQuickViewState(null)}
-        onOpenAR={(prod, variant) => {
-          setQuickViewState(null);
-          setArState({ product: prod, variant });
-        }}
-      />
-
-      <ARViewerDynamic
-        product={arState?.product ?? null}
-        initialVariant={arState?.variant}
-        isOpen={arState !== null}
-        onClose={() => setArState(null)}
-      />
     </div>
   );
 }
