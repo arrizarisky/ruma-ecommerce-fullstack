@@ -77,50 +77,50 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#222222]">
+    <div className="min-h-screen bg-white text-[#1A241E]">
       {/* 1. TOP BANNER & BREADCRUMB */}
-      <div className="relative bg-[#F9FAFB] border-b border-[#F0F0F0] py-10 sm:py-16 text-center overflow-hidden">
+      <div className="relative bg-[#FAFAF7] border-b border-[#F3F4F6] py-10 sm:py-16 text-center overflow-hidden">
         <div
-          className="absolute top-4 right-10 md:right-24 opacity-35 pointer-events-none select-none"
+          className="absolute top-4 right-10 md:right-24 opacity-45 pointer-events-none select-none"
           aria-hidden="true"
         >
           <div className="grid grid-cols-4 gap-2.5">
             {Array.from({ length: 16 }).map((_, i) => (
               <div
                 key={`dot-tr-${i}`}
-                className="w-2 h-2 rounded-full bg-[#A1A1AA]"
+                className="w-2 h-2 rounded-full bg-[#DB9558]/50"
               />
             ))}
           </div>
         </div>
         <div
-          className="absolute bottom-4 left-10 md:left-24 opacity-35 pointer-events-none select-none"
+          className="absolute bottom-4 left-10 md:left-24 opacity-45 pointer-events-none select-none"
           aria-hidden="true"
         >
           <div className="grid grid-cols-4 gap-2.5">
             {Array.from({ length: 16 }).map((_, i) => (
               <div
                 key={`dot-bl-${i}`}
-                className="w-2 h-2 rounded-full bg-[#A1A1AA]"
+                className="w-2 h-2 rounded-full bg-[#97A87A]/50"
               />
             ))}
           </div>
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#18181B] tracking-tight mb-3">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1A241E] tracking-tight mb-3">
             Blog Details
           </h1>
-          <div className="flex items-center justify-center gap-2 text-sm text-[#71717A] font-medium">
-            <Link href="/" className="hover:text-[#1E3A2B] transition-colors">
+          <div className="flex items-center justify-center gap-2 text-sm text-[#6B7280] font-medium">
+            <Link href="/" className="hover:text-[#1A241E] transition-colors">
               Home
             </Link>
-            <span className="text-[#A1A1AA]">/</span>
-            <Link href="/blog" className="hover:text-[#1E3A2B] transition-colors">
+            <span className="text-[#9CA3AF]">/</span>
+            <Link href="/blog" className="hover:text-[#1A241E] transition-colors">
               Blog
             </Link>
-            <span className="text-[#A1A1AA]">/</span>
-            <span className="text-[#18181B] font-semibold">Blog Details</span>
+            <span className="text-[#9CA3AF]">/</span>
+            <span className="text-[#1A241E] font-semibold">Blog Details</span>
           </div>
         </div>
       </div>
@@ -128,7 +128,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* 2. MAIN HERO IMAGE & HEADER METADATA */}
         <div className="mb-10 sm:mb-14">
-          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm aspect-[16/9] max-h-[540px] w-full bg-[#EAEAEA] mb-6 sm:mb-8">
+          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm aspect-[16/9] max-h-[540px] w-full bg-[#F3F4F6] mb-6 sm:mb-8">
             <Image
               src={post.coverImageUrl}
               alt={post.title}
@@ -140,20 +140,20 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-4">
-            <span className="bg-[#1E3A2B] text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-2xs">
+            <span className="bg-[#1A241E] text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-2xs">
               {post.category}
             </span>
-            <span className="bg-[#F4F4F5] text-[#52525B] text-xs font-semibold px-4 py-1.5 rounded-full">
+            <span className="bg-[#FFFBEB] text-[#DB9558] border border-[#FEF3C7] text-xs font-semibold px-4 py-1.5 rounded-full">
               Ruma Journal
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#18181B] text-center tracking-tight max-w-3xl mx-auto leading-snug mb-5">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1A241E] text-center tracking-tight max-w-3xl mx-auto leading-snug mb-5">
             {post.title}
           </h2>
 
-          <div className="flex items-center justify-center gap-3 text-xs sm:text-sm text-[#71717A]">
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border border-[#E4E4E7] shrink-0">
+          <div className="flex items-center justify-center gap-3 text-xs sm:text-sm text-[#6B7280]">
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border border-[#E5E7EB] shrink-0">
               <Image
                 src={AUTHOR_AVATAR}
                 alt={post.authorName}
@@ -163,12 +163,12 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
               />
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2">
-              <span className="text-[#18181B] font-semibold">
+              <span className="text-[#1A241E] font-semibold">
                 Written by {post.authorName}
               </span>
-              <span className="text-[#D4D4D8]">|</span>
+              <span className="text-[#D1D5DB]">|</span>
               <span>{formatDate(post.publishedAt)}</span>
-              <span className="text-[#D4D4D8]">|</span>
+              <span className="text-[#D1D5DB]">|</span>
               <span>{post.readTimeMinutes} min Read</span>
             </div>
           </div>
@@ -179,13 +179,13 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
           {/* Left Sticky Share Bar */}
           <div className="hidden lg:block lg:col-span-1">
             <div className="sticky top-28 flex flex-col items-center gap-3">
-              <span className="text-[11px] font-bold tracking-widest text-[#71717A] uppercase mb-1">
+              <span className="text-[11px] font-bold tracking-widest text-[#6B7280] uppercase mb-1">
                 SHARE
               </span>
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="w-9 h-9 rounded-full bg-[#1E3A2B] text-white flex items-center justify-center hover:bg-[#2C523B] transition-transform active:scale-95 shadow-xs cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#1A241E] text-white flex items-center justify-center hover:bg-[#DB9558] transition-all active:scale-95 shadow-xs cursor-pointer"
                 title="Salin tautan artikel"
                 aria-label="Share ke Facebook"
               >
@@ -194,7 +194,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="w-9 h-9 rounded-full bg-[#1E3A2B] text-white flex items-center justify-center hover:bg-[#2C523B] transition-transform active:scale-95 shadow-xs cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#1A241E] text-white flex items-center justify-center hover:bg-[#DB9558] transition-all active:scale-95 shadow-xs cursor-pointer"
                 title="Salin tautan artikel"
                 aria-label="Share ke X"
               >
@@ -203,7 +203,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="w-9 h-9 rounded-full bg-[#1E3A2B] text-white flex items-center justify-center hover:bg-[#2C523B] transition-transform active:scale-95 shadow-xs cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#1A241E] text-white flex items-center justify-center hover:bg-[#DB9558] transition-all active:scale-95 shadow-xs cursor-pointer"
                 title="Salin tautan artikel"
                 aria-label="Share ke LinkedIn"
               >
@@ -211,7 +211,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
               </button>
 
               {copiedLink && (
-                <div className="text-[10px] text-[#1E3A2B] font-bold bg-[#E8F1EB] px-2 py-1 rounded-md text-center mt-2">
+                <div className="text-[10px] text-[#97A87A] font-bold bg-[#ECFDF5] px-2 py-1 rounded-md text-center mt-2">
                   Link disalin!
                 </div>
               )}
@@ -222,8 +222,8 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
           <div className="lg:col-span-7 space-y-8">
             {/* Drop-cap Intro */}
             {parsed.intro && (
-              <div className="text-[#3F3F46] leading-relaxed text-sm sm:text-base">
-                <div className="float-left mr-3 mb-1 w-9 h-9 rounded-full bg-[#FAB836] text-[#18181B] font-black text-xl flex items-center justify-center shadow-xs select-none">
+              <div className="text-[#4B5563] leading-relaxed text-sm sm:text-base">
+                <div className="float-left mr-3 mb-1 w-9 h-9 rounded-full bg-[#FCF9EA] border border-[#FDE68A] text-[#DB9558] font-black text-xl flex items-center justify-center shadow-xs select-none">
                   {firstChar.toUpperCase()}
                 </div>
                 <p className="inline">
@@ -235,14 +235,14 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
             {/* Dynamic Markdown Sections */}
             {parsed.sections.map((sec, idx) => (
               <div key={sec.id} id={sec.id} className="scroll-mt-28 space-y-4">
-                <h3 className="text-lg sm:text-xl font-bold text-[#18181B]">
+                <h3 className="text-lg sm:text-xl font-bold text-[#1A241E]">
                   {sec.title}
                 </h3>
 
                 {sec.paragraphs.map((p, pIdx) => (
                   <p
                     key={pIdx}
-                    className="text-[#52525B] text-sm sm:text-base leading-relaxed"
+                    className="text-[#4B5563] text-sm sm:text-base leading-relaxed"
                   >
                     <FormattedText text={p} />
                   </p>
@@ -253,10 +253,10 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                     {sec.bullets.map((tip, tIdx) => (
                       <li
                         key={tIdx}
-                        className="flex items-start gap-3 text-[#52525B] text-sm sm:text-base leading-relaxed"
+                        className="flex items-start gap-3 text-[#4B5563] text-sm sm:text-base leading-relaxed"
                       >
-                        <div className="w-4 h-4 rounded-full bg-[#FAB836] flex items-center justify-center shrink-0 mt-1">
-                          <div className="w-2 h-2 rounded-full bg-[#1E3A2B]" />
+                        <div className="w-4 h-4 rounded-full bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-center shrink-0 mt-1">
+                          <div className="w-2 h-2 rounded-full bg-[#DB9558]" />
                         </div>
                         <span>
                           <FormattedText text={tip} />
@@ -269,7 +269,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                 {/* Showcase Sub-images after section 2 */}
                 {idx === 1 && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    <div className="relative rounded-2xl overflow-hidden shadow-2xs aspect-[4/3] bg-[#F4F4F5]">
+                    <div className="relative rounded-2xl overflow-hidden shadow-2xs aspect-[4/3] bg-[#F3F4F6]">
                       <Image
                         src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
                         alt="Inspirasi penataan interior ruang tamu kompak"
@@ -278,7 +278,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                         className="object-cover hover:scale-105 transition-transform duration-500"
                       />
                     </div>
-                    <div className="relative rounded-2xl overflow-hidden shadow-2xs aspect-[4/3] bg-[#F4F4F5]">
+                    <div className="relative rounded-2xl overflow-hidden shadow-2xs aspect-[4/3] bg-[#F3F4F6]">
                       <Image
                         src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80"
                         alt="Sofa minimalis berprofil ramping"
@@ -292,13 +292,13 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
 
                 {/* Also Read Callout after section 3 */}
                 {idx === 2 && alsoRead && (
-                  <div className="bg-[#1E3A2B] text-white p-5 sm:p-6 rounded-2xl shadow-sm my-6 border-l-4 border-[#FAB836]">
-                    <div className="text-xs font-bold text-[#FAB836] mb-1.5 uppercase tracking-wider">
+                  <div className="bg-[#1A241E] text-white p-5 sm:p-6 rounded-2xl shadow-sm my-6 border-l-4 border-[#DB9558]">
+                    <div className="text-xs font-bold text-[#DB9558] mb-1.5 uppercase tracking-wider">
                       Also Read :
                     </div>
                     <Link
                       href={`/blog/${alsoRead.slug}`}
-                      className="text-left font-medium text-white/95 hover:text-[#FAB836] transition-colors text-sm sm:text-base group inline-flex items-center gap-1.5"
+                      className="text-left font-medium text-white/95 hover:text-[#DB9558] transition-colors text-sm sm:text-base group inline-flex items-center gap-1.5"
                     >
                       <span>&ldquo;{alsoRead.title}&rdquo;</span>
                       <ChevronRight className="w-4 h-4 opacity-70 group-hover:translate-x-1 transition-transform inline" />
@@ -309,8 +309,8 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
             ))}
 
             {/* Author Bio Card */}
-            <div className="bg-[#FAB836] text-[#18181B] p-6 rounded-2xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-8">
-              <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-white/60 shrink-0">
+            <div className="bg-[#FCF9EA] border border-[#FDE68A] text-[#1A241E] p-6 rounded-2xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-8">
+              <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-white shrink-0">
                 <Image
                   src={AUTHOR_AVATAR}
                   alt={post.authorName}
@@ -320,10 +320,10 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                 />
               </div>
               <div>
-                <h4 className="font-extrabold text-base text-[#18181B] mb-1">
+                <h4 className="font-extrabold text-base text-[#1A241E] mb-1">
                   {post.authorName}
                 </h4>
-                <p className="text-xs sm:text-sm text-[#18181B]/85 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                   Tim Kurasi &amp; Desain Ruang Kompak RUMA — membantu penghuni
                   kamar kos dan apartemen urban memilih furnitur multifungsi yang
                   awet dan presisi.
@@ -336,8 +336,8 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
           <aside className="lg:col-span-4 space-y-8">
             <div className="sticky top-28 space-y-8">
               {/* Filter by Categories */}
-              <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#EAEAEA] shadow-2xs">
-                <h3 className="text-base font-extrabold text-[#18181B] mb-4">
+              <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#F3F4F6] shadow-2xs">
+                <h3 className="text-base font-extrabold text-[#1A241E] mb-4">
                   Blog Categories
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -350,8 +350,8 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                         href={`/blog?category=${encodeURIComponent(cat)}`}
                         className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                           isSelected
-                            ? 'bg-[#1E3A2B] text-white shadow-2xs'
-                            : 'bg-[#F4F4F5] text-[#52525B] hover:bg-[#EAEAEA] hover:text-[#18181B]'
+                            ? 'bg-[#1A241E] text-white shadow-2xs'
+                            : 'bg-[#FCFBF8] text-[#4B5563] border border-[#E5E7EB] hover:bg-[#F3F4F6] hover:text-[#1A241E]'
                         }`}
                       >
                         {cat}
@@ -363,8 +363,8 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
 
               {/* Table of Content */}
               {parsed.sections.length > 0 && (
-                <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#EAEAEA] shadow-2xs">
-                  <h3 className="text-base font-extrabold text-[#18181B] mb-4">
+                <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#F3F4F6] shadow-2xs">
+                  <h3 className="text-base font-extrabold text-[#1A241E] mb-4">
                     Table of Content
                   </h3>
                   <nav className="flex flex-col space-y-2.5 text-xs sm:text-sm">
@@ -373,7 +373,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                         key={sec.id}
                         type="button"
                         onClick={() => scrollToSection(sec.id)}
-                        className="text-left text-[#52525B] hover:text-[#1E3A2B] transition-colors cursor-pointer py-0.5"
+                        className="text-left text-[#4B5563] hover:text-[#DB9558] transition-colors cursor-pointer py-0.5"
                       >
                         {sec.title}
                       </button>
@@ -396,12 +396,12 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                     — Latest Offers
                   </span>
                   <h4 className="text-xl sm:text-2xl font-black mb-4 leading-snug">
-                    <span className="text-[#FAB836]">20% Off</span> on Latest
+                    <span className="text-[#DB9558]">20% Off</span> on Latest
                     Furniture
                   </h4>
                   <Link
                     href="/catalog"
-                    className="inline-flex items-center justify-center gap-2 bg-[#FAB836] hover:bg-[#E5A730] text-[#18181B] font-bold text-xs sm:text-sm py-2.5 px-5 rounded-full transition-all active:scale-95 shadow-sm w-fit"
+                    className="inline-flex items-center justify-center gap-2 bg-[#DB9558] hover:bg-[#DB9558]/90 text-white font-bold text-xs sm:text-sm py-2.5 px-5 rounded-full transition-all active:scale-95 shadow-sm w-fit"
                   >
                     <span>Shop Now</span>
                     <ArrowRight className="w-4 h-4" />
@@ -416,20 +416,20 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
         {post.relatedProducts.length > 0 && (
           <div
             id="blog-catalog-section"
-            className="mt-16 sm:mt-24 pt-10 border-t border-[#EAEAEA] scroll-mt-28"
+            className="mt-16 sm:mt-24 pt-10 border-t border-[#F3F4F6] scroll-mt-28"
           >
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#18181B] tracking-tight">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1A241E] tracking-tight">
                   Katalog Furniture Terkait
                 </h3>
               </div>
               <Link
                 href="/catalog"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1E3A2B] hover:text-[#2C523B] transition-colors group"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1A241E] hover:text-[#DB9558] transition-colors group"
               >
                 <span>Lihat Semua Katalog</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
 
@@ -449,7 +449,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                 return (
                   <div
                     key={prod.id}
-                    className="bg-[#F8F9FA] rounded-[28px] p-4 sm:p-5 flex flex-col transition-all duration-300 hover:shadow-md border border-gray-100/80 group/card"
+                    className="bg-[#FCFBF8] rounded-[28px] p-4 sm:p-5 flex flex-col transition-all duration-300 hover:shadow-md border border-[#F3F4F6] group/card"
                   >
                     <div className="relative rounded-[22px] overflow-hidden bg-white aspect-[4/3] flex items-center justify-center">
                       <Link href={detailHref} className="block w-full h-full">
@@ -463,7 +463,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                       </Link>
 
                       {discountPercent !== null && (
-                        <span className="absolute top-3 left-3 bg-[#1E3A2B] text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-xs tracking-tight pointer-events-none">
+                        <span className="absolute top-3 left-3 bg-[#1A241E] text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-xs tracking-tight pointer-events-none">
                           {discountPercent}% off
                         </span>
                       )}
@@ -475,7 +475,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                           className={`w-8 h-8 rounded-full flex items-center justify-center shadow-xs cursor-pointer transition-all ${
                             wishlisted
                               ? 'bg-red-50 text-red-500 ring-1 ring-red-200'
-                              : 'bg-white text-[#27272A] hover:text-[#A31D1D] hover:bg-gray-50'
+                              : 'bg-white text-[#1A241E] hover:text-red-500 hover:bg-[#FCFBF8]'
                           }`}
                           title={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
                           aria-label={wishlisted ? `Hapus ${prod.name} dari Wishlist` : `Simpan ${prod.name} ke Wishlist`}
@@ -485,7 +485,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
 
                         <Link
                           href={detailHref}
-                          className="w-8 h-8 rounded-full bg-white text-[#27272A] hover:text-[#1E3A2B] hover:bg-gray-50 flex items-center justify-center shadow-xs transition-all"
+                          className="w-8 h-8 rounded-full bg-white text-[#1A241E] hover:text-[#DB9558] hover:bg-[#FCFBF8] flex items-center justify-center shadow-xs transition-all"
                           title="Lihat Detail Produk"
                           aria-label="Lihat Detail Produk"
                         >
@@ -506,7 +506,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                               productName: prod.name,
                             })
                           }
-                          className="w-8 h-8 rounded-full bg-white text-[#27272A] hover:text-[#1E3A2B] hover:bg-gray-50 flex items-center justify-center shadow-xs cursor-pointer transition-all disabled:opacity-45 disabled:cursor-not-allowed"
+                          className="w-8 h-8 rounded-full bg-white text-[#1A241E] hover:text-[#DB9558] hover:bg-[#FCFBF8] flex items-center justify-center shadow-xs cursor-pointer transition-all disabled:opacity-45 disabled:cursor-not-allowed"
                           title="Tambah ke Keranjang"
                           aria-label="Tambah ke Keranjang"
                         >
@@ -517,12 +517,12 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
 
                     <div className="pt-3.5 pb-1 px-1 flex flex-col flex-1">
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-xs text-[#71717A] font-medium">
+                        <span className="text-xs text-[#6B7280] font-medium">
                           {prod.categoryName}
                         </span>
                         <div className="flex items-center gap-1">
-                          <Star className="w-3.5 h-3.5 fill-[#FAB836] text-[#FAB836]" />
-                          <span className="text-xs font-bold text-[#18181B]">
+                          <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                          <span className="text-xs font-bold text-[#1A241E]">
                             {prod.rating !== null && prod.reviewCount > 0
                               ? prod.rating.toFixed(1)
                               : 'Baru'}
@@ -532,7 +532,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
 
                       <Link href={detailHref}>
                         <h4
-                          className="font-bold text-sm sm:text-base text-[#18181B] hover:text-[#1E3A2B] transition-colors truncate mb-2"
+                          className="font-bold text-sm sm:text-base text-[#1A241E] hover:text-[#DB9558] transition-colors truncate mb-2"
                           title={prod.name}
                         >
                           {prod.name}
@@ -540,11 +540,11 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                       </Link>
 
                       <div className="flex items-baseline gap-2 mt-auto">
-                        <span className="text-base sm:text-lg font-extrabold text-[#18181B]">
+                        <span className="text-base sm:text-lg font-extrabold text-[#1A241E]">
                           {formatRupiah(priceIdr)}
                         </span>
                         {prod.originalPrice && prod.originalPrice > priceIdr && (
-                          <span className="text-xs sm:text-sm text-[#A1A1AA] line-through font-normal">
+                          <span className="text-xs sm:text-sm text-[#9CA3AF] line-through font-normal">
                             {formatRupiah(prod.originalPrice)}
                           </span>
                         )}
@@ -559,15 +559,15 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
 
         {/* 5. LATEST RELATED NEWS & BLOGS */}
         {otherPosts.length > 0 && (
-          <div className="mt-16 sm:mt-24 pt-10 border-t border-[#EAEAEA]">
+          <div className="mt-16 sm:mt-24 pt-10 border-t border-[#F3F4F6]">
             <div className="text-center mb-10">
-              <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#FAB836] tracking-wider mb-2">
-                <span className="w-6 h-0.5 bg-[#FAB836]" />
-                <span className="text-[#52525B]">Related News &amp; Blogs</span>
+              <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#DB9558] tracking-wider mb-2">
+                <span className="w-6 h-0.5 bg-[#DB9558]" />
+                <span className="text-[#DB9558]">Related News &amp; Blogs</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#18181B] tracking-tight">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1A241E] tracking-tight">
                 Latest Related{' '}
-                <span className="text-[#1E3A2B]">News &amp; Blogs</span>
+                <span className="text-[#1A241E]">News &amp; Blogs</span>
               </h3>
             </div>
 
@@ -576,9 +576,9 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                 <Link
                   key={rPost.id}
                   href={`/blog/${rPost.slug}`}
-                  className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-[#EAEAEA] hover:shadow-md transition-all"
+                  className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-[#F3F4F6] hover:shadow-md transition-all"
                 >
-                  <div className="relative aspect-[16/10] bg-[#F4F4F5] overflow-hidden">
+                  <div className="relative aspect-[16/10] bg-[#F3F4F6] overflow-hidden">
                     <ImageWithSkeleton
                       src={rPost.coverImageUrl}
                       alt={rPost.title}
@@ -586,21 +586,21 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute bottom-3 left-3 bg-[#FAB836] text-[#18181B] font-bold text-xs px-3 py-1 rounded-md shadow-xs z-10">
+                    <span className="absolute bottom-3 left-3 bg-white/90 text-[#1A241E] font-bold text-xs px-3 py-1 rounded-md shadow-xs border border-[#F3F4F6] z-10">
                       {formatDate(rPost.publishedAt)}
                     </span>
                   </div>
 
                   <div className="p-5 flex flex-col flex-1">
-                    <h4 className="font-extrabold text-base sm:text-lg text-[#18181B] group-hover:text-[#1E3A2B] transition-colors mb-2 leading-snug">
+                    <h4 className="font-extrabold text-base sm:text-lg text-[#1A241E] group-hover:text-[#DB9558] transition-colors mb-2 leading-snug">
                       {rPost.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-[#71717A] leading-relaxed mb-4 flex-1 line-clamp-2">
+                    <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed mb-4 flex-1 line-clamp-2">
                       {rPost.excerpt}
                     </p>
-                    <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E3A2B] underline underline-offset-4 group-hover:text-[#2C523B]">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A241E] underline underline-offset-4 group-hover:text-[#DB9558]">
                       <span>Read More</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
                 </Link>

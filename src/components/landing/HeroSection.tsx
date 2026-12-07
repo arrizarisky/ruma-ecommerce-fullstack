@@ -94,17 +94,17 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
         aria-hidden="true"
       >
         <svg width="120" height="60" viewBox="0 0 120 60" fill="none">
-          <circle cx="25" cy="12" r="3" fill="#A1A1AA" />
-          <circle cx="45" cy="8" r="2.5" fill="#D4D4D8" />
-          <circle cx="65" cy="14" r="3" fill="#A1A1AA" />
-          <circle cx="85" cy="10" r="3" fill="#D4D4D8" />
-          <circle cx="35" cy="28" r="3.5" fill="#A1A1AA" />
-          <circle cx="55" cy="24" r="3" fill="#D4D4D8" />
-          <circle cx="75" cy="30" r="3.5" fill="#A1A1AA" />
-          <circle cx="95" cy="26" r="2.5" fill="#D4D4D8" />
-          <circle cx="40" cy="46" r="3" fill="#A1A1AA" />
-          <circle cx="60" cy="48" r="2.5" fill="#D4D4D8" />
-          <circle cx="80" cy="44" r="3" fill="#A1A1AA" />
+          <circle cx="25" cy="12" r="3" fill="#9CA3AF" />
+          <circle cx="45" cy="8" r="2.5" fill="#D1D5DB" />
+          <circle cx="65" cy="14" r="3" fill="#9CA3AF" />
+          <circle cx="85" cy="10" r="3" fill="#D1D5DB" />
+          <circle cx="35" cy="28" r="3.5" fill="#9CA3AF" />
+          <circle cx="55" cy="24" r="3" fill="#D1D5DB" />
+          <circle cx="75" cy="30" r="3.5" fill="#9CA3AF" />
+          <circle cx="95" cy="26" r="2.5" fill="#D1D5DB" />
+          <circle cx="40" cy="46" r="3" fill="#9CA3AF" />
+          <circle cx="60" cy="48" r="2.5" fill="#D1D5DB" />
+          <circle cx="80" cy="44" r="3" fill="#9CA3AF" />
         </svg>
       </div>
 
@@ -118,17 +118,17 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
         >
           {/* Pill Badge */}
           <div className="relative inline-block">
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-gray-50/80 shadow-2xs border border-gray-200/80">
-              <span className="w-7 h-7 rounded-full bg-[#1E3A2B]/10 flex items-center justify-center text-[#1E3A2B] shrink-0">
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 shadow-2xs border border-[#DB9558]/30">
+              <span className="w-7 h-7 rounded-full bg-[#FCF9EA] flex items-center justify-center text-[#DB9558] shrink-0">
                 <Armchair className="w-3.5 h-3.5" />
               </span>
-              <span className="text-xs sm:text-sm font-semibold text-gray-900 tracking-tight">
+              <span className="text-xs sm:text-sm font-semibold text-[#1A241E] tracking-tight">
                 The Best Online Furniture Store
               </span>
             </div>
 
             <div
-              className="absolute -top-3 -right-3 pointer-events-none text-[#F6A925]"
+              className="absolute -top-3 -right-3 pointer-events-none text-[#DB9558]"
               aria-hidden="true"
             >
               <svg
@@ -146,12 +146,12 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
 
           {/* Main Headline */}
           <div className="space-y-4 max-w-xl">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black text-gray-900 tracking-tight leading-[1.12]">
-              Explore Our <span className="text-[#1E3A2B]">Modern</span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black text-[#1A241E] tracking-tight leading-[1.12]">
+              Explore Our <span className="text-[#1A241E]">Modern</span>
               <br />
-              <span className="text-[#1E3A2B]">Furniture Collection</span>
+              <span className="text-[#1A241E]">Furniture Collection</span>
             </h1>
-            <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base md:text-lg text-[#4B5563] leading-relaxed font-normal">
               Platform e-commerce furnitur spesialis apartemen studio dan kamar
               kos. Setiap produk dirancang dengan dimensi presisi, mekanisme
               lipat hidrolik, dan ruang simpan rahasia tanpa kompromi estetika
@@ -163,18 +163,18 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-1">
             <Link
               href="/catalog"
-              className="px-8 py-3.5 rounded-full bg-[#1E3A2B] hover:bg-[#152a1f] text-white font-bold text-sm sm:text-base flex items-center gap-2.5 shadow-sm hover:shadow-md transition-all active:scale-[0.98] group"
+              className="px-8 py-3.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-bold text-sm sm:text-base flex items-center gap-2.5 shadow-sm hover:shadow-md transition-all active:scale-[0.98] group"
             >
               <span>Shop Now</span>
-              <ArrowRight className="w-4 h-4 text-[#F6A925] group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
             </Link>
 
             <button
               type="button"
               onClick={() => onOpenRooms()}
-              className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-gray-900 hover:text-[#1E3A2B] underline underline-offset-4 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#1A241E] hover:text-[#DB9558] underline underline-offset-4 cursor-pointer transition-colors"
             >
-              <Sparkles className="w-4 h-4 text-[#F6A925]" />
+              <Sparkles className="w-4 h-4 text-[#DB9558]" />
               <span>Shop by Room</span>
             </button>
           </div>
@@ -186,8 +186,13 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
                 <div
                   key={src}
                   className={`relative w-10 h-10 rounded-full border-2 border-white overflow-hidden shadow-2xs ${
-                    idx > 0 ? '-ml-2.5' : ''
-                  }`}
+                    [
+                      'bg-[#D97706]',
+                      'bg-[#334155]',
+                      'bg-[#047857]',
+                      'bg-[#DB9558]',
+                    ][idx] ?? 'bg-[#1A241E]'
+                  } ${idx > 0 ? '-ml-2.5' : ''}`}
                 >
                   <Image
                     src={src}
@@ -198,16 +203,16 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
                   />
                 </div>
               ))}
-              <div className="w-10 h-10 rounded-full bg-[#F6A925] text-gray-950 font-extrabold flex items-center justify-center -ml-2.5 border-2 border-white shadow-2xs text-sm relative z-10">
+              <div className="w-10 h-10 rounded-full bg-[#DB9558] text-white font-extrabold flex items-center justify-center -ml-2.5 border-2 border-white shadow-2xs text-sm relative z-10">
                 +
               </div>
             </div>
 
             <div className="space-y-0.5">
-              <div className="text-base font-black text-gray-900 tracking-tight">
+              <div className="text-base font-black text-[#1A241E] tracking-tight">
                 4.9 Ratings+
               </div>
-              <div className="text-xs text-gray-500 font-medium">
+              <div className="text-xs text-[#6B7280] font-medium">
                 Trusted by 50k+ Customers
               </div>
             </div>
@@ -244,12 +249,12 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
                   onClick={() => {
                     if (isSecond) handleNextRoom();
                   }}
-                  className={`w-[82%] sm:w-[68%] lg:w-[66%] shrink-0 bg-white rounded-3xl border border-gray-100 shadow-xs hover:shadow-md p-3.5 sm:p-4 relative flex flex-col justify-between transition-all ${
-                    isSecond ? 'cursor-pointer hover:border-gray-200' : ''
+                  className={`w-[82%] sm:w-[68%] lg:w-[66%] shrink-0 bg-white rounded-3xl border border-[#F3F4F6] shadow-xs hover:shadow-md p-3.5 sm:p-4 relative flex flex-col justify-between transition-all ${
+                    isSecond ? 'cursor-pointer hover:border-[#E5E7EB]' : ''
                   }`}
                 >
                   {/* Image Stage with DB Hotspots */}
-                  <div className="w-full aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden relative group/stage bg-gray-100">
+                  <div className="w-full aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden relative group/stage bg-[#F3F4F6]">
                     <Image
                       src={room.coverImageUrl}
                       alt={room.name}
@@ -285,23 +290,23 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
                             aria-label={`Lihat ${spot.product.name}`}
                           >
                             <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping absolute opacity-75" />
-                            <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-white group-hover/pin:bg-[#1E3A2B] transition-colors relative z-10" />
+                            <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-white group-hover/pin:bg-[#DB9558] transition-colors relative z-10" />
                           </Link>
 
                           {showCallout && (
                             <Link
                               href={`/products/${spot.product.slug}`}
                               onClick={(e) => e.stopPropagation()}
-                              className="hidden sm:inline-flex absolute -top-6 left-7 bg-gray-900/90 hover:bg-gray-900 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/20 shadow-md whitespace-nowrap transition-transform hover:scale-105"
+                              className="hidden sm:inline-flex absolute -top-6 left-7 bg-[#FCF9EA] hover:bg-[#FEF3C7] backdrop-blur-md text-[#1A241E] text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-[#FDE68A] shadow-md whitespace-nowrap transition-transform hover:scale-105"
                             >
                               {formatRupiah(priceIdr)}
                             </Link>
                           )}
 
                           <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover/pin:flex flex-col items-center z-30 pointer-events-none">
-                            <div className="bg-gray-900 text-white text-[10px] font-bold py-1 px-2.5 rounded-lg whitespace-nowrap shadow-xl border border-white/10 text-center">
+                            <div className="bg-[#1A241E] text-white text-[10px] font-bold py-1 px-2.5 rounded-lg whitespace-nowrap shadow-xl border border-white/10 text-center">
                               <div>{spot.note ?? spot.product.name}</div>
-                              <div className="text-[#F6A925] font-semibold">
+                              <div className="text-[#DB9558] font-semibold">
                                 {formatRupiah(priceIdr)}
                               </div>
                             </div>
@@ -314,10 +319,10 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
                   {/* Card Footer */}
                   <div className="flex items-center justify-between pt-3.5 sm:pt-4 px-1">
                     <div className="truncate pr-2">
-                      <h3 className="text-lg sm:text-xl font-black text-gray-900 tracking-tight truncate">
+                      <h3 className="text-lg sm:text-xl font-black text-[#1A241E] tracking-tight truncate">
                         {room.roomType}
                       </h3>
-                      <p className="text-xs sm:text-sm text-gray-500 font-medium mt-0.5 truncate">
+                      <p className="text-xs sm:text-sm text-[#6B7280] font-medium mt-0.5 truncate">
                         {room.dimensionsLabel} • {room.hotspots.length} Produk
                       </p>
                     </div>
@@ -328,7 +333,7 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
                         e.stopPropagation();
                         onOpenRooms(room.slug);
                       }}
-                      className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-[#1E3A2B] hover:bg-[#152a1f] text-white flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+                      className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
                       title={`Jelajahi ${room.roomType}`}
                       aria-label={`Jelajahi ${room.roomType}`}
                     >
@@ -345,7 +350,7 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
             <button
               type="button"
               onClick={handlePrevRoom}
-              className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-[#1E3A2B] hover:bg-[#152a1f] text-white flex items-center justify-center shadow-xs cursor-pointer transition-all hover:scale-105 active:scale-95"
+              className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-white hover:bg-[#FCFBF8] border border-[#E5E7EB] text-[#1A241E] flex items-center justify-center shadow-xs cursor-pointer transition-all hover:scale-105 active:scale-95"
               title="Koleksi Ruangan Sebelumnya"
               aria-label="Previous Room"
             >
@@ -355,7 +360,7 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
             <button
               type="button"
               onClick={handleNextRoom}
-              className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-[#F6A925] hover:bg-[#e09519] text-gray-950 flex items-center justify-center shadow-xs cursor-pointer transition-all hover:scale-105 active:scale-95 font-black"
+              className="w-11 sm:w-12 h-11 sm:h-12 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white flex items-center justify-center shadow-xs cursor-pointer transition-all hover:scale-105 active:scale-95 font-black"
               title="Koleksi Ruangan Berikutnya"
               aria-label="Next Room"
             >

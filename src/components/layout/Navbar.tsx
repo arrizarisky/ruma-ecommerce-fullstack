@@ -275,7 +275,7 @@ export function Navbar({
         <NavbarUrlSync onSync={handleUrlSync} />
       </Suspense>
 
-      <header className="sticky top-0 z-40 bg-white shadow-xs border-b border-[#EAEAEA] transition-all">
+      <header className="sticky top-0 z-40 bg-white shadow-xs border-b border-[#F3F4F6] transition-all">
         {/* Top Promo & Announcement Strip */}
         <NavbarTopStrip
           selectedCity={selectedCity}
@@ -292,8 +292,8 @@ export function Navbar({
               className="text-left group focus:outline-none shrink-0 py-1"
               aria-label="Ruma. Beranda"
             >
-              <span className="font-brand font-black text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#18181B] group-hover:text-[#1E3A2B] transition-colors leading-none select-none inline-block">
-                Ruma<span className="text-[#FAB836]">.</span>
+              <span className="font-brand font-black text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#1A241E] group-hover:text-[#1A241E]/85 transition-colors leading-none select-none inline-block">
+                Ruma<span className="text-[#DB9558]">.</span>
               </span>
             </Link>
 
@@ -316,8 +316,8 @@ export function Navbar({
                 id="header-action-wishlist"
                 className={`p-2 sm:p-2.5 rounded-full transition-colors relative flex items-center justify-center ${
                   isWishlist
-                    ? 'bg-[#1E3A2B]/10 text-[#1E3A2B]'
-                    : 'hover:bg-gray-100/80 text-[#18181B] hover:text-[#1E3A2B]'
+                    ? 'bg-[#1A241E]/10 text-[#1A241E]'
+                    : 'hover:bg-[#F3F4F6] text-[#1A241E] hover:text-[#1A241E]'
                 }`}
                 title="Wishlist Favorit"
                 aria-label="Favorit Saya"
@@ -327,7 +327,7 @@ export function Navbar({
                   strokeWidth={1.8}
                 />
                 {wishlistCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-[#1E3A2B] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
+                  <span className="absolute -top-0.5 -right-0.5 bg-[#1A241E] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
                     {wishlistCount}
                   </span>
                 )}
@@ -338,8 +338,8 @@ export function Navbar({
                 id="header-action-cart"
                 className={`p-2 sm:p-2.5 rounded-full transition-colors relative flex items-center justify-center ${
                   isCart
-                    ? 'bg-[#1E3A2B]/10 text-[#1E3A2B]'
-                    : 'hover:bg-gray-100/80 text-[#18181B] hover:text-[#1E3A2B]'
+                    ? 'bg-[#1A241E]/10 text-[#1A241E]'
+                    : 'hover:bg-[#F3F4F6] text-[#1A241E] hover:text-[#1A241E]'
                 }`}
                 title="Keranjang Belanja"
                 aria-label="Keranjang Belanja"
@@ -349,7 +349,7 @@ export function Navbar({
                   strokeWidth={1.8}
                 />
                 {cartCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-[#FAB836] text-[#18181B] text-[9px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
+                  <span className="absolute -top-0.5 -right-0.5 bg-[#DB9558] text-white text-[9px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
                     {cartCount}
                   </span>
                 )}
@@ -366,7 +366,7 @@ export function Navbar({
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-                className="md:hidden flex items-center gap-1.5 p-2 rounded-full text-[#18181B] hover:bg-[#EAEAEA] active:scale-95 transition-all focus:outline-none ml-1 cursor-pointer"
+                className="md:hidden flex items-center gap-1.5 p-2 rounded-full text-[#1A241E] hover:bg-[#F3F4F6] active:scale-95 transition-all focus:outline-none ml-1 cursor-pointer"
                 aria-label="Buka Menu"
               >
                 {isMobileMenuOpen ? (
@@ -392,7 +392,7 @@ export function Navbar({
         </div>
 
         {/* Lower Navbar Layer: Primary Links & Mega Menu */}
-        <div className="border-t border-[#EAEAEA] bg-white relative">
+        <div className="border-t border-[#F3F4F6] bg-[#FCFBF8] relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 relative">
             <div className="flex items-center justify-between gap-4 py-3 sm:py-3.5">
               <nav
@@ -402,10 +402,10 @@ export function Navbar({
                 <Link
                   href="/"
                   id="nav-link-home"
-                  className={`text-sm sm:text-base font-semibold transition-colors whitespace-nowrap py-1 ${
+                  className={`text-sm sm:text-base font-semibold transition-colors whitespace-nowrap py-1 border-b-2 ${
                     isHome
-                      ? 'text-[#1E3A2B] font-bold'
-                      : 'text-[#27272A] hover:text-[#1E3A2B]'
+                      ? 'text-[#1A241E] border-[#DB9558] font-bold'
+                      : 'text-[#4B5563] border-transparent hover:text-[#1A241E]'
                   }`}
                 >
                   Home
@@ -414,17 +414,19 @@ export function Navbar({
                 <Link
                   href="/catalog"
                   id="nav-link-shop"
-                  className={`text-sm sm:text-base font-semibold transition-colors whitespace-nowrap py-1 ${
+                  className={`text-sm sm:text-base font-semibold transition-colors whitespace-nowrap py-1 border-b-2 ${
                     isCatalog
-                      ? 'text-[#1E3A2B] font-bold'
-                      : 'text-[#27272A] hover:text-[#1E3A2B]'
+                      ? 'text-[#1A241E] border-[#DB9558] font-bold'
+                      : 'text-[#4B5563] border-transparent hover:text-[#1A241E]'
                   }`}
                 >
                   Shop
                 </Link>
 
                 <div
-                  className="relative py-1"
+                  className={`relative py-1 border-b-2 transition-colors ${
+                    isCategoriesOpen ? 'border-[#DB9558]' : 'border-transparent'
+                  }`}
                   onMouseEnter={handleCategoriesMouseEnter}
                   onMouseLeave={handleCategoriesMouseLeave}
                 >
@@ -438,16 +440,16 @@ export function Navbar({
                     }}
                     className={`flex items-center gap-1.5 text-sm sm:text-base font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       isCategoriesOpen
-                        ? 'text-[#1E3A2B] font-bold'
-                        : 'text-[#27272A] hover:text-[#1E3A2B]'
+                        ? 'text-[#1A241E] font-bold'
+                        : 'text-[#4B5563] hover:text-[#1A241E]'
                     }`}
                   >
                     <span>Categories</span>
                     <ChevronDown
                       className={`w-4 h-4 transition-transform duration-200 ${
                         isCategoriesOpen
-                          ? 'rotate-180 text-[#1E3A2B]'
-                          : 'text-[#71717A]'
+                          ? 'rotate-180 text-[#1A241E]'
+                          : 'text-[#9CA3AF]'
                       }`}
                     />
                   </button>
@@ -456,10 +458,10 @@ export function Navbar({
                 <Link
                   href="/about"
                   id="nav-link-about-us"
-                  className={`text-sm sm:text-base font-semibold transition-colors whitespace-nowrap py-1 ${
+                  className={`text-sm sm:text-base font-semibold transition-colors whitespace-nowrap py-1 border-b-2 ${
                     isAbout
-                      ? 'text-[#1E3A2B] font-bold'
-                      : 'text-[#27272A] hover:text-[#1E3A2B]'
+                      ? 'text-[#1A241E] border-[#DB9558] font-bold'
+                      : 'text-[#4B5563] border-transparent hover:text-[#1A241E]'
                   }`}
                 >
                   About Us
@@ -469,7 +471,7 @@ export function Navbar({
                   type="button"
                   id="nav-link-contact-us"
                   onClick={handleContactClick}
-                  className="text-sm sm:text-base font-semibold text-[#27272A] hover:text-[#1E3A2B] transition-colors cursor-pointer whitespace-nowrap py-1"
+                  className="text-sm sm:text-base font-semibold text-[#4B5563] border-b-2 border-transparent hover:text-[#1A241E] transition-colors cursor-pointer whitespace-nowrap py-1"
                 >
                   Contact Us
                 </button>
@@ -477,10 +479,10 @@ export function Navbar({
                 <Link
                   href="/blog/sofa-guide"
                   id="nav-link-blog"
-                  className={`text-sm sm:text-base font-semibold transition-colors whitespace-nowrap py-1 ${
+                  className={`text-sm sm:text-base font-semibold transition-colors whitespace-nowrap py-1 border-b-2 ${
                     isBlog
-                      ? 'text-[#1E3A2B] font-bold'
-                      : 'text-[#27272A] hover:text-[#1E3A2B]'
+                      ? 'text-[#1A241E] border-[#DB9558] font-bold'
+                      : 'text-[#4B5563] border-transparent hover:text-[#1A241E]'
                   }`}
                 >
                   Blog
@@ -489,7 +491,7 @@ export function Navbar({
                 <Link
                   href="/?view=rooms"
                   id="nav-link-shop-by-room"
-                  className="text-sm sm:text-base font-semibold text-[#27272A] hover:text-[#1E3A2B] transition-colors whitespace-nowrap py-1"
+                  className="text-sm sm:text-base font-semibold text-[#4B5563] border-b-2 border-transparent hover:text-[#1A241E] transition-colors whitespace-nowrap py-1"
                 >
                   Shop by Room
                 </Link>
@@ -497,10 +499,10 @@ export function Navbar({
                 <Link
                   href="/moodboard"
                   id="nav-link-moodboard"
-                  className={`text-sm sm:text-base font-semibold transition-colors whitespace-nowrap py-1 ${
+                  className={`text-sm sm:text-base font-semibold transition-colors whitespace-nowrap py-1 border-b-2 ${
                     isMoodboard
-                      ? 'text-[#1E3A2B] font-bold'
-                      : 'text-[#27272A] hover:text-[#1E3A2B]'
+                      ? 'text-[#1A241E] border-[#DB9558] font-bold'
+                      : 'text-[#DB9558] border-transparent hover:text-[#1A241E]'
                   }`}
                 >
                   Moodboard 2D
@@ -508,20 +510,20 @@ export function Navbar({
               </nav>
 
               {/* Right Quick Shortcuts */}
-              <div className="hidden lg:flex items-center gap-4 text-xs text-[#71717A] shrink-0 font-medium">
+              <div className="hidden lg:flex items-center gap-4 text-xs text-[#4B5563] shrink-0 font-medium">
                 <Link
                   href="/track"
                   id="nav-link-track-cargo"
                   className={`flex items-center gap-1.5 transition-colors ${
                     isOrders
-                      ? 'text-[#1E3A2B] font-bold'
-                      : 'hover:text-[#1E3A2B]'
+                      ? 'text-[#1A241E] font-bold'
+                      : 'hover:text-[#1A241E]'
                   }`}
                 >
-                  <Truck className="w-3.5 h-3.5 text-[#FAB836]" />
+                  <Truck className="w-3.5 h-3.5 text-[#DB9558]" />
                   <span>Lacak Pesanan</span>
                 </Link>
-                <span className="text-[#D4D4D8]">|</span>
+                <span className="text-[#D1D5DB]">|</span>
                 <button
                   type="button"
                   id="nav-link-room-dimension"
@@ -531,11 +533,11 @@ export function Navbar({
                   onClick={handleToggleFilter}
                   className={`transition-colors flex items-center gap-1.5 cursor-pointer ${
                     isFilterOpen || hasActiveFilters
-                      ? 'text-[#1E3A2B] font-bold'
-                      : 'hover:text-[#1E3A2B]'
+                      ? 'text-[#1A241E] font-bold'
+                      : 'hover:text-[#1A241E]'
                   }`}
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#1E3A2B]" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#97A87A]" />
                   <span>Cek Dimensi</span>
                 </button>
               </div>

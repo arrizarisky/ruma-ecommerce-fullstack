@@ -172,41 +172,41 @@ export function ProductDetailView({
   return (
     <div className="bg-white min-h-screen">
       {/* Top Breadcrumb Bar */}
-      <div className="border-b border-gray-100 bg-white">
+      <div className="border-b border-[#F3F4F6] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-          <div className="flex items-center gap-2 text-gray-500 overflow-x-auto py-0.5">
+          <div className="flex items-center gap-2 text-[#6B7280] overflow-x-auto py-0.5">
             <Link
               href="/catalog"
               id="back-to-catalog-btn"
-              className="flex items-center gap-1.5 font-bold text-gray-900 hover:text-[#1E3A2B] transition-colors py-1 px-2.5 rounded-lg hover:bg-gray-100 shrink-0"
+              className="flex items-center gap-1.5 font-bold text-[#1A241E] hover:text-[#DB9558] transition-colors py-1 px-2.5 rounded-lg hover:bg-[#FCFBF8] shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Kembali ke Katalog</span>
             </Link>
-            <span className="text-gray-300">/</span>
+            <span className="text-[#D1D5DB]">/</span>
             <Link
               href={`/catalog?category=${encodeURIComponent(
                 product.categorySlug
               )}`}
-              className="shrink-0 hover:text-[#1E3A2B] transition-colors"
+              className="shrink-0 hover:text-[#1A241E] transition-colors"
             >
               {product.categoryName}
             </Link>
-            <span className="text-gray-300">/</span>
-            <span className="font-semibold text-gray-900 truncate max-w-[200px] sm:max-w-xs">
+            <span className="text-[#D1D5DB]">/</span>
+            <span className="font-semibold text-[#1A241E] truncate max-w-[200px] sm:max-w-xs">
               {product.name}
             </span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="inline-flex items-center bg-gray-100 p-0.5 rounded-xl text-xs font-semibold">
+            <div className="inline-flex items-center bg-[#FCFBF8] border border-[#F3F4F6] p-0.5 rounded-xl text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setCurrency('IDR')}
                 className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                   currency === 'IDR'
-                    ? 'bg-white text-gray-900 shadow-xs font-bold'
-                    : 'text-gray-500 hover:text-gray-900'
+                    ? 'bg-white text-[#1A241E] shadow-xs font-bold'
+                    : 'text-[#6B7280] hover:text-[#1A241E]'
                 }`}
               >
                 IDR (Rp)
@@ -216,8 +216,8 @@ export function ProductDetailView({
                 onClick={() => setCurrency('USD')}
                 className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                   currency === 'USD'
-                    ? 'bg-white text-gray-900 shadow-xs font-bold'
-                    : 'text-gray-500 hover:text-gray-900'
+                    ? 'bg-white text-[#1A241E] shadow-xs font-bold'
+                    : 'text-[#6B7280] hover:text-[#1A241E]'
                 }`}
               >
                 USD ($)
@@ -230,8 +230,8 @@ export function ProductDetailView({
               id="toggle-compare-header-btn"
               className={`p-2 rounded-xl border transition-colors cursor-pointer ${
                 compared
-                  ? 'border-[#1E3A2B] bg-[#1E3A2B]/10 text-[#1E3A2B]'
-                  : 'border-gray-200 bg-white text-gray-600 hover:text-[#1E3A2B]'
+                  ? 'border-[#DB9558] bg-[#FCF9EA] text-[#1A241E]'
+                  : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:text-[#1A241E]'
               }`}
               title={compared ? 'Hapus dari Komparasi' : 'Bandingkan Produk'}
               aria-label="Bandingkan Produk"
@@ -288,9 +288,9 @@ export function ProductDetailView({
         {/* Product Tabs */}
         <div
           id="product-tabs-section"
-          className="mt-16 pt-8 border-t border-gray-100 scroll-mt-24"
+          className="mt-16 pt-8 border-t border-[#F3F4F6] scroll-mt-24"
         >
-          <div className="flex items-center justify-center gap-6 sm:gap-14 md:gap-20 border-b border-gray-200/80 mb-8 sm:mb-10 overflow-x-auto">
+          <div className="flex items-center justify-center gap-6 sm:gap-14 md:gap-20 border-b border-[#E5E7EB] mb-8 sm:mb-10 overflow-x-auto">
             {(
               [
                 { id: 'description', label: 'Description' },
@@ -307,13 +307,13 @@ export function ProductDetailView({
                   id={`tab-btn-${tab.id}`}
                   className={`relative pb-3.5 sm:pb-4 text-sm sm:text-lg transition-colors cursor-pointer whitespace-nowrap ${
                     isActive
-                      ? 'text-[#1E3A2B] font-bold'
-                      : 'text-gray-400 hover:text-gray-700 font-semibold'
+                      ? 'text-[#1A241E] font-bold'
+                      : 'text-[#6B7280] hover:text-[#1A241E] font-semibold'
                   }`}
                 >
                   <span>{tab.label}</span>
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#1E3A2B] rounded-full" />
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#DB9558] rounded-full" />
                   )}
                 </button>
               );
@@ -347,16 +347,16 @@ export function ProductDetailView({
 
         {/* Related Products Carousel */}
         {relatedProducts.length > 0 && (
-          <div className="mt-16 sm:mt-20 pt-12 sm:pt-16 border-t border-gray-100">
+          <div className="mt-16 sm:mt-20 pt-12 sm:pt-16 border-t border-[#F3F4F6]">
             <div className="flex flex-col items-center justify-center text-center mb-8 sm:mb-10">
               <div className="inline-flex items-center gap-2 mb-2.5">
-                <span className="w-5 h-0.5 bg-[#F6A925] rounded-full inline-block" />
-                <span className="text-xs sm:text-sm font-medium text-gray-700 tracking-wide">
+                <span className="w-5 h-0.5 bg-[#DB9558] rounded-full inline-block" />
+                <span className="text-xs sm:text-sm font-medium text-[#DB9558] tracking-wide">
                   Related Products
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
-                Explore <span className="text-[#1E3A2B]">Related Products</span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1A241E] tracking-tight">
+                Explore <span className="text-[#1A241E]">Related Products</span>
               </h2>
             </div>
 
@@ -365,7 +365,7 @@ export function ProductDetailView({
                 type="button"
                 onClick={() => scrollRelated('left')}
                 aria-label="Geser produk terkait ke kiri"
-                className="hidden sm:flex absolute -left-4 top-1/3 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-md border border-gray-200 items-center justify-center hover:border-[#1E3A2B] text-gray-800 cursor-pointer"
+                className="hidden sm:flex absolute -left-4 top-1/3 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-md border border-[#E5E7EB] items-center justify-center hover:border-[#1A241E] text-[#1A241E] cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -374,7 +374,7 @@ export function ProductDetailView({
                 type="button"
                 onClick={() => scrollRelated('right')}
                 aria-label="Geser produk terkait ke kanan"
-                className="hidden sm:flex absolute -right-4 top-1/3 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-md border border-gray-200 items-center justify-center hover:border-[#1E3A2B] text-gray-800 cursor-pointer"
+                className="hidden sm:flex absolute -right-4 top-1/3 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-md border border-[#E5E7EB] items-center justify-center hover:border-[#1A241E] text-[#1A241E] cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -402,9 +402,9 @@ export function ProductDetailView({
                       key={rel.id}
                       className="w-[250px] sm:w-[275px] shrink-0 snap-start flex flex-col group/card"
                     >
-                      <div className="relative rounded-3xl bg-[#F4F5F7] p-5 aspect-square flex items-center justify-center overflow-hidden transition-colors group-hover/card:bg-[#EEF0F3]">
+                      <div className="relative rounded-3xl bg-[#F3F4F6] border border-[#F3F4F6] p-5 aspect-square flex items-center justify-center overflow-hidden transition-colors group-hover/card:border-[#E5E7EB]">
                         {discountPercent > 0 && (
-                          <span className="absolute top-3.5 left-3.5 bg-[#1E3A2B] text-white text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs z-10 pointer-events-none">
+                          <span className="absolute top-3.5 left-3.5 bg-[#1A241E] text-white text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs z-10 pointer-events-none">
                             {discountPercent}% off
                           </span>
                         )}
@@ -425,7 +425,7 @@ export function ProductDetailView({
                               className={`w-4 h-4 transition-colors ${
                                 relWishlisted
                                   ? 'fill-red-500 text-red-500'
-                                  : 'text-gray-700 hover:text-red-500'
+                                  : 'text-[#1A241E] hover:text-red-500'
                               }`}
                             />
                           </button>
@@ -434,7 +434,7 @@ export function ProductDetailView({
                             href={relHref}
                             title="Lihat Detail Produk"
                             aria-label={`Lihat detail ${rel.name}`}
-                            className="w-8 h-8 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-gray-700 hover:text-[#1E3A2B] transition-all"
+                            className="w-8 h-8 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-[#1A241E] hover:text-[#DB9558] transition-all"
                           >
                             <Maximize2 className="w-4 h-4" />
                           </Link>
@@ -455,7 +455,7 @@ export function ProductDetailView({
                             }
                             title="Tambah ke Keranjang"
                             aria-label={`Tambah ${rel.name} ke Keranjang`}
-                            className="w-8 h-8 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-gray-700 hover:text-[#1E3A2B] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                            className="w-8 h-8 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-[#1A241E] hover:text-[#DB9558] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                           >
                             <ShoppingBag className="w-4 h-4" />
                           </button>
@@ -475,11 +475,11 @@ export function ProductDetailView({
 
                       <div className="mt-3.5 space-y-1">
                         <div className="flex items-center justify-between text-xs sm:text-sm">
-                          <span className="text-gray-400 font-normal">
+                          <span className="text-[#6B7280] font-normal">
                             {rel.categoryName}
                           </span>
-                          <div className="flex items-center gap-1 font-bold text-gray-900">
-                            <Star className="w-3.5 h-3.5 fill-[#F6A925] text-[#F6A925]" />
+                          <div className="flex items-center gap-1 font-bold text-[#1A241E]">
+                            <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
                             <span>
                               {rel.rating !== null && rel.reviewCount > 0
                                 ? rel.rating.toFixed(1)
@@ -489,19 +489,19 @@ export function ProductDetailView({
                         </div>
 
                         <Link href={relHref}>
-                          <h3 className="font-bold text-sm sm:text-base text-gray-900 line-clamp-1 group-hover/card:text-[#1E3A2B] transition-colors">
+                          <h3 className="font-bold text-sm sm:text-base text-[#1A241E] line-clamp-1 group-hover/card:text-[#DB9558] transition-colors">
                             {rel.name}
                           </h3>
                         </Link>
 
                         <div className="flex items-baseline gap-2 pt-0.5">
-                          <span className="font-bold text-sm sm:text-base text-gray-900">
+                          <span className="font-bold text-sm sm:text-base text-[#1A241E]">
                             {currency === 'USD'
                               ? formatUsd(priceIdr)
                               : formatRupiah(priceIdr)}
                           </span>
                           {rel.originalPrice && rel.originalPrice > priceIdr && (
-                            <span className="text-xs sm:text-sm text-gray-400 line-through font-normal">
+                            <span className="text-xs sm:text-sm text-[#9CA3AF] line-through font-normal">
                               {currency === 'USD'
                                 ? formatUsd(rel.originalPrice)
                                 : formatRupiah(rel.originalPrice)}

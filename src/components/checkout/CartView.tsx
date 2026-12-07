@@ -68,25 +68,25 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
     currency === 'USD' ? formatUsd(idr) : formatRupiah(idr);
 
   return (
-    <div className="min-h-screen bg-white text-[#18181B] selection:bg-[#1E3A2B]/15">
+    <div className="min-h-screen bg-[#FAFAF7] text-[#1A241E] selection:bg-[#DB9558]/20">
       {/* Top Breadcrumb Bar */}
-      <div className="border-b border-gray-100 bg-white">
+      <div className="border-b border-[#F3F4F6] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-          <div className="flex items-center gap-2 text-gray-500 overflow-x-auto py-0.5">
+          <div className="flex items-center gap-2 text-[#6B7280] overflow-x-auto py-0.5">
             <Link
               href="/catalog"
               id="cart-back-to-shop-btn"
-              className="flex items-center gap-1.5 font-bold text-gray-900 hover:text-[#1E3A2B] transition-colors py-1 px-2.5 rounded-lg hover:bg-gray-100 shrink-0"
+              className="flex items-center gap-1.5 font-bold text-[#1A241E] hover:text-[#DB9558] transition-colors py-1 px-2.5 rounded-lg hover:bg-[#FCFBF8] shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Kembali ke Belanja</span>
             </Link>
-            <span className="text-gray-300">/</span>
-            <span className="font-semibold text-gray-900 truncate">
+            <span className="text-[#D1D5DB]">/</span>
+            <span className="font-semibold text-[#1A241E] truncate">
               Keranjang Belanja
             </span>
             {activeSummary.itemCount > 0 && (
-              <span className="ml-1 px-2.5 py-0.5 rounded-full bg-[#1E3A2B]/10 text-[#1E3A2B] font-bold text-[11px]">
+              <span className="ml-1 px-2.5 py-0.5 rounded-full bg-[#FFFBEB] border border-[#FEF3C7] text-[#DB9558] font-bold text-[11px]">
                 {activeSummary.itemCount}{' '}
                 {activeSummary.itemCount === 1 ? 'unit' : 'unit'}
               </span>
@@ -94,15 +94,15 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <div className="inline-flex items-center bg-gray-100 p-0.5 rounded-xl text-xs font-semibold">
+            <div className="inline-flex items-center bg-[#F3F4F6] p-0.5 rounded-xl text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setCurrency('IDR')}
                 id="cart-currency-idr"
                 className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                   currency === 'IDR'
-                    ? 'bg-white text-gray-900 shadow-xs font-bold'
-                    : 'text-gray-500 hover:text-gray-900'
+                    ? 'bg-white text-[#1A241E] shadow-xs font-bold'
+                    : 'text-[#6B7280] hover:text-[#1A241E]'
                 }`}
               >
                 IDR (Rp)
@@ -113,8 +113,8 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                 id="cart-currency-usd"
                 className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                   currency === 'USD'
-                    ? 'bg-white text-gray-900 shadow-xs font-bold'
-                    : 'text-gray-500 hover:text-gray-900'
+                    ? 'bg-white text-[#1A241E] shadow-xs font-bold'
+                    : 'text-[#6B7280] hover:text-[#1A241E]'
                 }`}
               >
                 USD ($)
@@ -126,7 +126,7 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                 type="button"
                 onClick={() => void clearCart()}
                 id="cart-clear-header-btn"
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-red-600 transition-colors py-1 px-2.5 rounded-lg hover:bg-red-50 cursor-pointer font-medium"
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[#6B7280] hover:text-red-600 transition-colors py-1 px-2.5 rounded-lg hover:bg-red-50 cursor-pointer font-medium"
                 title="Kosongkan Keranjang"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -139,15 +139,15 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {!isAuthenticated ? (
-          <div className="bg-[#F6F7F9] rounded-3xl border border-gray-100 p-10 sm:p-16 text-center max-w-xl mx-auto shadow-xs space-y-5">
-            <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto text-[#1E3A2B] shadow-xs">
+          <div className="bg-white rounded-3xl border border-[#F3F4F6] p-10 sm:p-16 text-center max-w-xl mx-auto shadow-xs space-y-5">
+            <div className="w-20 h-20 bg-[#FCF9EA] rounded-full flex items-center justify-center mx-auto text-[#DB9558] shadow-xs">
               <ShoppingBag className="w-10 h-10 stroke-[1.5]" />
             </div>
             <div className="space-y-2">
-              <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
+              <h1 className="text-xl sm:text-2xl font-bold text-[#1A241E]">
                 Masuk untuk Mengakses Keranjang Belanja
               </h1>
-              <p className="text-sm text-gray-500 max-w-sm mx-auto leading-relaxed">
+              <p className="text-sm text-[#6B7280] max-w-sm mx-auto leading-relaxed">
                 Seluruh item keranjang, pilihan jasa perakitan, dan estimasi
                 ongkir kargo Anda disimpan aman di database akun RUMA.
               </p>
@@ -155,34 +155,34 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
               <Link
                 href="/login?next=/cart"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#1E3A2B] hover:bg-[#152a1f] text-white font-semibold text-sm transition-all shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-sm transition-all shadow-sm"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Masuk Akun RUMA</span>
               </Link>
               <Link
                 href="/catalog"
-                className="px-7 py-3.5 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-800 font-semibold text-sm transition-colors"
+                className="px-7 py-3.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FCFBF8] text-[#1A241E] font-semibold text-sm transition-colors"
               >
                 Jelajahi Katalog
               </Link>
             </div>
           </div>
         ) : items.length === 0 ? (
-          <div className="bg-[#F6F7F9] rounded-3xl border border-gray-100 p-10 sm:p-16 text-center max-w-xl mx-auto shadow-xs">
-            <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-5 text-[#1E3A2B] shadow-xs">
+          <div className="bg-white rounded-3xl border border-[#F3F4F6] p-10 sm:p-16 text-center max-w-xl mx-auto shadow-xs">
+            <div className="w-20 h-20 bg-[#ECFDF5] rounded-full flex items-center justify-center mx-auto mb-5 text-[#97A87A] shadow-xs">
               <ShoppingBag className="w-10 h-10 stroke-[1.5]" />
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#1A241E] mb-2">
               Keranjang Belanja Masih Kosong
             </h1>
-            <p className="text-sm text-gray-500 mb-8 max-w-sm mx-auto leading-relaxed">
+            <p className="text-sm text-[#6B7280] mb-8 max-w-sm mx-auto leading-relaxed">
               Anda belum menambahkan furnitur ke dalam keranjang. Jelajahi
               koleksi furnitur multifungsi hemat ruang kami sekarang.
             </p>
             <Link
               href="/catalog"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#1E3A2B] hover:bg-[#152a1f] text-white font-semibold text-sm transition-all shadow-sm active:scale-98"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-sm transition-all shadow-sm active:scale-98"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Mulai Belanja</span>
@@ -192,8 +192,8 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Column: Cart Table */}
             <div className="lg:col-span-8 space-y-6">
-              <div className="bg-white rounded-3xl border border-gray-200/80 p-4 sm:p-7 shadow-xs">
-                <div className="bg-[#F6F7F9] text-gray-700 font-bold text-xs uppercase tracking-wider py-3.5 px-6 rounded-2xl border border-gray-100 select-none hidden md:block">
+              <div className="bg-white rounded-3xl border border-[#F3F4F6] p-4 sm:p-7 shadow-xs">
+                <div className="bg-[#FCFBF8] text-[#4B5563] font-bold text-xs uppercase tracking-wider py-3.5 px-6 rounded-2xl border border-[#F3F4F6] select-none hidden md:block">
                   <div className="grid grid-cols-12 items-center w-full">
                     <div className="col-span-6 pl-8 text-left">Produk</div>
                     <div className="col-span-2 text-center">Harga</div>
@@ -202,8 +202,8 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                   </div>
                 </div>
 
-                <div className="md:hidden flex items-center justify-between pb-3 border-b border-gray-100 mb-2">
-                  <h2 className="font-bold text-gray-900 text-base">
+                <div className="md:hidden flex items-center justify-between pb-3 border-b border-[#F3F4F6] mb-2">
+                  <h2 className="font-bold text-[#1A241E] text-base">
                     Daftar Produk ({activeSummary.itemCount})
                   </h2>
                   <button
@@ -215,7 +215,7 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                   </button>
                 </div>
 
-                <div className="divide-y divide-gray-100">
+                <div className="divide-y divide-[#F3F4F6]">
                   {items.map((item) => {
                     const isMutating = mutatingVariantIds.includes(
                       item.variantId
@@ -237,14 +237,14 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                             onClick={() => void removeItem(item.variantId)}
                             aria-label={`Hapus ${item.productName}`}
                             title="Hapus produk"
-                            className="w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer shrink-0 mt-1 sm:mt-0 disabled:opacity-40"
+                            className="w-8 h-8 rounded-full flex items-center justify-center text-[#9CA3AF] hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer shrink-0 mt-1 sm:mt-0 disabled:opacity-40"
                           >
                             <X className="w-4 h-4" />
                           </button>
 
                           <Link
                             href={detailHref}
-                            className="w-18 h-18 sm:w-22 sm:h-22 shrink-0 bg-[#F6F7F9] rounded-2xl p-2 border border-gray-100 flex items-center justify-center overflow-hidden relative group-hover:bg-[#ECEEF1] transition-colors"
+                            className="w-18 h-18 sm:w-22 sm:h-22 shrink-0 bg-[#F3F4F6] rounded-2xl p-2 border border-[#F3F4F6] flex items-center justify-center overflow-hidden relative group-hover:bg-[#E5E7EB]/60 transition-colors"
                           >
                             <ImageWithSkeleton
                               src={item.imageUrl}
@@ -258,13 +258,13 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
 
                           <div className="min-w-0 flex-1">
                             <Link href={detailHref}>
-                              <h3 className="font-bold text-sm sm:text-base text-gray-900 hover:text-[#1E3A2B] transition-colors truncate">
+                              <h3 className="font-bold text-sm sm:text-base text-[#1A241E] hover:text-[#DB9558] transition-colors truncate">
                                 {item.productName}
                               </h3>
                             </Link>
 
                             <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gray-100 text-xs text-gray-700 font-medium">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F3F4F6] text-xs text-[#4B5563] font-medium">
                                 <span
                                   className="w-2.5 h-2.5 rounded-full border border-black/10 shrink-0"
                                   style={{ backgroundColor: item.colorHex }}
@@ -273,13 +273,13 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                               </span>
 
                               {item.isSpaceSaver && (
-                                <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#1E3A2B]/10 text-[#1E3A2B] text-[11px] font-bold">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#047857] text-[11px] font-bold">
                                   Hemat Ruang
                                 </span>
                               )}
                             </div>
 
-                            <div className="text-[11px] text-gray-500 mt-1 font-mono">
+                            <div className="text-[11px] text-[#6B7280] mt-1 font-mono">
                               {formatDimensions({
                                 length: item.lengthCm,
                                 width: item.widthCm,
@@ -294,19 +294,19 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                                 checkout.
                               </p>
                             ) : item.quantity > item.stock ? (
-                              <p className="text-[11px] font-bold text-amber-700 mt-1">
+                              <p className="text-[11px] font-bold text-[#92400E] mt-1">
                                 Stok tersisa {item.stock} unit — kurangi jumlah
                                 terlebih dahulu.
                               </p>
                             ) : item.stock <= 5 ? (
-                              <p className="text-[11px] font-semibold text-amber-700 mt-1">
+                              <p className="text-[11px] font-semibold text-[#DB9558] mt-1">
                                 Sisa stok {item.stock} unit
                               </p>
                             ) : null}
 
                             {item.assemblyAvailable && (
-                              <div className="mt-2.5 pt-2 border-t border-gray-100/70">
-                                <label className="inline-flex items-center gap-2 text-xs text-gray-600 hover:text-gray-900 cursor-pointer select-none">
+                              <div className="mt-2.5 pt-2 border-t border-[#F3F4F6]">
+                                <label className="inline-flex items-center gap-2 text-xs text-[#4B5563] hover:text-[#1A241E] cursor-pointer select-none">
                                   <input
                                     type="checkbox"
                                     disabled={isMutating}
@@ -316,12 +316,12 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                                         includeAssembly: e.target.checked,
                                       })
                                     }
-                                    className="w-3.5 h-3.5 rounded border-gray-300 text-[#1E3A2B] focus:ring-[#1E3A2B] cursor-pointer accent-[#1E3A2B]"
+                                    className="w-3.5 h-3.5 rounded border-[#D1D5DB] text-[#1A241E] focus:ring-[#1A241E] cursor-pointer accent-[#1A241E]"
                                   />
                                   <span className="flex flex-wrap items-center gap-1">
-                                    <Wrench className="w-3 h-3 text-[#1E3A2B]" />
+                                    <Wrench className="w-3 h-3 text-[#97A87A]" />
                                     <span>Tambah Jasa Rakit</span>
-                                    <span className="font-semibold text-[#1E3A2B]">
+                                    <span className="font-semibold text-[#97A87A]">
                                       (+{formatPrice(item.assemblyFee)}/unit)
                                     </span>
                                   </span>
@@ -330,22 +330,22 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                             )}
 
                             <div className="md:hidden mt-2.5 flex items-center justify-between">
-                              <span className="text-xs font-semibold text-gray-900">
+                              <span className="text-xs font-semibold text-[#1A241E]">
                                 {formatPrice(item.price)}
                               </span>
-                              <span className="text-xs font-extrabold text-[#1E3A2B]">
+                              <span className="text-xs font-extrabold text-[#1A241E]">
                                 Sub: {formatPrice(item.lineSubtotal)}
                               </span>
                             </div>
                           </div>
                         </div>
 
-                        <div className="col-span-2 hidden md:block text-center font-medium text-sm sm:text-base text-gray-900">
+                        <div className="col-span-2 hidden md:block text-center font-medium text-sm sm:text-base text-[#1A241E]">
                           {formatPrice(item.price)}
                         </div>
 
                         <div className="col-span-2 flex justify-center items-center">
-                          <div className="inline-flex items-center justify-between border border-gray-200 rounded-full h-11 bg-white px-1 shadow-2xs min-w-[104px]">
+                          <div className="inline-flex items-center justify-between border border-[#E5E7EB] rounded-full h-11 bg-white px-1 shadow-2xs min-w-[104px]">
                             <button
                               type="button"
                               disabled={isMutating}
@@ -359,11 +359,11 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                                 }
                               }}
                               aria-label="Kurangi kuantitas"
-                              className="w-8 h-8 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors cursor-pointer disabled:opacity-40"
+                              className="w-8 h-8 rounded-full flex items-center justify-center text-[#6B7280] hover:text-[#1A241E] hover:bg-[#F3F4F6] transition-colors cursor-pointer disabled:opacity-40"
                             >
                               <Minus className="w-3.5 h-3.5" />
                             </button>
-                            <span className="w-9 text-center font-semibold text-gray-900 text-sm select-none">
+                            <span className="w-9 text-center font-semibold text-[#1A241E] text-sm select-none">
                               {item.quantity}
                             </span>
                             <button
@@ -380,14 +380,14 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                                 })
                               }
                               aria-label="Tambah kuantitas"
-                              className="w-8 h-8 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                              className="w-8 h-8 rounded-full flex items-center justify-center text-[#6B7280] hover:text-[#1A241E] hover:bg-[#F3F4F6] transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                             >
                               <Plus className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         </div>
 
-                        <div className="col-span-2 hidden md:block text-right pr-2 font-extrabold text-sm sm:text-base text-gray-950">
+                        <div className="col-span-2 hidden md:block text-right pr-2 font-extrabold text-sm sm:text-base text-[#1A241E]">
                           {formatPrice(item.lineSubtotal)}
                         </div>
                       </div>
@@ -397,8 +397,8 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
-                <p className="text-xs text-gray-500 flex items-center gap-1.5">
-                  <Scale className="w-3.5 h-3.5 text-[#7A907C] shrink-0" />
+                <p className="text-xs text-[#6B7280] flex items-center gap-1.5">
+                  <Scale className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
                   <span>
                     Maksimal 20 unit per varian. Harga produk &amp; biaya rakit
                     tervalidasi langsung dari PostgreSQL.
@@ -407,7 +407,7 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                 <button
                   type="button"
                   onClick={() => void clearCart()}
-                  className="text-gray-500 hover:text-red-600 font-medium text-sm underline cursor-pointer transition-colors self-start sm:self-auto"
+                  className="text-[#6B7280] hover:text-red-600 font-medium text-sm underline cursor-pointer transition-colors self-start sm:self-auto"
                 >
                   Kosongkan Keranjang
                 </button>
@@ -416,87 +416,87 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
 
             {/* Right Column: Order Summary */}
             <div className="lg:col-span-4">
-              <div className="bg-[#F6F7F9] rounded-3xl p-6 sm:p-7 border border-gray-100 shadow-xs lg:sticky lg:top-24">
-                <div className="flex items-center justify-between pb-4 border-b border-gray-200/70">
-                  <h2 className="text-lg font-bold text-gray-900">
+              <div className="bg-[#FCFBF8] rounded-3xl p-6 sm:p-7 border border-[#F3F4F6] shadow-xs lg:sticky lg:top-24">
+                <div className="flex items-center justify-between pb-4 border-b border-[#E5E7EB]">
+                  <h2 className="text-lg font-bold text-[#1A241E]">
                     Ringkasan Belanja
                   </h2>
-                  <span className="text-xs font-semibold text-[#1E3A2B] bg-[#1E3A2B]/10 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-semibold text-[#DB9558] bg-[#FFFBEB] border border-[#FEF3C7] px-2.5 py-1 rounded-full">
                     {activeSummary.itemCount} Unit
                   </span>
                 </div>
 
                 {/* Volumetric Weight Box */}
-                <div className="mt-4 p-3.5 rounded-2xl bg-white border border-gray-200/70 space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between font-bold text-gray-900">
+                <div className="mt-4 p-3.5 rounded-2xl bg-white border border-[#F3F4F6] space-y-1.5 text-xs">
+                  <div className="flex items-center justify-between font-bold text-[#1A241E]">
                     <span className="flex items-center gap-1.5">
-                      <Truck className="w-3.5 h-3.5 text-[#C27A62]" />
+                      <Truck className="w-3.5 h-3.5 text-[#DB9558]" />
                       <span>Estimasi Berat Kargo</span>
                     </span>
-                    <span className="text-[#1E3A2B]">
+                    <span className="text-[#1A241E]">
                       {activeSummary.totalChargeableWeightKg} kg tertagih
                     </span>
                   </div>
-                  <div className="flex justify-between text-[11px] text-gray-500">
+                  <div className="flex justify-between text-[11px] text-[#6B7280]">
                     <span>Berat Aktual Total:</span>
-                    <span className="font-semibold text-gray-700">
+                    <span className="font-semibold text-[#1A241E]">
                       {activeSummary.totalActualWeightKg} kg
                     </span>
                   </div>
-                  <div className="flex justify-between text-[11px] text-gray-500">
+                  <div className="flex justify-between text-[11px] text-[#6B7280]">
                     <span>Volumetrik (P×L×T/4000):</span>
-                    <span className="font-semibold text-gray-700">
+                    <span className="font-semibold text-[#1A241E]">
                       {activeSummary.totalVolumetricWeightKg} kg
                     </span>
                   </div>
                 </div>
 
                 <div className="py-5 space-y-3.5 text-xs sm:text-sm">
-                  <div className="flex items-center justify-between text-gray-600">
+                  <div className="flex items-center justify-between text-[#4B5563]">
                     <span>Total Produk</span>
-                    <span className="font-semibold text-gray-900">
+                    <span className="font-semibold text-[#1A241E]">
                       {activeSummary.itemCount} unit ({activeSummary.uniqueCount}{' '}
                       varian)
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-gray-600">
+                  <div className="flex items-center justify-between text-[#4B5563]">
                     <span>Subtotal Harga</span>
-                    <span className="font-semibold text-gray-900">
+                    <span className="font-semibold text-[#1A241E]">
                       {formatPrice(activeSummary.subtotal)}
                     </span>
                   </div>
 
                   {activeSummary.assemblyTotal > 0 && (
-                    <div className="flex items-center justify-between text-gray-600">
+                    <div className="flex items-center justify-between text-[#4B5563]">
                       <span className="flex items-center gap-1.5">
-                        <Wrench className="w-3.5 h-3.5 text-[#1E3A2B]" />
+                        <Wrench className="w-3.5 h-3.5 text-[#97A87A]" />
                         <span>Jasa Perakitan Teknisi</span>
                       </span>
-                      <span className="font-semibold text-[#1E3A2B]">
+                      <span className="font-semibold text-[#97A87A]">
                         +{formatPrice(activeSummary.assemblyTotal)}
                       </span>
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between text-gray-600">
+                  <div className="flex items-center justify-between text-[#4B5563]">
                     <span>Ongkir Kargo</span>
-                    <span className="font-semibold text-gray-700 text-xs">
+                    <span className="font-semibold text-[#1A241E] text-xs">
                       Dihitung di Checkout
                     </span>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-gray-200/70 mb-6">
+                <div className="pt-4 border-t border-[#E5E7EB] mb-6">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-base sm:text-lg font-bold text-gray-900">
+                    <span className="text-base sm:text-lg font-bold text-[#1A241E]">
                       Estimasi Total
                     </span>
-                    <span className="text-xl sm:text-2xl font-extrabold text-[#1E3A2B]">
+                    <span className="text-xl sm:text-2xl font-extrabold text-[#1A241E]">
                       {formatPrice(activeSummary.estimatedTotalBeforeShipping)}
                     </span>
                   </div>
-                  <p className="text-[11px] text-gray-500 text-right mt-1">
+                  <p className="text-[11px] text-[#6B7280] text-right mt-1">
                     atau cicilan 0% mulai{' '}
                     {formatPrice(
                       calculateMonthlyInstallment(
@@ -513,7 +513,7 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                     type="button"
                     disabled
                     id="cart-proceed-checkout-btn"
-                    className="w-full py-3.5 px-6 rounded-full bg-gray-300 text-gray-600 font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-not-allowed"
+                    className="w-full py-3.5 px-6 rounded-full bg-[#D1D5DB] text-[#4B5563] font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-not-allowed"
                   >
                     <span>Perbaiki Stok Item Dahulu</span>
                   </button>
@@ -521,7 +521,7 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                   <Link
                     href="/checkout"
                     id="cart-proceed-checkout-btn"
-                    className="w-full py-3.5 px-6 rounded-full bg-[#1E3A2B] hover:bg-[#152a1f] text-white font-bold text-sm sm:text-base transition-all shadow-sm flex items-center justify-center gap-2 group active:scale-98"
+                    className="w-full py-3.5 px-6 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-bold text-sm sm:text-base transition-all shadow-sm flex items-center justify-center gap-2 group active:scale-98"
                   >
                     <span>Lanjut ke Checkout</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -530,23 +530,23 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
 
                 <Link
                   href="/catalog"
-                  className="w-full mt-2.5 py-2.5 px-4 rounded-full bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 text-xs font-semibold transition-all flex items-center justify-center gap-2"
+                  className="w-full mt-2.5 py-2.5 px-4 rounded-full bg-white hover:bg-[#FAFAF7] text-[#1A241E] border border-[#E5E7EB] text-xs font-semibold transition-all flex items-center justify-center gap-2"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Lanjut Belanja</span>
                 </Link>
 
-                <div className="mt-6 pt-5 border-t border-gray-200/70 space-y-2 text-[11px] text-gray-500">
+                <div className="mt-6 pt-5 border-t border-[#E5E7EB] space-y-2 text-[11px] text-[#6B7280]">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#1E3A2B] shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-[#97A87A] shrink-0" />
                     <span>Garansi Resmi Ruma 2 Tahun</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Truck className="w-4 h-4 text-[#1E3A2B] shrink-0" />
+                    <Truck className="w-4 h-4 text-[#DB9558] shrink-0" />
                     <span>Kargo BlindVan Aman &amp; Terlindungi</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-[#1E3A2B] shrink-0" />
+                    <Lock className="w-4 h-4 text-[#97A87A] shrink-0" />
                     <span>Pembayaran Midtrans Terenkripsi SSL</span>
                   </div>
                 </div>

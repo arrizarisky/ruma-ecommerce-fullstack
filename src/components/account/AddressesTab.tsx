@@ -231,11 +231,11 @@ export function AddressesTab({
       {/* Saved Addresses Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg sm:text-xl font-bold text-gray-900">
+          <h2 className="text-lg sm:text-xl font-bold text-[#1A241E]">
             Buku Alamat Tersimpan ({addresses.length})
           </h2>
-          <p className="text-xs sm:text-sm text-gray-500 mt-0.5 flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-[#7A907C]" />
+          <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5 flex items-center gap-1.5">
+            <Lock className="w-3.5 h-3.5 text-[#97A87A]" />
             <span>
               Alamat lengkap &amp; nomor penerima dilindungi enkripsi AES-256-GCM
               di database.
@@ -246,39 +246,39 @@ export function AddressesTab({
 
       {/* Saved Addresses List */}
       {addresses.length > 0 ? (
-        <div className="border border-gray-200/80 rounded-3xl bg-white divide-y divide-gray-100 shadow-2xs overflow-hidden">
+        <div className="border border-[#F3F4F6] rounded-3xl bg-white divide-y divide-[#F3F4F6] shadow-2xs overflow-hidden">
           {addresses.map((addr) => {
             const isBusy = busyAddressId === addr.id;
             return (
               <div
                 key={addr.id}
-                className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-gray-50/50 transition-colors"
+                className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#FCFBF8] transition-colors"
               >
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F6F7F9] text-gray-800 text-xs font-bold border border-gray-200">
-                      <MapPin className="w-3 h-3 text-[#C27A62]" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FCFBF8] text-[#1A241E] text-xs font-bold border border-[#E5E7EB]">
+                      <MapPin className="w-3 h-3 text-[#DB9558]" />
                       <span>{addr.label}</span>
                     </span>
                     {addr.isDefault && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1E3A2B] text-white text-[11px] font-bold">
-                        <Star className="w-3 h-3 fill-[#FAB836] text-[#FAB836]" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1A241E] text-white text-[11px] font-bold">
+                        <Star className="w-3 h-3 fill-[#DB9558] text-[#DB9558]" />
                         <span>Alamat Utama</span>
                       </span>
                     )}
                   </div>
 
-                  <div className="font-bold text-sm sm:text-base text-gray-900">
+                  <div className="font-bold text-sm sm:text-base text-[#1A241E]">
                     {addr.recipientName}{' '}
-                    <span className="font-medium text-xs sm:text-sm text-gray-500">
+                    <span className="font-medium text-xs sm:text-sm text-[#6B7280]">
                       • {addr.phone}
                     </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                     {addr.address}
                   </p>
-                  <p className="text-xs text-gray-400 font-medium">
+                  <p className="text-xs text-[#9CA3AF] font-medium">
                     {addr.cityName}, {addr.provinceName} {addr.postalCode}
                   </p>
                 </div>
@@ -289,7 +289,7 @@ export function AddressesTab({
                       type="button"
                       disabled={isBusy}
                       onClick={() => void handleSetDefault(addr.id)}
-                      className="px-3.5 py-1.5 rounded-full border border-gray-200 hover:border-[#1E3A2B] text-xs font-semibold text-gray-700 hover:text-[#1E3A2B] transition-colors cursor-pointer disabled:opacity-50"
+                      className="px-3.5 py-1.5 rounded-full border border-[#E5E7EB] hover:border-[#1A241E] text-xs font-semibold text-[#4B5563] hover:text-[#1A241E] transition-colors cursor-pointer disabled:opacity-50"
                     >
                       Jadikan Utama
                     </button>
@@ -299,7 +299,7 @@ export function AddressesTab({
                     type="button"
                     disabled={isBusy}
                     onClick={() => startEditing(addr)}
-                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-gray-700 hover:text-[#1E3A2B] cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#1A241E] cursor-pointer disabled:opacity-50"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     <span>Ubah</span>
@@ -324,12 +324,12 @@ export function AddressesTab({
           })}
         </div>
       ) : (
-        <div className="p-8 rounded-3xl border border-dashed border-gray-200 bg-[#F7F8FA] text-center space-y-2">
-          <MapPin className="w-8 h-8 text-gray-400 mx-auto" />
-          <p className="text-sm font-semibold text-gray-800">
+        <div className="p-8 rounded-3xl border border-dashed border-[#E5E7EB] bg-[#FCFBF8] text-center space-y-2">
+          <MapPin className="w-8 h-8 text-[#9CA3AF] mx-auto" />
+          <p className="text-sm font-semibold text-[#1A241E]">
             Belum ada alamat pengiriman tersimpan
           </p>
-          <p className="text-xs text-gray-500 max-w-md mx-auto">
+          <p className="text-xs text-[#6B7280] max-w-md mx-auto">
             Tambahkan alamat kamar kos, apartemen, atau rumah Anda untuk
             menghitung ongkir kargo secara otomatis saat checkout.
           </p>
@@ -337,10 +337,10 @@ export function AddressesTab({
       )}
 
       {/* Add / Edit Address Form */}
-      <div className="border border-gray-200/80 rounded-3xl p-6 sm:p-8 bg-white space-y-5 shadow-2xs">
+      <div className="border border-[#F3F4F6] rounded-3xl p-6 sm:p-8 bg-white space-y-5 shadow-2xs">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
-            <Plus className="w-4 h-4 text-[#1E3A2B]" />
+          <h3 className="text-base sm:text-lg font-bold text-[#1A241E] flex items-center gap-2">
+            <Plus className="w-4 h-4 text-[#DB9558]" />
             <span>
               {editingId ? 'Perbarui Alamat Pengiriman' : 'Tambah Alamat Baru'}
             </span>
@@ -350,7 +350,7 @@ export function AddressesTab({
             <button
               type="button"
               onClick={resetForm}
-              className="text-xs font-semibold text-gray-500 hover:text-gray-900 underline cursor-pointer"
+              className="text-xs font-semibold text-[#6B7280] hover:text-[#1A241E] underline cursor-pointer"
             >
               Batal Edit
             </button>
@@ -362,7 +362,7 @@ export function AddressesTab({
             <div className="space-y-1.5">
               <label
                 htmlFor="addr-label"
-                className="block text-xs sm:text-sm font-bold text-gray-800"
+                className="block text-xs sm:text-sm font-bold text-[#1A241E]"
               >
                 Label Alamat <span className="text-red-500">*</span>
               </label>
@@ -373,14 +373,14 @@ export function AddressesTab({
                 onChange={(e) => setForm({ ...form, label: e.target.value })}
                 placeholder="Contoh: Kos / Apartemen"
                 required
-                className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:border-[#1E3A2B] focus:ring-1 focus:ring-[#1E3A2B]"
+                className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-sm placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E] focus:ring-1 focus:ring-[#1A241E]"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="addr-recipient"
-                className="block text-xs sm:text-sm font-bold text-gray-800"
+                className="block text-xs sm:text-sm font-bold text-[#1A241E]"
               >
                 Nama Penerima <span className="text-red-500">*</span>
               </label>
@@ -393,7 +393,7 @@ export function AddressesTab({
                 }
                 placeholder="Nama lengkap penerima paket"
                 required
-                className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:border-[#1E3A2B] focus:ring-1 focus:ring-[#1E3A2B]"
+                className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-sm placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E] focus:ring-1 focus:ring-[#1A241E]"
               />
             </div>
           </div>
@@ -402,7 +402,7 @@ export function AddressesTab({
             <div className="space-y-1.5">
               <label
                 htmlFor="addr-phone"
-                className="block text-xs sm:text-sm font-bold text-gray-800"
+                className="block text-xs sm:text-sm font-bold text-[#1A241E]"
               >
                 Nomor HP / WhatsApp <span className="text-red-500">*</span>
               </label>
@@ -413,14 +413,14 @@ export function AddressesTab({
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 placeholder="081234567890"
                 required
-                className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:border-[#1E3A2B] focus:ring-1 focus:ring-[#1E3A2B]"
+                className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-sm placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E] focus:ring-1 focus:ring-[#1A241E]"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="addr-postal"
-                className="block text-xs sm:text-sm font-bold text-gray-800"
+                className="block text-xs sm:text-sm font-bold text-[#1A241E]"
               >
                 Kode Pos (5 digit) <span className="text-red-500">*</span>
               </label>
@@ -438,7 +438,7 @@ export function AddressesTab({
                 }
                 placeholder="12150"
                 required
-                className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:border-[#1E3A2B] focus:ring-1 focus:ring-[#1E3A2B]"
+                className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-sm placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E] focus:ring-1 focus:ring-[#1A241E]"
               />
             </div>
           </div>
@@ -447,7 +447,7 @@ export function AddressesTab({
             <div className="space-y-1.5">
               <label
                 htmlFor="addr-city"
-                className="block text-xs sm:text-sm font-bold text-gray-800"
+                className="block text-xs sm:text-sm font-bold text-[#1A241E]"
               >
                 Kota / Kabupaten Tujuan Kargo{' '}
                 <span className="text-red-500">*</span>
@@ -456,7 +456,7 @@ export function AddressesTab({
                 id="addr-city"
                 value={form.cityId}
                 onChange={(e) => setForm({ ...form, cityId: e.target.value })}
-                className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-900 text-sm focus:outline-none focus:border-[#1E3A2B] focus:ring-1 focus:ring-[#1E3A2B] cursor-pointer"
+                className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-sm focus:outline-none focus:border-[#1A241E] focus:ring-1 focus:ring-[#1A241E] cursor-pointer"
               >
                 {SHIPPING_CITIES.map((city) => (
                   <option key={city.cityId} value={city.cityId}>
@@ -469,7 +469,7 @@ export function AddressesTab({
             <div className="space-y-1.5">
               <label
                 htmlFor="addr-province"
-                className="block text-xs sm:text-sm font-bold text-gray-800"
+                className="block text-xs sm:text-sm font-bold text-[#1A241E]"
               >
                 Provinsi
               </label>
@@ -479,7 +479,7 @@ export function AddressesTab({
                 value={selectedCity.provinceName}
                 readOnly
                 disabled
-                className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-gray-50 text-gray-500 text-sm cursor-not-allowed"
+                className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-[#F3F4F6] text-[#6B7280] text-sm cursor-not-allowed"
               />
             </div>
           </div>
@@ -487,7 +487,7 @@ export function AddressesTab({
           <div className="space-y-1.5">
             <label
               htmlFor="addr-street"
-              className="block text-xs sm:text-sm font-bold text-gray-800"
+              className="block text-xs sm:text-sm font-bold text-[#1A241E]"
             >
               Alamat Lengkap &amp; Catatan Akses Kargo{' '}
               <span className="text-red-500">*</span>
@@ -499,7 +499,7 @@ export function AddressesTab({
               onChange={(e) => setForm({ ...form, address: e.target.value })}
               placeholder="Contoh: Jl. Senopati No. 42, Apartemen Bellezza Lt. 8 Unit 8B (Tersedia lift barang, loading dock 08:00-17:00)"
               required
-              className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:border-[#1E3A2B] focus:ring-1 focus:ring-[#1E3A2B]"
+              className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-sm placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E] focus:ring-1 focus:ring-[#1A241E]"
             />
           </div>
 
@@ -513,13 +513,13 @@ export function AddressesTab({
               }
               className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors cursor-pointer ${
                 form.isDefault
-                  ? 'bg-[#1E3A2B] border-[#1E3A2B] text-white'
-                  : 'bg-white border-gray-300'
+                  ? 'bg-[#1A241E] border-[#1A241E] text-white'
+                  : 'bg-white border-[#D1D5DB]'
               }`}
             >
               {form.isDefault && <Check className="w-3.5 h-3.5 stroke-3" />}
             </button>
-            <span className="text-xs sm:text-sm font-medium text-gray-700">
+            <span className="text-xs sm:text-sm font-medium text-[#4B5563]">
               Jadikan sebagai alamat pengiriman utama
             </span>
           </label>
@@ -529,7 +529,7 @@ export function AddressesTab({
               type="submit"
               id="address-submit-btn"
               disabled={isSubmitting}
-              className="py-3 px-8 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] disabled:opacity-60 text-white font-semibold text-xs sm:text-sm transition-all shadow-xs cursor-pointer active:scale-95 inline-flex items-center gap-2"
+              className="py-3 px-8 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white font-semibold text-xs sm:text-sm transition-all shadow-xs cursor-pointer active:scale-95 inline-flex items-center gap-2"
             >
               {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>

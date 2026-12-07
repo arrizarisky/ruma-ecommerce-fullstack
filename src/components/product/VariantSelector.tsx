@@ -114,13 +114,13 @@ export function VariantSelector({
     <div className="space-y-6">
       {/* Category, Name & Stock Badge */}
       <div>
-        <span className="text-sm font-medium text-gray-400 tracking-wide block mb-1">
+        <span className="text-sm font-medium text-[#6B7280] tracking-wide block mb-1">
           {product.categoryName}
           {product.roomType ? ` • ${product.roomType}` : ''}
         </span>
 
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1A241E] tracking-tight">
             {product.name}
           </h1>
           {isOutOfStock ? (
@@ -128,11 +128,11 @@ export function VariantSelector({
               Stok Habis
             </span>
           ) : selectedVariant.stock <= 5 ? (
-            <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+            <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A]">
               Stok Menipis ({selectedVariant.stock} unit)
             </span>
           ) : (
-            <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-[#E8F8F0] text-[#1E3A2B] border border-[#A7E3C4]">
+            <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#047857] border border-[#D1FAE5]">
               In Stock ({selectedVariant.stock} unit)
             </span>
           )}
@@ -141,7 +141,7 @@ export function VariantSelector({
 
       {/* Rating & Review Count */}
       <div className="flex items-center gap-2.5 flex-wrap">
-        <div className="flex items-center text-[#F6A925]">
+        <div className="flex items-center text-[#F59E0B]">
           {Array.from({ length: 5 }).map((_, i) => {
             const filled =
               averageRating !== null && i < Math.round(averageRating);
@@ -150,8 +150,8 @@ export function VariantSelector({
                 key={i}
                 className={`w-4 h-4 ${
                   filled
-                    ? 'fill-[#F6A925] text-[#F6A925]'
-                    : 'text-gray-300'
+                    ? 'fill-[#F59E0B] text-[#F59E0B]'
+                    : 'text-[#D1D5DB]'
                 }`}
               />
             );
@@ -160,7 +160,7 @@ export function VariantSelector({
         <button
           type="button"
           onClick={onScrollToReviews}
-          className="text-sm font-semibold text-gray-800 hover:text-[#1E3A2B] transition-colors cursor-pointer"
+          className="text-sm font-semibold text-[#1A241E] hover:text-[#DB9558] transition-colors cursor-pointer"
         >
           {averageRating !== null && reviewCount > 0
             ? `${averageRating.toFixed(1)} (${reviewCount} Ulasan Terverifikasi)`
@@ -171,20 +171,20 @@ export function VariantSelector({
       {/* Pricing & 0% Installment */}
       <div className="space-y-1.5">
         <div className="flex items-baseline gap-3 flex-wrap">
-          <span className="text-2xl sm:text-3xl font-bold text-gray-900">
+          <span className="text-2xl sm:text-3xl font-bold text-[#1A241E]">
             {currency === 'USD'
               ? formatUsd(currentPrice)
               : formatRupiah(currentPrice)}
           </span>
           {product.originalPrice && product.originalPrice > currentPrice && (
             <>
-              <span className="text-base sm:text-lg text-gray-400 line-through font-normal">
+              <span className="text-base sm:text-lg text-[#9CA3AF] line-through font-normal">
                 {currency === 'USD'
                   ? formatUsd(product.originalPrice)
                   : formatRupiah(product.originalPrice)}
               </span>
               {discountPercent !== null && (
-                <span className="px-2.5 py-0.5 rounded-full bg-[#F6A925] text-gray-950 text-xs font-black">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#DB9558] text-white text-xs font-black">
                   HEMAT {discountPercent}%
                 </span>
               )}
@@ -192,24 +192,24 @@ export function VariantSelector({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7280]">
           <span>Cicilan 0%:</span>
-          <span className="px-2 py-0.5 rounded-md bg-[#7A907C]/15 text-[#1E3A2B] font-bold">
+          <span className="px-2 py-0.5 rounded-md bg-[#FCF9EA] border border-[#FDE68A] text-[#1A241E] font-bold">
             {formatRupiah(monthlyInstallment)}/bln (6x PayLater / Kartu Kredit)
           </span>
         </div>
       </div>
 
       {/* Short Description */}
-      <p className="text-sm sm:text-base text-gray-500 leading-relaxed max-w-xl">
+      <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed max-w-xl">
         {product.tagline || product.description}
       </p>
 
       {/* Variant Color & Material Selector */}
       <div className="space-y-3">
-        <div className="text-sm text-gray-900 font-semibold flex flex-wrap items-center gap-1.5">
+        <div className="text-sm text-[#1A241E] font-semibold flex flex-wrap items-center gap-1.5">
           <span>Finishing &amp; Warna:</span>
-          <span className="font-normal text-gray-700">
+          <span className="font-normal text-[#4B5563]">
             {selectedVariant.colorName} ({selectedVariant.materialName})
           </span>
         </div>
@@ -224,8 +224,8 @@ export function VariantSelector({
                 id={`color-swatch-btn-${v.id}`}
                 className={`px-3 py-1.5 rounded-full border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
                   isSelected
-                    ? 'border-[#1E3A2B] bg-[#1E3A2B]/5 text-[#1E3A2B] ring-1 ring-[#1E3A2B]'
-                    : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
+                    ? 'border-[#DB9558] bg-[#FCF9EA] text-[#1A241E] ring-1 ring-[#DB9558]'
+                    : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#D1D5DB]'
                 }`}
                 title={`${v.colorName} — ${v.materialName}`}
               >
@@ -242,20 +242,20 @@ export function VariantSelector({
 
       {/* Quantity Stepper + Add To Cart + Buy Now + Wishlist */}
       <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
-        <div className="flex items-center border border-gray-200 rounded-full h-12 bg-white px-1 shadow-2xs">
+        <div className="flex items-center border border-[#E5E7EB] rounded-full h-12 bg-white px-1 shadow-2xs">
           <button
             type="button"
             onClick={() => onChangeQuantity(Math.max(1, quantity - 1))}
             disabled={quantity <= 1}
             id="qty-minus-btn"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 disabled:opacity-30 transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#6B7280] hover:text-[#1A241E] hover:bg-[#F3F4F6] disabled:opacity-30 transition-colors cursor-pointer"
             aria-label="Kurangi jumlah"
           >
             <Minus className="w-3.5 h-3.5" />
           </button>
           <span
             id="qty-value-display"
-            className="w-10 text-center font-semibold text-gray-900 text-sm select-none"
+            className="w-10 text-center font-semibold text-[#1A241E] text-sm select-none"
           >
             {quantity}
           </span>
@@ -266,7 +266,7 @@ export function VariantSelector({
             }
             disabled={quantity >= maxOrderQty || isOutOfStock}
             id="qty-plus-btn"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-100 disabled:opacity-30 transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#6B7280] hover:text-[#1A241E] hover:bg-[#F3F4F6] disabled:opacity-30 transition-colors cursor-pointer"
             aria-label="Tambah jumlah"
           >
             <Plus className="w-3.5 h-3.5" />
@@ -280,13 +280,13 @@ export function VariantSelector({
           id="add-to-cart-cta-btn"
           className={`px-7 sm:px-8 h-12 rounded-full font-semibold text-sm transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
             addedSuccess
-              ? 'bg-[#152a1f] text-white ring-2 ring-[#A7E3C4]'
-              : 'bg-[#1E3A2B] hover:bg-[#152a1f] text-white active:scale-98'
+              ? 'bg-[#1A241E] text-white ring-2 ring-[#97A87A]'
+              : 'bg-[#1A241E] hover:bg-[#1A241E]/90 text-white active:scale-98'
           }`}
         >
           {addedSuccess ? (
             <>
-              <Check className="w-4 h-4 text-[#F6A925]" />
+              <Check className="w-4 h-4 text-[#DB9558]" />
               <span>Ditambahkan!</span>
             </>
           ) : (
@@ -299,7 +299,7 @@ export function VariantSelector({
           onClick={() => void handleBuyNowClick()}
           disabled={isOutOfStock || isMutating}
           id="buy-now-cta-btn"
-          className="px-7 sm:px-8 h-12 rounded-full font-semibold text-sm bg-[#F6A925] hover:bg-[#e09519] text-gray-950 transition-all shadow-sm flex items-center justify-center active:scale-98 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-7 sm:px-8 h-12 rounded-full font-semibold text-sm bg-[#DB9558] hover:bg-[#DB9558]/90 text-white transition-all shadow-sm flex items-center justify-center active:scale-98 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <span>Buy Now</span>
         </button>
@@ -311,7 +311,7 @@ export function VariantSelector({
           className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all cursor-pointer shadow-2xs ${
             isWishlisted
               ? 'border-red-200 bg-red-50 text-red-500'
-              : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-700 hover:text-red-500'
+              : 'border-[#E5E7EB] bg-white hover:bg-[#FCFBF8] text-[#4B5563] hover:text-red-500'
           }`}
           aria-label={isWishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
           title={isWishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
@@ -322,29 +322,29 @@ export function VariantSelector({
 
       {/* Assembly Add-On */}
       {product.assemblyAvailable && (
-        <div className="p-3.5 rounded-2xl border border-gray-200 bg-gray-50/70 hover:border-[#1E3A2B]/40 transition-colors">
+        <div className="p-3.5 rounded-2xl border border-[#F3F4F6] bg-[#FCFBF8] hover:border-[#97A87A] transition-colors">
           <label className="flex items-start gap-3 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={includeAssembly}
               onChange={(e) => onToggleAssembly(e.target.checked)}
               id="include-assembly-checkbox"
-              className="mt-0.5 w-4 h-4 text-[#1E3A2B] accent-[#1E3A2B] rounded border-gray-300 cursor-pointer"
+              className="mt-0.5 w-4 h-4 text-[#1A241E] accent-[#1A241E] rounded border-[#D1D5DB] cursor-pointer"
             />
             <div className="flex-1 space-y-0.5 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-bold text-gray-900 flex items-center gap-1.5">
-                  <Wrench className="w-3.5 h-3.5 text-[#1E3A2B]" />
+                <span className="font-bold text-[#1A241E] flex items-center gap-1.5">
+                  <Wrench className="w-3.5 h-3.5 text-[#97A87A]" />
                   <span>Tambah Jasa Perakitan Teknisi Ruma</span>
                 </span>
-                <span className="font-extrabold text-[#1E3A2B]">
+                <span className="font-extrabold text-[#DB9558]">
                   +
                   {currency === 'USD'
                     ? formatUsd(product.assemblyFee)
                     : formatRupiah(product.assemblyFee)}
                 </span>
               </div>
-              <p className="text-gray-500 text-[11px] leading-relaxed">
+              <p className="text-[#6B7280] text-[11px] leading-relaxed">
                 Teknisi bersertifikasi merakit furnitur langsung di kamar Anda
                 {quantity > 1
                   ? ` (estimasi ${formatRupiah(product.assemblyFee * quantity)} untuk ${quantity} unit)`
@@ -357,22 +357,22 @@ export function VariantSelector({
       )}
 
       {/* Divider */}
-      <div className="border-t border-gray-200 pt-5 space-y-2.5 text-sm text-gray-600">
+      <div className="border-t border-[#F3F4F6] pt-5 space-y-2.5 text-sm text-[#4B5563]">
         <div>
-          <span className="font-bold text-gray-900">SKU : </span>
-          <span className="font-mono text-gray-700">{selectedVariant.sku}</span>
+          <span className="font-bold text-[#1A241E]">SKU : </span>
+          <span className="font-mono text-[#4B5563]">{selectedVariant.sku}</span>
         </div>
         <div>
-          <span className="font-bold text-gray-900">Tags : </span>
-          <span className="text-gray-700">{tagsList}</span>
+          <span className="font-bold text-[#1A241E]">Tags : </span>
+          <span className="text-[#4B5563]">{tagsList}</span>
         </div>
         <div className="flex items-center gap-2.5 pt-1">
-          <span className="font-bold text-gray-900 mr-1">Share : </span>
+          <span className="font-bold text-[#1A241E] mr-1">Share : </span>
           <button
             type="button"
             onClick={handleCopyShareLink}
             id="share-copy-link-btn"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-900 text-white text-xs font-semibold hover:bg-[#1E3A2B] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1A241E] text-white text-xs font-semibold hover:bg-[#DB9558] transition-colors cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5" />
             <span>{shareCopied ? 'Tautan Tersalin!' : 'Salin Tautan Varian'}</span>
@@ -386,9 +386,9 @@ export function VariantSelector({
           product.slug
         )}&variant=${encodeURIComponent(selectedVariant.sku)}`}
         id="btn-moodboard-simulation"
-        className="w-full py-2.5 px-4 rounded-2xl border border-gray-200 hover:border-[#1E3A2B] bg-white text-gray-700 hover:text-gray-900 text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+        className="w-full py-2.5 px-4 rounded-2xl border border-[#E5E7EB] hover:border-[#DB9558] bg-white hover:bg-[#FCF9EA] text-[#4B5563] hover:text-[#1A241E] text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
       >
-        <Layers className="w-3.5 h-3.5 text-[#1E3A2B]" />
+        <Layers className="w-3.5 h-3.5 text-[#DB9558]" />
         <span>Coba Simulasi Tata Letak di Kanvas Moodboard Ruma</span>
       </Link>
     </div>

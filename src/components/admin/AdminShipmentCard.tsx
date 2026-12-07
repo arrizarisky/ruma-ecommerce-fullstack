@@ -115,19 +115,19 @@ export function AdminShipmentCard({
   };
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200 space-y-4">
+    <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#F3F4F6] space-y-4">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="text-sm font-bold text-gray-900">
+            <h4 className="text-sm font-bold text-[#1A241E]">
               {shipment.package_label}
             </h4>
-            <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-800">
+            <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#F3F4F6] text-[#1A241E]">
               {shipment.tracking_number}
             </span>
           </div>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-[#6B7280]">
             {shipment.courier_name}
             {shipment.estimated_delivery
               ? ` • Est. tiba ${formatDate(shipment.estimated_delivery)}`
@@ -138,9 +138,9 @@ export function AdminShipmentCard({
         <span
           className={`px-3 py-1 rounded-full text-xs font-bold border ${
             shipment.current_status === 'delivered'
-              ? 'bg-[#ECFDF5] text-[#059669] border-[#10B981]'
+              ? 'bg-[#ECFDF5] text-[#047857] border-[#D1FAE5]'
               : shipment.current_status === 'packed'
-                ? 'bg-[#FFFBF0] text-[#B45309] border-[#F5A623]'
+                ? 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]'
                 : 'bg-[#EFF6FF] text-[#2563EB] border-[#3B82F6]'
           }`}
         >
@@ -151,11 +151,11 @@ export function AdminShipmentCard({
       {/* Assigned Items */}
       {assignedItems.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-          <span className="text-gray-500 font-semibold mr-1">Isi Paket:</span>
+          <span className="text-[#6B7280] font-semibold mr-1">Isi Paket:</span>
           {assignedItems.map((item) => (
             <span
               key={item.id}
-              className="px-2.5 py-0.5 rounded-lg bg-[#F7F8FA] border border-gray-200 text-gray-800 font-medium"
+              className="px-2.5 py-0.5 rounded-lg bg-[#FCFBF8] border border-[#E5E7EB] text-[#1A241E] font-medium"
             >
               {item.product_name_snapshot} ({item.variant_label_snapshot}) ×{' '}
               {item.quantity}
@@ -173,16 +173,16 @@ export function AdminShipmentCard({
             <div key={stage} className="space-y-1.5 text-center">
               <div
                 className={`h-1.5 rounded-full transition-colors ${
-                  done ? 'bg-[#1E3A2B]' : 'bg-gray-200'
+                  done ? 'bg-[#1A241E]' : 'bg-[#E5E7EB]'
                 }`}
               />
               <span
                 className={`block text-[10px] leading-tight ${
                   isCurrent
-                    ? 'font-bold text-[#1E3A2B]'
+                    ? 'font-bold text-[#1A241E]'
                     : done
-                      ? 'font-semibold text-gray-700'
-                      : 'text-gray-400'
+                      ? 'font-semibold text-[#4B5563]'
+                      : 'text-[#9CA3AF]'
                 }`}
               >
                 {SHIPMENT_STAGE_META[stage].shortLabel}
@@ -194,10 +194,10 @@ export function AdminShipmentCard({
 
       {/* 1-Click Simulator Action */}
       {nextStatus && nextStageMeta && defaultTemplate ? (
-        <div className="p-3.5 rounded-xl bg-[#F7F8FA] border border-gray-200/80 space-y-3">
+        <div className="p-3.5 rounded-xl bg-[#FCFBF8] border border-[#F3F4F6] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs text-gray-600">
-              <span className="font-semibold text-gray-800">
+            <div className="text-xs text-[#4B5563]">
+              <span className="font-semibold text-[#1A241E]">
                 Tahap Berikutnya:
               </span>{' '}
               {nextStageMeta.label} ({defaultTemplate.location})
@@ -207,7 +207,7 @@ export function AdminShipmentCard({
               <button
                 type="button"
                 onClick={() => setShowCustomOverride((prev) => !prev)}
-                className="px-3 py-1.5 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-[11px] font-semibold text-gray-700 inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FAFAF7] text-[11px] font-semibold text-[#4B5563] inline-flex items-center gap-1 cursor-pointer"
               >
                 <span>Edit Lokasi/Catatan</span>
                 <ChevronDown
@@ -221,12 +221,12 @@ export function AdminShipmentCard({
                 type="button"
                 disabled={isAdvancing}
                 onClick={() => void handleAdvanceStage()}
-                className="px-4 py-2 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
+                className="px-4 py-2 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
               >
                 {isAdvancing ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <ChevronRight className="w-3.5 h-3.5 text-[#FAB836]" />
+                  <ChevronRight className="w-3.5 h-3.5 text-[#DB9558]" />
                 )}
                 <span>
                   {isAdvancing ? 'Memproses...' : nextStageMeta.actionLabel}
@@ -236,9 +236,9 @@ export function AdminShipmentCard({
           </div>
 
           {showCustomOverride && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-gray-200 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#E5E7EB] text-xs">
               <div>
-                <label className="block text-[11px] font-semibold text-gray-600 mb-1">
+                <label className="block text-[11px] font-semibold text-[#4B5563] mb-1">
                   Lokasi Kargo (Non-PII)
                 </label>
                 <input
@@ -246,11 +246,11 @@ export function AdminShipmentCard({
                   value={customLocation}
                   onChange={(e) => setCustomLocation(e.target.value)}
                   placeholder={defaultTemplate.location}
-                  className="w-full px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#1E3A2B]"
+                  className="w-full px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white text-[#1A241E] focus:outline-none focus:border-[#1A241E]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-gray-600 mb-1">
+                <label className="block text-[11px] font-semibold text-[#4B5563] mb-1">
                   Catatan Event (Non-PII)
                 </label>
                 <input
@@ -258,7 +258,7 @@ export function AdminShipmentCard({
                   value={customDescription}
                   onChange={(e) => setCustomDescription(e.target.value)}
                   placeholder={defaultTemplate.description}
-                  className="w-full px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#1E3A2B]"
+                  className="w-full px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white text-[#1A241E] focus:outline-none focus:border-[#1A241E]"
                 />
               </div>
             </div>
@@ -272,7 +272,7 @@ export function AdminShipmentCard({
           )}
         </div>
       ) : (
-        <div className="p-3 rounded-xl bg-[#ECFDF5] border border-[#10B981]/30 text-[#059669] text-xs font-semibold flex items-center gap-2">
+        <div className="p-3 rounded-xl bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857] text-xs font-semibold flex items-center gap-2">
           <PackageCheck className="w-4 h-4 shrink-0" />
           <span>
             Simulasi selesai: Paket telah tiba di tujuan (Delivered).
@@ -282,42 +282,42 @@ export function AdminShipmentCard({
 
       {/* Event Log Summary */}
       {shipment.events.length > 0 && (
-        <div className="pt-2 border-t border-gray-100 space-y-2">
-          <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+        <div className="pt-2 border-t border-[#F3F4F6] space-y-2">
+          <p className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider">
             Log Event Terbaru ({shipment.events.length})
           </p>
           <div className="space-y-1.5">
             {shipment.events.slice(0, 3).map((ev, idx) => (
               <div
                 key={ev.id}
-                className="flex items-start gap-2 text-xs text-gray-600"
+                className="flex items-start gap-2 text-xs text-[#4B5563]"
               >
                 <span
                   className={`mt-1 w-2 h-2 rounded-full shrink-0 ${
-                    idx === 0 ? 'bg-[#1E3A2B]' : 'bg-gray-300'
+                    idx === 0 ? 'bg-[#1A241E]' : 'bg-[#D1D5DB]'
                   }`}
                 />
                 <div className="min-w-0">
-                  <span className="font-semibold text-gray-900">
+                  <span className="font-semibold text-[#1A241E]">
                     {SHIPMENT_STAGE_META[ev.status as ShipmentStatus]?.shortLabel ??
                       ev.status}
                   </span>{' '}
-                  <span className="text-gray-400">•</span>{' '}
-                  <span className="inline-flex items-center gap-0.5 text-[#627764] font-medium">
+                  <span className="text-[#9CA3AF]">•</span>{' '}
+                  <span className="inline-flex items-center gap-0.5 text-[#97A87A] font-medium">
                     <MapPin className="w-3 h-3" />
                     {ev.location}
                   </span>{' '}
-                  <span className="text-gray-400">
+                  <span className="text-[#9CA3AF]">
                     ({formatDateTime(ev.event_time)})
                   </span>
-                  <p className="text-[11px] text-gray-500 leading-snug">
+                  <p className="text-[11px] text-[#6B7280] leading-snug">
                     {ev.description}
                   </p>
                 </div>
               </div>
             ))}
             {shipment.events.length > 3 && (
-              <p className="text-[11px] text-gray-400 flex items-center gap-1 pl-4">
+              <p className="text-[11px] text-[#9CA3AF] flex items-center gap-1 pl-4">
                 <Check className="w-3 h-3" />+{shipment.events.length - 3} event
                 sebelumnya tersimpan di database
               </p>

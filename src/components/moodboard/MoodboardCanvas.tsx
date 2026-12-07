@@ -771,14 +771,14 @@ export function MoodboardCanvas({
           className={`fixed top-20 right-4 sm:right-8 z-60 px-4 py-3 rounded-2xl shadow-xl border flex items-center gap-2.5 text-xs sm:text-sm font-semibold max-w-sm animate-in fade-in slide-in-from-top-3 duration-200 ${
             toast.variant === 'error'
               ? 'bg-[#DC2626] text-white border-red-400/30'
-              : 'bg-[#18181B] text-white border-white/10'
+              : 'bg-[#1A241E] text-white border-white/10'
           }`}
         >
           <div
             className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
               toast.variant === 'error'
                 ? 'bg-white/20 text-white'
-                : 'bg-[#1E3A2B] text-white'
+                : 'bg-[#97A87A] text-[#1A241E]'
             }`}
           >
             {toast.variant === 'error' ? (
@@ -792,17 +792,17 @@ export function MoodboardCanvas({
       )}
 
       {/* Header Banner + DB Controls */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#EAEAEA] space-y-6 shadow-xs">
+      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#F3F4F6] space-y-6 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7A907C]/10 text-[#1E3A2B] text-xs font-bold">
-                <Layers className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857] text-xs font-bold">
+                <Layers className="w-3.5 h-3.5 text-[#97A87A]" />
                 <span>Studio Moodboard 2D Interaktif</span>
               </div>
               {isAuthenticated ? (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#7A907C]/15 text-[#1E3A2B] text-xs font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#7A907C]" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCF9EA] border border-[#FDE68A] text-[#1A241E] text-xs font-bold">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#DB9558]" />
                   <span>
                     {hasUnsavedChanges
                       ? 'Perubahan belum disimpan'
@@ -812,17 +812,17 @@ export function MoodboardCanvas({
                   </span>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70 text-xs font-bold">
-                  <Lock className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A] text-xs font-bold">
+                  <Lock className="w-3.5 h-3.5 text-[#DB9558]" />
                   <span>Mode Tamu — Masuk untuk Menyimpan</span>
                 </div>
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#222222] tracking-tight leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A241E] tracking-tight leading-tight">
               Drag &amp; Drop Furnitur ke Denah Ruangan
             </h1>
-            <p className="text-sm text-[#71717A] leading-relaxed">
+            <p className="text-sm text-[#6B7280] leading-relaxed">
               Tarik produk nyata dari katalog RUMA ke dalam kanvas. Geser posisi
               dengan magnet grid, putar sudut, ganti warna varian, lalu simpan
               desain Anda ke akun.
@@ -833,7 +833,7 @@ export function MoodboardCanvas({
             <button
               type="button"
               onClick={handleResetCanvas}
-              className="px-3.5 py-2 rounded-2xl text-xs font-semibold text-[#71717A] hover:text-[#DC2626] hover:bg-[#DC2626]/10 border border-[#EAEAEA] transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-2xl text-xs font-semibold text-[#6B7280] hover:text-[#DC2626] hover:bg-[#DC2626]/10 border border-[#E5E7EB] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Denah</span>
@@ -844,15 +844,15 @@ export function MoodboardCanvas({
               onClick={() => setSnapToGrid((prev) => !prev)}
               className={`px-3.5 py-2 rounded-2xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer border ${
                 snapToGrid
-                  ? 'bg-[#7A907C] text-white border-[#7A907C] shadow-xs'
-                  : 'bg-white text-[#52525B] border-[#EAEAEA] hover:bg-[#F4F4F5]'
+                  ? 'bg-[#97A87A] text-white border-[#97A87A] shadow-xs'
+                  : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-[#FCFBF8]'
               }`}
             >
               <Magnet className="w-3.5 h-3.5" />
               <span>Magnet Grid (20cm): {snapToGrid ? 'Aktif' : 'Bebas'}</span>
             </button>
 
-            <div className="flex items-center gap-1 bg-[#F4F4F5] p-1 rounded-2xl border border-[#EAEAEA]">
+            <div className="flex items-center gap-1 bg-[#F3F4F6] p-1 rounded-2xl border border-[#F3F4F6]">
               {(['kos', 'studio', 'free'] as RoomPresetKey[]).map((key) => (
                 <button
                   key={key}
@@ -863,8 +863,8 @@ export function MoodboardCanvas({
                   }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     roomPreset === key
-                      ? 'bg-[#222222] text-white shadow-xs'
-                      : 'text-[#52525B] hover:text-[#222222]'
+                      ? 'bg-[#1A241E] text-white shadow-xs'
+                      : 'text-[#4B5563] hover:text-[#1A241E]'
                   }`}
                 >
                   {ROOM_PRESETS[key].label}
@@ -875,14 +875,14 @@ export function MoodboardCanvas({
         </div>
 
         {/* Save / Load Toolbar */}
-        <div className="pt-5 border-t border-[#EAEAEA] flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="pt-5 border-t border-[#F3F4F6] flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5 flex-1">
             {isAuthenticated && savedMoodboards.length > 0 && (
               <select
                 aria-label="Pilih moodboard tersimpan"
                 value={activeMoodboardId ?? ''}
                 onChange={(e) => handleSelectSavedBoard(e.target.value)}
-                className="px-3.5 py-2 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] text-xs font-semibold text-[#222222] focus:outline-none focus:border-[#1E3A2B] cursor-pointer max-w-[220px]"
+                className="px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-xs font-semibold text-[#1A241E] focus:outline-none focus:border-[#1A241E] cursor-pointer max-w-[220px]"
               >
                 <option value="">+ Kanvas Baru</option>
                 {savedMoodboards.map((mb) => (
@@ -903,16 +903,16 @@ export function MoodboardCanvas({
               maxLength={80}
               placeholder="Judul Moodboard..."
               aria-label="Judul Moodboard"
-              className="flex-1 min-w-[200px] max-w-xs px-3.5 py-2 rounded-xl border border-[#E4E4E7] bg-white text-xs font-semibold text-[#222222] focus:outline-none focus:border-[#1E3A2B]"
+              className="flex-1 min-w-[200px] max-w-xs px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-xs font-semibold text-[#1A241E] focus:outline-none focus:border-[#1A241E]"
             />
 
             {isAuthenticated && (
               <button
                 type="button"
                 onClick={handleNewBoard}
-                className="px-3.5 py-2 rounded-xl border border-[#E4E4E7] hover:bg-[#F4F4F5] text-xs font-semibold text-[#222222] flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl border border-[#E5E7EB] hover:bg-[#FCFBF8] text-xs font-semibold text-[#1A241E] flex items-center gap-1.5 cursor-pointer"
               >
-                <FolderPlus className="w-3.5 h-3.5 text-[#1E3A2B]" />
+                <FolderPlus className="w-3.5 h-3.5 text-[#DB9558]" />
                 <span>Moodboard Baru</span>
               </button>
             )}
@@ -940,12 +940,12 @@ export function MoodboardCanvas({
               id="save-moodboard-btn"
               onClick={() => void handleSaveMoodboard()}
               disabled={isSaving}
-              className="px-5 py-2.5 rounded-xl bg-[#1E3A2B] hover:bg-[#152a1f] text-white text-xs font-bold shadow-xs flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+              className="px-5 py-2.5 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-bold shadow-xs flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
             >
               {isSaving ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <Save className="w-4 h-4 text-[#F6A925]" />
+                <Save className="w-4 h-4 text-[#DB9558]" />
               )}
               <span>
                 {isSaving
@@ -962,19 +962,19 @@ export function MoodboardCanvas({
       {/* Main Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left 8 cols: Interactive Canvas */}
-        <div className="lg:col-span-8 bg-white rounded-3xl border border-[#EAEAEA] shadow-xs p-5 sm:p-7 flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#EAEAEA] text-xs">
+        <div className="lg:col-span-8 bg-white rounded-3xl border border-[#F3F4F6] shadow-xs p-5 sm:p-7 flex flex-col">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#F3F4F6] text-xs">
             <div className="flex items-center gap-3">
-              <span className="font-bold text-[#222222] flex items-center gap-1.5 text-sm">
-                <Move className="w-4 h-4 text-[#7A907C]" />
+              <span className="font-bold text-[#1A241E] flex items-center gap-1.5 text-sm">
+                <Move className="w-4 h-4 text-[#97A87A]" />
                 <span>
                   {canvasItems.length}/{MAX_MOODBOARD_ITEMS} Furnitur di Kanvas
                 </span>
               </span>
-              <span className="text-[#D4D4D8]">|</span>
-              <span className="text-[#71717A] text-xs">
+              <span className="text-[#D1D5DB]">|</span>
+              <span className="text-[#6B7280] text-xs">
                 Tapak Lantai:{' '}
-                <strong className="text-[#1E3A2B] font-mono text-sm">
+                <strong className="text-[#1A241E] font-mono text-sm">
                   {totalAreaM2.toFixed(2)} m²
                 </strong>
               </span>
@@ -984,7 +984,7 @@ export function MoodboardCanvas({
               <button
                 type="button"
                 onClick={handleResetCanvas}
-                className="px-3 py-1.5 text-xs text-[#52525B] hover:text-[#222222] hover:bg-[#F4F4F5] rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer font-medium"
+                className="px-3 py-1.5 text-xs text-[#4B5563] hover:text-[#1A241E] hover:bg-[#F3F4F6] rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer font-medium"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Tata Ulang</span>
@@ -1004,15 +1004,15 @@ export function MoodboardCanvas({
             </div>
           </div>
 
-          <div className="py-2.5 px-4 bg-[#F8F9FA] rounded-2xl border border-[#EAEAEA] mt-4 flex items-center justify-between gap-2 text-xs text-[#71717A]">
+          <div className="py-2.5 px-4 bg-[#FCFBF8] rounded-2xl border border-[#F3F4F6] mt-4 flex items-center justify-between gap-2 text-xs text-[#6B7280]">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#7A907C] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#97A87A] animate-pulse" />
               <span>
                 <strong>Tarik &amp; Geser:</strong> Drag furnitur dari palet kanan
                 ke kanvas, lalu geser posisinya dengan mouse atau sentuhan.
               </span>
             </div>
-            <span className="hidden sm:inline text-[11px] font-mono text-[#A1A1AA]">
+            <span className="hidden sm:inline text-[11px] font-mono text-[#9CA3AF]">
               Grid = 20×20 cm
             </span>
           </div>
@@ -1024,26 +1024,26 @@ export function MoodboardCanvas({
             onDragLeave={handleCanvasDragLeave}
             onDrop={handleCanvasDrop}
             onClick={() => setSelectedItemId(null)}
-            className={`relative w-full h-[520px] sm:h-[600px] bg-[#FAFAFA] rounded-2xl overflow-hidden mt-4 border transition-all select-none ${
+            className={`relative w-full h-[520px] sm:h-[600px] bg-[#FAFAF7] rounded-2xl overflow-hidden mt-4 border transition-all select-none ${
               isCanvasDragOver
-                ? 'border-2 border-dashed border-[#7A907C] ring-4 ring-[#7A907C]/15 bg-[#F2F7F3]'
-                : 'border-[#EAEAEA]'
+                ? 'border-2 border-dashed border-[#97A87A] ring-4 ring-[#97A87A]/15 bg-[#ECFDF5]/60'
+                : 'border-[#F3F4F6]'
             }`}
             style={{
               backgroundImage:
-                'radial-gradient(#D4D4D8 1.5px, transparent 1.5px)',
+                'radial-gradient(#D1D5DB 1.5px, transparent 1.5px)',
               backgroundSize: '24px 24px',
             }}
           >
             {isCanvasDragOver && (
-              <div className="absolute inset-0 bg-[#7A907C]/10 backdrop-blur-2xs flex flex-col items-center justify-center pointer-events-none z-50">
-                <div className="bg-white/95 px-5 py-3 rounded-2xl shadow-xl border border-[#7A907C] flex items-center gap-3">
-                  <Plus className="w-5 h-5 text-[#7A907C] animate-bounce" />
+              <div className="absolute inset-0 bg-[#97A87A]/10 backdrop-blur-2xs flex flex-col items-center justify-center pointer-events-none z-50">
+                <div className="bg-white/95 px-5 py-3 rounded-2xl shadow-xl border border-[#97A87A] flex items-center gap-3">
+                  <Plus className="w-5 h-5 text-[#97A87A] animate-bounce" />
                   <div>
-                    <div className="text-sm font-bold text-[#222222]">
+                    <div className="text-sm font-bold text-[#1A241E]">
                       Lepaskan di Sini!
                     </div>
-                    <div className="text-xs text-[#71717A]">
+                    <div className="text-xs text-[#6B7280]">
                       {draggedSidebarProduct
                         ? draggedSidebarProduct.name
                         : 'Letakkan furnitur pada kanvas'}
@@ -1054,15 +1054,15 @@ export function MoodboardCanvas({
             )}
 
             {roomPreset === 'kos' && (
-              <div className="absolute inset-10 border-2 border-dashed border-[#7A907C]/50 rounded-2xl pointer-events-none flex items-start justify-end p-3">
-                <span className="text-xs font-bold text-[#1E3A2B] bg-white/95 px-3 py-1 rounded-xl shadow-xs border border-[#7A907C]/20">
+              <div className="absolute inset-10 border-2 border-dashed border-[#97A87A]/60 rounded-2xl pointer-events-none flex items-start justify-end p-3">
+                <span className="text-xs font-bold text-[#047857] bg-white/95 px-3 py-1 rounded-xl shadow-xs border border-[#D1FAE5]">
                   Batas Kamar Kos 3 × 3 m (9 m²)
                 </span>
               </div>
             )}
             {roomPreset === 'studio' && (
-              <div className="absolute inset-5 border-2 border-dashed border-[#C27A62]/50 rounded-2xl pointer-events-none flex items-start justify-end p-3">
-                <span className="text-xs font-bold text-[#C27A62] bg-white/95 px-3 py-1 rounded-xl shadow-xs border border-[#C27A62]/20">
+              <div className="absolute inset-5 border-2 border-dashed border-[#DB9558]/60 rounded-2xl pointer-events-none flex items-start justify-end p-3">
+                <span className="text-xs font-bold text-[#DB9558] bg-white/95 px-3 py-1 rounded-xl shadow-xs border border-[#FDE68A]">
                   Batas Apartemen Studio 3.5 × 6 m (21 m²)
                 </span>
               </div>
@@ -1094,11 +1094,11 @@ export function MoodboardCanvas({
                   <div
                     className={`bg-white p-3 rounded-2xl border transition-all w-44 sm:w-52 ${
                       isSelected
-                        ? 'border-[#7A907C] ring-3 ring-[#7A907C]/25 shadow-xl'
-                        : 'border-[#EAEAEA] shadow-md hover:border-[#7A907C]/50'
+                        ? 'border-[#DB9558] ring-3 ring-[#DB9558]/25 shadow-xl'
+                        : 'border-[#F3F4F6] shadow-md hover:border-[#97A87A]/50'
                     }`}
                   >
-                    <div className="relative aspect-4/3 rounded-xl overflow-hidden bg-[#F4F4F5] mb-2">
+                    <div className="relative aspect-4/3 rounded-xl overflow-hidden bg-[#F3F4F6] mb-2">
                       <ImageWithSkeleton
                         src={item.variant.imageUrl}
                         alt={item.product.name}
@@ -1107,7 +1107,7 @@ export function MoodboardCanvas({
                         className="pointer-events-none"
                       />
 
-                      <div className="absolute top-1.5 left-1.5 bg-black/60 text-white p-1 rounded-md flex items-center gap-0.5 text-[9px] font-mono pointer-events-none backdrop-blur-xs">
+                      <div className="absolute top-1.5 left-1.5 bg-[#1A241E]/75 text-white p-1 rounded-md flex items-center gap-0.5 text-[9px] font-mono pointer-events-none backdrop-blur-xs">
                         <GripVertical className="w-3 h-3 text-white/80" />
                         <span>GESER</span>
                       </div>
@@ -1122,15 +1122,15 @@ export function MoodboardCanvas({
                             variant: item.variant,
                           });
                         }}
-                        className="absolute top-1.5 right-1.5 p-1.5 bg-white/90 hover:bg-white text-[#222222] rounded-lg shadow-xs transition-colors cursor-pointer"
+                        className="absolute top-1.5 right-1.5 p-1.5 bg-white/90 hover:bg-white text-[#1A241E] rounded-lg shadow-xs transition-colors cursor-pointer"
                         title="Quick View Furnitur"
                         aria-label={`Quick View ${item.product.name}`}
                       >
-                        <Eye className="w-3.5 h-3.5 text-[#7A907C]" />
+                        <Eye className="w-3.5 h-3.5 text-[#97A87A]" />
                       </button>
 
                       {isBeingDragged && (
-                        <div className="absolute bottom-1.5 inset-x-1.5 bg-[#222222]/90 text-white text-[10px] text-center font-mono py-0.5 rounded backdrop-blur-xs">
+                        <div className="absolute bottom-1.5 inset-x-1.5 bg-[#1A241E]/90 text-white text-[10px] text-center font-mono py-0.5 rounded backdrop-blur-xs">
                           X: {Math.round(item.x)} | Y: {Math.round(item.y)}
                         </div>
                       )}
@@ -1138,17 +1138,17 @@ export function MoodboardCanvas({
 
                     <div className="space-y-1">
                       <div
-                        className="text-xs font-bold text-[#222222] truncate"
+                        className="text-xs font-bold text-[#1A241E] truncate"
                         title={item.product.name}
                       >
                         {item.product.name}
                       </div>
 
-                      <div className="flex items-center justify-between text-[10px] text-[#71717A] font-mono">
+                      <div className="flex items-center justify-between text-[10px] text-[#6B7280] font-mono">
                         <span>
                           {item.variant.lengthCm}×{item.variant.widthCm} cm
                         </span>
-                        <span className="font-semibold text-[#1E3A2B]">
+                        <span className="font-semibold text-[#97A87A]">
                           {(
                             (item.variant.lengthCm * item.variant.widthCm) /
                             10000
@@ -1157,8 +1157,8 @@ export function MoodboardCanvas({
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between pt-1 border-t border-[#F4F4F5]">
-                        <span className="text-xs font-extrabold text-[#C27A62]">
+                      <div className="flex items-center justify-between pt-1 border-t border-[#F3F4F6]">
+                        <span className="text-xs font-extrabold text-[#DB9558]">
                           {formatRupiah(item.variant.price)}
                         </span>
 
@@ -1176,7 +1176,7 @@ export function MoodboardCanvas({
                               }
                               className={`w-3.5 h-3.5 rounded-full border transition-all cursor-pointer ${
                                 item.variant.id === v.id
-                                  ? 'ring-2 ring-[#7A907C] scale-110'
+                                  ? 'ring-2 ring-[#DB9558] scale-110'
                                   : 'border-black/20 hover:scale-105'
                               }`}
                               style={{ backgroundColor: v.colorHex }}
@@ -1190,14 +1190,14 @@ export function MoodboardCanvas({
 
                     {isSelected && (
                       <div
-                        className="absolute -top-12 left-1/2 -translate-x-1/2 bg-[#222222] text-white rounded-xl p-1.5 flex items-center gap-1.5 shadow-2xl z-50 border border-white/10"
+                        className="absolute -top-12 left-1/2 -translate-x-1/2 bg-[#1A241E] text-white rounded-xl p-1.5 flex items-center gap-1.5 shadow-2xl z-50 border border-white/10"
                         onPointerDown={(e) => e.stopPropagation()}
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button
                           type="button"
                           onClick={() => handleRotate(item.instanceId, 45)}
-                          className="p-1.5 hover:bg-[#333333] rounded-lg text-white transition-colors cursor-pointer"
+                          className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
                           title="Putar 45°"
                           aria-label="Putar 45 derajat"
                         >
@@ -1206,7 +1206,7 @@ export function MoodboardCanvas({
                         <button
                           type="button"
                           onClick={() => handleScale(item.instanceId, 0.1)}
-                          className="p-1.5 hover:bg-[#333333] rounded-lg text-white transition-colors cursor-pointer"
+                          className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
                           title="Perbesar"
                           aria-label="Perbesar ukuran"
                         >
@@ -1215,7 +1215,7 @@ export function MoodboardCanvas({
                         <button
                           type="button"
                           onClick={() => handleScale(item.instanceId, -0.1)}
-                          className="p-1.5 hover:bg-[#333333] rounded-lg text-white transition-colors cursor-pointer"
+                          className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
                           title="Perkecil"
                           aria-label="Perkecil ukuran"
                         >
@@ -1224,7 +1224,7 @@ export function MoodboardCanvas({
                         <button
                           type="button"
                           onClick={() => handleDuplicate(item.instanceId)}
-                          className="p-1.5 hover:bg-[#333333] rounded-lg text-white transition-colors cursor-pointer"
+                          className="p-1.5 hover:bg-white/10 rounded-lg text-white transition-colors cursor-pointer"
                           title="Duplikat"
                           aria-label="Duplikat furnitur"
                         >
@@ -1248,14 +1248,14 @@ export function MoodboardCanvas({
             })}
 
             {canvasItems.length === 0 && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-[#A1A1AA] pointer-events-none p-6 text-center">
-                <div className="w-16 h-16 rounded-3xl bg-white border border-[#EAEAEA] flex items-center justify-center mb-3 shadow-xs">
-                  <Move className="w-8 h-8 text-[#7A907C]" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-[#9CA3AF] pointer-events-none p-6 text-center">
+                <div className="w-16 h-16 rounded-3xl bg-white border border-[#F3F4F6] flex items-center justify-center mb-3 shadow-xs">
+                  <Move className="w-8 h-8 text-[#97A87A]" />
                 </div>
-                <h3 className="font-bold text-[#222222] text-base mb-1">
+                <h3 className="font-bold text-[#1A241E] text-base mb-1">
                   Kanvas Kosong
                 </h3>
-                <p className="text-xs max-w-sm text-[#71717A] leading-relaxed">
+                <p className="text-xs max-w-sm text-[#6B7280] leading-relaxed">
                   Tarik (drag) furnitur dari katalog sebelah kanan atau klik
                   tombol &ldquo;+&rdquo; untuk mulai menyusun denah ruangan.
                 </p>
@@ -1263,15 +1263,15 @@ export function MoodboardCanvas({
             )}
           </div>
 
-          <div className="mt-4 pt-3 border-t border-[#EAEAEA] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#71717A]">
+          <div className="mt-4 pt-3 border-t border-[#F3F4F6] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#6B7280]">
             <div className="flex items-center gap-2">
-              <Info className="w-4 h-4 text-[#7A907C] shrink-0" />
+              <Info className="w-4 h-4 text-[#97A87A] shrink-0" />
               <span>
                 Klik kartu furnitur di kanvas untuk memutar, mengubah skala,
                 duplikasi, atau mengganti warna varian.
               </span>
             </div>
-            <div className="font-mono text-[11px] text-[#A1A1AA] shrink-0">
+            <div className="font-mono text-[11px] text-[#9CA3AF] shrink-0">
               Objek aktif: {canvasItems.length}
             </div>
           </div>
@@ -1279,33 +1279,33 @@ export function MoodboardCanvas({
 
         {/* Right 4 cols: Palette & Composition Summary */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="bg-white p-6 sm:p-7 rounded-3xl border border-[#EAEAEA] shadow-xs space-y-4">
+          <div className="bg-white p-6 sm:p-7 rounded-3xl border border-[#F3F4F6] shadow-xs space-y-4">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <h3 className="font-bold text-base text-[#222222] flex items-center gap-2">
+                <h3 className="font-bold text-base text-[#1A241E] flex items-center gap-2">
                   <span>Koleksi Furnitur</span>
-                  <span className="text-xs font-normal text-[#71717A]">
+                  <span className="text-xs font-normal text-[#6B7280]">
                     ({filteredSidebarProducts.length})
                   </span>
                 </h3>
-                <span className="text-[11px] font-bold text-[#1E3A2B] bg-[#7A907C]/15 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-bold text-[#047857] bg-[#ECFDF5] border border-[#D1FAE5] px-2 py-0.5 rounded-full">
                   Katalog DB
                 </span>
               </div>
-              <p className="text-xs text-[#71717A]">
+              <p className="text-xs text-[#6B7280]">
                 Seret kartu ke kanvas atau klik tombol +:
               </p>
             </div>
 
             <div className="space-y-2.5">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#A1A1AA]" />
+                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
                 <input
                   type="text"
                   placeholder="Cari meja, kursi, sofa bed..."
                   value={sidebarSearch}
                   onChange={(e) => setSidebarSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#F4F4F5] rounded-xl border border-transparent focus:border-[#7A907C] focus:bg-white focus:outline-none transition-all"
+                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] focus:border-[#97A87A] focus:bg-white focus:outline-none transition-all text-[#1A241E] placeholder:text-[#9CA3AF]"
                 />
               </div>
 
@@ -1317,8 +1317,8 @@ export function MoodboardCanvas({
                     onClick={() => setSidebarCategory(cat)}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       sidebarCategory === cat
-                        ? 'bg-[#222222] text-white'
-                        : 'bg-[#F4F4F5] text-[#71717A] hover:bg-[#EAEAEA]'
+                        ? 'bg-[#1A241E] text-white'
+                        : 'bg-[#F3F4F6] text-[#6B7280] hover:bg-[#E5E7EB]'
                     }`}
                   >
                     {cat}
@@ -1334,9 +1334,9 @@ export function MoodboardCanvas({
                   draggable
                   onDragStart={(e) => handleSidebarDragStart(e, p)}
                   onDragEnd={handleSidebarDragEnd}
-                  className="p-3 rounded-2xl border border-[#EAEAEA] hover:border-[#7A907C] hover:shadow-sm bg-white flex items-center justify-between gap-3 text-xs transition-all cursor-grab active:cursor-grabbing group select-none"
+                  className="p-3 rounded-2xl border border-[#F3F4F6] hover:border-[#97A87A] hover:shadow-sm bg-white flex items-center justify-between gap-3 text-xs transition-all cursor-grab active:cursor-grabbing group select-none"
                 >
-                  <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-[#F4F4F5] shrink-0 border border-[#EAEAEA]">
+                  <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-[#F3F4F6] shrink-0 border border-[#F3F4F6]">
                     <ImageWithSkeleton
                       src={p.defaultVariant.imageUrl}
                       alt={p.name}
@@ -1346,14 +1346,14 @@ export function MoodboardCanvas({
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <div className="font-bold text-xs text-[#222222] truncate group-hover:text-[#1E3A2B] transition-colors">
+                    <div className="font-bold text-xs text-[#1A241E] truncate group-hover:text-[#DB9558] transition-colors">
                       {p.name}
                     </div>
-                    <div className="text-[11px] text-[#71717A] font-mono mt-0.5">
+                    <div className="text-[11px] text-[#6B7280] font-mono mt-0.5">
                       {p.defaultVariant.lengthCm}×{p.defaultVariant.widthCm}×
                       {p.defaultVariant.heightCm} cm
                     </div>
-                    <div className="text-xs font-bold text-[#C27A62] mt-0.5">
+                    <div className="text-xs font-bold text-[#DB9558] mt-0.5">
                       {formatRupiah(p.defaultVariant.price)}
                     </div>
                   </div>
@@ -1361,7 +1361,7 @@ export function MoodboardCanvas({
                   <button
                     type="button"
                     onClick={() => handleAddProductClick(p)}
-                    className="p-2 rounded-xl bg-[#F4F4F5] hover:bg-[#222222] hover:text-white text-[#222222] transition-colors cursor-pointer shrink-0"
+                    className="p-2 rounded-xl bg-[#F3F4F6] hover:bg-[#1A241E] hover:text-white text-[#1A241E] transition-colors cursor-pointer shrink-0"
                     title="Tambah ke Kanvas"
                     aria-label={`Tambah ${p.name} ke Kanvas`}
                   >
@@ -1371,41 +1371,41 @@ export function MoodboardCanvas({
               ))}
 
               {filteredSidebarProducts.length === 0 && (
-                <div className="text-center py-8 text-xs text-[#A1A1AA]">
+                <div className="text-center py-8 text-xs text-[#9CA3AF]">
                   Tidak ada furnitur yang cocok dengan pencarian.
                 </div>
               )}
             </div>
           </div>
 
-          <div className="bg-[#F8F9FA] p-6 rounded-3xl border border-[#EAEAEA] space-y-4">
+          <div className="bg-[#FCFBF8] p-6 rounded-3xl border border-[#F3F4F6] space-y-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-[#222222] mb-1">
-                <Sparkles className="w-4 h-4 text-[#C27A62]" />
+              <div className="flex items-center gap-2 text-xs font-bold text-[#1A241E] mb-1">
+                <Sparkles className="w-4 h-4 text-[#DB9558]" />
                 <span>Ringkasan Komposisi Ruangan</span>
               </div>
-              <p className="text-xs text-[#71717A]">
+              <p className="text-xs text-[#6B7280]">
                 Estimasi total investasi seluruh furnitur yang sedang Anda tata
                 di kanvas.
               </p>
             </div>
 
-            <div className="text-xs space-y-2 pt-2 border-t border-[#EAEAEA]">
-              <div className="flex justify-between text-[#71717A]">
+            <div className="text-xs space-y-2 pt-2 border-t border-[#F3F4F6]">
+              <div className="flex justify-between text-[#6B7280]">
                 <span>Total Item di Kanvas:</span>
-                <span className="font-bold text-[#222222]">
+                <span className="font-bold text-[#1A241E]">
                   {canvasItems.length} produk
                 </span>
               </div>
-              <div className="flex justify-between text-[#71717A]">
+              <div className="flex justify-between text-[#6B7280]">
                 <span>Estimasi Tapak Lantai:</span>
-                <span className="font-bold text-[#1E3A2B]">
+                <span className="font-bold text-[#97A87A]">
                   {totalAreaM2.toFixed(2)} m²
                 </span>
               </div>
-              <div className="flex justify-between font-extrabold text-[#222222] text-sm pt-2 border-t border-[#EAEAEA]">
+              <div className="flex justify-between font-extrabold text-[#1A241E] text-sm pt-2 border-t border-[#F3F4F6]">
                 <span>Total Estimasi:</span>
-                <span className="text-[#C27A62] text-base">
+                <span className="text-[#DB9558] text-base">
                   {formatRupiah(totalPrice)}
                 </span>
               </div>
@@ -1435,9 +1435,9 @@ export function MoodboardCanvas({
                 });
               }}
               disabled={canvasItems.length === 0}
-              className="w-full py-3 px-5 rounded-2xl font-bold text-xs sm:text-sm bg-[#222222] hover:bg-[#333333] text-white transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3 px-5 rounded-2xl font-bold text-xs sm:text-sm bg-[#1A241E] hover:bg-[#1A241E]/90 text-white transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <ShoppingBag className="w-4 h-4 text-[#C27A62]" />
+              <ShoppingBag className="w-4 h-4 text-[#DB9558]" />
               <span>Beli Paket Komposisi ({canvasItems.length} Item)</span>
             </button>
           </div>

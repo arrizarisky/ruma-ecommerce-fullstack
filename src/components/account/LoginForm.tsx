@@ -137,36 +137,36 @@ export function LoginForm({ nextPath }: LoginFormProps) {
     : '/register';
 
   return (
-    <div className="bg-white text-[#18181B] flex flex-col">
+    <div className="bg-[#FAFAF7] text-[#1A241E] flex flex-col">
       {/* Top Breadcrumb Bar */}
-      <div className="border-b border-gray-100 bg-white">
+      <div className="border-b border-[#F3F4F6] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-          <div className="flex items-center gap-3 text-gray-500">
+          <div className="flex items-center gap-3 text-[#6B7280]">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 font-semibold text-gray-700 hover:text-[#1E3A2B] transition-colors"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#4B5563] hover:text-[#1A241E] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Kembali ke Beranda</span>
             </Link>
-            <span className="text-gray-300">|</span>
+            <span className="text-[#D1D5DB]">|</span>
             <nav
               className="hidden sm:flex items-center gap-2"
               aria-label="Breadcrumb"
             >
-              <Link href="/" className="hover:text-gray-900 transition-colors">
+              <Link href="/" className="hover:text-[#1A241E] transition-colors">
                 Beranda
               </Link>
-              <span className="text-gray-300">/</span>
-              <span className="font-semibold text-[#1E3A2B]">Masuk</span>
+              <span className="text-[#D1D5DB]">/</span>
+              <span className="font-semibold text-[#DB9558]">Masuk</span>
             </nav>
           </div>
 
-          <div className="text-xs sm:text-sm text-gray-500">
+          <div className="text-xs sm:text-sm text-[#6B7280]">
             Belum punya akun?{' '}
             <Link
               href={registerHref}
-              className="font-bold text-[#1E3A2B] hover:underline underline-offset-4"
+              className="font-bold text-[#1A241E] hover:text-[#DB9558] hover:underline underline-offset-4 transition-colors"
             >
               Daftar di sini
             </Link>
@@ -179,8 +179,8 @@ export function LoginForm({ nextPath }: LoginFormProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* LEFT EDITORIAL VISUAL PANEL */}
           <div className="lg:col-span-5 flex flex-col">
-            <div className="bg-[#F6F7F9] p-3 sm:p-4 rounded-3xl border border-gray-100 flex-1 flex flex-col">
-              <div className="relative rounded-2xl overflow-hidden flex-1 min-h-[300px] sm:min-h-[380px] lg:min-h-[600px] bg-[#E8EAE6]">
+            <div className="bg-[#FCFBF8] p-3 sm:p-4 rounded-3xl border border-[#F3F4F6] flex-1 flex flex-col">
+              <div className="relative rounded-2xl overflow-hidden flex-1 min-h-[300px] sm:min-h-[380px] lg:min-h-[600px] bg-[#F3F4F6]">
                 <Image
                   src="/images/auth-ruma-interior.webp"
                   alt="Sudut ruang tamu minimalis Ruma dengan kursi kayu oak solid"
@@ -190,11 +190,11 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                   className="object-cover object-center"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A2B]/90 via-[#1E3A2B]/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1A241E]/90 via-[#1A241E]/25 to-transparent" />
 
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white space-y-4">
                   <div className="font-brand font-black text-2xl sm:text-3xl tracking-tight leading-none">
-                    Ruma<span className="text-[#FAB836]">.</span>
+                    Ruma<span className="text-[#DB9558]">.</span>
                   </div>
 
                   <div className="space-y-2">
@@ -210,9 +210,9 @@ export function LoginForm({ nextPath }: LoginFormProps) {
 
                   <div className="pt-4 border-t border-white/15 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] sm:text-xs font-medium text-white/85">
                     <span>Garansi 2 Tahun</span>
-                    <span className="text-[#FAB836]">•</span>
+                    <span className="text-[#DB9558]">•</span>
                     <span>Kargo Terlacak Real-Time</span>
-                    <span className="text-[#FAB836]">•</span>
+                    <span className="text-[#DB9558]">•</span>
                     <span>Jasa Rakit Profesional</span>
                   </div>
                 </div>
@@ -222,11 +222,11 @@ export function LoginForm({ nextPath }: LoginFormProps) {
 
           {/* RIGHT AUTH FORM PANEL */}
           <div className="lg:col-span-7 flex flex-col">
-            <div className="bg-white rounded-3xl border border-gray-200/80 p-6 sm:p-10 lg:p-12 shadow-xs flex-1 flex flex-col justify-between">
+            <div className="bg-white rounded-3xl border border-[#F3F4F6] p-6 sm:p-10 lg:p-12 shadow-xs flex-1 flex flex-col justify-between">
               <div className="space-y-8">
                 {/* Segmented Mode Switcher */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-gray-100">
-                  <div className="inline-flex items-center bg-[#F6F7F9] p-1 rounded-full border border-gray-100">
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#F3F4F6]">
+                  <div className="inline-flex items-center bg-[#FCFBF8] p-1 rounded-full border border-[#F3F4F6]">
                     <button
                       type="button"
                       id="auth-tab-login"
@@ -235,20 +235,20 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                         setResetSent(false);
                         setErrorMsg(null);
                       }}
-                      className="px-6 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#1E3A2B] text-white shadow-xs transition-all cursor-pointer"
+                      className="px-6 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#1A241E] text-white shadow-xs transition-all cursor-pointer"
                     >
                       Masuk
                     </button>
                     <Link
                       href={registerHref}
                       id="auth-tab-register"
-                      className="px-6 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:text-gray-900 transition-all"
+                      className="px-6 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#1A241E] transition-all"
                     >
                       Daftar Akun
                     </Link>
                   </div>
 
-                  <span className="text-xs text-gray-400 font-medium">
+                  <span className="text-xs text-[#9CA3AF] font-medium">
                     Akses Anggota Ruma.
                   </span>
                 </div>
@@ -256,10 +256,10 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                 {!isForgotMode ? (
                   <div className="space-y-8">
                     <div className="space-y-2.5">
-                      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
+                      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1A241E] tracking-tight leading-tight">
                         Selamat Datang Kembali
                       </h1>
-                      <p className="text-sm sm:text-base text-gray-500 leading-relaxed max-w-xl">
+                      <p className="text-sm sm:text-base text-[#6B7280] leading-relaxed max-w-xl">
                         Masuk menggunakan email dan kata sandi akun Anda untuk
                         melanjutkan belanja dan memantau pesanan.
                       </p>
@@ -280,7 +280,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                       <div className="space-y-2">
                         <label
                           htmlFor="login-email-input"
-                          className="block text-sm font-semibold text-gray-900"
+                          className="block text-sm font-semibold text-[#1A241E]"
                         >
                           Alamat Email <span className="text-red-500">*</span>
                         </label>
@@ -295,7 +295,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                           }}
                           placeholder="nama@email.com"
                           required
-                          className="w-full px-5 py-3.5 rounded-full border border-gray-200 bg-white text-gray-900 text-sm sm:text-base placeholder:text-gray-400 focus:outline-none focus:border-[#1E3A2B] focus:ring-1 focus:ring-[#1E3A2B] transition-all shadow-2xs"
+                          className="w-full px-5 py-3.5 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-sm sm:text-base placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E] focus:ring-1 focus:ring-[#1A241E] transition-all shadow-2xs"
                         />
                       </div>
 
@@ -304,7 +304,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                         <div className="flex items-center justify-between gap-2">
                           <label
                             htmlFor="login-password-input"
-                            className="block text-sm font-semibold text-gray-900"
+                            className="block text-sm font-semibold text-[#1A241E]"
                           >
                             Kata Sandi <span className="text-red-500">*</span>
                           </label>
@@ -317,7 +317,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                               setResetSent(false);
                               setErrorMsg(null);
                             }}
-                            className="text-xs sm:text-sm font-semibold text-[#1E3A2B] hover:underline underline-offset-4 cursor-pointer"
+                            className="text-xs sm:text-sm font-semibold text-[#DB9558] hover:underline underline-offset-4 cursor-pointer"
                           >
                             Lupa kata sandi?
                           </button>
@@ -334,12 +334,12 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                             }}
                             placeholder="Masukkan kata sandi Anda"
                             required
-                            className="w-full pl-5 pr-12 py-3.5 rounded-full border border-gray-200 bg-white text-gray-900 text-sm sm:text-base placeholder:text-gray-400 focus:outline-none focus:border-[#1E3A2B] focus:ring-1 focus:ring-[#1E3A2B] transition-all shadow-2xs"
+                            className="w-full pl-5 pr-12 py-3.5 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-sm sm:text-base placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E] focus:ring-1 focus:ring-[#1A241E] transition-all shadow-2xs"
                           />
                           <button
                             type="button"
                             onClick={() => setShowPassword((prev) => !prev)}
-                            className="absolute right-4 top-1/2 -translate-y-1/2 p-1.5 text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
+                            className="absolute right-4 top-1/2 -translate-y-1/2 p-1.5 text-[#9CA3AF] hover:text-[#1A241E] transition-colors cursor-pointer"
                             aria-label={
                               showPassword
                                 ? 'Sembunyikan kata sandi'
@@ -365,15 +365,15 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                             onClick={() => setRememberMe((prev) => !prev)}
                             className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all cursor-pointer ${
                               rememberMe
-                                ? 'bg-[#1E3A2B] border-[#1E3A2B] text-white'
-                                : 'bg-white border-gray-300 group-hover:border-[#1E3A2B]'
+                                ? 'bg-[#1A241E] border-[#1A241E] text-white'
+                                : 'bg-white border-[#D1D5DB] group-hover:border-[#1A241E]'
                             }`}
                           >
                             {rememberMe && (
                               <Check className="w-3.5 h-3.5 stroke-3" />
                             )}
                           </button>
-                          <span className="text-xs sm:text-sm text-gray-600 font-medium">
+                          <span className="text-xs sm:text-sm text-[#4B5563] font-medium">
                             Tetap masuk
                           </span>
                         </label>
@@ -385,7 +385,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                           type="submit"
                           id="login-submit-btn"
                           disabled={isSubmitting}
-                          className="w-full py-3.5 sm:py-4 px-8 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] disabled:opacity-60 text-white font-semibold text-sm sm:text-base transition-all shadow-xs hover:shadow-md active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2.5"
+                          className="w-full py-3.5 sm:py-4 px-8 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white font-semibold text-sm sm:text-base transition-all shadow-xs hover:shadow-md active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2.5"
                         >
                           <span>
                             {isSubmitting
@@ -396,17 +396,17 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                         </button>
 
                         {/* Quick Demo Fill Helper */}
-                        <div className="rounded-2xl bg-[#F6F7F9] border border-gray-100 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div className="text-xs text-gray-600 leading-relaxed">
-                            <span className="font-semibold text-gray-900">
+                        <div className="rounded-2xl bg-[#FCF9EA] border border-[#FDE68A]/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div className="text-xs text-[#4B5563] leading-relaxed">
+                            <span className="font-semibold text-[#1A241E]">
                               Ingin langsung mencoba?
                             </span>{' '}
                             Pilih akun demo{' '}
-                            <span className="font-mono text-gray-800">
+                            <span className="font-mono text-[#1A241E]">
                               customer@ruma.test
                             </span>{' '}
                             atau{' '}
-                            <span className="font-mono text-gray-800">
+                            <span className="font-mono text-[#1A241E]">
                               admin@ruma.test
                             </span>
                           </div>
@@ -415,7 +415,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                               type="button"
                               id="login-fill-demo-btn"
                               onClick={() => handleFillDemoAccount('customer')}
-                              className="px-3.5 py-2 rounded-full bg-white border border-gray-200 hover:border-[#1E3A2B] text-xs font-semibold text-gray-800 hover:text-[#1E3A2B] transition-colors cursor-pointer"
+                              className="px-3.5 py-2 rounded-full bg-white border border-[#E5E7EB] hover:border-[#1A241E] text-xs font-semibold text-[#1A241E] transition-colors cursor-pointer"
                             >
                               Customer
                             </button>
@@ -423,7 +423,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                               type="button"
                               id="login-fill-admin-btn"
                               onClick={() => handleFillDemoAccount('admin')}
-                              className="px-3.5 py-2 rounded-full bg-white border border-gray-200 hover:border-[#1E3A2B] text-xs font-semibold text-gray-800 hover:text-[#1E3A2B] transition-colors cursor-pointer"
+                              className="px-3.5 py-2 rounded-full bg-white border border-[#E5E7EB] hover:border-[#1A241E] text-xs font-semibold text-[#1A241E] transition-colors cursor-pointer"
                             >
                               Admin
                             </button>
@@ -436,13 +436,13 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                   /* INLINE FORGOT PASSWORD VIEW */
                   <div className="space-y-7">
                     <div className="space-y-2.5">
-                      <div className="w-11 h-11 rounded-2xl bg-[#F6F7F9] border border-gray-100 flex items-center justify-center text-[#1E3A2B] mb-2">
+                      <div className="w-11 h-11 rounded-2xl bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center text-[#DB9558] mb-2">
                         <KeyRound className="w-5 h-5" />
                       </div>
-                      <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+                      <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A241E] tracking-tight">
                         Atur Ulang Kata Sandi
                       </h1>
-                      <p className="text-sm sm:text-base text-gray-500 leading-relaxed max-w-lg">
+                      <p className="text-sm sm:text-base text-[#6B7280] leading-relaxed max-w-lg">
                         Masukkan alamat email yang terdaftar di Ruma. Kami akan
                         mengirimkan tautan aman untuk memperbarui kata sandi
                         Anda.
@@ -460,16 +460,16 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                     )}
 
                     {resetSent ? (
-                      <div className="p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-4">
+                      <div className="p-6 rounded-2xl bg-[#ECFDF5] border border-[#D1FAE5] space-y-4">
                         <div className="flex items-start gap-3">
-                          <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-5 h-5 text-[#047857] shrink-0 mt-0.5" />
                           <div className="space-y-1">
-                            <div className="text-sm font-bold text-gray-900">
+                            <div className="text-sm font-bold text-[#1A241E]">
                               Tautan Pemulihan Terkirim
                             </div>
-                            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                            <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                               Jika email{' '}
-                              <strong className="text-gray-900">
+                              <strong className="text-[#1A241E]">
                                 {resetEmail}
                               </strong>{' '}
                               terdaftar, silakan periksa kotak masuk atau folder
@@ -483,7 +483,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                             setIsForgotMode(false);
                             setResetSent(false);
                           }}
-                          className="py-2.5 px-6 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+                          className="py-2.5 px-6 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
                         >
                           Kembali ke Halaman Masuk
                         </button>
@@ -493,7 +493,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                         <div className="space-y-2">
                           <label
                             htmlFor="reset-email-input"
-                            className="block text-sm font-semibold text-gray-900"
+                            className="block text-sm font-semibold text-[#1A241E]"
                           >
                             Alamat Email Terdaftar{' '}
                             <span className="text-red-500">*</span>
@@ -505,7 +505,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                             onChange={(e) => setResetEmail(e.target.value)}
                             placeholder="nama@email.com"
                             required
-                            className="w-full px-5 py-3.5 rounded-full border border-gray-200 bg-white text-gray-900 text-sm sm:text-base placeholder:text-gray-400 focus:outline-none focus:border-[#1E3A2B] focus:ring-1 focus:ring-[#1E3A2B] transition-all shadow-2xs"
+                            className="w-full px-5 py-3.5 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-sm sm:text-base placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E] focus:ring-1 focus:ring-[#1A241E] transition-all shadow-2xs"
                           />
                         </div>
 
@@ -513,7 +513,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                           <button
                             type="submit"
                             disabled={isResetSubmitting}
-                            className="py-3.5 px-8 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] disabled:opacity-60 text-white font-semibold text-sm sm:text-base transition-all shadow-xs cursor-pointer"
+                            className="py-3.5 px-8 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white font-semibold text-sm sm:text-base transition-all shadow-xs cursor-pointer"
                           >
                             {isResetSubmitting
                               ? 'Mengirim...'
@@ -525,7 +525,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                               setIsForgotMode(false);
                               setErrorMsg(null);
                             }}
-                            className="py-3.5 px-6 rounded-full border border-gray-200 hover:border-gray-300 text-gray-700 font-semibold text-sm transition-colors cursor-pointer"
+                            className="py-3.5 px-6 rounded-full border border-[#E5E7EB] hover:border-[#D1D5DB] text-[#4B5563] font-semibold text-sm transition-colors cursor-pointer"
                           >
                             Batal
                           </button>
@@ -537,11 +537,11 @@ export function LoginForm({ nextPath }: LoginFormProps) {
               </div>
 
               {/* Bottom Switch Link */}
-              <div className="mt-10 pt-6 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-gray-500">
+              <div className="mt-10 pt-6 border-t border-[#F3F4F6] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-[#6B7280]">
                 <span>Baru pertama kali mengenal Ruma.?</span>
                 <Link
                   href={registerHref}
-                  className="inline-flex items-center gap-1.5 font-bold text-[#1E3A2B] hover:underline underline-offset-4 self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 font-bold text-[#1A241E] hover:text-[#DB9558] hover:underline underline-offset-4 self-start sm:self-auto transition-colors"
                 >
                   <span>Buat Akun Baru &amp; Dapatkan Diskon 25%</span>
                   <ArrowRight className="w-4 h-4" />
@@ -552,17 +552,17 @@ export function LoginForm({ nextPath }: LoginFormProps) {
         </div>
 
         {/* 3-Column Trust Strip */}
-        <div className="mt-14 sm:mt-20 pt-10 border-t border-gray-100">
+        <div className="mt-14 sm:mt-20 pt-10 border-t border-[#F3F4F6]">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10">
             <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-2xl bg-[#F6F7F9] border border-gray-100 flex items-center justify-center shrink-0 text-[#1E3A2B]">
+              <div className="w-11 h-11 rounded-2xl bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center shrink-0 text-[#DB9558]">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                <h3 className="text-sm sm:text-base font-bold text-[#1A241E]">
                   Privasi &amp; Data Terjaga
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#6B7280] mt-1 leading-relaxed">
                   Informasi profil, alamat kirim, dan histori pesanan tersimpan
                   dengan enkripsi AES-256-GCM.
                 </p>
@@ -570,14 +570,14 @@ export function LoginForm({ nextPath }: LoginFormProps) {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-2xl bg-[#F6F7F9] border border-gray-100 flex items-center justify-center shrink-0 text-[#1E3A2B]">
+              <div className="w-11 h-11 rounded-2xl bg-[#ECFDF5] border border-[#D1FAE5] flex items-center justify-center shrink-0 text-[#97A87A]">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                <h3 className="text-sm sm:text-base font-bold text-[#1A241E]">
                   Keuntungan Member Ruma.
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#6B7280] mt-1 leading-relaxed">
                   Nikmati kode promo RUMA25 untuk potongan 25% pada pesanan
                   pertama Anda.
                 </p>
@@ -585,14 +585,14 @@ export function LoginForm({ nextPath }: LoginFormProps) {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-2xl bg-[#F6F7F9] border border-gray-100 flex items-center justify-center shrink-0 text-[#1E3A2B]">
+              <div className="w-11 h-11 rounded-2xl bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center shrink-0 text-[#DB9558]">
                 <Truck className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                <h3 className="text-sm sm:text-base font-bold text-[#1A241E]">
                   Pantau Kargo Real-Time
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#6B7280] mt-1 leading-relaxed">
                   Lacak setiap koli pengiriman furnitur hingga tiba di depan
                   pintu hunian Anda.
                 </p>

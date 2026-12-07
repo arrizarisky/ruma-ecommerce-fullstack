@@ -62,16 +62,16 @@ export function SmartRecommendationsSection({
   return (
     <section
       id="rekomendasi-cerdas-section"
-      className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-gray-100 scroll-mt-20"
+      className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto bg-white border-b border-[#F3F4F6] scroll-mt-20"
     >
       {/* Section Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
         <div className="space-y-3 max-w-2xl">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1A241E] tracking-tight">
             Furnitur Pelengkap{' '}
-            <span className="text-[#1E3A2B]">Pilihan Cerdas</span>
+            <span className="text-[#DB9558]">Pilihan Cerdas</span>
           </h2>
-          <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed">
             Kurasi cerdas dari katalog PostgreSQL RUMA berdasarkan keselarasan
             ruangan, fungsi ganda, dan proporsi dimensi untuk hunian kompak.
           </p>
@@ -80,10 +80,10 @@ export function SmartRecommendationsSection({
         <div className="flex items-center gap-3">
           <Link
             href="/catalog"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-gray-100 border border-gray-200 text-xs sm:text-sm font-bold text-gray-900 shadow-xs transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#FCFBF8] border border-[#E5E7EB] text-xs sm:text-sm font-bold text-[#1A241E] shadow-xs transition-all"
           >
             <span>Jelajahi Semua Furnitur</span>
-            <ArrowRight className="w-4 h-4 text-[#1E3A2B]" />
+            <ArrowRight className="w-4 h-4 text-[#DB9558]" />
           </Link>
         </div>
       </div>
@@ -109,8 +109,8 @@ export function SmartRecommendationsSection({
               }}
               className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                 isActive
-                  ? 'bg-gray-900 text-white shadow-xs'
-                  : 'bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-gray-900'
+                  ? 'bg-[#1A241E] text-white shadow-xs'
+                  : 'bg-[#F3F4F6] hover:bg-[#E5E7EB] text-[#4B5563] hover:text-[#1A241E]'
               }`}
             >
               {tab.label}
@@ -120,9 +120,9 @@ export function SmartRecommendationsSection({
       </div>
 
       {currentItems.length === 0 ? (
-        <div className="bg-gray-50 rounded-3xl p-12 text-center border border-gray-100 space-y-4 max-w-md mx-auto my-8">
-          <Sparkles className="w-10 h-10 text-[#F6A925] mx-auto" />
-          <h3 className="text-base font-bold text-gray-900">
+        <div className="bg-[#FCFBF8] rounded-3xl p-12 text-center border border-[#F3F4F6] space-y-4 max-w-md mx-auto my-8">
+          <Sparkles className="w-10 h-10 text-[#DB9558] mx-auto" />
+          <h3 className="text-base font-bold text-[#1A241E]">
             Belum Ada Rekomendasi di Tab Ini
           </h3>
           <button
@@ -131,7 +131,7 @@ export function SmartRecommendationsSection({
               setActiveFilterTab('all');
               setCurrentPage(1);
             }}
-            className="px-5 py-2.5 rounded-full bg-[#1E3A2B] text-white text-xs font-bold hover:bg-[#152a1f] transition-colors cursor-pointer shadow-xs"
+            className="px-5 py-2.5 rounded-full bg-[#1A241E] text-white text-xs font-bold hover:bg-[#1A241E]/90 transition-colors cursor-pointer shadow-xs"
           >
             Lihat Semua Rekomendasi
           </button>
@@ -146,13 +146,13 @@ export function SmartRecommendationsSection({
             return (
               <div
                 key={`smart-rec-${product.id}`}
-                className="group bg-[#F6F7F9] rounded-3xl p-4 sm:p-5 border border-gray-100 hover:border-gray-200 hover:shadow-md transition-all duration-300 flex flex-col justify-between relative"
+                className="group bg-[#FCFBF8] rounded-3xl p-4 sm:p-5 border border-[#F3F4F6] hover:border-[#E5E7EB] hover:shadow-md transition-all duration-300 flex flex-col justify-between relative"
               >
                 {/* Upper Image Box */}
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-white flex items-center justify-center p-3 mb-3.5 shadow-xs">
                   <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 pointer-events-none">
-                    <span className="px-2.5 py-1 rounded-full bg-[#1E3A2B] text-white text-[11px] font-bold tracking-tight shadow-xs flex items-center gap-1 whitespace-nowrap">
-                      <Sparkles className="w-3 h-3 text-[#F6A925] fill-[#F6A925]" />
+                    <span className="px-2.5 py-1 rounded-full bg-[#1A241E] text-white text-[11px] font-bold tracking-tight shadow-xs flex items-center gap-1 whitespace-nowrap">
+                      <Sparkles className="w-3 h-3 text-[#DB9558] fill-[#DB9558]" />
                       <span>{matchPercent}% Cocok</span>
                     </span>
                   </div>
@@ -165,7 +165,7 @@ export function SmartRecommendationsSection({
                       className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-xs border hover:scale-105 ${
                         wishlisted
                           ? 'bg-red-50 text-red-500 border-red-200'
-                          : 'bg-white text-gray-900 hover:text-red-500 border-gray-100'
+                          : 'bg-white text-[#1A241E] hover:text-red-500 border-[#F3F4F6]'
                       }`}
                       title={wishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
                       aria-label={wishlisted ? `Hapus ${product.name}` : `Simpan ${product.name}`}
@@ -175,7 +175,7 @@ export function SmartRecommendationsSection({
 
                     <Link
                       href={detailHref}
-                      className="w-8 h-8 rounded-full bg-white text-gray-900 hover:text-[#1E3A2B] hover:scale-105 flex items-center justify-center transition-all shadow-xs border border-gray-100"
+                      className="w-8 h-8 rounded-full bg-white text-[#1A241E] hover:text-[#DB9558] hover:scale-105 flex items-center justify-center transition-all shadow-xs border border-[#F3F4F6]"
                       title="Lihat Detail Produk"
                       aria-label={`Detail ${product.name}`}
                     >
@@ -196,7 +196,7 @@ export function SmartRecommendationsSection({
                           productName: product.name,
                         })
                       }
-                      className="w-8 h-8 rounded-full bg-white text-gray-900 hover:text-[#F6A925] hover:scale-105 flex items-center justify-center transition-all cursor-pointer shadow-xs border border-gray-100 disabled:opacity-45 disabled:cursor-not-allowed"
+                      className="w-8 h-8 rounded-full bg-white text-[#1A241E] hover:text-[#DB9558] hover:scale-105 flex items-center justify-center transition-all cursor-pointer shadow-xs border border-[#F3F4F6] disabled:opacity-45 disabled:cursor-not-allowed"
                       title="Tambah ke Keranjang"
                       aria-label={`Tambah ${product.name} ke keranjang`}
                     >
@@ -217,8 +217,8 @@ export function SmartRecommendationsSection({
                 </div>
 
                 {/* Reason Banner */}
-                <div className="mb-3 px-2.5 py-1.5 rounded-xl bg-white/90 border border-gray-200/70 text-[11px] text-gray-600 flex items-start gap-1.5 leading-snug">
-                  <span className="text-[#F6A925] font-bold shrink-0">
+                <div className="mb-3 px-2.5 py-1.5 rounded-xl bg-white/90 border border-[#F3F4F6] text-[11px] text-[#4B5563] flex items-start gap-1.5 leading-snug">
+                  <span className="text-[#DB9558] font-bold shrink-0">
                     <Sparkles className="w-3.5 h-3.5 mt-0.5" />
                   </span>
                   <span className="line-clamp-2">{reason}</span>
@@ -226,13 +226,13 @@ export function SmartRecommendationsSection({
 
                 {/* Product Metadata & Title */}
                 <div className="space-y-1.5 px-0.5">
-                  <div className="flex items-center justify-between text-xs text-gray-500">
+                  <div className="flex items-center justify-between text-xs text-[#6B7280]">
                     <span className="font-semibold truncate">
                       {product.categoryName} •{' '}
                       {product.roomType ?? 'Ruang Fleksibel'}
                     </span>
-                    <div className="flex items-center gap-1 text-gray-900 font-bold shrink-0">
-                      <Star className="w-3.5 h-3.5 fill-[#F6A925] text-[#F6A925]" />
+                    <div className="flex items-center gap-1 text-[#1A241E] font-bold shrink-0">
+                      <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
                       <span>
                         {product.rating !== null && product.reviewCount > 0
                           ? product.rating.toFixed(1)
@@ -242,26 +242,26 @@ export function SmartRecommendationsSection({
                   </div>
 
                   <Link href={detailHref}>
-                    <h3 className="font-black text-sm sm:text-base text-gray-900 tracking-tight group-hover:text-[#1E3A2B] transition-colors line-clamp-1">
+                    <h3 className="font-black text-sm sm:text-base text-[#1A241E] tracking-tight group-hover:text-[#DB9558] transition-colors line-clamp-1">
                       {product.name}
                     </h3>
                   </Link>
 
-                  <div className="inline-flex items-center gap-1 text-[11px] text-gray-500 font-mono">
-                    <Ruler className="w-3 h-3 text-[#1E3A2B]" />
+                  <div className="inline-flex items-center gap-1 text-[11px] text-[#6B7280] font-mono">
+                    <Ruler className="w-3 h-3 text-[#97A87A]" />
                     <span>
                       {product.dimensions.length}×{product.dimensions.width}×
                       {product.dimensions.height} cm
                     </span>
                   </div>
 
-                  <div className="flex items-baseline justify-between pt-1 border-t border-gray-200/60">
-                    <span className="font-black text-sm sm:text-base text-gray-900">
+                  <div className="flex items-baseline justify-between pt-1 border-t border-[#F3F4F6]">
+                    <span className="font-black text-sm sm:text-base text-[#1A241E]">
                       {formatRupiah(currentPrice)}
                     </span>
                     {product.originalPrice &&
                       product.originalPrice > currentPrice && (
-                        <span className="text-[11px] text-gray-400 line-through">
+                        <span className="text-[11px] text-[#9CA3AF] line-through">
                           {formatRupiah(product.originalPrice)}
                         </span>
                       )}
@@ -269,10 +269,10 @@ export function SmartRecommendationsSection({
                 </div>
 
                 {/* Bottom Action Button */}
-                <div className="pt-3 mt-3 border-t border-gray-200/60">
+                <div className="pt-3 mt-3 border-t border-[#F3F4F6]">
                   <Link
                     href={detailHref}
-                    className="w-full py-2.5 rounded-full bg-white hover:bg-[#1E3A2B] text-gray-900 hover:text-white border border-gray-200 hover:border-[#1E3A2B] text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                    className="w-full py-2.5 rounded-full bg-white hover:bg-[#1A241E] text-[#1A241E] hover:text-white border border-[#E5E7EB] hover:border-[#1A241E] text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-xs"
                   >
                     <span>Lihat Spesifikasi</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -286,14 +286,14 @@ export function SmartRecommendationsSection({
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="pt-10 sm:pt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-gray-100 mt-10">
-          <div className="text-xs text-gray-500 font-medium">
+        <div className="pt-10 sm:pt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#F3F4F6] mt-10">
+          <div className="text-xs text-[#6B7280] font-medium">
             Menampilkan{' '}
-            <strong className="text-gray-900">
+            <strong className="text-[#1A241E]">
               {startIndex + 1} -{' '}
               {Math.min(startIndex + itemsPerPage, totalItems)}
             </strong>{' '}
-            dari <strong className="text-gray-900">{totalItems}</strong> produk
+            dari <strong className="text-[#1A241E]">{totalItems}</strong> produk
             rekomendasi cerdas
           </div>
 
@@ -304,8 +304,8 @@ export function SmartRecommendationsSection({
               onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
               className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
                 currentPage === 1
-                  ? 'text-gray-300 bg-gray-100 cursor-not-allowed'
-                  : 'text-gray-900 bg-white border border-gray-200 hover:bg-gray-100 shadow-xs cursor-pointer'
+                  ? 'text-[#D1D5DB] bg-[#F3F4F6] cursor-not-allowed'
+                  : 'text-[#1A241E] bg-white border border-[#E5E7EB] hover:bg-[#FCFBF8] shadow-xs cursor-pointer'
               }`}
               aria-label="Halaman Sebelumnya"
             >
@@ -322,8 +322,8 @@ export function SmartRecommendationsSection({
                   onClick={() => setCurrentPage(pageNum)}
                   className={`w-9 h-9 rounded-full text-xs font-bold flex items-center justify-center transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#F6A925] text-gray-950 font-black shadow-xs ring-2 ring-[#F6A925]/30'
-                      : 'text-gray-600 bg-white border border-gray-200 hover:text-gray-900 hover:bg-gray-50'
+                      ? 'bg-[#1A241E] text-white font-black shadow-xs ring-2 ring-[#DB9558]/40'
+                      : 'text-[#4B5563] bg-white border border-[#E5E7EB] hover:text-[#1A241E] hover:bg-[#FCFBF8]'
                   }`}
                 >
                   {pageNum}
@@ -339,8 +339,8 @@ export function SmartRecommendationsSection({
               }
               className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
                 currentPage === totalPages
-                  ? 'text-gray-300 bg-gray-100 cursor-not-allowed'
-                  : 'text-gray-900 bg-white border border-gray-200 hover:bg-gray-100 shadow-xs cursor-pointer'
+                  ? 'text-[#D1D5DB] bg-[#F3F4F6] cursor-not-allowed'
+                  : 'text-[#1A241E] bg-white border border-[#E5E7EB] hover:bg-[#FCFBF8] shadow-xs cursor-pointer'
               }`}
               aria-label="Halaman Selanjutnya"
             >

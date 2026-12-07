@@ -32,7 +32,7 @@ export function AdminNavLinks({ mobile = false }: { mobile?: boolean }) {
     return (
       <nav
         aria-label="Navigasi Admin Mobile"
-        className="md:hidden border-t border-gray-100 px-4 py-2 flex items-center gap-1.5 overflow-x-auto bg-[#FAFAFA]"
+        className="md:hidden border-t border-[#F3F4F6] px-4 py-2 flex items-center gap-1.5 overflow-x-auto bg-[#FCFBF8]"
       >
         {ADMIN_NAV_ITEMS.map((item) => {
           const isActive =
@@ -44,8 +44,8 @@ export function AdminNavLinks({ mobile = false }: { mobile?: boolean }) {
               href={item.href}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
                 isActive
-                  ? 'bg-[#1E3A2B] text-white'
-                  : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
+                  ? 'bg-[#1A241E] text-white'
+                  : 'bg-white border border-[#E5E7EB] text-[#4B5563] hover:bg-[#FAFAF7]'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -60,7 +60,7 @@ export function AdminNavLinks({ mobile = false }: { mobile?: boolean }) {
   return (
     <nav
       aria-label="Navigasi Admin"
-      className="hidden md:flex items-center gap-1.5 pl-4 border-l border-gray-200"
+      className="hidden md:flex items-center gap-1.5 pl-4 border-l border-[#E5E7EB]"
     >
       {ADMIN_NAV_ITEMS.map((item) => {
         const isActive =
@@ -72,11 +72,13 @@ export function AdminNavLinks({ mobile = false }: { mobile?: boolean }) {
             href={item.href}
             className={`px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-colors ${
               isActive
-                ? 'bg-[#1E3A2B]/10 text-[#1E3A2B]'
-                : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+                ? 'bg-[#FCF9EA] border border-[#FDE68A] text-[#1A241E]'
+                : 'text-[#4B5563] hover:text-[#1A241E] hover:bg-[#F3F4F6]'
             }`}
           >
-            <Icon className="w-3.5 h-3.5" />
+            <Icon
+              className={`w-3.5 h-3.5 ${isActive ? 'text-[#DB9558]' : ''}`}
+            />
             <span>{item.label}</span>
           </Link>
         );

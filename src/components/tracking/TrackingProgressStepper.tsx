@@ -153,8 +153,8 @@ function StepArtwork({
   stepIndex: number;
   isCompleted: boolean;
 }) {
-  const strokeClass = isCompleted ? 'text-gray-800' : 'text-gray-500';
-  const accentFill = isCompleted ? '#F6B73C' : 'none';
+  const strokeClass = isCompleted ? 'text-[#1A241E]' : 'text-[#6B7280]';
+  const accentFill = isCompleted ? '#DB9558' : 'none';
 
   switch (stepIndex) {
     case 0:
@@ -220,7 +220,7 @@ function StepArtwork({
           aria-hidden="true"
         >
           {isCompleted && (
-            <path d="M12 2.2 20.6 7 12 12 3.4 7 12 2.2Z" fill="#F6B73C" stroke="none" />
+            <path d="M12 2.2 20.6 7 12 12 3.4 7 12 2.2Z" fill="#DB9558" stroke="none" />
           )}
           <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
           <path d="m3.3 7 8.7 5 8.7-5" />
@@ -326,7 +326,7 @@ export function TrackingProgressStepper({
   );
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-8 shadow-xs">
+    <div className="bg-white rounded-2xl border border-[#F3F4F6] p-5 sm:p-8 shadow-xs">
       <div className="grid grid-cols-5 relative gap-1 sm:gap-2">
         {/* Progress Connector — centered directly behind the 24x24 check pills (40 + 10 + 28 + 10 + 12 = 100px) */}
         <div
@@ -339,7 +339,7 @@ export function TrackingProgressStepper({
               <div
                 key={segmentIdx}
                 className={`w-1/4 h-1 transition-colors duration-300 ${
-                  isSegmentDone ? 'bg-[#1E3A2B]' : 'bg-[#E5E7EB]'
+                  isSegmentDone ? 'bg-[#1A241E]' : 'bg-[#E5E7EB]'
                 }`}
               />
             );
@@ -371,8 +371,8 @@ export function TrackingProgressStepper({
               <span
                 className={`h-7 flex items-center justify-center text-[10.5px] sm:text-xs leading-tight ${
                   isCompleted
-                    ? 'font-semibold text-gray-800'
-                    : 'font-medium text-gray-500'
+                    ? 'font-semibold text-[#1A241E]'
+                    : 'font-medium text-[#6B7280]'
                 }`}
               >
                 {step.label}
@@ -383,9 +383,9 @@ export function TrackingProgressStepper({
                 className={`w-6 h-6 rounded-md sm:rounded-lg flex items-center justify-center transition-all shrink-0 ${
                   isCompleted
                     ? isCurrent
-                      ? 'bg-[#1E3A2B] text-white ring-4 ring-[#1E3A2B]/15 shadow-xs'
-                      : 'bg-[#1E3A2B] text-white shadow-xs'
-                    : 'bg-[#E5E7EB] text-gray-400'
+                      ? 'bg-[#1A241E] text-white ring-4 ring-[#DB9558]/25 shadow-xs'
+                      : 'bg-[#1A241E] text-white shadow-xs'
+                    : 'bg-[#E5E7EB] text-[#9CA3AF]'
                 }`}
               >
                 <Check
@@ -399,19 +399,19 @@ export function TrackingProgressStepper({
               <div className="text-[10px] sm:text-[11px] leading-tight pt-0.5 min-h-[28px]">
                 {timestamp.isExpected ? (
                   <>
-                    <div className="text-gray-400 font-normal">
+                    <div className="text-[#9CA3AF] font-normal">
                       {timestamp.topLine}
                     </div>
-                    <div className="font-semibold text-gray-700">
+                    <div className="font-semibold text-[#4B5563]">
                       {timestamp.bottomLine}
                     </div>
                   </>
                 ) : (
                   <>
-                    <div className="text-gray-800 font-semibold">
+                    <div className="text-[#1A241E] font-semibold">
                       {timestamp.topLine}
                     </div>
-                    <div className="text-gray-500 font-normal">
+                    <div className="text-[#6B7280] font-normal">
                       {timestamp.bottomLine}
                     </div>
                   </>

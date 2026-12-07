@@ -30,12 +30,12 @@ function getAdminOrderBadge(status: OrderStatus): {
     case 'paid':
       return {
         label: 'Lunas — Siap Dikemas',
-        className: 'bg-[#FFFBF0] text-[#B45309] border-[#F5A623]',
+        className: 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]',
       };
     case 'processing':
       return {
         label: 'Dikemas (Processing)',
-        className: 'bg-[#FFFBF0] text-[#D97706] border-[#F5A623]',
+        className: 'bg-[#FCF9EA] text-[#DB9558] border-[#FDE68A]',
       };
     case 'partially_shipped':
       return {
@@ -51,12 +51,12 @@ function getAdminOrderBadge(status: OrderStatus): {
     case 'completed':
       return {
         label: 'Tiba di Tujuan (Delivered)',
-        className: 'bg-[#ECFDF5] text-[#059669] border-[#10B981]',
+        className: 'bg-[#ECFDF5] text-[#047857] border-[#D1FAE5]',
       };
     default:
       return {
         label: status,
-        className: 'bg-gray-100 text-gray-700 border-gray-300',
+        className: 'bg-[#F3F4F6] text-[#4B5563] border-[#E5E7EB]',
       };
   }
 }
@@ -127,10 +127,10 @@ export function ShipmentSimulatorView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A241E] tracking-tight">
             Manajemen Paket &amp; Simulator Kurir
           </h1>
-          <p className="text-xs sm:text-sm text-gray-600 mt-1">
+          <p className="text-xs sm:text-sm text-[#4B5563] mt-1">
             Pecah pesanan lunas menjadi beberapa koli pengiriman (multi-package)
             dan simulasikan pergerakan resi 1-klik hingga status tiba (delivered).
           </p>
@@ -139,7 +139,7 @@ export function ShipmentSimulatorView({
         <Link
           href="/track"
           target="_blank"
-          className="px-4 py-2 rounded-full border border-gray-300 bg-white hover:bg-gray-50 text-xs font-bold text-gray-800 inline-flex items-center gap-1.5 self-start sm:self-auto"
+          className="px-4 py-2 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FCFBF8] text-xs font-bold text-[#1A241E] inline-flex items-center gap-1.5 self-start sm:self-auto"
         >
           <span>Buka Halaman /track Publik</span>
           <ExternalLink className="w-3.5 h-3.5" />
@@ -150,49 +150,49 @@ export function ShipmentSimulatorView({
       {toastMessage && (
         <div
           role="status"
-          className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold flex items-center gap-2.5 animate-in fade-in duration-200"
+          className="p-4 rounded-2xl bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857] text-xs sm:text-sm font-semibold flex items-center gap-2.5 animate-in fade-in duration-200"
         >
-          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+          <Check className="w-4 h-4 text-[#047857] shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Summary Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs">
-          <p className="text-xs text-gray-500 font-medium">Siap Dikemas (Paid)</p>
-          <p className="text-2xl font-extrabold text-gray-900 mt-1">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#F3F4F6] shadow-2xs">
+          <p className="text-xs text-[#6B7280] font-medium">Siap Dikemas (Paid)</p>
+          <p className="text-2xl font-extrabold text-[#1A241E] mt-1">
             {countPaid}
           </p>
         </div>
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs">
-          <p className="text-xs text-gray-500 font-medium">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#F3F4F6] shadow-2xs">
+          <p className="text-xs text-[#6B7280] font-medium">
             Dikirim Sebagian
           </p>
-          <p className="text-2xl font-extrabold text-[#2563EB] mt-1">
+          <p className="text-2xl font-extrabold text-[#DB9558] mt-1">
             {countPartial}
           </p>
         </div>
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs">
-          <p className="text-xs text-gray-500 font-medium">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#F3F4F6] shadow-2xs">
+          <p className="text-xs text-[#6B7280] font-medium">
             Dikemas / Perjalanan
           </p>
-          <p className="text-2xl font-extrabold text-gray-900 mt-1">
+          <p className="text-2xl font-extrabold text-[#1A241E] mt-1">
             {countInTransit}
           </p>
         </div>
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs">
-          <p className="text-xs text-gray-500 font-medium">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#F3F4F6] shadow-2xs">
+          <p className="text-xs text-[#6B7280] font-medium">
             Selesai (Delivered)
           </p>
-          <p className="text-2xl font-extrabold text-[#1E3A2B] mt-1">
+          <p className="text-2xl font-extrabold text-[#047857] mt-1">
             {countDelivered}
           </p>
         </div>
       </div>
 
       {/* Search & Filter Toolbar */}
-      <div className="p-4 rounded-2xl bg-white border border-gray-200/90 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="p-4 rounded-2xl bg-white border border-[#F3F4F6] shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {[
             { key: 'all', label: `Semua (${orders.length})` },
@@ -206,8 +206,8 @@ export function ShipmentSimulatorView({
               onClick={() => setStatusFilter(tab.key as AdminOrderFilter)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                 statusFilter === tab.key
-                  ? 'bg-[#1E3A2B] text-white'
-                  : 'bg-[#F7F8FA] text-gray-700 hover:bg-gray-200/70'
+                  ? 'bg-[#1A241E] text-white'
+                  : 'bg-[#FCFBF8] text-[#4B5563] hover:bg-[#F3F4F6]'
               }`}
             >
               {tab.label}
@@ -216,25 +216,25 @@ export function ShipmentSimulatorView({
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari RUMA-2026-..., resi, atau kota..."
-            className="w-full pl-9 pr-3.5 py-2 rounded-full border border-gray-200 bg-[#F7F8FA] text-xs text-gray-900 focus:outline-none focus:bg-white focus:border-[#1E3A2B]"
+            className="w-full pl-9 pr-3.5 py-2 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] text-xs text-[#1A241E] placeholder:text-[#9CA3AF] focus:outline-none focus:bg-white focus:border-[#1A241E]"
           />
         </div>
       </div>
 
       {/* Orders List */}
       {filteredOrders.length === 0 ? (
-        <div className="py-16 px-6 text-center rounded-3xl border border-dashed border-gray-300 bg-white space-y-2">
-          <Package className="w-10 h-10 text-gray-300 mx-auto" />
-          <p className="text-sm font-bold text-gray-900">
+        <div className="py-16 px-6 text-center rounded-3xl border border-dashed border-[#E5E7EB] bg-white space-y-2">
+          <Package className="w-10 h-10 text-[#D1D5DB] mx-auto" />
+          <p className="text-sm font-bold text-[#1A241E]">
             Tidak ada pesanan yang cocok dengan filter ini
           </p>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-[#6B7280]">
             Pesanan yang telah terverifikasi pembayaran Midtrans-nya akan muncul
             otomatis di sini.
           </p>
@@ -257,13 +257,13 @@ export function ShipmentSimulatorView({
               <section
                 key={order.id}
                 id={`admin-order-${order.order_code}`}
-                className="rounded-3xl bg-white border border-gray-200 shadow-xs overflow-hidden"
+                className="rounded-3xl bg-white border border-[#F3F4F6] shadow-xs overflow-hidden"
               >
                 {/* Order Header Strip */}
-                <div className="p-5 sm:px-7 bg-[#FAFAFA] border-b border-gray-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="p-5 sm:px-7 bg-[#FCFBF8] border-b border-[#F3F4F6] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-mono text-base sm:text-lg font-extrabold text-gray-900">
+                      <span className="font-mono text-base sm:text-lg font-extrabold text-[#1A241E]">
                         #{order.order_code}
                       </span>
                       <span
@@ -271,13 +271,13 @@ export function ShipmentSimulatorView({
                       >
                         {badge.label}
                       </span>
-                      <span className="text-xs font-semibold text-gray-500">
+                      <span className="text-xs font-semibold text-[#6B7280]">
                         {order.shipments.length} koli • {order.order_items.length}{' '}
                         item
                       </span>
                     </div>
 
-                    <p className="text-xs text-gray-600">
+                    <p className="text-xs text-[#4B5563]">
                       Pembeli: <strong>{order.customer_name}</strong> • Tujuan:{' '}
                       <strong>{order.shipping_city_name}</strong> • Kurir:{' '}
                       {order.courier_service} • Total:{' '}
@@ -290,16 +290,16 @@ export function ShipmentSimulatorView({
                     <Link
                       href={`/orders/${encodeURIComponent(order.order_code)}`}
                       target="_blank"
-                      className="px-3.5 py-1.5 rounded-full border border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 inline-flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FAFAF7] text-xs font-semibold text-[#1A241E] inline-flex items-center gap-1.5"
                     >
-                      <Truck className="w-3.5 h-3.5 text-[#1E3A2B]" />
+                      <Truck className="w-3.5 h-3.5 text-[#DB9558]" />
                       <span>Preview Pelanggan</span>
                     </Link>
 
                     <Link
                       href={`/track?code=${encodeURIComponent(order.order_code)}`}
                       target="_blank"
-                      className="px-3.5 py-1.5 rounded-full border border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 inline-flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FAFAF7] text-xs font-semibold text-[#1A241E] inline-flex items-center gap-1.5"
                     >
                       <span>Lacak Publik</span>
                       <ExternalLink className="w-3 h-3" />

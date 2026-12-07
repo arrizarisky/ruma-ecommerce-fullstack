@@ -540,14 +540,14 @@ export function CartProvider({
           className={`fixed top-20 right-4 sm:right-8 z-60 px-4 py-3 rounded-2xl shadow-xl border flex items-center gap-2.5 text-xs sm:text-sm font-semibold max-w-sm animate-in fade-in slide-in-from-top-3 duration-200 ${
             toast.variant === 'error'
               ? 'bg-[#DC2626] text-white border-red-400/30'
-              : 'bg-[#18181B] text-white border-white/10'
+              : 'bg-[#1A241E] text-white border-white/10'
           }`}
         >
           <div
             className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
               toast.variant === 'error'
                 ? 'bg-white/20 text-white'
-                : 'bg-[#1E3A2B] text-white'
+                : 'bg-[#97A87A] text-[#1A241E]'
             }`}
           >
             {toast.variant === 'error' ? (
@@ -563,7 +563,7 @@ export function CartProvider({
               <Link
                 href="/cart"
                 onClick={() => setToast(null)}
-                className="ml-1 underline text-[#FAB836] hover:text-white whitespace-nowrap shrink-0"
+                className="ml-1 underline text-[#DB9558] hover:text-white whitespace-nowrap shrink-0"
               >
                 Buka Keranjang
               </Link>

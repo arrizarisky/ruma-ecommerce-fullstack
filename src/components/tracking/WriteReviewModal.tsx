@@ -176,20 +176,20 @@ export function WriteReviewModal({
       aria-label={`Tulis ulasan untuk ${item.product_name_snapshot}`}
     >
       <div
-        className="bg-white w-full max-w-xl rounded-3xl overflow-hidden shadow-2xl border border-gray-100 max-h-[92vh] flex flex-col"
+        className="bg-white w-full max-w-xl rounded-3xl overflow-hidden shadow-2xl border border-[#F3F4F6] max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-[#1E3A2B] text-white p-5 sm:px-7 flex items-center justify-between gap-4">
+        <div className="bg-[#1A241E] text-white p-5 sm:px-7 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#FAB836] text-[#1E3A2B] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#DB9558] text-[#1A241E] flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <h3 className="font-bold text-base sm:text-lg leading-tight truncate">
                 Ulasan Pembeli Terverifikasi
               </h3>
-              <p className="text-xs text-emerald-100 truncate">
+              <p className="text-xs text-[#9CA3AF] truncate">
                 {item.product_name_snapshot}
               </p>
             </div>
@@ -211,8 +211,8 @@ export function WriteReviewModal({
           className="p-5 sm:p-7 overflow-y-auto space-y-5 text-xs sm:text-sm"
         >
           {/* Product Snapshot */}
-          <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-[#F7F8FA] border border-gray-100">
-            <div className="w-12 h-12 rounded-xl overflow-hidden bg-white border border-gray-200 shrink-0 relative">
+          <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6]">
+            <div className="w-12 h-12 rounded-xl overflow-hidden bg-white border border-[#E5E7EB] shrink-0 relative">
               {item.image_url && (
                 <ImageWithSkeleton
                   src={item.image_url}
@@ -223,10 +223,10 @@ export function WriteReviewModal({
               )}
             </div>
             <div className="min-w-0">
-              <p className="font-bold text-gray-900 truncate">
+              <p className="font-bold text-[#1A241E] truncate">
                 {item.product_name_snapshot}
               </p>
-              <p className="text-xs text-gray-500 truncate">
+              <p className="text-xs text-[#6B7280] truncate">
                 Varian: {item.variant_label_snapshot} • Qty: {item.quantity}
               </p>
             </div>
@@ -244,7 +244,7 @@ export function WriteReviewModal({
 
           {/* Star Rating */}
           <div className="space-y-2">
-            <label className="block font-bold text-gray-900">
+            <label className="block font-bold text-[#1A241E]">
               Penilaian Produk <span className="text-rose-500">*</span>
             </label>
             <div className="flex flex-wrap items-center gap-3">
@@ -266,15 +266,15 @@ export function WriteReviewModal({
                       <Star
                         className={`w-7 h-7 transition-colors ${
                           active
-                            ? 'fill-[#FAB836] text-[#FAB836]'
-                            : 'text-gray-300'
+                            ? 'fill-[#F59E0B] text-[#F59E0B]'
+                            : 'text-[#D1D5DB]'
                         }`}
                       />
                     </button>
                   );
                 })}
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#FFFBF0] border border-[#FAB836]/40 text-xs font-bold text-[#92400E]">
+              <span className="px-3 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-xs font-bold text-[#92400E]">
                 {displayRating}/5 — {RATING_LABELS[displayRating]}
               </span>
             </div>
@@ -284,10 +284,10 @@ export function WriteReviewModal({
           <div className="space-y-2">
             <label
               htmlFor="review-room-size-input"
-              className="block font-bold text-gray-900"
+              className="block font-bold text-[#1A241E]"
             >
               Label Ukuran Ruang{' '}
-              <span className="text-gray-400 font-normal">(Opsional)</span>
+              <span className="text-[#9CA3AF] font-normal">(Opsional)</span>
             </label>
             <div className="flex flex-wrap gap-1.5">
               {ROOM_SIZE_PRESETS.map((preset) => {
@@ -301,8 +301,8 @@ export function WriteReviewModal({
                     }
                     className={`px-3 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#1E3A2B] text-white border-[#1E3A2B]'
-                        : 'bg-[#F7F8FA] text-gray-700 border-gray-200 hover:border-gray-300'
+                        ? 'bg-[#1A241E] text-white border-[#1A241E]'
+                        : 'bg-[#FCFBF8] text-[#4B5563] border-[#E5E7EB] hover:border-[#D1D5DB]'
                     }`}
                   >
                     {preset}
@@ -317,7 +317,7 @@ export function WriteReviewModal({
               value={roomSizeTag}
               onChange={(e) => setRoomSizeTag(e.target.value)}
               placeholder="Contoh: Kamar Kos 3x3m, Studio 21m²..."
-              className="w-full px-4 py-2.5 rounded-2xl border border-gray-200 bg-white text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-[#1E3A2B]"
+              className="w-full px-4 py-2.5 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] text-xs sm:text-sm text-[#1A241E] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E]"
             />
           </div>
 
@@ -326,15 +326,15 @@ export function WriteReviewModal({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="review-comment-input"
-                className="block font-bold text-gray-900"
+                className="block font-bold text-[#1A241E]"
               >
                 Ceritakan Pengalaman Anda <span className="text-rose-500">*</span>
               </label>
               <span
                 className={`text-[11px] font-medium ${
                   trimmedComment.length < 10
-                    ? 'text-amber-600'
-                    : 'text-gray-400'
+                    ? 'text-[#DB9558]'
+                    : 'text-[#9CA3AF]'
                 }`}
               >
                 {trimmedComment.length}/1000 (min. 10)
@@ -348,20 +348,20 @@ export function WriteReviewModal({
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="Bagaimana kesesuaian dimensi, kekokohan rangka, proses perakitan, atau kenyamanan di ruangan Anda?"
-              className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-[#1E3A2B] resize-none leading-relaxed"
+              className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] text-xs sm:text-sm text-[#1A241E] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E] resize-none leading-relaxed"
             />
           </div>
 
           {/* Optional Photos */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-gray-900">
+              <span className="font-bold text-[#1A241E]">
                 Foto di Ruangan Anda{' '}
-                <span className="text-gray-400 font-normal">
+                <span className="text-[#9CA3AF] font-normal">
                   (Opsional, maks. 3 foto)
                 </span>
               </span>
-              <span className="text-[11px] text-gray-400">
+              <span className="text-[11px] text-[#9CA3AF]">
                 JPEG/PNG/WebP ≤ 5 MB
               </span>
             </div>
@@ -370,7 +370,7 @@ export function WriteReviewModal({
               {photos.map((photo) => (
                 <div
                   key={photo.id}
-                  className="relative w-20 h-20 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 group"
+                  className="relative w-20 h-20 rounded-2xl overflow-hidden border border-[#E5E7EB] bg-[#F3F4F6] group"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -393,7 +393,7 @@ export function WriteReviewModal({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-20 h-20 rounded-2xl border-2 border-dashed border-gray-300 hover:border-[#1E3A2B] bg-[#F7F8FA] hover:bg-white text-gray-500 hover:text-[#1E3A2B] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer"
+                  className="w-20 h-20 rounded-2xl border-2 border-dashed border-[#D1D5DB] hover:border-[#DB9558] bg-[#FCFBF8] hover:bg-white text-[#6B7280] hover:text-[#1A241E] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer"
                 >
                   <Camera className="w-5 h-5" />
                   <span className="text-[10px] font-semibold">Tambah</span>
@@ -412,12 +412,12 @@ export function WriteReviewModal({
           </div>
 
           {/* Actions */}
-          <div className="pt-2 border-t border-gray-100 flex items-center justify-end gap-2.5">
+          <div className="pt-2 border-t border-[#F3F4F6] flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-full border border-gray-200 hover:bg-gray-50 text-gray-700 font-semibold text-xs sm:text-sm cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-full border border-[#E5E7EB] hover:bg-[#FCFBF8] text-[#4B5563] font-semibold text-xs sm:text-sm cursor-pointer disabled:opacity-50"
             >
               Batal
             </button>
@@ -425,7 +425,7 @@ export function WriteReviewModal({
               type="submit"
               id="submit-verified-review-btn"
               disabled={!isCommentValid || isSubmitting}
-              className="px-6 py-2.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-6 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>{isSubmitting ? 'Mengirim...' : 'Kirim Ulasan'}</span>

@@ -241,10 +241,10 @@ export function ClaimsTab({
     <div className="space-y-6 animate-in fade-in duration-200">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#1A241E] tracking-tight">
             Klaim Garansi &amp; Purna Jual ({claims.length})
           </h2>
-          <p className="text-xs sm:text-sm text-gray-500 mt-1">
+          <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
             Unggah bukti video unboxing privat (MP4/WebM maks. 30 MB) dan pantau
             resolusi tim RUMA.
           </p>
@@ -255,7 +255,7 @@ export function ClaimsTab({
             type="button"
             id="toggle-new-claim-form-btn"
             onClick={() => setIsFormOpen((prev) => !prev)}
-            className="px-5 py-2.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer shadow-2xs"
+            className="px-5 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer shadow-2xs"
           >
             <Plus className="w-4 h-4" />
             <span>{isFormOpen ? 'Tutup Formulir' : 'Ajukan Klaim Baru'}</span>
@@ -265,16 +265,16 @@ export function ClaimsTab({
 
       {/* Private Storage Info / Eligibility Notice */}
       {eligibleOrders.length === 0 ? (
-        <div className="rounded-3xl border border-gray-200 bg-[#F7F8FA] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-3xl border border-[#F3F4F6] bg-[#FCFBF8] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-2xl bg-white border border-gray-200 text-gray-500 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#FFFBEB] border border-[#FEF3C7] text-[#DB9558] flex items-center justify-center shrink-0">
               <Lock className="w-5 h-5" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-sm font-bold text-gray-900">
+              <h3 className="text-sm font-bold text-[#1A241E]">
                 Belum Ada Pesanan Berstatus Tiba (Delivered)
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed max-w-xl">
+              <p className="text-xs text-[#4B5563] leading-relaxed max-w-xl">
                 Pengajuan klaim garansi berbasis video unboxing otomatis terbuka
                 untuk pesanan yang telah tiba di lokasi tujuan.
               </p>
@@ -283,7 +283,7 @@ export function ClaimsTab({
 
           <Link
             href="/track"
-            className="px-5 py-2.5 rounded-full bg-white hover:bg-gray-100 border border-gray-200 text-xs font-bold text-gray-800 whitespace-nowrap self-start sm:self-auto"
+            className="px-5 py-2.5 rounded-full bg-white hover:bg-[#FAFAF7] border border-[#E5E7EB] text-xs font-bold text-[#1A241E] whitespace-nowrap self-start sm:self-auto"
           >
             Lacak Pesanan
           </Link>
@@ -292,17 +292,17 @@ export function ClaimsTab({
         isFormOpen && (
           <form
             onSubmit={(e) => void handleSubmitClaim(e)}
-            className="rounded-3xl border border-[#1E3A2B]/20 bg-[#F7F8FA] p-5 sm:p-7 space-y-5 animate-in fade-in duration-200"
+            className="rounded-3xl border border-[#FDE68A] bg-[#FCFBF8] p-5 sm:p-7 space-y-5 animate-in fade-in duration-200"
           >
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[#1E3A2B] text-white flex items-center justify-center shrink-0">
-                <Video className="w-5 h-5 text-[#FAB836]" />
+              <div className="w-10 h-10 rounded-2xl bg-[#1A241E] text-white flex items-center justify-center shrink-0">
+                <Video className="w-5 h-5 text-[#DB9558]" />
               </div>
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                <h3 className="text-sm sm:text-base font-bold text-[#1A241E]">
                   Formulir Klaim Garansi Berbasis Video Privat
                 </h3>
-                <p className="text-xs text-gray-600 mt-0.5">
+                <p className="text-xs text-[#4B5563] mt-0.5">
                   Video disimpan di bucket privat terisolasi dan hanya dapat
                   diputar via tautan bertanda tangan 300 detik oleh Anda dan
                   tim verifikator RUMA.
@@ -324,7 +324,7 @@ export function ClaimsTab({
               <div className="space-y-1.5">
                 <label
                   htmlFor="claim-order-select"
-                  className="block text-xs font-bold text-gray-900"
+                  className="block text-xs font-bold text-[#1A241E]"
                 >
                   Pilih Pesanan Terkirim <span className="text-rose-500">*</span>
                 </label>
@@ -332,7 +332,7 @@ export function ClaimsTab({
                   id="claim-order-select"
                   value={selectedOrderId}
                   onChange={(e) => setSelectedOrderId(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl border border-gray-200 bg-white text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-[#1E3A2B]"
+                  className="w-full px-4 py-2.5 rounded-2xl border border-[#E5E7EB] bg-white text-xs sm:text-sm text-[#1A241E] focus:outline-none focus:border-[#1A241E]"
                 >
                   {eligibleOrders.map((order) => (
                     <option key={order.id} value={order.id}>
@@ -346,7 +346,7 @@ export function ClaimsTab({
               <div className="space-y-1.5">
                 <label
                   htmlFor="claim-type-select"
-                  className="block text-xs font-bold text-gray-900"
+                  className="block text-xs font-bold text-[#1A241E]"
                 >
                   Jenis Solusi Klaim <span className="text-rose-500">*</span>
                 </label>
@@ -354,7 +354,7 @@ export function ClaimsTab({
                   id="claim-type-select"
                   value={claimType}
                   onChange={(e) => setClaimType(e.target.value as ClaimType)}
-                  className="w-full px-4 py-2.5 rounded-2xl border border-gray-200 bg-white text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-[#1E3A2B]"
+                  className="w-full px-4 py-2.5 rounded-2xl border border-[#E5E7EB] bg-white text-xs sm:text-sm text-[#1A241E] focus:outline-none focus:border-[#1A241E]"
                 >
                   {CLAIM_TYPE_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -369,7 +369,7 @@ export function ClaimsTab({
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="claim-reason-textarea"
-                  className="block text-xs font-bold text-gray-900"
+                  className="block text-xs font-bold text-[#1A241E]"
                 >
                   Kronologi &amp; Detail Kerusakan{' '}
                   <span className="text-rose-500">*</span>
@@ -377,8 +377,8 @@ export function ClaimsTab({
                 <span
                   className={`text-[11px] font-medium ${
                     trimmedReason.length < 15
-                      ? 'text-amber-600'
-                      : 'text-gray-400'
+                      ? 'text-[#DB9558]'
+                      : 'text-[#9CA3AF]'
                   }`}
                 >
                   {trimmedReason.length}/1500 (min. 15)
@@ -392,29 +392,29 @@ export function ClaimsTab({
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="Jelaskan bagian mana yang rusak/kurang beserta kondisi kemasan peti saat paket dibuka..."
-                className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-[#1E3A2B] resize-none leading-relaxed"
+                className="w-full px-4 py-3 rounded-2xl border border-[#E5E7EB] bg-white text-xs sm:text-sm text-[#1A241E] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E] resize-none leading-relaxed"
               />
             </div>
 
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-gray-900">
+                <span className="text-xs font-bold text-[#1A241E]">
                   Video Bukti Unboxing <span className="text-rose-500">*</span>
                 </span>
-                <span className="text-[11px] text-gray-500">
+                <span className="text-[11px] text-[#6B7280]">
                   MP4 atau WebM • Maks. 30 MB
                 </span>
               </div>
 
               {videoFile && videoPreviewUrl ? (
-                <div className="rounded-2xl bg-white border border-gray-200 p-4 space-y-3">
+                <div className="rounded-2xl bg-white border border-[#E5E7EB] p-4 space-y-3">
                   <div className="flex items-center justify-between gap-3 text-xs">
                     <div className="flex items-center gap-2 min-w-0">
-                      <Film className="w-4 h-4 text-[#1E3A2B] shrink-0" />
-                      <span className="font-semibold text-gray-900 truncate">
+                      <Film className="w-4 h-4 text-[#DB9558] shrink-0" />
+                      <span className="font-semibold text-[#1A241E] truncate">
                         {videoFile.name}
                       </span>
-                      <span className="text-gray-400 shrink-0">
+                      <span className="text-[#9CA3AF] shrink-0">
                         ({(videoFile.size / (1024 * 1024)).toFixed(2)} MB)
                       </span>
                     </div>
@@ -440,13 +440,13 @@ export function ClaimsTab({
                 <button
                   type="button"
                   onClick={() => videoInputRef.current?.click()}
-                  className="w-full py-7 px-4 rounded-2xl border-2 border-dashed border-gray-300 hover:border-[#1E3A2B] bg-white text-gray-600 hover:text-[#1E3A2B] flex flex-col items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-7 px-4 rounded-2xl border-2 border-dashed border-[#D1D5DB] hover:border-[#DB9558] bg-white text-[#4B5563] hover:text-[#1A241E] flex flex-col items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <Upload className="w-6 h-6" />
+                  <Upload className="w-6 h-6 text-[#DB9558]" />
                   <span className="text-xs font-bold">
                     Pilih Video Bukti Unboxing (.mp4 / .webm)
                   </span>
-                  <span className="text-[11px] text-gray-400">
+                  <span className="text-[11px] text-[#9CA3AF]">
                     Header biner file akan divalidasi di server sebelum disimpan
                   </span>
                 </button>
@@ -466,7 +466,7 @@ export function ClaimsTab({
                 type="button"
                 onClick={() => setIsFormOpen(false)}
                 disabled={isSubmitting}
-                className="px-5 py-2.5 rounded-full border border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-700 cursor-pointer disabled:opacity-50"
+                className="px-5 py-2.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FAFAF7] text-xs font-semibold text-[#4B5563] cursor-pointer disabled:opacity-50"
               >
                 Batal
               </button>
@@ -474,7 +474,7 @@ export function ClaimsTab({
                 type="submit"
                 id="submit-warranty-claim-btn"
                 disabled={!canSubmit}
-                className="px-6 py-2.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 <span>
@@ -489,12 +489,12 @@ export function ClaimsTab({
       )}
 
       {claims.length === 0 ? (
-        <div className="py-14 px-6 text-center rounded-3xl border border-dashed border-gray-200 bg-white space-y-3">
-          <ShieldCheck className="w-10 h-10 text-[#7A907C] mx-auto stroke-[1.5]" />
-          <div className="text-sm sm:text-base font-bold text-gray-900">
+        <div className="py-14 px-6 text-center rounded-3xl border border-dashed border-[#E5E7EB] bg-white space-y-3">
+          <ShieldCheck className="w-10 h-10 text-[#97A87A] mx-auto stroke-[1.5]" />
+          <div className="text-sm sm:text-base font-bold text-[#1A241E]">
             Belum Ada Pengajuan Klaim Garansi
           </div>
-          <p className="text-xs sm:text-sm text-gray-500 max-w-md mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#6B7280] max-w-md mx-auto leading-relaxed">
             Seluruh furnitur RUMA dilindungi garansi konstruksi 2 tahun. Jika
             paket tiba dengan kendala, ajukan klaim setelah pesanan berstatus{' '}
             <em>delivered</em>.
@@ -511,18 +511,18 @@ export function ClaimsTab({
             return (
               <div
                 key={claim.id}
-                className="rounded-2xl sm:rounded-3xl border border-gray-200/90 bg-white p-5 sm:p-6 space-y-3.5 shadow-2xs"
+                className="rounded-2xl sm:rounded-3xl border border-[#F3F4F6] bg-white p-5 sm:p-6 space-y-3.5 shadow-2xs"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F3F4F6]">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Link
                       href={`/orders/${encodeURIComponent(claim.orderCode)}`}
-                      className="font-mono text-xs sm:text-sm font-bold text-gray-900 hover:text-[#1E3A2B] hover:underline"
+                      className="font-mono text-xs sm:text-sm font-bold text-[#1A241E] hover:text-[#DB9558] hover:underline"
                     >
                       #{claim.orderCode}
                     </Link>
-                    <span className="text-xs text-gray-400">•</span>
-                    <span className="text-xs font-semibold text-[#1E3A2B]">
+                    <span className="text-xs text-[#9CA3AF]">•</span>
+                    <span className="text-xs font-semibold text-[#97A87A]">
                       {getClaimTypeLabel(claim.claimType)}
                     </span>
                   </div>
@@ -534,13 +534,13 @@ export function ClaimsTab({
                   </span>
                 </div>
 
-                <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                   {claim.reason}
                 </p>
 
                 {claim.adminNotes && (
-                  <div className="p-3.5 rounded-2xl bg-[#F7F8FA] border border-gray-100 text-xs text-gray-700">
-                    <strong className="text-gray-900">Catatan Tim RUMA:</strong>{' '}
+                  <div className="p-3.5 rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6] text-xs text-[#4B5563]">
+                    <strong className="text-[#1A241E]">Catatan Tim RUMA:</strong>{' '}
                     {claim.adminNotes}
                   </div>
                 )}
@@ -552,12 +552,12 @@ export function ClaimsTab({
                         type="button"
                         onClick={() => void handleLoadEvidenceVideo(claim.id)}
                         disabled={isLoadingVideo}
-                        className="px-4 py-2 rounded-full border border-gray-200 hover:border-[#1E3A2B] bg-[#F7F8FA] hover:bg-white text-xs font-semibold text-gray-800 inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                        className="px-4 py-2 rounded-full border border-[#E5E7EB] hover:border-[#1A241E] bg-[#FCFBF8] hover:bg-white text-xs font-semibold text-[#1A241E] inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                       >
                         {isLoadingVideo ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1E3A2B]" />
+                          <Loader2 className="w-3.5 h-3.5 animate-spin text-[#DB9558]" />
                         ) : (
-                          <Play className="w-3.5 h-3.5 text-[#1E3A2B]" />
+                          <Play className="w-3.5 h-3.5 text-[#DB9558]" />
                         )}
                         <span>
                           {isLoadingVideo
@@ -566,10 +566,10 @@ export function ClaimsTab({
                         </span>
                       </button>
                     ) : (
-                      <div className="rounded-2xl border border-gray-200 bg-[#F7F8FA] p-3.5 space-y-2.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-600">
-                          <span className="inline-flex items-center gap-1.5 font-semibold text-[#1E3A2B]">
-                            <Clock className="w-3.5 h-3.5" />
+                      <div className="rounded-2xl border border-[#E5E7EB] bg-[#FCFBF8] p-3.5 space-y-2.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4B5563]">
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-[#047857]">
+                            <Clock className="w-3.5 h-3.5 text-[#97A87A]" />
                             <span>
                               Tautan Signed URL privat berlaku {videoState.expiresIn}{' '}
                               detik (5 menit)
@@ -581,7 +581,7 @@ export function ClaimsTab({
                               void handleLoadEvidenceVideo(claim.id)
                             }
                             disabled={isLoadingVideo}
-                            className="inline-flex items-center gap-1 font-semibold text-gray-700 hover:text-[#1E3A2B] cursor-pointer"
+                            className="inline-flex items-center gap-1 font-semibold text-[#4B5563] hover:text-[#1A241E] cursor-pointer"
                           >
                             <RefreshCw
                               className={`w-3 h-3 ${
@@ -610,7 +610,7 @@ export function ClaimsTab({
                   </div>
                 )}
 
-                <div className="text-[11px] text-gray-400 flex items-center justify-between pt-1">
+                <div className="text-[11px] text-[#9CA3AF] flex items-center justify-between pt-1">
                   <span>Diajukan: {formatDate(claim.createdAt)}</span>
                   <span>Diperbarui: {formatDate(claim.updatedAt)}</span>
                 </div>

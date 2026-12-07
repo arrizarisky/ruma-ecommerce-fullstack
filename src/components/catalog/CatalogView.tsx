@@ -326,15 +326,15 @@ export function CatalogView({
   const renderFilterSidebar = () => (
     <div className="space-y-7 sm:space-y-8">
       {/* Title */}
-      <div className="flex items-center justify-between pb-3 border-b border-[#E4E4E7]">
-        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[#18181B]">
+      <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
+        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[#1A241E]">
           Filter Options
         </h2>
         {activeFilters.length > 0 && (
           <button
             type="button"
             onClick={handleResetAll}
-            className="text-xs font-semibold text-[#1E3A2B] hover:text-[#2D6A4F] underline cursor-pointer"
+            className="text-xs font-semibold text-[#DB9558] hover:text-[#1A241E] underline cursor-pointer"
           >
             Reset
           </button>
@@ -343,7 +343,7 @@ export function CatalogView({
 
       {/* 1. Room / Category Section */}
       <div className="space-y-3">
-        <h3 className="text-sm font-bold text-[#18181B] tracking-tight">
+        <h3 className="text-sm font-bold text-[#1A241E] tracking-tight">
           Room &amp; Category
         </h3>
         <div className="space-y-1">
@@ -367,13 +367,13 @@ export function CatalogView({
                 }}
                 className={`w-full flex items-center justify-between py-1.5 px-2 rounded-lg text-left text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                   isActive
-                    ? 'text-[#18181B] font-bold bg-[#F4F5F6]'
-                    : 'text-[#71717A] hover:text-[#18181B] hover:bg-[#F9FAFB]'
+                    ? 'text-[#1A241E] font-bold bg-[#FCF9EA]'
+                    : 'text-[#6B7280] hover:text-[#1A241E] hover:bg-[#FCFBF8]'
                 }`}
               >
                 <span className="truncate">{opt.label}</span>
                 {isActive && (
-                  <span className="w-1.5 h-4.5 rounded-full bg-[#1E3A2B] shrink-0" />
+                  <span className="w-1.5 h-4.5 rounded-full bg-[#DB9558] shrink-0" />
                 )}
               </button>
             );
@@ -401,8 +401,8 @@ export function CatalogView({
                   }}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#1E3A2B] text-white'
-                      : 'bg-[#F4F5F6] text-[#52525B] hover:bg-[#E4E4E7]'
+                      ? 'bg-[#1A241E] text-white'
+                      : 'bg-[#FCFBF8] text-[#4B5563] border border-[#E5E7EB] hover:bg-[#F3F4F6]'
                   }`}
                 >
                   {cat.name}
@@ -414,12 +414,12 @@ export function CatalogView({
       </div>
 
       {/* 2. Price Section */}
-      <div className="space-y-3.5 pt-2 border-t border-[#F0F1F2]">
+      <div className="space-y-3.5 pt-2 border-t border-[#F3F4F6]">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-[#18181B] tracking-tight">
+          <h3 className="text-sm font-bold text-[#1A241E] tracking-tight">
             Price
           </h3>
-          <span className="text-[11px] font-semibold font-mono text-[#18181B]">
+          <span className="text-[11px] font-semibold font-mono text-[#1A241E]">
             {formatRupiah(localMinPrice)} - {formatRupiah(localMaxPrice)}
           </span>
         </div>
@@ -452,7 +452,7 @@ export function CatalogView({
                 page: 1,
               })
             }
-            className="w-full accent-[#1E3A2B] cursor-pointer h-1.5 bg-[#E4E4E7] rounded-lg"
+            className="w-full accent-[#1A241E] cursor-pointer h-1.5 bg-[#E5E7EB] rounded-lg"
           />
           <input
             type="range"
@@ -481,9 +481,9 @@ export function CatalogView({
                 page: 1,
               })
             }
-            className="w-full accent-[#1E3A2B] cursor-pointer h-1.5 bg-[#E4E4E7] rounded-lg"
+            className="w-full accent-[#1A241E] cursor-pointer h-1.5 bg-[#E5E7EB] rounded-lg"
           />
-          <div className="flex items-center justify-between text-[11px] text-[#A1A1AA] pt-1">
+          <div className="flex items-center justify-between text-[11px] text-[#9CA3AF] pt-1">
             <span>Min: Rp 0</span>
             <span>Max: Rp 5 jt</span>
           </div>
@@ -491,8 +491,8 @@ export function CatalogView({
       </div>
 
       {/* 3. Color Section */}
-      <div className="space-y-3 pt-2 border-t border-[#F0F1F2]">
-        <h3 className="text-sm font-bold text-[#18181B] tracking-tight">
+      <div className="space-y-3 pt-2 border-t border-[#F3F4F6]">
+        <h3 className="text-sm font-bold text-[#1A241E] tracking-tight">
           Color
         </h3>
         <div className="space-y-1.5">
@@ -512,19 +512,19 @@ export function CatalogView({
                 }
                 className={`w-full flex items-center gap-2.5 py-1.5 px-2 rounded-lg text-left text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   isSelected
-                    ? 'text-[#18181B] font-bold bg-[#F4F5F6]'
-                    : 'text-[#71717A] hover:text-[#18181B] hover:bg-[#F9FAFB]'
+                    ? 'text-[#1A241E] font-bold bg-[#FCF9EA]'
+                    : 'text-[#6B7280] hover:text-[#1A241E] hover:bg-[#FCFBF8]'
                 }`}
               >
                 <span
                   className={`w-3.5 h-3.5 rounded-full shrink-0 shadow-2xs ${
-                    color.border ? 'border border-[#D4D4D8]' : ''
+                    color.border ? 'border border-[#D1D5DB]' : ''
                   }`}
                   style={{ backgroundColor: color.hex }}
                 />
                 <span className="flex-1">{color.name}</span>
                 {isSelected && (
-                  <Check className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0" />
+                  <Check className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
                 )}
               </button>
             );
@@ -533,8 +533,8 @@ export function CatalogView({
       </div>
 
       {/* 4. Material Section */}
-      <div className="space-y-3 pt-2 border-t border-[#F0F1F2]">
-        <h3 className="text-sm font-bold text-[#18181B] tracking-tight">
+      <div className="space-y-3 pt-2 border-t border-[#F3F4F6]">
+        <h3 className="text-sm font-bold text-[#1A241E] tracking-tight">
           Material
         </h3>
         <div className="space-y-2">
@@ -543,13 +543,13 @@ export function CatalogView({
             return (
               <label
                 key={mat}
-                className="flex items-center gap-2.5 text-xs sm:text-sm text-[#52525B] hover:text-[#18181B] cursor-pointer select-none"
+                className="flex items-center gap-2.5 text-xs sm:text-sm text-[#4B5563] hover:text-[#1A241E] cursor-pointer select-none"
               >
                 <input
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => toggleMaterial(mat)}
-                  className="w-4 h-4 rounded border-[#D4D4D8] text-[#1E3A2B] focus:ring-[#1E3A2B] cursor-pointer accent-[#1E3A2B]"
+                  className="w-4 h-4 rounded border-[#D1D5DB] text-[#1A241E] focus:ring-[#1A241E] cursor-pointer accent-[#1A241E]"
                 />
                 <span>{mat}</span>
               </label>
@@ -559,8 +559,8 @@ export function CatalogView({
       </div>
 
       {/* 5. Availability Section */}
-      <div className="space-y-3 pt-2 border-t border-[#F0F1F2]">
-        <h3 className="text-sm font-bold text-[#18181B] tracking-tight">
+      <div className="space-y-3 pt-2 border-t border-[#F3F4F6]">
+        <h3 className="text-sm font-bold text-[#1A241E] tracking-tight">
           Availability
         </h3>
         <div className="space-y-2">
@@ -574,7 +574,7 @@ export function CatalogView({
             return (
               <label
                 key={item.id}
-                className="flex items-center gap-2.5 text-xs sm:text-sm text-[#52525B] hover:text-[#18181B] cursor-pointer select-none"
+                className="flex items-center gap-2.5 text-xs sm:text-sm text-[#4B5563] hover:text-[#1A241E] cursor-pointer select-none"
               >
                 <input
                   type="checkbox"
@@ -586,7 +586,7 @@ export function CatalogView({
                       page: 1,
                     })
                   }
-                  className="w-4 h-4 rounded border-[#D4D4D8] text-[#1E3A2B] focus:ring-[#1E3A2B] cursor-pointer accent-[#1E3A2B]"
+                  className="w-4 h-4 rounded border-[#D1D5DB] text-[#1A241E] focus:ring-[#1A241E] cursor-pointer accent-[#1A241E]"
                 />
                 <span>{item.label}</span>
               </label>
@@ -596,33 +596,33 @@ export function CatalogView({
       </div>
 
       {/* 6. Ruma Space Dimension Checker (Collapsible) */}
-      <div className="pt-2 border-t border-[#F0F1F2]">
+      <div className="pt-2 border-t border-[#F3F4F6]">
         <button
           type="button"
           onClick={() => setIsDimensionOpen((prev) => !prev)}
-          className="w-full flex items-center justify-between py-2 text-left text-xs sm:text-sm font-bold text-[#18181B] hover:text-[#1E3A2B] transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between py-2 text-left text-xs sm:text-sm font-bold text-[#1A241E] hover:text-[#DB9558] transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2">
-            <Ruler className="w-4 h-4 text-[#1E3A2B]" />
+            <Ruler className="w-4 h-4 text-[#97A87A]" />
             <span>Cek Dimensi Ruang</span>
           </div>
           <ChevronDown
-            className={`w-4 h-4 text-[#71717A] transition-transform duration-200 ${
+            className={`w-4 h-4 text-[#6B7280] transition-transform duration-200 ${
               isDimensionOpen ? 'rotate-180' : ''
             }`}
           />
         </button>
 
         {isDimensionOpen && (
-          <div className="mt-3 space-y-3 bg-[#F8F9FA] p-3.5 rounded-2xl border border-[#E4E4E7] text-xs">
-            <p className="text-[11px] text-[#71717A]">
+          <div className="mt-3 space-y-3 bg-[#FCFBF8] p-3.5 rounded-2xl border border-[#F3F4F6] text-xs">
+            <p className="text-[11px] text-[#6B7280]">
               Filter perabot sesuai batas maksimum kamar kos atau apartemen Anda:
             </p>
             <div className="space-y-2.5">
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-[#52525B]">Panjang Max:</span>
-                  <span className="font-mono font-bold text-[#18181B]">
+                  <span className="text-[#4B5563]">Panjang Max:</span>
+                  <span className="font-mono font-bold text-[#1A241E]">
                     {localMaxLength} cm
                   </span>
                 </div>
@@ -653,14 +653,14 @@ export function CatalogView({
                       page: 1,
                     })
                   }
-                  className="w-full accent-[#1E3A2B] h-1 bg-[#E4E4E7] rounded cursor-pointer"
+                  className="w-full accent-[#1A241E] h-1 bg-[#E5E7EB] rounded cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-[#52525B]">Lebar Max:</span>
-                  <span className="font-mono font-bold text-[#18181B]">
+                  <span className="text-[#4B5563]">Lebar Max:</span>
+                  <span className="font-mono font-bold text-[#1A241E]">
                     {localMaxWidth} cm
                   </span>
                 </div>
@@ -691,14 +691,14 @@ export function CatalogView({
                       page: 1,
                     })
                   }
-                  className="w-full accent-[#1E3A2B] h-1 bg-[#E4E4E7] rounded cursor-pointer"
+                  className="w-full accent-[#1A241E] h-1 bg-[#E5E7EB] rounded cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-[#52525B]">Tinggi Max:</span>
-                  <span className="font-mono font-bold text-[#18181B]">
+                  <span className="text-[#4B5563]">Tinggi Max:</span>
+                  <span className="font-mono font-bold text-[#1A241E]">
                     {localMaxHeight} cm
                   </span>
                 </div>
@@ -729,7 +729,7 @@ export function CatalogView({
                       page: 1,
                     })
                   }
-                  className="w-full accent-[#1E3A2B] h-1 bg-[#E4E4E7] rounded cursor-pointer"
+                  className="w-full accent-[#1A241E] h-1 bg-[#E5E7EB] rounded cursor-pointer"
                 />
               </div>
             </div>
@@ -740,7 +740,7 @@ export function CatalogView({
   );
 
   return (
-    <div className="min-h-screen bg-white text-[#18181B]">
+    <div className="min-h-screen bg-white text-[#1A241E]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
           {/* Desktop Sticky Sidebar */}
@@ -751,9 +751,9 @@ export function CatalogView({
           {/* Main Product Area */}
           <div className="lg:col-span-9 space-y-6">
             {/* Top Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#F0F1F2]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#F3F4F6]">
               <div className="flex items-center justify-between sm:justify-start gap-3">
-                <span className="text-xs sm:text-sm text-[#52525B] font-medium">
+                <span className="text-xs sm:text-sm text-[#4B5563] font-medium">
                   Showing{' '}
                   {totalResults === 0
                     ? '0'
@@ -767,12 +767,12 @@ export function CatalogView({
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(true)}
-                  className="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#E4E4E7] text-xs font-bold text-[#18181B] hover:bg-[#F4F5F6] transition-colors cursor-pointer"
+                  className="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#E5E7EB] text-xs font-bold text-[#1A241E] hover:bg-[#FCFBF8] transition-colors cursor-pointer"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#1E3A2B]" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#97A87A]" />
                   <span>Filter</span>
                   {activeFilters.length > 0 && (
-                    <span className="w-4 h-4 rounded-full bg-[#F6A925] text-[#18181B] text-[10px] flex items-center justify-center font-bold">
+                    <span className="w-4 h-4 rounded-full bg-[#DB9558] text-white text-[10px] flex items-center justify-center font-bold">
                       {activeFilters.length}
                     </span>
                   )}
@@ -781,14 +781,14 @@ export function CatalogView({
 
               <div className="flex items-center justify-between sm:justify-end gap-3 text-xs sm:text-sm">
                 {/* Currency Switcher (Default IDR) */}
-                <div className="flex items-center bg-[#F4F5F6] rounded-xl p-0.5 border border-[#E4E4E7]">
+                <div className="flex items-center bg-[#FCFBF8] rounded-xl p-0.5 border border-[#E5E7EB]">
                   <button
                     type="button"
                     onClick={() => setCurrency('IDR')}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       currency === 'IDR'
-                        ? 'bg-white text-[#18181B] shadow-2xs'
-                        : 'text-[#71717A] hover:text-[#18181B]'
+                        ? 'bg-white text-[#1A241E] shadow-2xs'
+                        : 'text-[#6B7280] hover:text-[#1A241E]'
                     }`}
                   >
                     IDR (Rp)
@@ -798,8 +798,8 @@ export function CatalogView({
                     onClick={() => setCurrency('USD')}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       currency === 'USD'
-                        ? 'bg-white text-[#18181B] shadow-2xs'
-                        : 'text-[#71717A] hover:text-[#18181B]'
+                        ? 'bg-white text-[#1A241E] shadow-2xs'
+                        : 'text-[#6B7280] hover:text-[#1A241E]'
                     }`}
                   >
                     USD ($)
@@ -808,7 +808,7 @@ export function CatalogView({
 
                 {/* Sort Dropdown */}
                 <div className="flex items-center gap-2">
-                  <span className="text-[#71717A] whitespace-nowrap hidden sm:inline">
+                  <span className="text-[#6B7280] whitespace-nowrap hidden sm:inline">
                     Sort by :
                   </span>
                   <div className="relative">
@@ -822,7 +822,7 @@ export function CatalogView({
                           page: 1,
                         })
                       }
-                      className="appearance-none bg-[#F4F5F6] hover:bg-[#EBECEF] border border-[#E4E4E7] text-[#18181B] text-xs font-semibold py-1.5 pl-3 pr-8 rounded-xl cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#1E3A2B] transition-colors"
+                      className="appearance-none bg-[#F9FAFB] hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#1A241E] text-xs font-semibold py-1.5 pl-3 pr-8 rounded-xl cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#1A241E] transition-colors"
                     >
                       <option value="default">Default Sorting</option>
                       <option value="price-asc">Harga: Termurah</option>
@@ -831,7 +831,7 @@ export function CatalogView({
                       <option value="discount">Diskon Terbesar</option>
                       <option value="newest">Terbaru</option>
                     </select>
-                    <ChevronDown className="w-3.5 h-3.5 text-[#71717A] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[#6B7280] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
               </div>
@@ -840,7 +840,7 @@ export function CatalogView({
             {/* Active Filters Row */}
             {activeFilters.length > 0 && (
               <div className="flex items-center flex-wrap gap-2 pt-1 pb-1">
-                <span className="text-xs font-bold text-[#18181B] mr-1">
+                <span className="text-xs font-bold text-[#1A241E] mr-1">
                   Active Filter
                 </span>
                 {activeFilters.map((af) => (
@@ -848,17 +848,17 @@ export function CatalogView({
                     key={af.id}
                     type="button"
                     onClick={af.onRemove}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F6A925] text-[#18181B] text-xs font-semibold shadow-2xs hover:bg-[#E5991A] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCF9EA] border border-[#FDE68A] text-[#1A241E] text-xs font-semibold shadow-2xs hover:bg-[#FEF3C7] transition-colors cursor-pointer"
                   >
                     <span>{af.label}</span>
-                    <X className="w-3 h-3 stroke-2 text-[#18181B]" />
+                    <X className="w-3 h-3 stroke-2 text-[#DB9558]" />
                   </button>
                 ))}
 
                 <button
                   type="button"
                   onClick={handleResetAll}
-                  className="text-xs font-bold text-[#1E3A2B] hover:underline cursor-pointer ml-2"
+                  className="text-xs font-bold text-[#1A241E] hover:text-[#DB9558] hover:underline cursor-pointer ml-2"
                 >
                   Clear All
                 </button>
@@ -871,21 +871,21 @@ export function CatalogView({
                 count={Math.min(Math.max(products.length, 6), 12)}
               />
             ) : products.length === 0 ? (
-              <div className="bg-[#F8F9FA] rounded-3xl p-12 sm:p-16 text-center border border-[#E4E4E7] space-y-4 max-w-md mx-auto my-8">
-                <div className="w-12 h-12 rounded-full bg-[#E4E4E7] flex items-center justify-center mx-auto text-[#71717A]">
+              <div className="bg-[#FCFBF8] rounded-3xl p-12 sm:p-16 text-center border border-[#F3F4F6] space-y-4 max-w-md mx-auto my-8">
+                <div className="w-12 h-12 rounded-full bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center mx-auto text-[#DB9558]">
                   <RotateCcw className="w-6 h-6" />
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-[#18181B]">
+                <h3 className="text-base sm:text-lg font-bold text-[#1A241E]">
                   Tidak Ada Produk yang Cocok
                 </h3>
-                <p className="text-xs sm:text-sm text-[#71717A] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed">
                   Coba ubah kombinasi batas dimensi (cm), kategori, harga, atau
                   kata kunci untuk melihat pilihan furnitur lainnya.
                 </p>
                 <button
                   type="button"
                   onClick={handleResetAll}
-                  className="px-5 py-2.5 rounded-xl bg-[#1E3A2B] text-white text-xs sm:text-sm font-semibold hover:bg-[#2D6A4F] transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#1A241E] text-white text-xs sm:text-sm font-semibold hover:bg-[#1A241E]/90 transition-colors cursor-pointer"
                 >
                   Reset Semua Filter
                 </button>
@@ -922,8 +922,8 @@ export function CatalogView({
                   }
                   className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                     currentPage === 1
-                      ? 'text-[#D4D4D8] cursor-not-allowed'
-                      : 'text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F5F6] cursor-pointer'
+                      ? 'text-[#D1D5DB] cursor-not-allowed'
+                      : 'text-[#6B7280] hover:text-[#1A241E] hover:bg-[#FCFBF8] cursor-pointer'
                   }`}
                   aria-label="Previous Page"
                 >
@@ -945,8 +945,8 @@ export function CatalogView({
                       }
                       className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-[#F6A925] text-[#18181B] shadow-xs'
-                          : 'text-[#52525B] hover:text-[#18181B] hover:bg-[#F4F5F6]'
+                          ? 'bg-[#1A241E] text-white shadow-xs'
+                          : 'text-[#4B5563] hover:text-[#1A241E] hover:bg-[#FCFBF8]'
                       }`}
                     >
                       {pageNumber}
@@ -965,8 +965,8 @@ export function CatalogView({
                   }
                   className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                     currentPage === totalPages
-                      ? 'text-[#D4D4D8] cursor-not-allowed'
-                      : 'text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F5F6] cursor-pointer'
+                      ? 'text-[#D1D5DB] cursor-not-allowed'
+                      : 'text-[#6B7280] hover:text-[#1A241E] hover:bg-[#FCFBF8] cursor-pointer'
                   }`}
                   aria-label="Next Page"
                 >
@@ -987,15 +987,15 @@ export function CatalogView({
           />
           <div className="relative ml-auto w-full max-w-xs bg-white h-full shadow-2xl p-5 overflow-y-auto flex flex-col justify-between z-10">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#E4E4E7] mb-5">
-                <h3 className="font-bold text-base text-[#18181B]">
+              <div className="flex items-center justify-between pb-4 border-b border-[#E5E7EB] mb-5">
+                <h3 className="font-bold text-base text-[#1A241E]">
                   Filter Furnitur
                 </h3>
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
                   aria-label="Tutup Filter Mobile"
-                  className="p-1 rounded-lg text-[#71717A] hover:text-[#18181B] hover:bg-[#F4F5F6] cursor-pointer"
+                  className="p-1 rounded-lg text-[#6B7280] hover:text-[#1A241E] hover:bg-[#F3F4F6] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1003,11 +1003,11 @@ export function CatalogView({
               {renderFilterSidebar()}
             </div>
 
-            <div className="pt-6 mt-6 border-t border-[#E4E4E7]">
+            <div className="pt-6 mt-6 border-t border-[#E5E7EB]">
               <button
                 type="button"
                 onClick={() => setIsMobileFilterOpen(false)}
-                className="w-full py-3 rounded-xl bg-[#1E3A2B] text-white text-xs font-bold hover:bg-[#2D6A4F] transition-colors cursor-pointer shadow-xs"
+                className="w-full py-3 rounded-xl bg-[#1A241E] text-white text-xs font-bold hover:bg-[#1A241E]/90 transition-colors cursor-pointer shadow-xs"
               >
                 Lihat {totalResults} Produk
               </button>

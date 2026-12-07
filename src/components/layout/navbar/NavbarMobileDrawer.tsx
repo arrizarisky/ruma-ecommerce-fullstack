@@ -96,26 +96,26 @@ export function NavbarMobileDrawer({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-            className="relative w-full max-w-sm h-full bg-white shadow-2xl flex flex-col justify-between overflow-y-auto z-10 border-l border-[#EAEAEA]"
+            className="relative w-full max-w-sm h-full bg-white shadow-2xl flex flex-col justify-between overflow-y-auto z-10 border-l border-[#F3F4F6]"
           >
             <div>
               {/* Drawer Header */}
-              <div className="p-4 border-b border-[#EAEAEA] flex items-center justify-between bg-[#FAFAFA]">
+              <div className="p-4 border-b border-[#F3F4F6] flex items-center justify-between bg-[#FCFBF8]">
                 <Link
                   href="/"
                   onClick={onClose}
                   className="text-left focus:outline-none"
                   aria-label="Ruma. Beranda"
                 >
-                  <span className="font-brand font-black text-2xl tracking-tight text-[#18181B] leading-none select-none inline-block">
-                    Ruma<span className="text-[#FAB836]">.</span>
+                  <span className="font-brand font-black text-2xl tracking-tight text-[#1A241E] leading-none select-none inline-block">
+                    Ruma<span className="text-[#DB9558]">.</span>
                   </span>
                 </Link>
 
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-2 rounded-xl bg-white border border-[#EAEAEA] text-[#71717A] hover:text-[#222222] hover:bg-[#F4F4F5] transition-colors cursor-pointer"
+                  className="p-2 rounded-xl bg-white border border-[#E5E7EB] text-[#6B7280] hover:text-[#1A241E] hover:bg-[#F9FAFB] transition-colors cursor-pointer"
                   aria-label="Tutup Menu"
                 >
                   <X className="w-5 h-5" />
@@ -128,23 +128,23 @@ export function NavbarMobileDrawer({
                   onSubmitSearch(e);
                   onClose();
                 }}
-                className="p-3.5 border-b border-[#EAEAEA] bg-white"
+                className="p-3.5 border-b border-[#F3F4F6] bg-white"
               >
                 <div className="relative">
-                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#A1A1AA]" />
+                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
                   <input
                     type="text"
                     placeholder="Cari meja, lemari, sofa bed..."
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-[#F4F4F5] text-[#222222] rounded-xl border border-transparent focus:border-[#7A907C] focus:bg-white focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 text-xs bg-[#F9FAFB] text-[#1A241E] rounded-xl border border-[#E5E7EB] focus:border-[#DB9558] focus:bg-white focus:outline-none"
                   />
                 </div>
               </form>
 
               {/* Main Navigation Items */}
               <div className="p-3 space-y-1">
-                <div className="text-[10px] font-bold text-[#A1A1AA] uppercase tracking-wider px-2 py-1">
+                <div className="text-[10px] font-bold text-[#9CA3AF] uppercase tracking-wider px-2 py-1">
                   Menu Utama
                 </div>
 
@@ -153,16 +153,16 @@ export function NavbarMobileDrawer({
                   onClick={onClose}
                   className={`w-full p-2.5 rounded-xl flex items-center justify-between text-left transition-all ${
                     isHome
-                      ? 'bg-[#222222] text-white shadow-xs'
-                      : 'hover:bg-[#F4F4F5] text-[#222222]'
+                      ? 'bg-[#1A241E] text-white shadow-xs'
+                      : 'hover:bg-[#FCFBF8] text-[#1A241E]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                         isHome
-                          ? 'bg-white/15 text-[#7A907C]'
-                          : 'bg-[#F4F4F5] text-[#222222]'
+                          ? 'bg-white/15 text-[#DB9558]'
+                          : 'bg-[#F3F4F6] text-[#1A241E]'
                       }`}
                     >
                       <Home className="w-4.5 h-4.5" />
@@ -173,7 +173,7 @@ export function NavbarMobileDrawer({
                       </div>
                       <div
                         className={`text-[10px] ${
-                          isHome ? 'text-[#D4D4D8]' : 'text-[#71717A]'
+                          isHome ? 'text-[#D1D5DB]' : 'text-[#6B7280]'
                         }`}
                       >
                         Pengenalan, flash sale &amp; best sellers
@@ -182,7 +182,7 @@ export function NavbarMobileDrawer({
                   </div>
                   <ChevronRight
                     className={`w-4 h-4 ${
-                      isHome ? 'text-white' : 'text-[#A1A1AA]'
+                      isHome ? 'text-white' : 'text-[#9CA3AF]'
                     }`}
                   />
                 </Link>
@@ -192,16 +192,16 @@ export function NavbarMobileDrawer({
                   onClick={onClose}
                   className={`w-full p-2.5 rounded-xl flex items-center justify-between text-left transition-all ${
                     isCatalog
-                      ? 'bg-[#222222] text-white shadow-xs'
-                      : 'hover:bg-[#F4F4F5] text-[#222222]'
+                      ? 'bg-[#1A241E] text-white shadow-xs'
+                      : 'hover:bg-[#FCFBF8] text-[#1A241E]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                         isCatalog
-                          ? 'bg-white/15 text-[#C27A62]'
-                          : 'bg-[#F4F4F5] text-[#222222]'
+                          ? 'bg-white/15 text-[#DB9558]'
+                          : 'bg-[#F3F4F6] text-[#1A241E]'
                       }`}
                     >
                       <LayoutGrid className="w-4.5 h-4.5" />
@@ -212,7 +212,7 @@ export function NavbarMobileDrawer({
                       </div>
                       <div
                         className={`text-[10px] ${
-                          isCatalog ? 'text-[#D4D4D8]' : 'text-[#71717A]'
+                          isCatalog ? 'text-[#D1D5DB]' : 'text-[#6B7280]'
                         }`}
                       >
                         Semua koleksi furnitur minimalis &amp; multifungsi
@@ -221,43 +221,43 @@ export function NavbarMobileDrawer({
                   </div>
                   <ChevronRight
                     className={`w-4 h-4 ${
-                      isCatalog ? 'text-white' : 'text-[#A1A1AA]'
+                      isCatalog ? 'text-white' : 'text-[#9CA3AF]'
                     }`}
                   />
                 </Link>
 
                 {/* Categories Accordion */}
-                <div className="border border-gray-100 rounded-xl overflow-hidden bg-gray-50/50">
+                <div className="border border-[#F3F4F6] rounded-xl overflow-hidden bg-[#FCFBF8]">
                   <button
                     type="button"
                     onClick={() => setIsCategoriesOpen((prev) => !prev)}
-                    className="w-full p-2.5 flex items-center justify-between text-left hover:bg-gray-100/60 transition-colors cursor-pointer"
+                    className="w-full p-2.5 flex items-center justify-between text-left hover:bg-[#F3F4F6] transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-[#1E3A2B]/10 text-[#1E3A2B] flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-[#FFFBEB] text-[#DB9558] flex items-center justify-center shrink-0">
                         <Layers className="w-4.5 h-4.5" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-[#18181B] leading-tight">
+                        <div className="text-xs font-bold text-[#1A241E] leading-tight">
                           Categories (Submenu)
                         </div>
-                        <div className="text-[10px] text-gray-500">
+                        <div className="text-[10px] text-[#6B7280]">
                           Home, Office &amp; Outdoor
                         </div>
                       </div>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 text-gray-500 transition-transform ${
+                      className={`w-4 h-4 text-[#6B7280] transition-transform ${
                         isCategoriesOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
 
                   {isCategoriesOpen && (
-                    <div className="p-3 bg-white border-t border-gray-100 space-y-4">
+                    <div className="p-3 bg-white border-t border-[#F3F4F6] space-y-4">
                       {MEGA_MENU_COLUMNS.map((col) => (
                         <div key={col.title}>
-                          <div className="text-[11px] font-bold text-gray-900 mb-1.5 uppercase tracking-wide">
+                          <div className="text-[11px] font-bold text-[#1A241E] mb-1.5 uppercase tracking-wide">
                             {col.title}
                           </div>
                           <div className="grid grid-cols-2 gap-1">
@@ -266,7 +266,7 @@ export function NavbarMobileDrawer({
                                 key={item}
                                 href={`/catalog?q=${encodeURIComponent(item)}`}
                                 onClick={onClose}
-                                className="text-left text-xs text-gray-600 hover:text-[#1E3A2B] py-1 px-1.5 rounded hover:bg-gray-50"
+                                className="text-left text-xs text-[#4B5563] hover:text-[#1A241E] py-1 px-1.5 rounded hover:bg-[#FCFBF8]"
                               >
                                 • {item}
                               </Link>
@@ -275,17 +275,17 @@ export function NavbarMobileDrawer({
                         </div>
                       ))}
 
-                      <div className="bg-[#FAB836] rounded-2xl p-3.5 text-center">
-                        <div className="text-[10px] font-semibold text-gray-900 tracking-wide">
+                      <div className="bg-[#FCF9EA] ring-1 ring-[#FDE68A] rounded-2xl p-3.5 text-center">
+                        <div className="text-[10px] font-semibold text-[#DB9558] tracking-wide">
                           — Latest Offers
                         </div>
-                        <div className="font-bold text-sm text-gray-900">
+                        <div className="font-bold text-sm text-[#1A241E]">
                           15% Off on Furniture
                         </div>
                         <Link
                           href="/catalog"
                           onClick={onClose}
-                          className="mt-2 text-[11px] bg-[#1E3A2B] text-white px-4 py-1.5 rounded-full font-bold inline-block"
+                          className="mt-2 text-[11px] bg-[#1A241E] text-white px-4 py-1.5 rounded-full font-bold inline-block"
                         >
                           Shop Now
                         </Link>
@@ -297,22 +297,22 @@ export function NavbarMobileDrawer({
                 <Link
                   href="/?view=rooms"
                   onClick={onClose}
-                  className="w-full p-2.5 rounded-xl flex items-center justify-between text-left transition-all hover:bg-[#F4F4F5] text-[#222222]"
+                  className="w-full p-2.5 rounded-xl flex items-center justify-between text-left transition-all hover:bg-[#FCFBF8] text-[#1A241E]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#C27A62]/10 text-[#C27A62]">
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#FFFBEB] text-[#DB9558]">
                       <Sparkles className="w-4.5 h-4.5" />
                     </div>
                     <div>
                       <div className="text-xs font-bold leading-tight">
                         Shop by Room
                       </div>
-                      <div className="text-[10px] text-[#71717A]">
+                      <div className="text-[10px] text-[#6B7280]">
                         Inspirasi kamar kos &amp; apartemen studio
                       </div>
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#A1A1AA]" />
+                  <ChevronRight className="w-4 h-4 text-[#9CA3AF]" />
                 </Link>
 
                 <Link
@@ -320,16 +320,16 @@ export function NavbarMobileDrawer({
                   onClick={onClose}
                   className={`w-full p-2.5 rounded-xl flex items-center justify-between text-left transition-all ${
                     isMoodboard
-                      ? 'bg-[#222222] text-white shadow-xs'
-                      : 'hover:bg-[#F4F4F5] text-[#222222]'
+                      ? 'bg-[#1A241E] text-white shadow-xs'
+                      : 'hover:bg-[#FCFBF8] text-[#1A241E]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                         isMoodboard
-                          ? 'bg-white/15 text-[#7A907C]'
-                          : 'bg-[#7A907C]/10 text-[#7A907C]'
+                          ? 'bg-white/15 text-[#97A87A]'
+                          : 'bg-[#ECFDF5] text-[#97A87A]'
                       }`}
                     >
                       <Layers className="w-4.5 h-4.5" />
@@ -339,13 +339,13 @@ export function NavbarMobileDrawer({
                         <span className="text-xs font-bold leading-tight">
                           Moodboard 2D
                         </span>
-                        <span className="text-[9px] bg-[#C27A62]/20 text-[#C27A62] px-1.5 py-0.5 rounded-full font-bold">
+                        <span className="text-[9px] bg-[#97A87A] text-white px-1.5 py-0.5 rounded-full font-bold">
                           Kanvas
                         </span>
                       </div>
                       <div
                         className={`text-[10px] ${
-                          isMoodboard ? 'text-[#D4D4D8]' : 'text-[#71717A]'
+                          isMoodboard ? 'text-[#D1D5DB]' : 'text-[#6B7280]'
                         }`}
                       >
                         Rancang tata letak ruangan interaktif
@@ -354,7 +354,7 @@ export function NavbarMobileDrawer({
                   </div>
                   <ChevronRight
                     className={`w-4 h-4 ${
-                      isMoodboard ? 'text-white' : 'text-[#A1A1AA]'
+                      isMoodboard ? 'text-white' : 'text-[#9CA3AF]'
                     }`}
                   />
                 </Link>
@@ -364,16 +364,16 @@ export function NavbarMobileDrawer({
                   onClick={onClose}
                   className={`w-full p-2.5 rounded-xl flex items-center justify-between text-left transition-all ${
                     isOrders
-                      ? 'bg-[#222222] text-white shadow-xs'
-                      : 'hover:bg-[#F4F4F5] text-[#222222]'
+                      ? 'bg-[#1A241E] text-white shadow-xs'
+                      : 'hover:bg-[#FCFBF8] text-[#1A241E]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                         isOrders
-                          ? 'bg-white/15 text-[#7A907C]'
-                          : 'bg-[#F4F4F5] text-[#52525B]'
+                          ? 'bg-white/15 text-[#DB9558]'
+                          : 'bg-[#FFFBEB] text-[#DB9558]'
                       }`}
                     >
                       <Truck className="w-4.5 h-4.5" />
@@ -384,7 +384,7 @@ export function NavbarMobileDrawer({
                       </div>
                       <div
                         className={`text-[10px] ${
-                          isOrders ? 'text-[#D4D4D8]' : 'text-[#71717A]'
+                          isOrders ? 'text-[#D1D5DB]' : 'text-[#6B7280]'
                         }`}
                       >
                         Status koli gabungan &amp; live tracking
@@ -393,43 +393,43 @@ export function NavbarMobileDrawer({
                   </div>
                   <ChevronRight
                     className={`w-4 h-4 ${
-                      isOrders ? 'text-white' : 'text-[#A1A1AA]'
+                      isOrders ? 'text-white' : 'text-[#9CA3AF]'
                     }`}
                   />
                 </Link>
 
                 {/* Secondary Links */}
-                <div className="pt-2 border-t border-gray-100 flex items-center justify-around text-xs font-semibold text-gray-700">
+                <div className="pt-2 border-t border-[#F3F4F6] flex items-center justify-around text-xs font-semibold text-[#4B5563]">
                   <Link
                     href="/about"
                     onClick={onClose}
                     className={`py-1.5 px-2 transition-colors ${
                       isAbout
-                        ? 'text-[#1E3A2B] font-bold underline underline-offset-4'
-                        : 'hover:text-[#1E3A2B]'
+                        ? 'text-[#1A241E] font-bold underline underline-offset-4'
+                        : 'hover:text-[#1A241E]'
                     }`}
                   >
                     About Us
                   </Link>
-                  <span className="text-gray-300">|</span>
+                  <span className="text-[#D1D5DB]">|</span>
                   <button
                     type="button"
                     onClick={() => {
                       onClose();
                       onContactClick();
                     }}
-                    className="py-1.5 px-2 hover:text-[#1E3A2B] cursor-pointer"
+                    className="py-1.5 px-2 hover:text-[#1A241E] cursor-pointer"
                   >
                     Contact Us
                   </button>
-                  <span className="text-gray-300">|</span>
+                  <span className="text-[#D1D5DB]">|</span>
                   <Link
                     href="/blog/sofa-guide"
                     onClick={onClose}
                     className={`py-1.5 px-2 transition-colors ${
                       isBlog
-                        ? 'text-[#1E3A2B] font-bold underline underline-offset-4'
-                        : 'hover:text-[#1E3A2B]'
+                        ? 'text-[#1A241E] font-bold underline underline-offset-4'
+                        : 'hover:text-[#1A241E]'
                     }`}
                   >
                     Blog
@@ -445,16 +445,16 @@ export function NavbarMobileDrawer({
                       onClick={onClose}
                       className={`w-full p-2.5 rounded-xl flex items-center justify-between text-left transition-all ${
                         isAccount
-                          ? 'bg-[#222222] text-white shadow-xs'
-                          : 'hover:bg-[#F4F4F5] text-[#222222]'
+                          ? 'bg-[#1A241E] text-white shadow-xs'
+                          : 'hover:bg-[#FCFBF8] text-[#1A241E]'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div
                           className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 font-bold text-xs ${
                             isAccount
-                              ? 'bg-[#FAB836] text-gray-900'
-                              : 'bg-[#1E3A2B] text-white'
+                              ? 'bg-[#DB9558] text-white'
+                              : 'bg-[#1A241E] text-white'
                           }`}
                         >
                           {(user.firstName || user.email).charAt(0).toUpperCase()}
@@ -465,7 +465,7 @@ export function NavbarMobileDrawer({
                           </div>
                           <div
                             className={`text-[10px] truncate ${
-                              isAccount ? 'text-[#D4D4D8]' : 'text-[#71717A]'
+                              isAccount ? 'text-[#D1D5DB]' : 'text-[#6B7280]'
                             }`}
                           >
                             {user.email}
@@ -474,7 +474,7 @@ export function NavbarMobileDrawer({
                       </div>
                       <ChevronRight
                         className={`w-4 h-4 shrink-0 ${
-                          isAccount ? 'text-white' : 'text-[#A1A1AA]'
+                          isAccount ? 'text-white' : 'text-[#9CA3AF]'
                         }`}
                       />
                     </Link>
@@ -483,9 +483,9 @@ export function NavbarMobileDrawer({
                       <Link
                         href="/admin/shipments"
                         onClick={onClose}
-                        className="w-full py-2 px-3 rounded-xl bg-[#1E3A2B]/8 text-[#1E3A2B] text-xs font-bold flex items-center justify-center gap-2"
+                        className="w-full py-2 px-3 rounded-xl bg-[#FCF9EA] text-[#1A241E] text-xs font-bold flex items-center justify-center gap-2"
                       >
-                        <Shield className="w-3.5 h-3.5" />
+                        <Shield className="w-3.5 h-3.5 text-[#DB9558]" />
                         <span>Buka Panel Admin</span>
                       </Link>
                     )}
@@ -515,7 +515,7 @@ export function NavbarMobileDrawer({
                         href="/login"
                         id="mobile-nav-login-btn"
                         onClick={onClose}
-                        className="py-2.5 px-4 rounded-full border border-gray-200 hover:border-[#1E3A2B] text-gray-800 font-semibold text-xs text-center transition-colors"
+                        className="py-2.5 px-4 rounded-full border border-[#E5E7EB] hover:border-[#1A241E] text-[#1A241E] font-semibold text-xs text-center transition-colors"
                       >
                         Masuk
                       </Link>
@@ -523,7 +523,7 @@ export function NavbarMobileDrawer({
                         href="/register"
                         id="mobile-nav-register-btn"
                         onClick={onClose}
-                        className="py-2.5 px-4 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white font-semibold text-xs text-center transition-colors"
+                        className="py-2.5 px-4 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-xs text-center transition-colors"
                       >
                         Daftar Akun
                       </Link>
@@ -533,8 +533,8 @@ export function NavbarMobileDrawer({
               </div>
 
               {/* Quick Tools Section */}
-              <div className="p-3 border-t border-[#EAEAEA] mt-1">
-                <div className="text-[10px] font-bold text-[#A1A1AA] uppercase tracking-wider px-2 mb-2">
+              <div className="p-3 border-t border-[#F3F4F6] mt-1">
+                <div className="text-[10px] font-bold text-[#9CA3AF] uppercase tracking-wider px-2 mb-2">
                   Fitur Unggulan &amp; Pintasan
                 </div>
                 <div className="grid grid-cols-3 gap-2">
@@ -546,11 +546,11 @@ export function NavbarMobileDrawer({
                     }}
                     className={`p-2.5 rounded-xl border flex flex-col items-center justify-center text-center transition-all cursor-pointer ${
                       hasActiveFilters
-                        ? 'border-[#7A907C] bg-[#7A907C]/10 text-[#627764]'
-                        : 'border-[#EAEAEA] hover:border-[#7A907C] hover:bg-[#FAFAFA] text-[#222222]'
+                        ? 'border-[#97A87A] bg-[#ECFDF5] text-[#1A241E]'
+                        : 'border-[#E5E7EB] hover:border-[#97A87A] hover:bg-[#FCFBF8] text-[#1A241E]'
                     }`}
                   >
-                    <SlidersHorizontal className="w-4 h-4 text-[#7A907C] mb-1" />
+                    <SlidersHorizontal className="w-4 h-4 text-[#97A87A] mb-1" />
                     <span className="text-[11px] font-semibold leading-tight whitespace-nowrap">
                       Filter Dimensi
                     </span>
@@ -559,9 +559,9 @@ export function NavbarMobileDrawer({
                   <Link
                     href="/catalog"
                     onClick={onClose}
-                    className="p-2.5 rounded-xl border border-[#EAEAEA] hover:border-[#222222] hover:bg-[#FAFAFA] flex flex-col items-center justify-center text-center transition-all text-[#222222]"
+                    className="p-2.5 rounded-xl border border-[#E5E7EB] hover:border-[#1A241E] hover:bg-[#FCFBF8] flex flex-col items-center justify-center text-center transition-all text-[#1A241E]"
                   >
-                    <Scale className="w-4 h-4 text-[#222222] mb-1" />
+                    <Scale className="w-4 h-4 text-[#1A241E] mb-1" />
                     <span className="text-[11px] font-semibold leading-tight whitespace-nowrap">
                       Komparasi
                     </span>
@@ -570,12 +570,12 @@ export function NavbarMobileDrawer({
                   <Link
                     href="/wishlist"
                     onClick={onClose}
-                    className="p-2.5 rounded-xl border border-[#EAEAEA] hover:border-[#C27A62] hover:bg-[#FAFAFA] flex flex-col items-center justify-center text-center transition-all text-[#222222]"
+                    className="p-2.5 rounded-xl border border-[#E5E7EB] hover:border-[#DB9558] hover:bg-[#FCFBF8] flex flex-col items-center justify-center text-center transition-all text-[#1A241E]"
                   >
                     <div className="relative mb-1">
-                      <Heart className="w-4 h-4 text-[#C27A62]" />
+                      <Heart className="w-4 h-4 text-[#DB9558]" />
                       {wishlistCount > 0 && (
-                        <span className="absolute -top-1 -right-2 bg-[#C27A62] text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">
+                        <span className="absolute -top-1 -right-2 bg-[#DB9558] text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">
                           {wishlistCount}
                         </span>
                       )}
@@ -588,10 +588,10 @@ export function NavbarMobileDrawer({
               </div>
 
               {/* Location Picker */}
-              <div className="p-3.5 border-t border-[#EAEAEA] bg-[#FAFAFA]">
+              <div className="p-3.5 border-t border-[#F3F4F6] bg-[#FCFBF8]">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <MapPin className="w-4 h-4 text-[#7A907C]" />
-                  <span className="text-xs font-bold text-[#222222]">
+                  <MapPin className="w-4 h-4 text-[#DB9558]" />
+                  <span className="text-xs font-bold text-[#1A241E]">
                     Kota Pengiriman Kargo:
                   </span>
                 </div>
@@ -599,7 +599,7 @@ export function NavbarMobileDrawer({
                   aria-label="Pilih Kota Pengiriman Kargo"
                   value={selectedCity}
                   onChange={(e) => onSelectCity(e.target.value)}
-                  className="w-full bg-white border border-[#E4E4E7] rounded-xl px-3 py-2 text-xs font-medium text-[#222222] focus:outline-none focus:border-[#7A907C]"
+                  className="w-full bg-white border border-[#E5E7EB] rounded-xl px-3 py-2 text-xs font-medium text-[#1A241E] focus:outline-none focus:border-[#DB9558]"
                 >
                   {POPULAR_CITIES.map((c) => (
                     <option key={c.name} value={c.name}>
@@ -611,19 +611,19 @@ export function NavbarMobileDrawer({
             </div>
 
             {/* Sticky Bottom Cart CTA */}
-            <div className="p-3.5 border-t border-[#EAEAEA] bg-white sticky bottom-0">
+            <div className="p-3.5 border-t border-[#F3F4F6] bg-white sticky bottom-0">
               <Link
                 href="/cart"
                 onClick={onClose}
-                className="w-full py-2.5 px-3.5 rounded-xl bg-[#222222] hover:bg-[#333333] text-white flex items-center justify-between font-semibold text-xs shadow-md transition-colors"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white flex items-center justify-between font-semibold text-xs shadow-md transition-colors"
               >
                 <div className="flex items-center gap-2.5">
-                  <ShoppingBag className="w-4 h-4 text-[#C27A62]" />
+                  <ShoppingBag className="w-4 h-4 text-[#DB9558]" />
                   <span className="whitespace-nowrap">
                     Lihat Keranjang Belanja
                   </span>
                 </div>
-                <span className="bg-[#7A907C] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">
+                <span className="bg-[#DB9558] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">
                   {cartCount} item
                 </span>
               </Link>

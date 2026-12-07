@@ -193,10 +193,10 @@ export function ProductManagerView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A241E] tracking-tight">
             Manajemen Katalog Produk &amp; SKU
           </h1>
-          <p className="text-xs sm:text-sm text-gray-600 mt-1">
+          <p className="text-xs sm:text-sm text-[#4B5563] mt-1">
             Kelola produk furnitur, edit cepat harga &amp; stok varian SKU,
             toggle visibilitas katalog, dan unggah foto ke{' '}
             <code>product-media</code>.
@@ -207,7 +207,7 @@ export function ProductManagerView({
           type="button"
           id="admin-create-product-btn"
           onClick={() => setModalState({ mode: 'create_product' })}
-          className="px-5 py-2.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer shadow-2xs"
+          className="px-5 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer shadow-2xs"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Produk Baru</span>
@@ -220,13 +220,13 @@ export function ProductManagerView({
           className={`p-4 rounded-2xl border text-xs sm:text-sm font-semibold flex items-center gap-2.5 animate-in fade-in duration-200 ${
             toast.variant === 'error'
               ? 'bg-rose-50 border-rose-200 text-rose-800'
-              : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+              : 'bg-[#ECFDF5] border-[#D1FAE5] text-[#047857]'
           }`}
         >
           {toast.variant === 'error' ? (
             <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           ) : (
-            <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+            <Check className="w-4 h-4 text-[#047857] shrink-0" />
           )}
           <span>{toast.message}</span>
         </div>
@@ -234,36 +234,36 @@ export function ProductManagerView({
 
       {/* Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs">
-          <p className="text-xs text-gray-500 font-medium">Total Produk</p>
-          <p className="text-2xl font-extrabold text-gray-900 mt-1">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#F3F4F6] shadow-2xs">
+          <p className="text-xs text-[#6B7280] font-medium">Total Produk</p>
+          <p className="text-2xl font-extrabold text-[#1A241E] mt-1">
             {totalProducts}
           </p>
         </div>
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs">
-          <p className="text-xs text-gray-500 font-medium">Produk Aktif</p>
-          <p className="text-2xl font-extrabold text-[#1E3A2B] mt-1">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#F3F4F6] shadow-2xs">
+          <p className="text-xs text-[#6B7280] font-medium">Produk Aktif</p>
+          <p className="text-2xl font-extrabold text-[#047857] mt-1">
             {activeProducts}
           </p>
         </div>
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs">
-          <p className="text-xs text-gray-500 font-medium">Total Varian SKU</p>
-          <p className="text-2xl font-extrabold text-gray-900 mt-1">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#F3F4F6] shadow-2xs">
+          <p className="text-xs text-[#6B7280] font-medium">Total Varian SKU</p>
+          <p className="text-2xl font-extrabold text-[#1A241E] mt-1">
             {allVariants.length}
           </p>
         </div>
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/90 shadow-2xs">
-          <p className="text-xs text-gray-500 font-medium">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#F3F4F6] shadow-2xs">
+          <p className="text-xs text-[#6B7280] font-medium">
             SKU Stok Menipis (≤ 3)
           </p>
-          <p className="text-2xl font-extrabold text-[#C27A62] mt-1">
+          <p className="text-2xl font-extrabold text-[#DB9558] mt-1">
             {lowStockCount}
           </p>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="p-4 rounded-2xl bg-white border border-gray-200/90 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div className="p-4 rounded-2xl bg-white border border-[#F3F4F6] shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {[
             { key: 'all', label: `Semua (${totalProducts})` },
@@ -277,8 +277,8 @@ export function ProductManagerView({
               onClick={() => setStatusFilter(tab.key as StatusFilter)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                 statusFilter === tab.key
-                  ? 'bg-[#1E3A2B] text-white'
-                  : 'bg-[#F7F8FA] text-gray-700 hover:bg-gray-200/70'
+                  ? 'bg-[#1A241E] text-white'
+                  : 'bg-[#FCFBF8] text-[#4B5563] hover:bg-[#F3F4F6]'
               }`}
             >
               {tab.label}
@@ -291,7 +291,7 @@ export function ProductManagerView({
             aria-label="Filter kategori produk"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3.5 py-2 rounded-full border border-gray-200 bg-[#F7F8FA] text-xs font-semibold text-gray-800 focus:outline-none focus:bg-white focus:border-[#1E3A2B]"
+            className="px-3.5 py-2 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] text-xs font-semibold text-[#1A241E] focus:outline-none focus:bg-white focus:border-[#1A241E]"
           >
             <option value="all">Semua Kategori</option>
             {categories.map((cat) => (
@@ -302,13 +302,13 @@ export function ProductManagerView({
           </select>
 
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari produk atau SKU..."
-              className="w-full pl-9 pr-3.5 py-2 rounded-full border border-gray-200 bg-[#F7F8FA] text-xs text-gray-900 focus:outline-none focus:bg-white focus:border-[#1E3A2B]"
+              className="w-full pl-9 pr-3.5 py-2 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] text-xs text-[#1A241E] placeholder:text-[#9CA3AF] focus:outline-none focus:bg-white focus:border-[#1A241E]"
             />
           </div>
         </div>
@@ -316,12 +316,12 @@ export function ProductManagerView({
 
       {/* Products List */}
       {filteredProducts.length === 0 ? (
-        <div className="py-16 px-6 text-center rounded-3xl border border-dashed border-gray-300 bg-white space-y-2">
-          <Box className="w-10 h-10 text-gray-300 mx-auto" />
-          <p className="text-sm font-bold text-gray-900">
+        <div className="py-16 px-6 text-center rounded-3xl border border-dashed border-[#E5E7EB] bg-white space-y-2">
+          <Box className="w-10 h-10 text-[#D1D5DB] mx-auto" />
+          <p className="text-sm font-bold text-[#1A241E]">
             Tidak ada produk yang cocok
           </p>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-[#6B7280]">
             Coba ubah filter kategori, status, atau kata kunci pencarian.
           </p>
         </div>
@@ -336,12 +336,12 @@ export function ProductManagerView({
             return (
               <section
                 key={product.id}
-                className="rounded-3xl bg-white border border-gray-200 shadow-xs overflow-hidden"
+                className="rounded-3xl bg-white border border-[#F3F4F6] shadow-xs overflow-hidden"
               >
                 {/* Product Header */}
-                <div className="p-5 sm:px-7 bg-[#FAFAFA] border-b border-gray-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="p-5 sm:px-7 bg-[#FCFBF8] border-b border-[#F3F4F6] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="flex items-start gap-4 min-w-0">
-                    <div className="w-16 h-16 rounded-2xl border border-gray-200 bg-white overflow-hidden relative shrink-0">
+                    <div className="w-16 h-16 rounded-2xl border border-[#E5E7EB] bg-[#F3F4F6] overflow-hidden relative shrink-0">
                       <ImageWithSkeleton
                         src={thumb}
                         alt={product.name}
@@ -351,17 +351,17 @@ export function ProductManagerView({
                     </div>
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-base sm:text-lg font-extrabold text-gray-900 truncate">
+                        <h2 className="text-base sm:text-lg font-extrabold text-[#1A241E] truncate">
                           {product.name}
                         </h2>
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-gray-200 text-gray-700">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-[#E5E7EB] text-[#4B5563]">
                           {product.category_name}
                         </span>
-                        <span className="text-xs text-gray-500 font-medium">
+                        <span className="text-xs text-[#6B7280] font-medium">
                           {product.review_count} ulasan
                         </span>
                       </div>
-                      <p className="text-xs text-gray-500 font-mono truncate">
+                      <p className="text-xs text-[#6B7280] font-mono truncate">
                         /{product.slug} • Harga dasar:{' '}
                         {formatRupiah(product.base_price)}
                       </p>
@@ -380,8 +380,8 @@ export function ProductManagerView({
                       }
                       className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
                         product.is_active
-                          ? 'bg-[#ECFDF5] border-[#10B981] text-[#059669]'
-                          : 'bg-gray-100 border-gray-300 text-gray-600'
+                          ? 'bg-[#ECFDF5] border-[#D1FAE5] text-[#047857]'
+                          : 'bg-[#F3F4F6] border-[#E5E7EB] text-[#6B7280]'
                       }`}
                     >
                       {product.is_active ? 'Aktif' : 'Nonaktif'}
@@ -397,8 +397,8 @@ export function ProductManagerView({
                       }
                       className={`px-3 py-1.5 rounded-full text-xs font-semibold border inline-flex items-center gap-1 transition-colors cursor-pointer ${
                         product.is_space_saver
-                          ? 'bg-[#7A907C]/15 border-[#7A907C] text-[#1E3A2B]'
-                          : 'bg-white border-gray-200 text-gray-500'
+                          ? 'bg-[#ECFDF5] border-[#D1FAE5] text-[#047857]'
+                          : 'bg-white border-[#E5E7EB] text-[#6B7280]'
                       }`}
                     >
                       <Sparkles className="w-3 h-3" />
@@ -415,8 +415,8 @@ export function ProductManagerView({
                       }
                       className={`px-3 py-1.5 rounded-full text-xs font-semibold border inline-flex items-center gap-1 transition-colors cursor-pointer ${
                         product.is_best_seller
-                          ? 'bg-[#FFFBF0] border-[#FAB836] text-[#B45309]'
-                          : 'bg-white border-gray-200 text-gray-500'
+                          ? 'bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]'
+                          : 'bg-white border-[#E5E7EB] text-[#6B7280]'
                       }`}
                     >
                       <Star className="w-3 h-3" />
@@ -428,7 +428,7 @@ export function ProductManagerView({
                       onClick={() =>
                         setModalState({ mode: 'edit_product', product })
                       }
-                      className="px-3.5 py-1.5 rounded-full border border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 inline-flex items-center gap-1.5 cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FAFAF7] text-xs font-semibold text-[#1A241E] inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                       <span>Edit</span>
@@ -439,7 +439,7 @@ export function ProductManagerView({
                       onClick={() =>
                         setModalState({ mode: 'create_variant', product })
                       }
-                      className="px-3.5 py-1.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>SKU</span>
@@ -450,7 +450,7 @@ export function ProductManagerView({
                         href={`/products/${encodeURIComponent(product.slug)}`}
                         target="_blank"
                         aria-label={`Lihat ${product.name} di toko`}
-                        className="p-1.5 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-600"
+                        className="p-1.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FAFAF7] text-[#4B5563]"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </Link>
@@ -462,7 +462,7 @@ export function ProductManagerView({
                 <div className="p-4 sm:px-7 overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="text-gray-500 border-b border-gray-100">
+                      <tr className="text-[#6B7280] border-b border-[#F3F4F6]">
                         <th className="py-2 pr-3 font-semibold">SKU &amp; Varian</th>
                         <th className="py-2 px-3 font-semibold">Dimensi</th>
                         <th className="py-2 px-3 font-semibold">Harga (Rp)</th>
@@ -470,7 +470,7 @@ export function ProductManagerView({
                         <th className="py-2 pl-3 text-right font-semibold">Aksi</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-[#F3F4F6]">
                       {product.variants.map((variant) => {
                         const draft = getDraft(variant);
                         const isDirty =
@@ -485,21 +485,21 @@ export function ProductManagerView({
                             <td className="py-3 pr-3">
                               <div className="flex items-center gap-2.5">
                                 <span
-                                  className="w-4 h-4 rounded-full border border-gray-300 shrink-0"
+                                  className="w-4 h-4 rounded-full border border-[#D1D5DB] shrink-0"
                                   style={{ backgroundColor: variant.color_hex }}
                                 />
                                 <div>
-                                  <p className="font-mono font-bold text-gray-900">
+                                  <p className="font-mono font-bold text-[#1A241E]">
                                     {variant.sku}
                                   </p>
-                                  <p className="text-[11px] text-gray-500">
+                                  <p className="text-[11px] text-[#6B7280]">
                                     {variant.color_name} • {variant.material_name}
                                   </p>
                                 </div>
                               </div>
                             </td>
 
-                            <td className="py-3 px-3 text-gray-600 whitespace-nowrap">
+                            <td className="py-3 px-3 text-[#4B5563] whitespace-nowrap">
                               {variant.length_cm}×{variant.width_cm}×
                               {variant.height_cm} cm (
                               {(variant.weight_gram / 1000).toFixed(1)} kg)
@@ -520,7 +520,7 @@ export function ProductManagerView({
                                     },
                                   }))
                                 }
-                                className="w-28 px-2.5 py-1.5 rounded-xl border border-gray-200 bg-[#FAFAFA] focus:bg-white focus:border-[#1E3A2B] font-semibold text-gray-900"
+                                className="w-28 px-2.5 py-1.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] focus:bg-white focus:border-[#1A241E] font-semibold text-[#1A241E]"
                               />
                             </td>
 
@@ -539,10 +539,10 @@ export function ProductManagerView({
                                     },
                                   }))
                                 }
-                                className={`w-20 px-2.5 py-1.5 rounded-xl border font-bold focus:bg-white focus:border-[#1E3A2B] ${
+                                className={`w-20 px-2.5 py-1.5 rounded-xl border font-bold focus:bg-white focus:border-[#1A241E] ${
                                   Number(draft.stock) <= 3
-                                    ? 'border-amber-300 bg-amber-50 text-amber-900'
-                                    : 'border-gray-200 bg-[#FAFAFA] text-gray-900'
+                                    ? 'border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]'
+                                    : 'border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E]'
                                 }`}
                               />
                             </td>
@@ -555,7 +555,7 @@ export function ProductManagerView({
                                   onClick={() =>
                                     void handleSaveQuickVariant(variant)
                                   }
-                                  className="px-3 py-1.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                                  className="px-3 py-1.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                                 >
                                   {isSavingVar && (
                                     <Loader2 className="w-3 h-3 animate-spin" />
@@ -572,7 +572,7 @@ export function ProductManagerView({
                                       variant,
                                     })
                                   }
-                                  className="px-2.5 py-1.5 rounded-full border border-gray-200 hover:bg-gray-50 text-gray-700 text-[11px] font-semibold cursor-pointer"
+                                  className="px-2.5 py-1.5 rounded-full border border-[#E5E7EB] hover:bg-[#FCFBF8] text-[#4B5563] text-[11px] font-semibold cursor-pointer"
                                 >
                                   Detail
                                 </button>

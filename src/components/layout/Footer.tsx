@@ -6,7 +6,10 @@ import {
 
 export function Footer() {
   return (
-    <footer id="main-footer" className="w-full bg-[#1E3A2B] text-white">
+    <footer
+      id="main-footer"
+      className="w-full bg-[#1A241E] text-white border-t border-[#1F2937]"
+    >
       {/* Main Upper Footer Container */}
       <div className="max-w-7xl mx-auto pt-16 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-8">
@@ -18,13 +21,13 @@ export function Footer() {
                 className="text-left group focus:outline-none shrink-0 py-1 inline-block"
                 aria-label="Ruma. Beranda"
               >
-                <span className="font-brand font-black text-2xl sm:text-3xl lg:text-4xl tracking-tight text-white group-hover:text-[#F6A925] transition-colors leading-none select-none inline-block">
-                  Ruma.
+                <span className="font-brand font-black text-2xl sm:text-3xl lg:text-4xl tracking-tight text-white group-hover:text-[#DB9558] transition-colors leading-none select-none inline-block">
+                  Ruma<span className="text-[#DB9558]">.</span>
                 </span>
               </Link>
             </div>
 
-            <p className="text-white/80 text-sm sm:text-[15px] leading-relaxed max-w-sm">
+            <p className="text-[#9CA3AF] text-sm sm:text-[15px] leading-relaxed max-w-sm">
               Solusi furnitur multifungsi pintar berstandar tinggi untuk hunian
               kompak, apartemen studio, dan kamar kos. Maksimalkan kenyamanan
               ruang hidup Anda bersama Ruma.
@@ -39,7 +42,7 @@ export function Footer() {
                 rel="noreferrer"
                 id="footer-social-facebook"
                 aria-label="Facebook"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-[#F6A925] hover:text-gray-950 text-white flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-105"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1F2937] hover:bg-[#DB9558] hover:text-[#1A241E] text-[#D1D5DB] flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-105"
               >
                 <svg
                   className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-current"
@@ -57,7 +60,7 @@ export function Footer() {
                 rel="noreferrer"
                 id="footer-social-twitter"
                 aria-label="Twitter"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-[#F6A925] hover:text-gray-950 text-white flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-105"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1F2937] hover:bg-[#DB9558] hover:text-[#1A241E] text-[#D1D5DB] flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-105"
               >
                 <svg
                   className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-current"
@@ -75,7 +78,7 @@ export function Footer() {
                 rel="noreferrer"
                 id="footer-social-pinterest"
                 aria-label="Pinterest"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-[#F6A925] hover:text-gray-950 text-white flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-105"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1F2937] hover:bg-[#DB9558] hover:text-[#1A241E] text-[#D1D5DB] flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-105"
               >
                 <svg
                   className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-current"
@@ -93,7 +96,7 @@ export function Footer() {
                 rel="noreferrer"
                 id="footer-social-instagram"
                 aria-label="Instagram"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-[#F6A925] hover:text-gray-950 text-white flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-105"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1F2937] hover:bg-[#DB9558] hover:text-[#1A241E] text-[#D1D5DB] flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-105"
               >
                 <svg
                   className="w-4 h-4 sm:w-4.5 sm:h-4.5"
@@ -118,7 +121,7 @@ export function Footer() {
                 rel="noreferrer"
                 id="footer-social-youtube"
                 aria-label="YouTube"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-[#F6A925] hover:text-gray-950 text-white flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-105"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1F2937] hover:bg-[#DB9558] hover:text-[#1A241E] text-[#D1D5DB] flex items-center justify-center transition-all duration-200 shadow-xs hover:scale-105"
               >
                 <svg
                   className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-current"
@@ -136,7 +139,7 @@ export function Footer() {
             <h3 className="text-base sm:text-lg font-bold text-white tracking-wide">
               Company
             </h3>
-            <ul className="space-y-2.5 sm:space-y-3 text-sm text-white/75 font-medium">
+            <ul className="space-y-2.5 sm:space-y-3 text-sm text-[#9CA3AF] font-medium">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
                   About Us
@@ -164,7 +167,7 @@ export function Footer() {
             <h3 className="text-base sm:text-lg font-bold text-white tracking-wide">
               Customer Services
             </h3>
-            <ul className="space-y-2.5 sm:space-y-3 text-sm text-white/75 font-medium">
+            <ul className="space-y-2.5 sm:space-y-3 text-sm text-[#9CA3AF] font-medium">
               <li>
                 <Link
                   href="/account"
@@ -200,7 +203,7 @@ export function Footer() {
             <h3 className="text-base sm:text-lg font-bold text-white tracking-wide">
               Our Information
             </h3>
-            <ul className="space-y-2.5 sm:space-y-3 text-sm text-white/75 font-medium">
+            <ul className="space-y-2.5 sm:space-y-3 text-sm text-[#9CA3AF] font-medium">
               <li>
                 <FooterModalTrigger modalType="privacy" label="Privacy" />
               </li>
@@ -221,7 +224,7 @@ export function Footer() {
             <h3 className="text-base sm:text-lg font-bold text-white tracking-wide">
               Contact Info
             </h3>
-            <ul className="space-y-2.5 sm:space-y-3 text-sm text-white/75 font-medium">
+            <ul className="space-y-2.5 sm:space-y-3 text-sm text-[#9CA3AF] font-medium">
               <li>
                 <a
                   href="tel:+6281288007862"
@@ -238,7 +241,7 @@ export function Footer() {
                   halo@ruma.id
                 </a>
               </li>
-              <li className="leading-relaxed text-white/70">
+              <li className="leading-relaxed text-[#9CA3AF]">
                 Jl. Senopati No. 88, Kebayoran Baru, Jakarta Selatan 12190
               </li>
             </ul>
@@ -246,8 +249,8 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar: Amber Background */}
-      <div className="w-full bg-[#F6A925] text-gray-950 py-3.5 sm:py-4 px-4 sm:px-8 lg:px-12 border-t border-[#e0981e]">
+      {/* Bottom Bar */}
+      <div className="w-full bg-[#1A241E] text-[#9CA3AF] py-3.5 sm:py-4 px-4 sm:px-8 lg:px-12 border-t border-[#1F2937]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm font-semibold">
           <p className="text-center sm:text-left select-none">
             Copyright &copy; 2026 Ruma. All Rights Reserved.

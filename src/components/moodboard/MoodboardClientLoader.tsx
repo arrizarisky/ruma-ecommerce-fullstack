@@ -6,7 +6,7 @@ import type { CatalogProduct, UserMoodboard } from '@/types/catalog';
 function MoodboardWorkspaceSkeleton() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 space-y-8 select-none">
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#EAEAEA] space-y-4">
+      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#F3F4F6] space-y-4">
         <div className="w-48 h-6 rounded-full shimmer-placeholder" />
         <div className="w-80 h-8 rounded-xl shimmer-placeholder" />
         <div className="w-full max-w-xl h-4 rounded-lg shimmer-placeholder-subtle" />

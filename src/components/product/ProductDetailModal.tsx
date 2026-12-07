@@ -143,12 +143,12 @@ export function ProductDetailModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Sticky Header */}
-        <div className="px-4 py-3 border-b border-[#EAEAEA] flex items-center justify-between bg-white/95 sticky top-0 z-20">
+        <div className="px-4 py-3 border-b border-[#F3F4F6] flex items-center justify-between bg-[#FCFBF8]/95 sticky top-0 z-20">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#F4F4F5] text-[#71717A] shrink-0">
+            <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#FFFBEB] text-[#DB9558] shrink-0">
               {product.categoryName}
             </span>
-            <h2 className="text-sm font-bold text-[#222222] truncate">
+            <h2 className="text-sm font-bold text-[#1A241E] truncate">
               {product.name}
             </h2>
           </div>
@@ -159,8 +159,8 @@ export function ProductDetailModal({
               onClick={() => toggleCompare(product)}
               className={`p-1.5 rounded-lg border text-xs flex items-center gap-1 transition-colors cursor-pointer ${
                 compared
-                  ? 'bg-[#222222] text-white border-[#222222]'
-                  : 'text-[#71717A] border-[#EAEAEA] hover:bg-[#F4F4F5]'
+                  ? 'bg-[#1A241E] text-white border-[#1A241E]'
+                  : 'text-[#4B5563] border-[#E5E7EB] hover:bg-[#F3F4F6]'
               }`}
               title="Bandingkan Spesifikasi"
             >
@@ -173,8 +173,8 @@ export function ProductDetailModal({
               onClick={() => void toggleWishlist(product)}
               className={`p-1.5 rounded-lg border text-xs flex items-center gap-1 transition-colors cursor-pointer ${
                 wishlisted
-                  ? 'bg-[#C27A62] text-white border-[#C27A62]'
-                  : 'text-[#71717A] border-[#EAEAEA] hover:bg-[#F4F4F5]'
+                  ? 'bg-[#DB9558] text-white border-[#DB9558]'
+                  : 'text-[#4B5563] border-[#E5E7EB] hover:bg-[#F3F4F6]'
               }`}
               title={wishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
               aria-label="Wishlist"
@@ -186,7 +186,7 @@ export function ProductDetailModal({
               type="button"
               onClick={onClose}
               aria-label="Tutup Quick View"
-              className="p-1.5 rounded-lg text-[#71717A] hover:bg-[#F4F4F5] hover:text-[#222222] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#1A241E] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -198,7 +198,7 @@ export function ProductDetailModal({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Left: Visual Gallery & Variant Selector */}
             <div className="space-y-4">
-              <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-[#F4F4F5] border border-[#EAEAEA]">
+              <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-[#F3F4F6] border border-[#F3F4F6]">
                 <ImageWithSkeleton
                   src={activeImage}
                   alt={`${product.name} - ${selectedVariant.colorName}`}
@@ -210,14 +210,14 @@ export function ProductDetailModal({
                 <button
                   type="button"
                   onClick={() => onOpenAR(product, selectedVariant)}
-                  className="absolute bottom-3 right-3 px-3 py-2 rounded-xl bg-white/95 text-[#222222] hover:bg-white text-xs font-bold shadow-md flex items-center gap-2 transition-transform active:scale-95 border border-[#E4E4E7] cursor-pointer z-10"
+                  className="absolute bottom-3 right-3 px-3 py-2 rounded-xl bg-white/95 text-[#1A241E] hover:bg-white text-xs font-bold shadow-md flex items-center gap-2 transition-transform active:scale-95 border border-[#E5E7EB] cursor-pointer z-10"
                 >
-                  <Camera className="w-4 h-4 text-[#7A907C]" />
+                  <Camera className="w-4 h-4 text-[#DB9558]" />
                   <span>Lihat AR</span>
                 </button>
 
-                <div className="absolute top-3 left-3 bg-black/75 backdrop-blur-xs text-white px-2.5 py-1 rounded-lg text-[11px] font-mono flex items-center gap-1.5 z-10">
-                  <Ruler className="w-3.5 h-3.5 text-[#C27A62]" />
+                <div className="absolute top-3 left-3 bg-[#1A241E]/90 backdrop-blur-xs text-white px-2.5 py-1 rounded-lg text-[11px] font-mono flex items-center gap-1.5 z-10">
+                  <Ruler className="w-3.5 h-3.5 text-[#DB9558]" />
                   <span>
                     {formatDimensions({
                       length: selectedVariant.lengthCm,
@@ -228,7 +228,7 @@ export function ProductDetailModal({
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 p-1 bg-[#F4F4F5] rounded-xl text-xs font-medium text-[#52525B]">
+              <div className="flex items-center gap-1.5 p-1 bg-[#FCFBF8] border border-[#F3F4F6] rounded-xl text-xs font-medium text-[#6B7280]">
                 {(
                   [
                     { id: 'studio', label: 'Studio Bersih' },
@@ -242,8 +242,8 @@ export function ProductDetailModal({
                     onClick={() => setActivePhotoType(mode.id)}
                     className={`flex-1 py-1.5 px-2 rounded-lg transition-all text-center whitespace-nowrap text-[11px] sm:text-xs cursor-pointer ${
                       activePhotoType === mode.id
-                        ? 'bg-white text-[#222222] font-bold shadow-xs'
-                        : 'hover:text-[#222222]'
+                        ? 'bg-white text-[#1A241E] font-bold shadow-xs'
+                        : 'hover:text-[#1A241E]'
                     }`}
                   >
                     {mode.label}
@@ -252,12 +252,12 @@ export function ProductDetailModal({
               </div>
 
               {/* Variants */}
-              <div className="bg-[#FAFAFA] p-3.5 rounded-xl border border-[#EAEAEA] space-y-2">
+              <div className="bg-[#FCFBF8] p-3.5 rounded-xl border border-[#F3F4F6] space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#71717A] font-medium">
+                  <span className="text-[#6B7280] font-medium">
                     Finishing &amp; Warna:
                   </span>
-                  <span className="font-bold text-[#222222]">
+                  <span className="font-bold text-[#1A241E]">
                     {selectedVariant.colorName} • {selectedVariant.sku}
                   </span>
                 </div>
@@ -275,8 +275,8 @@ export function ProductDetailModal({
                         }}
                         className={`p-2 rounded-xl border text-left flex items-center gap-2 transition-all cursor-pointer ${
                           isSelected
-                            ? 'border-[#7A907C] bg-white ring-1 ring-[#7A907C] shadow-xs'
-                            : 'border-[#EAEAEA] bg-[#F8F9FA] hover:bg-white'
+                            ? 'border-[#DB9558] bg-[#FCF9EA] ring-1 ring-[#DB9558] shadow-xs'
+                            : 'border-[#E5E7EB] bg-white hover:bg-[#FCFBF8]'
                         }`}
                       >
                         <span
@@ -284,10 +284,10 @@ export function ProductDetailModal({
                           style={{ backgroundColor: v.colorHex }}
                         />
                         <div className="truncate">
-                          <div className="text-xs font-semibold text-[#222222] truncate">
+                          <div className="text-xs font-semibold text-[#1A241E] truncate">
                             {v.colorName}
                           </div>
-                          <div className="text-[10px] text-[#71717A]">
+                          <div className="text-[10px] text-[#6B7280]">
                             Stok: {v.stock}
                           </div>
                         </div>
@@ -304,47 +304,47 @@ export function ProductDetailModal({
                 <div className="flex items-center gap-2 mb-1 text-xs">
                   <div className="flex items-center gap-1">
                     <Star className="w-4 h-4 fill-[#F59E0B] text-[#F59E0B]" />
-                    <span className="font-bold text-[#222222]">
+                    <span className="font-bold text-[#1A241E]">
                       {product.rating !== null && product.reviewCount > 0
                         ? product.rating.toFixed(1)
                         : 'Baru'}
                     </span>
-                    <span className="text-[#71717A]">
+                    <span className="text-[#6B7280]">
                       ({product.reviewCount} ulasan)
                     </span>
                   </div>
-                  <span className="text-[#D4D4D8]">•</span>
-                  <span className="text-[#1E3A2B] font-semibold">
+                  <span className="text-[#D1D5DB]">•</span>
+                  <span className="text-[#97A87A] font-semibold">
                     {selectedVariant.stock > 0
                       ? `Tersedia (${selectedVariant.stock})`
                       : 'Habis'}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-[#222222] leading-snug">
+                <h3 className="text-xl font-bold text-[#1A241E] leading-snug">
                   {product.name}
                 </h3>
-                <p className="text-xs text-[#71717A] mt-1 leading-relaxed">
+                <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">
                   {product.description}
                 </p>
               </div>
 
-              <div className="bg-[#F8F9FA] p-4 rounded-xl space-y-2 border border-[#F0F0F0]">
+              <div className="bg-[#FCFBF8] p-4 rounded-xl space-y-2 border border-[#F3F4F6]">
                 <div className="flex items-baseline gap-2.5">
-                  <span className="text-2xl font-extrabold text-[#222222]">
+                  <span className="text-2xl font-extrabold text-[#1A241E]">
                     {formatRupiah(currentPrice)}
                   </span>
                   {product.originalPrice &&
                     product.originalPrice > currentPrice && (
-                      <span className="text-sm text-[#A1A1AA] line-through">
+                      <span className="text-sm text-[#9CA3AF] line-through">
                         {formatRupiah(product.originalPrice)}
                       </span>
                     )}
                 </div>
 
-                <div className="pt-2 border-t border-[#EAEAEA] flex flex-wrap items-center gap-2 text-xs">
-                  <span className="text-[#52525B]">Cicilan 0%:</span>
-                  <span className="px-2 py-0.5 rounded-md bg-[#7A907C]/15 text-[#1E3A2B] font-bold text-[11px]">
+                <div className="pt-2 border-t border-[#F3F4F6] flex flex-wrap items-center gap-2 text-xs">
+                  <span className="text-[#4B5563]">Cicilan 0%:</span>
+                  <span className="px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#047857] font-bold text-[11px]">
                     {formatRupiah(
                       calculateMonthlyInstallment(currentPrice, 6)
                     )}
@@ -354,15 +354,15 @@ export function ProductDetailModal({
               </div>
 
               {/* Cargo Estimate */}
-              <div className="bg-[#F8F9FA] p-3.5 rounded-xl border border-[#EAEAEA] text-xs space-y-1.5">
-                <div className="flex items-center justify-between font-bold text-[#222222]">
+              <div className="bg-[#FCFBF8] p-3.5 rounded-xl border border-[#F3F4F6] text-xs space-y-1.5">
+                <div className="flex items-center justify-between font-bold text-[#1A241E]">
                   <span className="flex items-center gap-1.5">
-                    <Truck className="w-4 h-4 text-[#C27A62]" />
+                    <Truck className="w-4 h-4 text-[#DB9558]" />
                     <span>Estimasi Kargo Volumetrik</span>
                   </span>
                   <span>Berat tagih: {billedWeightKg} kg</span>
                 </div>
-                <p className="text-[#52525B] text-[11px] leading-relaxed">
+                <p className="text-[#4B5563] text-[11px] leading-relaxed">
                   Aktual {actualWeightKg} kg vs Volumetrik {volumetricWeightKg}{' '}
                   kg (P×L×T/4000). Dihitung akurat per kota tujuan di halaman
                   Checkout.
@@ -371,25 +371,25 @@ export function ProductDetailModal({
 
               {/* Assembly Option */}
               {product.assemblyAvailable && (
-                <div className="p-3.5 rounded-xl border border-[#7A907C]/30 bg-[#7A907C]/5">
+                <div className="p-3.5 rounded-xl border border-[#D1FAE5] bg-[#ECFDF5]/60">
                   <label className="flex items-start gap-3 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={includeAssembly}
                       onChange={(e) => setIncludeAssembly(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 rounded text-[#7A907C] accent-[#7A907C] cursor-pointer"
+                      className="mt-0.5 w-4 h-4 rounded text-[#1A241E] accent-[#1A241E] cursor-pointer"
                     />
                     <div className="flex-1 text-xs">
-                      <div className="flex items-center justify-between font-bold text-[#222222]">
+                      <div className="flex items-center justify-between font-bold text-[#1A241E]">
                         <span className="flex items-center gap-1.5">
-                          <Wrench className="w-3.5 h-3.5 text-[#7A907C]" />
+                          <Wrench className="w-3.5 h-3.5 text-[#97A87A]" />
                           <span>Tambah Jasa Rakit di Tempat</span>
                         </span>
-                        <span className="text-[#1E3A2B]">
+                        <span className="text-[#1A241E]">
                           +{formatRupiah(product.assemblyFee)}
                         </span>
                       </div>
-                      <p className="text-[#52525B] text-[11px] mt-0.5">
+                      <p className="text-[#4B5563] text-[11px] mt-0.5">
                         Teknisi RUMA merakit langsung di kamar Anda.
                       </p>
                     </div>
@@ -403,9 +403,9 @@ export function ProductDetailModal({
                   {product.features.slice(0, 4).map((feat, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-1.5 text-xs text-[#52525B]"
+                      className="flex items-start gap-1.5 text-xs text-[#4B5563]"
                     >
-                      <Check className="w-3.5 h-3.5 text-[#7A907C] shrink-0 mt-0.5" />
+                      <Check className="w-3.5 h-3.5 text-[#97A87A] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -415,8 +415,8 @@ export function ProductDetailModal({
           </div>
 
           {/* Mini Tabs */}
-          <div className="pt-4 border-t border-[#EAEAEA]">
-            <div className="flex items-center gap-2 border-b border-[#EAEAEA] pb-2 text-xs font-semibold">
+          <div className="pt-4 border-t border-[#F3F4F6]">
+            <div className="flex items-center gap-2 border-b border-[#F3F4F6] pb-2 text-xs font-semibold">
               {(
                 [
                   { id: 'specs', label: 'Spesifikasi & Material' },
@@ -433,8 +433,8 @@ export function ProductDetailModal({
                   onClick={() => setActiveTab(tab.id)}
                   className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                     activeTab === tab.id
-                      ? 'bg-[#222222] text-white'
-                      : 'text-[#71717A] hover:text-[#222222]'
+                      ? 'bg-[#1A241E] text-white'
+                      : 'text-[#6B7280] hover:text-[#1A241E]'
                   }`}
                 >
                   {tab.label}
@@ -444,22 +444,22 @@ export function ProductDetailModal({
 
             {activeTab === 'specs' && (
               <div className="py-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div className="bg-[#FAFAFA] p-3.5 rounded-xl space-y-1.5">
-                  <div className="font-bold text-[#71717A] uppercase text-[11px]">
+                <div className="bg-[#FCFBF8] border border-[#F3F4F6] p-3.5 rounded-xl space-y-1.5">
+                  <div className="font-bold text-[#6B7280] uppercase text-[11px]">
                     Material
                   </div>
-                  <p className="text-[#222222] font-medium">
+                  <p className="text-[#1A241E] font-medium">
                     {selectedVariant.materialName}
                     {product.materials.length > 0
                       ? ` • ${product.materials.join(', ')}`
                       : ''}
                   </p>
                 </div>
-                <div className="bg-[#FAFAFA] p-3.5 rounded-xl space-y-1.5">
-                  <div className="font-bold text-[#71717A] uppercase text-[11px]">
+                <div className="bg-[#FCFBF8] border border-[#F3F4F6] p-3.5 rounded-xl space-y-1.5">
+                  <div className="font-bold text-[#6B7280] uppercase text-[11px]">
                     Kapasitas &amp; Perakitan
                   </div>
-                  <p className="text-[#222222] font-medium">
+                  <p className="text-[#1A241E] font-medium">
                     Beban maks{' '}
                     {product.weightCapacityKg
                       ? `${product.weightCapacityKg} kg`
@@ -476,21 +476,21 @@ export function ProductDetailModal({
                   product.assemblySteps.map((s) => (
                     <div
                       key={s.step}
-                      className="p-3 rounded-xl bg-[#FAFAFA] border border-[#EAEAEA] flex items-start gap-2.5 text-xs"
+                      className="p-3 rounded-xl bg-[#FCFBF8] border border-[#F3F4F6] flex items-start gap-2.5 text-xs"
                     >
-                      <span className="w-5 h-5 rounded-full bg-[#7A907C] text-white text-[11px] font-bold flex items-center justify-center shrink-0">
+                      <span className="w-5 h-5 rounded-full bg-[#DB9558] text-white text-[11px] font-bold flex items-center justify-center shrink-0">
                         {s.step}
                       </span>
                       <div>
-                        <div className="font-bold text-[#222222]">{s.title}</div>
-                        <p className="text-[11px] text-[#71717A] mt-0.5">
+                        <div className="font-bold text-[#1A241E]">{s.title}</div>
+                        <p className="text-[11px] text-[#6B7280] mt-0.5">
                           {s.instruction}
                         </p>
                       </div>
                     </div>
                   ))
                 ) : (
-                  <p className="text-xs text-[#71717A] col-span-2">
+                  <p className="text-xs text-[#6B7280] col-span-2">
                     Produk siap pakai atau dilengkapi buku panduan di dalam
                     kemasan.
                   </p>
@@ -499,7 +499,7 @@ export function ProductDetailModal({
             )}
 
             {activeTab === 'reviews' && (
-              <div className="py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#52525B]">
+              <div className="py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#4B5563]">
                 <span>
                   {product.reviewCount > 0
                     ? `Produk ini memiliki ${product.reviewCount} ulasan terverifikasi dengan skor ${product.rating?.toFixed(1) ?? '—'}/5.`
@@ -508,7 +508,7 @@ export function ProductDetailModal({
                 <Link
                   href={detailHref}
                   onClick={onClose}
-                  className="font-bold text-[#1E3A2B] hover:underline"
+                  className="font-bold text-[#DB9558] hover:underline"
                 >
                   Baca Ulasan Lengkap &rarr;
                 </Link>
@@ -518,16 +518,16 @@ export function ProductDetailModal({
         </div>
 
         {/* Sticky Bottom Bar */}
-        <div className="fixed sm:static bottom-0 left-0 right-0 z-30 bg-white border-t border-[#EAEAEA] p-3 sm:p-4 shadow-lg flex items-center justify-between gap-2.5">
+        <div className="fixed sm:static bottom-0 left-0 right-0 z-30 bg-white border-t border-[#F3F4F6] p-3 sm:p-4 shadow-lg flex items-center justify-between gap-2.5">
           <div className="flex flex-col min-w-0">
-            <div className="text-[10px] sm:text-[11px] text-[#71717A] truncate">
+            <div className="text-[10px] sm:text-[11px] text-[#6B7280] truncate">
               Varian:{' '}
-              <strong className="text-[#222222]">
+              <strong className="text-[#1A241E]">
                 {selectedVariant.colorName}
               </strong>
               {includeAssembly && ' + Rakit'}
             </div>
-            <div className="text-base sm:text-lg font-bold text-[#222222] whitespace-nowrap">
+            <div className="text-base sm:text-lg font-bold text-[#1A241E] whitespace-nowrap">
               {formatRupiah(
                 currentPrice + (includeAssembly ? product.assemblyFee : 0)
               )}
@@ -538,7 +538,7 @@ export function ProductDetailModal({
             <Link
               href={detailHref}
               onClick={onClose}
-              className="px-3 sm:px-4 py-2.5 rounded-xl border border-[#222222] text-[#222222] hover:bg-[#F4F4F5] font-semibold text-xs flex items-center gap-1 whitespace-nowrap"
+              className="px-3 sm:px-4 py-2.5 rounded-xl border border-[#E5E7EB] text-[#1A241E] hover:bg-[#FCFBF8] font-semibold text-xs flex items-center gap-1 whitespace-nowrap"
             >
               <ArrowLeft className="w-3.5 h-3.5 rotate-180 hidden sm:inline" />
               <span>Halaman Detail</span>
@@ -548,9 +548,9 @@ export function ProductDetailModal({
               type="button"
               disabled={isOutOfStock || isMutating}
               onClick={() => void handleAddToCart()}
-              className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1E3A2B] hover:bg-[#152a1f] text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
             >
-              <ShoppingBag className="w-3.5 h-3.5" />
+              <ShoppingBag className="w-3.5 h-3.5 text-[#DB9558]" />
               <span>
                 {isOutOfStock
                   ? 'Stok Habis'

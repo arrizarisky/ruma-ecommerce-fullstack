@@ -16,18 +16,18 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navigasi Mobile"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EAEAEA] px-1 py-1 shadow-lg"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#F3F4F6] px-1 py-1 shadow-lg"
     >
       <div className="grid grid-cols-5 items-center justify-around text-center">
         {/* Beranda */}
         <Link
           href="/"
           className={`flex flex-col items-center justify-center py-1 transition-colors ${
-            isHome ? 'text-[#7A907C] font-semibold' : 'text-[#71717A]'
+            isHome ? 'text-[#1A241E] font-semibold' : 'text-[#6B7280]'
           }`}
         >
           <div className="relative inline-flex items-center justify-center">
-            <Home className="w-5 h-5" />
+            <Home className={`w-5 h-5 ${isHome ? 'text-[#DB9558]' : ''}`} />
           </div>
           <span className="text-[10px] leading-tight mt-0.5 whitespace-nowrap">
             Beranda
@@ -38,11 +38,11 @@ export function BottomNav() {
         <Link
           href="/catalog"
           className={`flex flex-col items-center justify-center py-1 transition-colors ${
-            isCatalog ? 'text-[#7A907C] font-semibold' : 'text-[#71717A]'
+            isCatalog ? 'text-[#1A241E] font-semibold' : 'text-[#6B7280]'
           }`}
         >
           <div className="relative inline-flex items-center justify-center">
-            <LayoutGrid className="w-5 h-5" />
+            <LayoutGrid className={`w-5 h-5 ${isCatalog ? 'text-[#DB9558]' : ''}`} />
           </div>
           <span className="text-[10px] leading-tight mt-0.5 whitespace-nowrap">
             Katalog
@@ -52,10 +52,10 @@ export function BottomNav() {
         {/* Shop by Room */}
         <Link
           href="/?view=rooms"
-          className="flex flex-col items-center justify-center py-1 transition-colors text-[#71717A] hover:text-[#C27A62]"
+          className="flex flex-col items-center justify-center py-1 transition-colors text-[#6B7280] hover:text-[#DB9558]"
         >
           <div className="relative inline-flex items-center justify-center">
-            <Sparkles className="w-5 h-5" />
+            <Sparkles className="w-5 h-5 text-[#DB9558]" />
           </div>
           <span className="text-[10px] leading-tight mt-0.5 whitespace-nowrap">
             Ruangan
@@ -66,11 +66,11 @@ export function BottomNav() {
         <Link
           href="/moodboard"
           className={`flex flex-col items-center justify-center py-1 transition-colors ${
-            isMoodboard ? 'text-[#7A907C] font-semibold' : 'text-[#71717A]'
+            isMoodboard ? 'text-[#1A241E] font-semibold' : 'text-[#6B7280]'
           }`}
         >
           <div className="relative inline-flex items-center justify-center">
-            <Layers className="w-5 h-5" />
+            <Layers className={`w-5 h-5 ${isMoodboard ? 'text-[#97A87A]' : ''}`} />
           </div>
           <span className="text-[10px] leading-tight mt-0.5 whitespace-nowrap">
             Moodboard
@@ -81,11 +81,11 @@ export function BottomNav() {
         <Link
           href="/track"
           className={`flex flex-col items-center justify-center py-1 transition-colors ${
-            isOrders ? 'text-[#7A907C] font-semibold' : 'text-[#71717A]'
+            isOrders ? 'text-[#1A241E] font-semibold' : 'text-[#6B7280]'
           }`}
         >
           <div className="relative inline-flex items-center justify-center">
-            <Truck className="w-5 h-5" />
+            <Truck className={`w-5 h-5 ${isOrders ? 'text-[#DB9558]' : ''}`} />
           </div>
           <span className="text-[10px] leading-tight mt-0.5 whitespace-nowrap">
             Pesanan

@@ -84,7 +84,7 @@ export default async function ShopLayout({
         initialWishlistIds={wishlistIds}
         isAuthenticated={Boolean(user)}
       >
-        <div className="min-h-screen flex flex-col bg-white text-[#222222] pb-16 md:pb-0">
+        <div className="min-h-screen flex flex-col bg-white text-[#1A241E] pb-16 md:pb-0">
           <Navbar
             initialUser={user}
             initialCartCount={cartCount}

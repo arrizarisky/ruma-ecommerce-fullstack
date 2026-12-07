@@ -94,7 +94,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
   };
 
   return (
-    <div className="w-full bg-white min-h-screen text-[#222222]">
+    <div className="w-full bg-white min-h-screen text-[#1A241E]">
       <TrackingBannerHeader
         orderCode={trackedOrder?.order_code ?? null}
         onResetTrack={handleReset}
@@ -108,14 +108,14 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
           /* ======================================================== */
           <div className="space-y-8 animate-in fade-in duration-200">
             <div className="space-y-2.5 max-w-3xl">
-              <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
                 To track your order please enter your <strong>Order ID</strong>{' '}
                 and <strong>Billing Email</strong> in the box below and press
                 the &ldquo;Track Order&rdquo; button. This was given to you on
                 your receipt and in your RUMA account order history.
               </p>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#7A907C]/10 border border-[#7A907C]/25 text-xs text-[#1E3A2B] font-semibold">
-                <Lock className="w-3.5 h-3.5 shrink-0" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] text-xs text-[#047857] font-semibold">
+                <Lock className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
                 <span>
                   Privasi Terjaga: Lacak publik tidak menampilkan alamat rumah,
                   nomor HP, maupun nama penerima.
@@ -130,7 +130,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
               <div className="space-y-2">
                 <label
                   htmlFor="track-order-code-input"
-                  className="block text-sm sm:text-base font-semibold text-gray-900"
+                  className="block text-sm sm:text-base font-semibold text-[#1A241E]"
                 >
                   Order ID <span className="text-rose-500">*</span>
                 </label>
@@ -144,14 +144,14 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
                   }}
                   placeholder="Enter Your Order ID (contoh: RUMA-2026-VSPK7J)"
                   autoComplete="off"
-                  className="w-full px-5 py-3.5 sm:py-4 rounded-full border border-gray-200 bg-white text-gray-900 text-sm sm:text-base font-mono placeholder:font-sans placeholder:text-gray-400 focus:outline-none focus:border-[#1E3A2B] focus:ring-1 focus:ring-[#1E3A2B] transition-all shadow-2xs"
+                  className="w-full px-5 py-3.5 sm:py-4 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-sm sm:text-base font-mono placeholder:font-sans placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E] focus:ring-1 focus:ring-[#1A241E] transition-all shadow-2xs"
                 />
               </div>
 
               <div className="space-y-2">
                 <label
                   htmlFor="track-order-email-input"
-                  className="block text-sm sm:text-base font-semibold text-gray-900"
+                  className="block text-sm sm:text-base font-semibold text-[#1A241E]"
                 >
                   Billing Email <span className="text-rose-500">*</span>
                 </label>
@@ -165,7 +165,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
                   }}
                   placeholder="Enter Email Address"
                   autoComplete="email"
-                  className="w-full px-5 py-3.5 sm:py-4 rounded-full border border-gray-200 bg-white text-gray-900 text-sm sm:text-base placeholder:text-gray-400 focus:outline-none focus:border-[#1E3A2B] focus:ring-1 focus:ring-[#1E3A2B] transition-all shadow-2xs"
+                  className="w-full px-5 py-3.5 sm:py-4 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-sm sm:text-base placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#1A241E] focus:ring-1 focus:ring-[#1A241E] transition-all shadow-2xs"
                 />
               </div>
 
@@ -184,7 +184,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
                   type="submit"
                   id="track-order-submit-btn"
                   disabled={isLoading}
-                  className="py-3.5 px-9 sm:px-11 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] disabled:opacity-60 text-white font-semibold text-sm sm:text-base transition-all shadow-xs hover:shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+                  className="py-3.5 px-9 sm:px-11 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white font-semibold text-sm sm:text-base transition-all shadow-xs hover:shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-2"
                 >
                   <Search className="w-4 h-4" />
                   <span>{isLoading ? 'Memeriksa...' : 'Track Order'}</span>
@@ -192,7 +192,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
 
                 <Link
                   href="/account?tab=orders"
-                  className="py-3.5 px-6 rounded-full border border-gray-200 hover:border-gray-300 bg-white text-gray-700 font-semibold text-xs sm:text-sm transition-colors"
+                  className="py-3.5 px-6 rounded-full border border-[#E5E7EB] hover:border-[#D1D5DB] bg-white text-[#4B5563] font-semibold text-xs sm:text-sm transition-colors"
                 >
                   Lihat Riwayat Akun Saya
                 </Link>
@@ -208,7 +208,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#1A241E] tracking-tight">
                     Order Status
                   </h2>
                   <span
@@ -219,10 +219,10 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
                     {getOrderStatusBadge(trackedOrder.status).label}
                   </span>
                 </div>
-                <p className="text-sm sm:text-base font-semibold text-gray-700 font-mono">
+                <p className="text-sm sm:text-base font-semibold text-[#4B5563] font-mono">
                   Order ID : #{trackedOrder.order_code}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-[#6B7280]">
                   {trackedOrder.courier_service} • Dibuat{' '}
                   {formatDate(trackedOrder.created_at)}
                 </p>
@@ -232,7 +232,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="px-4 py-2 rounded-full border border-gray-300 hover:border-gray-400 bg-white text-gray-700 text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                  className="px-4 py-2 rounded-full border border-[#E5E7EB] hover:border-[#1A241E] bg-white text-[#4B5563] text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Lacak ID Lain</span>
@@ -240,7 +240,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
 
                 <Link
                   href={`/orders/${encodeURIComponent(trackedOrder.order_code)}`}
-                  className="px-4 py-2 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white text-xs font-semibold transition-all shadow-2xs"
+                  className="px-4 py-2 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-semibold transition-all shadow-2xs"
                 >
                   Download Invoice
                 </Link>
@@ -275,23 +275,23 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
             />
 
             {/* 4. PRODUCTS CARD (Exact Match to legacy-ui TrackOrderPage) */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#F3F4F6] p-6 sm:p-8 shadow-xs">
               <div className="flex items-center justify-between gap-2 mb-6">
-                <h3 className="text-base sm:text-lg font-bold text-gray-900">
+                <h3 className="text-base sm:text-lg font-bold text-[#1A241E]">
                   Products
                 </h3>
-                <span className="text-xs font-semibold text-gray-500">
+                <span className="text-xs font-semibold text-[#6B7280]">
                   {trackedOrder.items.length} item
                 </span>
               </div>
 
-              <div className="divide-y divide-gray-100">
+              <div className="divide-y divide-[#F3F4F6]">
                 {trackedOrder.items.map((item) => (
                   <div
                     key={item.id}
                     className="py-4 first:pt-0 last:pb-0 flex items-center gap-4 sm:gap-5"
                   >
-                    <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center shrink-0 overflow-hidden relative">
+                    <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-xl bg-[#F3F4F6] border border-[#F3F4F6] flex items-center justify-center shrink-0 overflow-hidden relative">
                       {item.image_url ? (
                         <ImageWithSkeleton
                           src={item.image_url}
@@ -300,17 +300,17 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
                           sizes="72px"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-gray-400">
+                        <div className="w-full h-full flex items-center justify-center text-[#9CA3AF]">
                           <Package className="w-5 h-5" />
                         </div>
                       )}
                     </div>
 
                     <div className="space-y-1 min-w-0">
-                      <h4 className="text-sm sm:text-base font-bold text-gray-900 leading-snug truncate">
+                      <h4 className="text-sm sm:text-base font-bold text-[#1A241E] leading-snug truncate">
                         {item.product_name_snapshot}
                       </h4>
-                      <p className="text-xs sm:text-sm text-gray-500 font-medium">
+                      <p className="text-xs sm:text-sm text-[#6B7280] font-medium">
                         Color : {item.variant_label_snapshot} &nbsp;|&nbsp;{' '}
                         {item.quantity} Qty.
                       </p>

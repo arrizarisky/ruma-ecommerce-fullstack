@@ -27,15 +27,15 @@ export function CheckoutAddressSection({
   };
 
   return (
-    <section className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-2xs space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-100">
+    <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#F3F4F6] shadow-2xs space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F3F4F6]">
         <div>
-          <h2 className="text-lg sm:text-xl font-bold text-gray-900 tracking-tight flex items-center gap-2">
-            <MapPin className="w-5 h-5 text-[#1E3A2B]" />
+          <h2 className="text-lg sm:text-xl font-bold text-[#1A241E] tracking-tight flex items-center gap-2">
+            <MapPin className="w-5 h-5 text-[#DB9558]" />
             <span>1. Alamat Pengiriman Kargo</span>
           </h2>
-          <p className="text-xs text-gray-500 mt-0.5 flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-[#7A907C]" />
+          <p className="text-xs text-[#6B7280] mt-0.5 flex items-center gap-1.5">
+            <Lock className="w-3.5 h-3.5 text-[#97A87A]" />
             <span>
               Snapshot alamat pengiriman dienkripsi ulang dengan AES-256-GCM saat
               checkout.
@@ -49,7 +49,7 @@ export function CheckoutAddressSection({
               type="button"
               id="checkout-add-address-btn"
               onClick={() => setShowQuickForm(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#1E3A2B] text-[#1E3A2B] hover:bg-[#1E3A2B]/5 text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#1A241E] text-[#1A241E] hover:bg-[#1A241E]/5 text-xs font-semibold transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Alamat Baru</span>
@@ -57,7 +57,7 @@ export function CheckoutAddressSection({
           )}
           <Link
             href="/account?tab=addresses"
-            className="text-xs font-semibold text-gray-500 hover:text-gray-900 underline"
+            className="text-xs font-semibold text-[#6B7280] hover:text-[#1A241E] underline"
           >
             Buku Alamat
           </Link>
@@ -76,30 +76,30 @@ export function CheckoutAddressSection({
                 onClick={() => onSelectAddress(addr.id)}
                 className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer ${
                   isSelected
-                    ? 'border-[#1E3A2B] bg-[#1E3A2B]/4 ring-1 ring-[#1E3A2B]'
-                    : 'border-gray-200 bg-white hover:border-gray-300'
+                    ? 'border-[#1A241E] bg-[#FCFBF8] ring-1 ring-[#1A241E]'
+                    : 'border-[#E5E7EB] bg-white hover:border-[#D1D5DB]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-bold text-gray-900">
+                      <span className="text-sm font-bold text-[#1A241E]">
                         {addr.recipientName}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[11px] font-semibold">
+                      <span className="px-2 py-0.5 rounded-full bg-[#F3F4F6] text-[#4B5563] text-[11px] font-semibold">
                         {addr.label}
                       </span>
                       {addr.isDefault && (
-                        <span className="px-2 py-0.5 rounded-full bg-[#FAB836]/25 text-amber-950 text-[11px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#FCF9EA] border border-[#FDE68A] text-[#92400E] text-[11px] font-bold">
                           Utama
                         </span>
                       )}
                     </div>
 
-                    <p className="text-xs text-gray-600 font-medium">
+                    <p className="text-xs text-[#4B5563] font-medium">
                       {addr.phone}
                     </p>
-                    <p className="text-xs text-gray-600 leading-relaxed">
+                    <p className="text-xs text-[#4B5563] leading-relaxed">
                       {addr.address}, {addr.cityName}, {addr.provinceName}{' '}
                       {addr.postalCode}
                     </p>
@@ -108,8 +108,8 @@ export function CheckoutAddressSection({
                   <div
                     className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
                       isSelected
-                        ? 'bg-[#1E3A2B] border-[#1E3A2B] text-white'
-                        : 'border-gray-300 bg-white'
+                        ? 'bg-[#1A241E] border-[#1A241E] text-white'
+                        : 'border-[#D1D5DB] bg-white'
                     }`}
                   >
                     {isSelected && <Check className="w-3 h-3" />}

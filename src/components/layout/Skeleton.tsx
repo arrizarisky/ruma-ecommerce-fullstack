@@ -33,9 +33,9 @@ export function Skeleton({
  */
 export function ProductCardSkeleton({ subtle = false }: { subtle?: boolean }) {
   return (
-    <div className="bg-[#F4F5F6] rounded-[24px] p-4 sm:p-4.5 border border-transparent flex flex-col justify-between relative select-none">
+    <div className="bg-[#FCFBF8] rounded-[24px] p-4 sm:p-4.5 border border-[#F3F4F6] flex flex-col justify-between relative select-none">
       {/* Upper Image Container Skeleton */}
-      <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-white/70 p-3 mb-3.5 flex items-center justify-center">
+      <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-white/80 p-3 mb-3.5 flex items-center justify-center">
         <div
           className={`w-full h-full rounded-xl ${
             subtle ? 'shimmer-placeholder-subtle' : 'shimmer-placeholder'
@@ -43,7 +43,7 @@ export function ProductCardSkeleton({ subtle = false }: { subtle?: boolean }) {
         />
 
         <div className="absolute top-2.5 left-2.5 z-10">
-          <div className="w-14 h-5 rounded-full bg-[#1E3A2B]/15 shimmer-placeholder" />
+          <div className="w-14 h-5 rounded-full bg-[#1A241E]/15 shimmer-placeholder" />
         </div>
 
         <div className="absolute top-2.5 right-2.5 flex flex-col gap-1.5 z-10">
@@ -67,7 +67,7 @@ export function ProductCardSkeleton({ subtle = false }: { subtle?: boolean }) {
           <div className="w-16 h-3.5 rounded-md shimmer-placeholder-subtle" />
         </div>
 
-        <div className="pt-2 flex items-center gap-1.5 border-t border-gray-200/50">
+        <div className="pt-2 flex items-center gap-1.5 border-t border-[#F3F4F6]">
           <div className="w-16 h-3.5 rounded-md shimmer-placeholder-subtle" />
           <div className="w-12 h-3.5 rounded-md shimmer-placeholder-subtle" />
         </div>
@@ -95,7 +95,7 @@ export function ProductGridSkeleton({ count = 6 }: { count?: number }) {
 export function ProductShowcaseSkeleton() {
   return (
     <div className="space-y-4 select-none">
-      <div className="relative rounded-3xl bg-[#F6F7F9] p-8 sm:p-12 min-h-[420px] sm:min-h-[500px] flex items-center justify-center overflow-hidden">
+      <div className="relative rounded-3xl bg-[#FCFBF8] border border-[#F3F4F6] p-8 sm:p-12 min-h-[420px] sm:min-h-[500px] flex items-center justify-center overflow-hidden">
         <div className="w-4/5 h-3/4 max-h-[360px] rounded-2xl shimmer-placeholder" />
         <div className="absolute bottom-4 right-4 w-28 h-9 rounded-xl shimmer-placeholder-subtle" />
       </div>
@@ -104,7 +104,7 @@ export function ProductShowcaseSkeleton() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={`thumb-skel-${i}`}
-            className="aspect-square rounded-2xl bg-[#F6F7F9] p-2 overflow-hidden"
+            className="aspect-square rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6] p-2 overflow-hidden"
           >
             <div className="w-full h-full rounded-xl shimmer-placeholder-subtle" />
           </div>

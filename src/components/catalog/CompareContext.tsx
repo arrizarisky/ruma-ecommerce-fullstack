@@ -93,10 +93,10 @@ export function CompareProvider({ children }: { children: ReactNode }) {
       {comparedProducts.length > 0 && (
         <div
           id="floating-compare-bar"
-          className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-30 bg-[#222222] text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl shadow-xl flex items-center justify-between gap-3 border border-white/10 animate-in slide-in-from-bottom-4 max-w-[92vw] sm:max-w-md"
+          className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-30 bg-[#1A241E] text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl shadow-xl flex items-center justify-between gap-3 border border-[#1F2937] animate-in slide-in-from-bottom-4 max-w-[92vw] sm:max-w-md"
         >
           <div className="flex items-center gap-2 text-xs truncate">
-            <Scale className="w-4 h-4 text-[#C27A62] shrink-0" />
+            <Scale className="w-4 h-4 text-[#DB9558] shrink-0" />
             <span className="truncate">
               <strong>{comparedProducts.length}</strong>/3 produk komparasi
             </span>
@@ -107,14 +107,14 @@ export function CompareProvider({ children }: { children: ReactNode }) {
               type="button"
               id="open-compare-drawer-btn"
               onClick={() => setIsDrawerOpen(true)}
-              className="px-2.5 sm:px-3 py-1 bg-[#7A907C] hover:bg-[#627764] text-white rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+              className="px-2.5 sm:px-3 py-1 bg-[#97A87A] hover:bg-[#7A8B5E] text-white rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
             >
               Buka
             </button>
             <button
               type="button"
               onClick={clearCompare}
-              className="p-1 text-[#A1A1AA] hover:text-white cursor-pointer"
+              className="p-1 text-[#9CA3AF] hover:text-white cursor-pointer"
               title="Hapus daftar komparasi"
               aria-label="Hapus daftar komparasi"
             >

@@ -17,23 +17,23 @@ export function CheckoutItemsReview({
   onToggleAssembly,
 }: CheckoutItemsReviewProps) {
   return (
-    <section className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-200/80 shadow-2xs space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-gray-100">
+    <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#F3F4F6] shadow-2xs space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#F3F4F6]">
         <div>
-          <h2 className="text-lg sm:text-xl font-bold text-gray-900 tracking-tight flex items-center gap-2">
-            <Package className="w-5 h-5 text-[#1E3A2B]" />
+          <h2 className="text-lg sm:text-xl font-bold text-[#1A241E] tracking-tight flex items-center gap-2">
+            <Package className="w-5 h-5 text-[#DB9558]" />
             <span>2. Rincian Furnitur &amp; Jasa Perakitan</span>
           </h2>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <p className="text-xs text-[#6B7280] mt-0.5">
             Harga &amp; dimensi divalidasi langsung dari database PostgreSQL.
           </p>
         </div>
-        <span className="text-xs font-semibold text-gray-600 bg-gray-100 px-3 py-1 rounded-full">
+        <span className="text-xs font-semibold text-[#4B5563] bg-[#F3F4F6] px-3 py-1 rounded-full">
           {items.length} varian
         </span>
       </div>
 
-      <div className="divide-y divide-gray-100">
+      <div className="divide-y divide-[#F3F4F6]">
         {items.map((item) => {
           const isMutating = mutatingVariantIds.includes(item.variantId);
           const stockShortage = item.stock <= 0 || item.quantity > item.stock;
@@ -41,7 +41,7 @@ export function CheckoutItemsReview({
           return (
             <div key={item.id} className="py-4 first:pt-0 last:pb-0 space-y-3">
               <div className="flex items-start gap-3.5">
-                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-xl bg-[#F6F7F9] border border-gray-100 shrink-0 overflow-hidden relative">
+                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-xl bg-[#F3F4F6] border border-[#F3F4F6] shrink-0 overflow-hidden relative">
                   <ImageWithSkeleton
                     src={item.imageUrl}
                     alt={item.productName}
@@ -53,28 +53,28 @@ export function CheckoutItemsReview({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h3 className="text-sm font-bold text-gray-900 truncate">
+                      <h3 className="text-sm font-bold text-[#1A241E] truncate">
                         {item.productName}
                       </h3>
-                      <p className="text-xs text-gray-500 mt-0.5">
+                      <p className="text-xs text-[#6B7280] mt-0.5">
                         {item.colorName} ({item.materialName}) • Qty:{' '}
-                        <span className="font-semibold text-gray-800">
+                        <span className="font-semibold text-[#1A241E]">
                           {item.quantity}
                         </span>
                       </p>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <div className="text-sm font-bold text-gray-900">
+                      <div className="text-sm font-bold text-[#1A241E]">
                         {formatRupiah(item.lineSubtotal)}
                       </div>
-                      <div className="text-[11px] text-gray-400">
+                      <div className="text-[11px] text-[#9CA3AF]">
                         {formatRupiah(item.price)} / unit
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-500 font-mono">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#6B7280] font-mono">
                     <span>
                       {formatDimensions({
                         length: item.lengthCm,
@@ -87,7 +87,7 @@ export function CheckoutItemsReview({
                     <span>•</span>
                     <span>Volumetrik {item.volumetricWeightKg} kg/unit</span>
                     <span>•</span>
-                    <span className="font-semibold text-[#1E3A2B]">
+                    <span className="font-semibold text-[#DB9558]">
                       Tertagih {item.lineChargeableWeightKg} kg
                     </span>
                   </div>
@@ -104,7 +104,7 @@ export function CheckoutItemsReview({
 
               {item.assemblyAvailable && (
                 <div className="pl-0 sm:pl-[86px]">
-                  <label className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-gray-200 bg-[#FAFAFA] hover:border-gray-300 cursor-pointer select-none text-xs">
+                  <label className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-[#FCFBF8] hover:border-[#D1D5DB] cursor-pointer select-none text-xs">
                     <input
                       type="checkbox"
                       disabled={isMutating}
@@ -112,13 +112,13 @@ export function CheckoutItemsReview({
                       onChange={(e) =>
                         onToggleAssembly(item.variantId, e.target.checked)
                       }
-                      className="w-3.5 h-3.5 rounded border-gray-300 text-[#1E3A2B] accent-[#1E3A2B] cursor-pointer"
+                      className="w-3.5 h-3.5 rounded border-[#D1D5DB] text-[#1A241E] accent-[#1A241E] cursor-pointer"
                     />
-                    <Wrench className="w-3.5 h-3.5 text-[#1E3A2B] shrink-0" />
-                    <span className="font-medium text-gray-800">
+                    <Wrench className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
+                    <span className="font-medium text-[#1A241E]">
                       Tambah Jasa Rakit Teknisi Resmi RUMA
                     </span>
-                    <span className="font-bold text-[#1E3A2B]">
+                    <span className="font-bold text-[#97A87A]">
                       (+{formatRupiah(item.assemblyFee)}/unit)
                     </span>
                   </label>

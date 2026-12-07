@@ -184,11 +184,11 @@ export function SplitShipmentForm({
   return (
     <form
       onSubmit={(e) => void handleSubmit(e)}
-      className="p-4 sm:p-5 rounded-2xl bg-[#F7F8FA] border border-[#1E3A2B]/20 space-y-4"
+      className="p-4 sm:p-5 rounded-2xl bg-[#FCFBF8] border border-[#FDE68A] space-y-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1E3A2B]">
-          <Box className="w-4 h-4" />
+        <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1A241E]">
+          <Box className="w-4 h-4 text-[#DB9558]" />
           <span>
             Buat / Pecah Paket Pengiriman ({unassignedItems.length} item belum
             terpaket)
@@ -200,7 +200,7 @@ export function SplitShipmentForm({
             <button
               type="button"
               onClick={selectFirstSingleItem}
-              className="px-2.5 py-1 rounded-full bg-white border border-gray-200 hover:border-[#1E3A2B] text-[11px] font-semibold text-gray-700 cursor-pointer"
+              className="px-2.5 py-1 rounded-full bg-white border border-[#E5E7EB] hover:border-[#1A241E] text-[11px] font-semibold text-[#4B5563] cursor-pointer"
             >
               Split 1 Item Saja
             </button>
@@ -208,7 +208,7 @@ export function SplitShipmentForm({
           <button
             type="button"
             onClick={selectAllRemaining}
-            className="px-2.5 py-1 rounded-full bg-white border border-gray-200 hover:border-[#1E3A2B] text-[11px] font-semibold text-gray-700 cursor-pointer"
+            className="px-2.5 py-1 rounded-full bg-white border border-[#E5E7EB] hover:border-[#1A241E] text-[11px] font-semibold text-[#4B5563] cursor-pointer"
           >
             Pilih Semua Sisa ({unassignedItems.length})
           </button>
@@ -217,7 +217,7 @@ export function SplitShipmentForm({
 
       {/* Item Checkboxes */}
       <div className="space-y-2">
-        <p className="text-[11px] font-semibold text-gray-600">
+        <p className="text-[11px] font-semibold text-[#4B5563]">
           Pilih Item yang Masuk ke Koli Ini:
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -228,21 +228,21 @@ export function SplitShipmentForm({
                 key={item.id}
                 className={`p-3 rounded-xl border flex items-start gap-2.5 cursor-pointer transition-colors ${
                   checked
-                    ? 'bg-white border-[#1E3A2B] ring-1 ring-[#1E3A2B]/30'
-                    : 'bg-white/70 border-gray-200 hover:bg-white'
+                    ? 'bg-white border-[#1A241E] ring-1 ring-[#1A241E]/30'
+                    : 'bg-white/80 border-[#E5E7EB] hover:bg-white'
                 }`}
               >
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={() => toggleItem(item.id)}
-                  className="mt-0.5 accent-[#1E3A2B] rounded cursor-pointer"
+                  className="mt-0.5 accent-[#1A241E] rounded cursor-pointer"
                 />
                 <div className="min-w-0 text-xs">
-                  <p className="font-bold text-gray-900 truncate">
+                  <p className="font-bold text-[#1A241E] truncate">
                     {item.product_name_snapshot}
                   </p>
-                  <p className="text-[11px] text-gray-500">
+                  <p className="text-[11px] text-[#6B7280]">
                     {item.variant_label_snapshot} • Qty: {item.quantity}
                   </p>
                 </div>
@@ -255,7 +255,7 @@ export function SplitShipmentForm({
       {/* Package Metadata Inputs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
         <div className="space-y-1">
-          <label className="block font-semibold text-gray-700">
+          <label className="block font-semibold text-[#4B5563]">
             Label Paket
           </label>
           <input
@@ -264,12 +264,12 @@ export function SplitShipmentForm({
             value={packageLabel}
             onChange={(e) => setPackageLabel(e.target.value)}
             placeholder="Paket 1/2 — Meja Lipat"
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#1E3A2B]"
+            className="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] bg-white text-[#1A241E] focus:outline-none focus:border-[#1A241E]"
           />
         </div>
 
         <div className="space-y-1">
-          <label className="block font-semibold text-gray-700">
+          <label className="block font-semibold text-[#4B5563]">
             Nama Kurir Kargo
           </label>
           <input
@@ -278,19 +278,19 @@ export function SplitShipmentForm({
             value={courierName}
             onChange={(e) => setCourierName(e.target.value)}
             placeholder="JNE Trucking (JTR)"
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#1E3A2B]"
+            className="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] bg-white text-[#1A241E] focus:outline-none focus:border-[#1A241E]"
           />
         </div>
 
         <div className="space-y-1">
           <div className="flex items-center justify-between">
-            <label className="block font-semibold text-gray-700">
+            <label className="block font-semibold text-[#4B5563]">
               Nomor Resi
             </label>
             <button
               type="button"
               onClick={handleRegenerateTracking}
-              className="text-[10px] font-bold text-[#1E3A2B] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+              className="text-[10px] font-bold text-[#DB9558] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
             >
               <Sparkles className="w-3 h-3" />
               <span>Generate</span>
@@ -302,19 +302,19 @@ export function SplitShipmentForm({
             value={trackingNumber}
             onChange={(e) => setTrackingNumber(e.target.value.toUpperCase())}
             placeholder="JTR-2026-XXXXXX-K1"
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white font-mono font-semibold text-gray-900 focus:outline-none focus:border-[#1E3A2B]"
+            className="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] bg-white font-mono font-semibold text-[#1A241E] focus:outline-none focus:border-[#1A241E]"
           />
         </div>
 
         <div className="space-y-1">
-          <label className="block font-semibold text-gray-700">
+          <label className="block font-semibold text-[#4B5563]">
             Estimasi Tiba (Opsional)
           </label>
           <input
             type="date"
             value={estimatedDelivery}
             onChange={(e) => setEstimatedDelivery(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#1E3A2B]"
+            className="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] bg-white text-[#1A241E] focus:outline-none focus:border-[#1A241E]"
           />
         </div>
       </div>
@@ -330,7 +330,7 @@ export function SplitShipmentForm({
         <button
           type="submit"
           disabled={isSubmitting || selectedItemIds.length === 0}
-          className="px-5 py-2.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+          className="px-5 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
         >
           {isSubmitting ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />

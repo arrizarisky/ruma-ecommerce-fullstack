@@ -7,11 +7,11 @@
 
 @theme {
   --color-primary-bg: #FFFFFF;
-  --color-surface-bg: #F4F4F5;
-  --color-brand-sage: #7A907C;
-  --color-brand-sage-dark: #627764;
-  --color-brand-terracotta: #C27A62;
-  --color-charcoal: #222222;
+  --color-surface-bg: #FAFAF7;
+  --color-brand-sage: #97A87A;
+  --color-brand-sage-dark: #7A8B5E;
+  --color-brand-terracotta: #DB9558;
+  --color-charcoal: #1A241E;
 }
 
 .font-brand {
@@ -20,8 +20,8 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: #FAFAFA;
-  color: #222222;
+  background-color: #FFFFFF;
+  color: #1A241E;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -34,11 +34,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E4E4E7;
+  background: #E5E7EB;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4D4D8;
+  background: #D1D5DB;
 }
 
 /* Modern smooth shimmer animation for skeleton loaders */
@@ -54,7 +54,7 @@ body {
 .shimmer-placeholder {
   position: relative;
   overflow: hidden;
-  background-color: #EAEBEF;
+  background-color: #F3F4F6;
 }
 
 .shimmer-placeholder::after {
@@ -79,7 +79,7 @@ body {
 .shimmer-placeholder-subtle {
   position: relative;
   overflow: hidden;
-  background-color: #F1F2F5;
+  background-color: #F9FAFB;
 }
 
 .shimmer-placeholder-subtle::after {

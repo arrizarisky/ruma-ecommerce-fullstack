@@ -58,9 +58,9 @@ export function ImageWithSkeleton({
       )}
 
       {hasError ? (
-        <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-[#F4F4F5] text-gray-400 p-2 text-center rounded-[inherit]">
-          <ImageIcon className="w-6 h-6 sm:w-8 sm:h-8 stroke-1 text-gray-400 mb-1" />
-          <span className="text-[10px] sm:text-xs text-gray-400">
+        <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-[#F3F4F6] text-[#9CA3AF] p-2 text-center rounded-[inherit]">
+          <ImageIcon className="w-6 h-6 sm:w-8 sm:h-8 stroke-1 text-[#9CA3AF] mb-1" />
+          <span className="text-[10px] sm:text-xs text-[#9CA3AF]">
             Ruma Furniture
           </span>
         </div>

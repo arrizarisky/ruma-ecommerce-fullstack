@@ -79,15 +79,15 @@ export function AccountShell({
   };
 
   return (
-    <div className="w-full bg-white min-h-screen text-[#222222]">
+    <div className="w-full bg-white min-h-screen text-[#1A241E]">
       {/* Header Banner with Polka Dot Motif matching legacy MyAccountPage */}
-      <div className="relative w-full bg-[#F7F8FA] border-b border-[#EAEAEA] overflow-hidden py-12 sm:py-16">
+      <div className="relative w-full bg-[#FAFAF7] border-b border-[#F3F4F6] overflow-hidden py-12 sm:py-16">
         <div
           className="absolute inset-0 pointer-events-none select-none overflow-hidden"
           aria-hidden="true"
         >
           <svg
-            className="absolute -top-4 right-8 sm:right-24 w-40 h-40 text-gray-300/80"
+            className="absolute -top-4 right-8 sm:right-24 w-40 h-40 text-[#D1D5DB]/80"
             viewBox="0 0 160 160"
             fill="currentColor"
           >
@@ -109,7 +109,7 @@ export function AccountShell({
           </svg>
 
           <svg
-            className="absolute top-10 sm:top-14 left-6 sm:left-24 w-36 h-36 text-gray-300/70"
+            className="absolute top-10 sm:top-14 left-6 sm:left-24 w-36 h-36 text-[#D1D5DB]/70"
             viewBox="0 0 140 140"
             fill="currentColor"
           >
@@ -127,19 +127,19 @@ export function AccountShell({
         </div>
 
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-2.5">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1A241E] tracking-tight">
             Akun Saya
           </h1>
 
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-500 font-medium pt-0.5"
+            className="flex items-center justify-center gap-2 text-xs sm:text-sm text-[#6B7280] font-medium pt-0.5"
           >
-            <Link href="/" className="hover:text-gray-900 transition-colors">
+            <Link href="/" className="hover:text-[#1A241E] transition-colors">
               Beranda
             </Link>
-            <span className="text-gray-400">/</span>
-            <span className="text-gray-700 font-semibold">Akun Saya</span>
+            <span className="text-[#9CA3AF]">/</span>
+            <span className="text-[#1A241E] font-semibold">Akun Saya</span>
           </nav>
         </div>
       </div>
@@ -152,13 +152,13 @@ export function AccountShell({
             className={`mb-6 p-4 rounded-2xl border text-sm font-semibold flex items-center gap-3 animate-in fade-in duration-200 ${
               toast.variant === 'error'
                 ? 'bg-red-50 border-red-200 text-red-700'
-                : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                : 'bg-[#ECFDF5] border-[#D1FAE5] text-[#047857]'
             }`}
           >
             {toast.variant === 'error' ? (
               <AlertCircle className="w-5 h-5 text-red-500 shrink-0" />
             ) : (
-              <Check className="w-5 h-5 text-emerald-600 shrink-0" />
+              <Check className="w-5 h-5 text-[#047857] shrink-0" />
             )}
             <span>{toast.message}</span>
           </div>
@@ -177,8 +177,8 @@ export function AccountShell({
                   onClick={() => setActiveMenu(item.key)}
                   className={`w-full text-left py-3.5 px-6 rounded-2xl text-sm sm:text-base font-semibold transition-all cursor-pointer flex items-center justify-between ${
                     isActive
-                      ? 'bg-[#FAB836] text-gray-900 shadow-xs'
-                      : 'bg-white border border-gray-100 hover:border-gray-200 hover:bg-gray-50 text-gray-700'
+                      ? 'bg-[#DB9558] text-[#1A241E] shadow-xs'
+                      : 'bg-white border border-[#F3F4F6] hover:border-[#E5E7EB] hover:bg-[#FCFBF8] text-[#4B5563]'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -226,10 +226,10 @@ export function AccountShell({
 
             {activeMenu === 'logout' && (
               <div className="space-y-3 animate-in fade-in duration-200 max-w-lg py-2">
-                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#1A241E]">
                   Keluar dari Akun
                 </h2>
-                <p className="text-sm text-gray-500 leading-relaxed">
+                <p className="text-sm text-[#6B7280] leading-relaxed">
                   Apakah Anda yakin ingin keluar dari sesi aman
                   akun RUMA ini? Keranjang belanja, wishlist, dan alamat Anda
                   tetap tersimpan aman di database.
@@ -241,7 +241,7 @@ export function AccountShell({
                     id="account-confirm-logout-btn"
                     disabled={isLoggingOut}
                     onClick={() => void handleLogout()}
-                    className="py-3 px-8 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] disabled:opacity-60 text-white font-semibold text-xs sm:text-sm transition-all shadow-xs cursor-pointer active:scale-95 inline-flex items-center gap-2"
+                    className="py-3 px-8 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white font-semibold text-xs sm:text-sm transition-all shadow-xs cursor-pointer active:scale-95 inline-flex items-center gap-2"
                   >
                     {isLoggingOut && (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -253,7 +253,7 @@ export function AccountShell({
                   <button
                     type="button"
                     onClick={() => setActiveMenu('profile')}
-                    className="py-3 px-6 rounded-full border border-gray-200 hover:bg-gray-50 text-gray-700 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+                    className="py-3 px-6 rounded-full border border-[#E5E7EB] hover:bg-[#FCFBF8] text-[#4B5563] font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
                   >
                     Batal
                   </button>
@@ -262,10 +262,10 @@ export function AccountShell({
             )}
 
             {/* Bottom 3-Column Trust Strip matching legacy MyAccountPage */}
-            <div className="mt-14 pt-10 border-t border-gray-200">
+            <div className="mt-14 pt-10 border-t border-[#E5E7EB]">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
                 <div className="flex items-start gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-amber-50/60 border border-amber-100 flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center shrink-0">
                     <svg
                       className="w-7 h-7"
                       viewBox="0 0 48 48"
@@ -274,39 +274,39 @@ export function AccountShell({
                     >
                       <path
                         d="M24 6L8 15V33L24 42L40 33V15L24 6Z"
-                        fill="#FAB836"
+                        fill="#DB9558"
                         fillOpacity="0.25"
-                        stroke="#1E3A2B"
+                        stroke="#1A241E"
                         strokeWidth="2.5"
                         strokeLinejoin="round"
                       />
                       <path
                         d="M24 6L40 15L24 24L8 15L24 6Z"
-                        fill="#FAB836"
-                        stroke="#1E3A2B"
+                        fill="#DB9558"
+                        stroke="#1A241E"
                         strokeWidth="2.5"
                         strokeLinejoin="round"
                       />
                       <path
                         d="M24 24V42"
-                        stroke="#1E3A2B"
+                        stroke="#1A241E"
                         strokeWidth="2.5"
                         strokeLinejoin="round"
                       />
                     </svg>
                   </div>
                   <div>
-                    <h4 className="text-sm sm:text-base font-bold text-gray-900">
+                    <h4 className="text-sm sm:text-base font-bold text-[#1A241E]">
                       Kargo Terlindungi
                     </h4>
-                    <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">
+                    <p className="text-xs text-[#6B7280] mt-0.5 leading-relaxed">
                       Packing kayu &amp; pelacakan koli real-time ke kota Anda.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-amber-50/60 border border-amber-100 flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] border border-[#D1FAE5] flex items-center justify-center shrink-0">
                     <svg
                       className="w-7 h-7"
                       viewBox="0 0 48 48"
@@ -319,9 +319,9 @@ export function AccountShell({
                         width="36"
                         height="26"
                         rx="8"
-                        fill="#FAB836"
-                        fillOpacity="0.2"
-                        stroke="#1E3A2B"
+                        fill="#97A87A"
+                        fillOpacity="0.25"
+                        stroke="#1A241E"
                         strokeWidth="2.5"
                       />
                       <rect
@@ -330,25 +330,25 @@ export function AccountShell({
                         width="36"
                         height="20"
                         rx="6"
-                        fill="#FAB836"
-                        stroke="#1E3A2B"
+                        fill="#97A87A"
+                        stroke="#1A241E"
                         strokeWidth="2.5"
                       />
-                      <circle cx="33" cy="28" r="3.5" fill="#1E3A2B" />
+                      <circle cx="33" cy="28" r="3.5" fill="#1A241E" />
                     </svg>
                   </div>
                   <div>
-                    <h4 className="text-sm sm:text-base font-bold text-gray-900">
+                    <h4 className="text-sm sm:text-base font-bold text-[#1A241E]">
                       Privasi AES-256-GCM
                     </h4>
-                    <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">
+                    <p className="text-xs text-[#6B7280] mt-0.5 leading-relaxed">
                       Alamat dan telepon dienkripsi di level server.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-amber-50/60 border border-amber-100 flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center shrink-0">
                     <svg
                       className="w-7 h-7"
                       viewBox="0 0 48 48"
@@ -357,7 +357,7 @@ export function AccountShell({
                     >
                       <path
                         d="M11 24V20C11 12.82 16.82 7 24 7C31.18 7 37 12.82 37 20V24"
-                        stroke="#1E3A2B"
+                        stroke="#1A241E"
                         strokeWidth="2.5"
                         strokeLinecap="round"
                       />
@@ -367,8 +367,8 @@ export function AccountShell({
                         width="8"
                         height="14"
                         rx="4"
-                        fill="#FAB836"
-                        stroke="#1E3A2B"
+                        fill="#DB9558"
+                        stroke="#1A241E"
                         strokeWidth="2.5"
                       />
                       <rect
@@ -377,17 +377,17 @@ export function AccountShell({
                         width="8"
                         height="14"
                         rx="4"
-                        fill="#FAB836"
-                        stroke="#1E3A2B"
+                        fill="#DB9558"
+                        stroke="#1A241E"
                         strokeWidth="2.5"
                       />
                     </svg>
                   </div>
                   <div>
-                    <h4 className="text-sm sm:text-base font-bold text-gray-900">
+                    <h4 className="text-sm sm:text-base font-bold text-[#1A241E]">
                       Garansi 2 Tahun
                     </h4>
-                    <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">
+                    <p className="text-xs text-[#6B7280] mt-0.5 leading-relaxed">
                       Dukungan purna jual &amp; klaim garansi transparan.
                     </p>
                   </div>

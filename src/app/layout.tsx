@@ -48,7 +48,7 @@ export default function RootLayout({
       lang="id"
       className={`${plusJakartaSans.variable} ${albertSans.variable}`}
     >
-      <body className="bg-[#FAFAFA] text-[#222222] font-sans antialiased selection:bg-[#7A907C]/20 selection:text-[#222222]">
+      <body className="bg-[#FAFAF7] text-[#1A241E] font-sans antialiased selection:bg-[#DB9558]/20 selection:text-[#1A241E]">
         {children}
       </body>
     </html>

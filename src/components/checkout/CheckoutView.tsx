@@ -333,21 +333,21 @@ export function CheckoutView({
     !shippingLoading;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#222222] pb-24">
+    <div className="min-h-screen bg-[#FAFAF7] text-[#1A241E] pb-24">
       <MidtransSnapScript onReadyChange={setSnapReady} />
       <CheckoutHeader />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {!pendingSession && items.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-gray-200/80 p-10 sm:p-16 text-center max-w-xl mx-auto shadow-2xs space-y-5">
-            <div className="w-18 h-18 rounded-full bg-[#F6F7F9] text-[#1E3A2B] flex items-center justify-center mx-auto">
+          <div className="bg-white rounded-3xl border border-[#F3F4F6] p-10 sm:p-16 text-center max-w-xl mx-auto shadow-2xs space-y-5">
+            <div className="w-18 h-18 rounded-full bg-[#FCF9EA] text-[#DB9558] flex items-center justify-center mx-auto">
               <ShoppingBag className="w-9 h-9 stroke-[1.5]" />
             </div>
             <div className="space-y-2">
-              <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
+              <h1 className="text-xl sm:text-2xl font-bold text-[#1A241E]">
                 Keranjang Belanja Kosong
               </h1>
-              <p className="text-sm text-gray-500 max-w-sm mx-auto leading-relaxed">
+              <p className="text-sm text-[#6B7280] max-w-sm mx-auto leading-relaxed">
                 Tambahkan furnitur ke keranjang terlebih dahulu sebelum
                 melanjutkan ke halaman checkout dan pembayaran Midtrans.
               </p>
@@ -355,14 +355,14 @@ export function CheckoutView({
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/catalog"
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white font-semibold text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-sm transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Jelajahi Katalog</span>
               </Link>
               <Link
                 href="/account?tab=orders"
-                className="px-6 py-3 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 font-semibold text-sm transition-colors"
+                className="px-6 py-3 rounded-full border border-[#E5E7EB] text-[#1A241E] hover:bg-[#FCFBF8] font-semibold text-sm transition-colors"
               >
                 Riwayat Pesanan
               </Link>
@@ -382,17 +382,17 @@ export function CheckoutView({
               )}
 
               {pendingSession ? (
-                <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#1E3A2B]/30 shadow-2xs space-y-5">
+                <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#D1FAE5] shadow-2xs space-y-5">
                   <div className="flex items-start gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-[#1E3A2B]/10 text-[#1E3A2B] flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-2xl bg-[#ECFDF5] text-[#047857] flex items-center justify-center shrink-0">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
                     <div>
-                      <h1 className="text-lg sm:text-xl font-bold text-gray-900">
+                      <h1 className="text-lg sm:text-xl font-bold text-[#1A241E]">
                         Pesanan #{pendingSession.order_code} Menunggu
                         Pembayaran
                       </h1>
-                      <p className="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#6B7280] mt-1 leading-relaxed">
                         {snapClosedNotice
                           ? 'Popup Midtrans Snap ditutup sebelum pembayaran selesai. Klik "Lanjutkan Pembayaran Midtrans" di kanan untuk membuka kembali.'
                           : 'Stok dan total tagihan telah dikunci aman di server. Selesaikan pembayaran melalui popup Midtrans Snap atau Simulator Sandbox.'}
@@ -400,22 +400,22 @@ export function CheckoutView({
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#F9F9F9] border border-gray-200/70 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                  <div className="p-4 rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                     <div>
-                      <div className="text-gray-400">Kode Order</div>
-                      <div className="font-mono font-bold text-gray-900 mt-0.5">
+                      <div className="text-[#9CA3AF]">Kode Order</div>
+                      <div className="font-mono font-bold text-[#1A241E] mt-0.5">
                         {pendingSession.order_code}
                       </div>
                     </div>
                     <div>
-                      <div className="text-gray-400">Subtotal</div>
-                      <div className="font-semibold text-gray-900 mt-0.5">
+                      <div className="text-[#9CA3AF]">Subtotal</div>
+                      <div className="font-semibold text-[#1A241E] mt-0.5">
                         {formatRupiah(pendingSession.totals.subtotal)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-gray-400">Ongkir + Rakit</div>
-                      <div className="font-semibold text-gray-900 mt-0.5">
+                      <div className="text-[#9CA3AF]">Ongkir + Rakit</div>
+                      <div className="font-semibold text-[#1A241E] mt-0.5">
                         {formatRupiah(
                           pendingSession.totals.shipping_cost +
                             pendingSession.totals.assembly_total
@@ -423,8 +423,8 @@ export function CheckoutView({
                       </div>
                     </div>
                     <div>
-                      <div className="text-gray-400">Total Tagihan</div>
-                      <div className="font-extrabold text-[#1E3A2B] mt-0.5">
+                      <div className="text-[#9CA3AF]">Total Tagihan</div>
+                      <div className="font-extrabold text-[#DB9558] mt-0.5">
                         {formatRupiah(pendingSession.totals.grand_total)}
                       </div>
                     </div>
@@ -435,7 +435,7 @@ export function CheckoutView({
               ) : (
                 <>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+                    <h1 className="text-2xl sm:text-3xl font-bold text-[#1A241E] tracking-tight">
                       Checkout Pengiriman &amp; Pembayaran
                     </h1>
                   </div>

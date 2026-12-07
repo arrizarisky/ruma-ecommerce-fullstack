@@ -10,18 +10,18 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#222222] flex flex-col">
-      <header className="border-b border-[#EAEAEA] bg-white">
+    <div className="min-h-screen bg-[#FAFAF7] text-[#1A241E] flex flex-col">
+      <header className="border-b border-[#F3F4F6] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link
             href="/"
-            className="font-brand font-black text-2xl sm:text-3xl tracking-tight text-[#18181B] hover:text-[#1E3A2B] transition-colors"
+            className="font-brand font-black text-2xl sm:text-3xl tracking-tight text-[#1A241E] hover:text-[#1A241E]/85 transition-colors"
           >
-            Ruma<span className="text-[#FAB836]">.</span>
+            Ruma<span className="text-[#DB9558]">.</span>
           </Link>
           <Link
             href="/catalog"
-            className="text-xs sm:text-sm font-semibold text-[#1E3A2B] hover:underline underline-offset-4"
+            className="text-xs sm:text-sm font-semibold text-[#1A241E] hover:text-[#DB9558] hover:underline underline-offset-4"
           >
             Jelajahi Katalog
           </Link>
@@ -29,19 +29,19 @@ export default function GlobalNotFound() {
       </header>
 
       <main className="flex-1 flex items-center justify-center px-4 py-16">
-        <div className="max-w-lg w-full bg-white rounded-3xl border border-gray-200/90 shadow-xs p-8 sm:p-10 text-center space-y-6">
-          <div className="w-16 h-16 rounded-2xl bg-[#F2F2F2] border border-gray-200/70 flex items-center justify-center mx-auto text-[#1E3A2B]">
+        <div className="max-w-lg w-full bg-white rounded-3xl border border-[#F3F4F6] shadow-xs p-8 sm:p-10 text-center space-y-6">
+          <div className="w-16 h-16 rounded-2xl bg-[#FCF9EA] border border-[#FDE68A] flex items-center justify-center mx-auto text-[#DB9558]">
             <Compass className="w-8 h-8" />
           </div>
 
           <div className="space-y-2.5">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#7A907C]/15 text-[#1E3A2B]">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#ECFDF5] text-[#97A87A]">
               Error 404
             </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A241E] tracking-tight">
               Ruang Ini Belum Tersedia
             </h1>
-            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed max-w-md mx-auto">
               Halaman yang Anda tuju tidak ditemukan, mungkin tautannya sudah
               berubah atau produk tersebut tidak lagi aktif di katalog kami.
             </p>
@@ -50,26 +50,26 @@ export default function GlobalNotFound() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
             <Link
               href="/"
-              className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
             >
               <span>Kembali ke Beranda</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 text-[#DB9558]" />
             </Link>
             <Link
               href="/catalog"
-              className="w-full sm:w-auto px-6 py-3 rounded-full border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full sm:w-auto px-6 py-3 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FCFBF8] text-[#1A241E] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
             >
-              <ShoppingBag className="w-4 h-4 text-[#7A907C]" />
+              <ShoppingBag className="w-4 h-4 text-[#97A87A]" />
               <span>Lihat Katalog</span>
             </Link>
           </div>
 
-          <div className="pt-4 border-t border-gray-100">
+          <div className="pt-4 border-t border-[#F3F4F6]">
             <Link
               href="/track"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-[#1E3A2B] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] hover:text-[#1A241E] transition-colors"
             >
-              <PackageSearch className="w-3.5 h-3.5" />
+              <PackageSearch className="w-3.5 h-3.5 text-[#DB9558]" />
               <span>Sedang mencari pesanan? Lacak di sini</span>
             </Link>
           </div>

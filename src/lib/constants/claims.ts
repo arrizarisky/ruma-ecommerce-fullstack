@@ -55,7 +55,7 @@ export function getClaimStatusMeta(status: ClaimStatus): {
     case 'submitted':
       return {
         label: 'Diajukan',
-        className: 'border-[#F5A623] text-[#B45309] bg-[#FFFBF0]',
+        className: 'border-[#FDE68A] text-[#92400E] bg-[#FFFBEB]',
       };
     case 'under_review':
       return {
@@ -65,12 +65,12 @@ export function getClaimStatusMeta(status: ClaimStatus): {
     case 'approved':
       return {
         label: 'Disetujui',
-        className: 'border-[#10B981] text-[#059669] bg-[#ECFDF5]',
+        className: 'border-[#D1FAE5] text-[#047857] bg-[#ECFDF5]',
       };
     case 'resolved':
       return {
         label: 'Selesai',
-        className: 'border-[#1E3A2B] text-[#1E3A2B] bg-[#1E3A2B]/10',
+        className: 'border-[#1A241E] text-[#1A241E] bg-[#1A241E]/10',
       };
     case 'rejected':
       return {

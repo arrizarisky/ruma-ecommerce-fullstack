@@ -67,16 +67,16 @@ export function FeaturedCollectionsSection({
   }, [activeTab, products]);
 
   return (
-    <section className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-gray-100">
+    <section className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto bg-white border-b border-[#F3F4F6]">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-        <div className="inline-flex items-center justify-center gap-2 mb-2.5 text-xs sm:text-sm font-bold text-gray-900 tracking-wide">
-          <span className="w-5 h-[2.5px] bg-[#F6A925] rounded-full inline-block" />
+        <div className="inline-flex items-center justify-center gap-2 mb-2.5 text-xs sm:text-sm font-bold text-[#DB9558] tracking-wide">
+          <span className="w-5 h-[2.5px] bg-[#DB9558] rounded-full inline-block" />
           <span>Our Products</span>
         </div>
 
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight">
-          Our <span className="text-[#1E3A2B]">Products Collections</span>
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1A241E] tracking-tight">
+          Our <span className="text-[#1A241E]">Products Collections</span>
         </h2>
 
         {/* Filter Tabs */}
@@ -99,8 +99,8 @@ export function FeaturedCollectionsSection({
                 }
                 className={`px-6 sm:px-8 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? 'bg-[#1E3A2B] text-white shadow-xs'
-                    : 'bg-white text-gray-700 border border-gray-200 hover:border-gray-300 hover:text-gray-900'
+                    ? 'bg-[#1A241E] text-white shadow-xs'
+                    : 'bg-white text-[#4B5563] border border-[#E5E7EB] hover:border-[#D1D5DB] hover:text-[#1A241E]'
                 }`}
               >
                 {tab.label}
@@ -127,9 +127,9 @@ export function FeaturedCollectionsSection({
 
           return (
             <div key={product.id} className="flex flex-col group">
-              <div className="bg-[#F6F7F9] rounded-3xl p-5 sm:p-6 border border-gray-100 relative overflow-hidden aspect-[4/4.2] flex items-center justify-center transition-all duration-300 group-hover:shadow-md group-hover:border-gray-200">
+              <div className="bg-[#F3F4F6] rounded-3xl p-5 sm:p-6 border border-[#F3F4F6] relative overflow-hidden aspect-[4/4.2] flex items-center justify-center transition-all duration-300 group-hover:shadow-md group-hover:border-[#E5E7EB]">
                 {discountPercent !== null && (
-                  <span className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-[#1E3A2B] text-white text-[11px] sm:text-xs font-bold shadow-xs pointer-events-none">
+                  <span className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-[#1A241E] text-white text-[11px] sm:text-xs font-bold shadow-xs pointer-events-none">
                     {discountPercent}% off
                   </span>
                 )}
@@ -143,7 +143,7 @@ export function FeaturedCollectionsSection({
                     className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full shadow-xs hover:shadow-md flex items-center justify-center transition-transform hover:scale-110 cursor-pointer border ${
                       wishlisted
                         ? 'bg-red-50 text-red-500 border-red-200'
-                        : 'bg-white text-gray-900 hover:text-red-500 border-gray-100'
+                        : 'bg-white text-[#1A241E] hover:text-red-500 border-[#F3F4F6]'
                     }`}
                   >
                     <Heart className={`w-4 h-4 sm:w-4.5 sm:h-4.5 ${wishlisted ? 'fill-red-500 text-red-500' : ''}`} />
@@ -152,7 +152,7 @@ export function FeaturedCollectionsSection({
                   <Link
                     href={detailHref}
                     title="Lihat Detail Produk"
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-gray-900 hover:text-[#1E3A2B] transition-transform hover:scale-110 border border-gray-100"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-[#1A241E] hover:text-[#DB9558] transition-transform hover:scale-110 border border-[#F3F4F6]"
                   >
                     <Maximize2 className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                   </Link>
@@ -172,7 +172,7 @@ export function FeaturedCollectionsSection({
                         productName: product.name,
                       })
                     }
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-gray-900 hover:text-[#1E3A2B] transition-transform hover:scale-110 cursor-pointer border border-gray-100 disabled:opacity-45 disabled:cursor-not-allowed"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-[#1A241E] hover:text-[#DB9558] transition-transform hover:scale-110 cursor-pointer border border-[#F3F4F6] disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                   </button>
@@ -190,45 +190,45 @@ export function FeaturedCollectionsSection({
                 </Link>
 
                 {showCountdown && (
-                  <div className="absolute bottom-0 inset-x-0 bg-[#F6A925] text-gray-950 py-2 px-3 flex items-center justify-around font-black z-10 select-none shadow-xs">
+                  <div className="absolute bottom-0 inset-x-0 bg-[#DB9558] text-white py-2 px-3 flex items-center justify-around font-black z-10 select-none shadow-xs">
                     <div className="text-center leading-tight">
                       <span className="block text-xs sm:text-sm font-black tracking-tight">
                         {String(countdown.days).padStart(2, '0')}
                       </span>
-                      <span className="block text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-gray-950/80">
+                      <span className="block text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-white/85">
                         Days
                       </span>
                     </div>
-                    <span className="text-xs sm:text-sm font-black text-gray-950/70 pb-2.5">
+                    <span className="text-xs sm:text-sm font-black text-white/75 pb-2.5">
                       :
                     </span>
                     <div className="text-center leading-tight">
                       <span className="block text-xs sm:text-sm font-black tracking-tight">
                         {String(countdown.hours).padStart(2, '0')}
                       </span>
-                      <span className="block text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-gray-950/80">
+                      <span className="block text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-white/85">
                         Hours
                       </span>
                     </div>
-                    <span className="text-xs sm:text-sm font-black text-gray-950/70 pb-2.5">
+                    <span className="text-xs sm:text-sm font-black text-white/75 pb-2.5">
                       :
                     </span>
                     <div className="text-center leading-tight">
                       <span className="block text-xs sm:text-sm font-black tracking-tight">
                         {String(countdown.minutes).padStart(2, '0')}
                       </span>
-                      <span className="block text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-gray-950/80">
+                      <span className="block text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-white/85">
                         Mins
                       </span>
                     </div>
-                    <span className="text-xs sm:text-sm font-black text-gray-950/70 pb-2.5">
+                    <span className="text-xs sm:text-sm font-black text-white/75 pb-2.5">
                       :
                     </span>
                     <div className="text-center leading-tight">
                       <span className="block text-xs sm:text-sm font-black tracking-tight">
                         {String(countdown.seconds).padStart(2, '0')}
                       </span>
-                      <span className="block text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-gray-950/80">
+                      <span className="block text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-white/85">
                         Sec
                       </span>
                     </div>
@@ -238,12 +238,12 @@ export function FeaturedCollectionsSection({
 
               <div className="mt-3.5 space-y-1">
                 <div className="flex items-center justify-between text-xs sm:text-sm">
-                  <span className="text-gray-500 font-medium">
+                  <span className="text-[#6B7280] font-medium">
                     {product.categoryName}
                   </span>
                   <div className="flex items-center gap-1">
-                    <Star className="w-3.5 h-3.5 fill-[#F6A925] text-[#F6A925]" />
-                    <span className="font-extrabold text-gray-900">
+                    <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                    <span className="font-extrabold text-[#1A241E]">
                       {product.rating !== null && product.reviewCount > 0
                         ? product.rating.toFixed(1)
                         : 'Baru'}
@@ -252,17 +252,17 @@ export function FeaturedCollectionsSection({
                 </div>
 
                 <Link href={detailHref}>
-                  <h3 className="font-extrabold text-gray-900 text-base sm:text-lg tracking-tight group-hover:text-[#1E3A2B] transition-colors truncate">
+                  <h3 className="font-extrabold text-[#1A241E] text-base sm:text-lg tracking-tight group-hover:text-[#DB9558] transition-colors truncate">
                     {product.name}
                   </h3>
                 </Link>
 
                 <div className="flex items-baseline gap-2 pt-0.5">
-                  <span className="font-black text-gray-900 text-base sm:text-lg">
+                  <span className="font-black text-[#1A241E] text-base sm:text-lg">
                     {formatRupiah(priceIdr)}
                   </span>
                   {product.originalPrice && product.originalPrice > priceIdr && (
-                    <span className="text-xs sm:text-sm font-medium text-gray-400 line-through">
+                    <span className="text-xs sm:text-sm font-medium text-[#9CA3AF] line-through">
                       {formatRupiah(product.originalPrice)}
                     </span>
                   )}

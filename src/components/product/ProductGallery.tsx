@@ -45,7 +45,7 @@ export function ProductGallery({
   return (
     <div className="space-y-4">
       {/* Big Rounded Showcase Box */}
-      <div className="relative rounded-3xl bg-[#F6F7F9] p-6 sm:p-10 min-h-[380px] sm:min-h-[480px] flex items-center justify-center overflow-hidden group border border-gray-100">
+      <div className="relative rounded-3xl bg-[#FCFBF8] p-6 sm:p-10 min-h-[380px] sm:min-h-[480px] flex items-center justify-center overflow-hidden group border border-[#F3F4F6]">
         {activeSlide && (
           <div className="relative w-full h-[340px] sm:h-[420px]">
             <ImageWithSkeleton
@@ -67,7 +67,7 @@ export function ProductGallery({
             onClick={handlePrev}
             id="gallery-prev-btn"
             aria-label="Foto sebelumnya"
-            className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#1E3A2B] text-white flex items-center justify-center shadow-lg hover:bg-[#152a1f] active:scale-95 transition-all cursor-pointer z-10"
+            className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white border border-[#E5E7EB] text-[#1A241E] flex items-center justify-center shadow-lg hover:bg-[#FCFBF8] active:scale-95 transition-all cursor-pointer z-10"
           >
             <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
           </button>
@@ -80,7 +80,7 @@ export function ProductGallery({
             onClick={handleNext}
             id="gallery-next-btn"
             aria-label="Foto berikutnya"
-            className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#F6A925] text-gray-950 flex items-center justify-center shadow-lg hover:bg-[#e09519] active:scale-95 transition-all cursor-pointer z-10"
+            className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#1A241E] text-white flex items-center justify-center shadow-lg hover:bg-[#1A241E]/90 active:scale-95 transition-all cursor-pointer z-10"
           >
             <ChevronRight className="w-5 h-5 stroke-[2.5]" />
           </button>
@@ -91,9 +91,9 @@ export function ProductGallery({
           type="button"
           onClick={onOpenAR}
           id="btn-open-ar-preview"
-          className="absolute bottom-4 right-4 bg-white/95 hover:bg-white text-[#1E3A2B] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md border border-gray-200/80 backdrop-blur-xs transition-all hover:scale-105 cursor-pointer z-10"
+          className="absolute bottom-4 right-4 bg-white/95 hover:bg-white text-[#1A241E] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md border border-[#E5E7EB] backdrop-blur-xs transition-all hover:scale-105 cursor-pointer z-10"
         >
-          <Camera className="w-4 h-4 text-[#F6A925]" />
+          <Camera className="w-4 h-4 text-[#DB9558]" />
           <span>Lihat di Ruanganmu (AR)</span>
         </button>
       </div>
@@ -109,10 +109,10 @@ export function ProductGallery({
                 type="button"
                 onClick={() => onSelectSlide(idx)}
                 id={`thumb-image-btn-${idx}`}
-                className={`aspect-square rounded-2xl bg-[#F6F7F9] p-2 flex items-center justify-center transition-all cursor-pointer overflow-hidden ${
+                className={`aspect-square rounded-2xl bg-[#FCFBF8] p-2 flex items-center justify-center transition-all cursor-pointer overflow-hidden ${
                   isActive
-                    ? 'border-2 border-[#1E3A2B] ring-2 ring-[#1E3A2B]/20 shadow-xs'
-                    : 'border border-transparent hover:border-gray-200 opacity-80 hover:opacity-100'
+                    ? 'border-2 border-[#DB9558] ring-2 ring-[#DB9558]/20 shadow-xs'
+                    : 'border border-[#F3F4F6] hover:border-[#E5E7EB] opacity-80 hover:opacity-100'
                 }`}
                 title={item.label}
               >

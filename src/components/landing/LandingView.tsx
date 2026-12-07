@@ -70,7 +70,7 @@ export function LandingView({
   };
 
   return (
-    <div className="w-full bg-white text-gray-900 font-sans antialiased overflow-x-hidden selection:bg-[#1E3A2B]/15 selection:text-gray-900">
+    <div className="w-full bg-white text-[#1A241E] font-sans antialiased overflow-x-hidden selection:bg-[#DB9558]/20 selection:text-[#1A241E]">
       <HeroSection rooms={rooms} onOpenRooms={handleOpenRooms} />
       <CategoryBentoSection />
       <FeaturedCollectionsSection products={products} />

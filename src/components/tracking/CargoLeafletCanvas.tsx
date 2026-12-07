@@ -59,14 +59,14 @@ function buildMobileBoxMarkerHtml(mapState: ResolvedCargoMapState): string {
   const flipStyle =
     mapState.truckFacing === 'west' ? 'transform: scaleX(-1);' : '';
   const radarRing = mapState.isLiveMoving
-    ? `<span class="ruma-radar-ping" style="position:absolute;left:50%;bottom:5px;width:28px;height:28px;border-radius:9999px;background:rgba(30,58,43,0.38);pointer-events:none;"></span>`
+    ? `<span class="ruma-radar-ping" style="position:absolute;left:50%;bottom:5px;width:28px;height:28px;border-radius:9999px;background:rgba(26,36,30,0.38);pointer-events:none;"></span>`
     : '';
 
   return `
     <div style="position:relative;width:210px;height:106px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:auto;cursor:pointer;">
-      <!-- Floating Dark Green Callout Pill -->
-      <div style="background:#1E3A2B;color:#FFFFFF;padding:5px 10px;border-radius:11px;border:1.5px solid rgba(255,255,255,0.28);box-shadow:0 8px 18px -4px rgba(17,24,39,0.38);display:flex;align-items:center;gap:6px;white-space:nowrap;margin-bottom:4px;">
-        <span style="width:7px;height:7px;border-radius:9999px;background:${mapState.isDelivered ? '#34D399' : '#F6B73C'};flex-shrink:0;"></span>
+      <!-- Floating Dark Charcoal-Pine Callout Pill -->
+      <div style="background:#1A241E;color:#FFFFFF;padding:5px 10px;border-radius:11px;border:1.5px solid rgba(255,255,255,0.28);box-shadow:0 8px 18px -4px rgba(26,36,30,0.38);display:flex;align-items:center;gap:6px;white-space:nowrap;margin-bottom:4px;">
+        <span style="width:7px;height:7px;border-radius:9999px;background:${mapState.isDelivered ? '#97A87A' : '#DB9558'};flex-shrink:0;"></span>
         <div style="line-height:1.15;text-align:left;">
           <div style="font-size:10px;font-weight:800;letter-spacing:0.01em;">${safeBadgeTitle}</div>
           <div style="font-size:8.5px;color:#D1D5DB;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">${safeSubline}</div>
@@ -74,30 +74,30 @@ function buildMobileBoxMarkerHtml(mapState: ResolvedCargoMapState): string {
       </div>
 
       <!-- Detailed Mobil Box SVG Illustration -->
-      <div style="position:relative;z-index:2;filter:drop-shadow(0 5px 6px rgba(17,24,39,0.34));${flipStyle}">
+      <div style="position:relative;z-index:2;filter:drop-shadow(0 5px 6px rgba(26,36,30,0.34));${flipStyle}">
         <svg width="68" height="40" viewBox="0 0 68 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <!-- Ground Shadow -->
-          <ellipse cx="34" cy="36.5" rx="28" ry="2.6" fill="rgba(17,24,39,0.24)" />
+          <ellipse cx="34" cy="36.5" rx="28" ry="2.6" fill="rgba(26,36,30,0.24)" />
           <!-- Cargo Box Container -->
-          <rect x="4" y="4" width="38" height="24" rx="3.5" fill="#FFFFFF" stroke="#1E3A2B" stroke-width="2" />
+          <rect x="4" y="4" width="38" height="24" rx="3.5" fill="#FFFFFF" stroke="#1A241E" stroke-width="2" />
           <!-- Top Roof Highlight -->
           <path d="M6 6.5H40" stroke="#F3F4F6" stroke-width="2" stroke-linecap="round" />
           <!-- Golden Cargo Protection Stripe -->
-          <rect x="5" y="20" width="36" height="5" fill="#F6B73C" />
+          <rect x="5" y="20" width="36" height="5" fill="#DB9558" />
           <!-- RUMA Brand Mark on Box -->
-          <text x="23" y="16.2" text-anchor="middle" fill="#1E3A2B" font-size="7.5" font-weight="900" font-family="system-ui,sans-serif" letter-spacing="0.4">RUMA.</text>
+          <text x="23" y="16.2" text-anchor="middle" fill="#1A241E" font-size="7.5" font-weight="900" font-family="system-ui,sans-serif" letter-spacing="0.4">RUMA.</text>
           <!-- Box Panel Seam -->
-          <line x1="42" y1="6" x2="42" y2="27" stroke="#1E3A2B" stroke-width="1.5" />
+          <line x1="42" y1="6" x2="42" y2="27" stroke="#1A241E" stroke-width="1.5" />
           <!-- Truck Cab Body -->
-          <path d="M42 10H54.2C55.7 10 57 10.9 57.6 12.2L62.5 21.5C62.8 22.1 63 22.8 63 23.5V28C63 29.1 62.1 30 61 30H42V10Z" fill="#1E3A2B" stroke="#14291E" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M42 10H54.2C55.7 10 57 10.9 57.6 12.2L62.5 21.5C62.8 22.1 63 22.8 63 23.5V28C63 29.1 62.1 30 61 30H42V10Z" fill="#1A241E" stroke="#111914" stroke-width="1.6" stroke-linejoin="round" />
           <!-- Cab Windshield -->
           <path d="M45 12.8H53.4C54.3 12.8 55.1 13.3 55.5 14.1L58.8 20H45V12.8Z" fill="#DCEEF3" />
           <!-- Windshield Glare -->
           <path d="M47 18.8L51.5 13.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.85" />
           <!-- Front Headlight -->
-          <rect x="59.6" y="23.2" width="3.4" height="2.8" rx="1" fill="#F6B73C" />
+          <rect x="59.6" y="23.2" width="3.4" height="2.8" rx="1" fill="#DB9558" />
           <!-- Chassis Frame -->
-          <rect x="4" y="27.5" width="58" height="3.2" rx="1.5" fill="#14291E" />
+          <rect x="4" y="27.5" width="58" height="3.2" rx="1.5" fill="#111914" />
           <!-- Rear Wheel -->
           <circle cx="16.5" cy="31" r="5.2" fill="#1F2937" stroke="#FFFFFF" stroke-width="1.4" />
           <circle cx="16.5" cy="31" r="2.1" fill="#D1D5DB" />
@@ -109,7 +109,7 @@ function buildMobileBoxMarkerHtml(mapState: ResolvedCargoMapState): string {
 
       <!-- Exact Coordinate Anchor Pin + Pulsing GPS Radar -->
       ${radarRing}
-      <span style="position:relative;z-index:1;width:12px;height:12px;border-radius:9999px;background:#1E3A2B;border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,0.35);margin-top:-4px;"></span>
+      <span style="position:relative;z-index:1;width:12px;height:12px;border-radius:9999px;background:#1A241E;border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,0.35);margin-top:-4px;"></span>
     </div>
   `;
 }
@@ -117,20 +117,20 @@ function buildMobileBoxMarkerHtml(mapState: ResolvedCargoMapState): string {
 function buildOriginMarkerHtml(label: string, subtitle: string): string {
   return `
     <div style="display:flex;flex-direction:column;align-items:center;cursor:pointer;">
-      <div style="background:rgba(255,255,255,0.96);backdrop-filter:blur(4px);border:1.5px solid #D1D5DB;border-radius:12px;padding:6px 9px;box-shadow:0 6px 14px -4px rgba(17,24,39,0.22);display:flex;align-items:center;gap:7px;white-space:nowrap;">
-        <div style="width:22px;height:22px;border-radius:7px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E3A2B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <div style="background:rgba(255,255,255,0.96);backdrop-filter:blur(4px);border:1.5px solid #D1D5DB;border-radius:12px;padding:6px 9px;box-shadow:0 6px 14px -4px rgba(26,36,30,0.22);display:flex;align-items:center;gap:7px;white-space:nowrap;">
+        <div style="width:22px;height:22px;border-radius:7px;background:#FCF9EA;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#DB9558" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
             <path d="m3.3 7 8.7 5 8.7-5"/>
             <path d="M12 22V12"/>
           </svg>
         </div>
         <div style="line-height:1.15;">
-          <div style="font-size:10.5px;font-weight:800;color:#111827;">${escapeHtml(label)}</div>
+          <div style="font-size:10.5px;font-weight:800;color:#1A241E;">${escapeHtml(label)}</div>
           <div style="font-size:9px;color:#6B7280;font-weight:500;">${escapeHtml(subtitle)}</div>
         </div>
       </div>
-      <span style="width:10px;height:10px;border-radius:9999px;background:#1E3A2B;border:2px solid #FFFFFF;box-shadow:0 2px 5px rgba(0,0,0,0.3);margin-top:3px;"></span>
+      <span style="width:10px;height:10px;border-radius:9999px;background:#1A241E;border:2px solid #FFFFFF;box-shadow:0 2px 5px rgba(0,0,0,0.3);margin-top:3px;"></span>
     </div>
   `;
 }
@@ -138,7 +138,7 @@ function buildOriginMarkerHtml(label: string, subtitle: string): string {
 function buildDestinationMarkerHtml(label: string, subtitle: string): string {
   return `
     <div style="display:flex;flex-direction:column;align-items:center;cursor:pointer;">
-      <div style="background:rgba(255,255,255,0.96);backdrop-filter:blur(4px);border:1.5px solid #FECDD3;border-radius:12px;padding:6px 9px;box-shadow:0 6px 14px -4px rgba(17,24,39,0.22);display:flex;align-items:center;gap:7px;white-space:nowrap;">
+      <div style="background:rgba(255,255,255,0.96);backdrop-filter:blur(4px);border:1.5px solid #FECDD3;border-radius:12px;padding:6px 9px;box-shadow:0 6px 14px -4px rgba(26,36,30,0.22);display:flex;align-items:center;gap:7px;white-space:nowrap;">
         <div style="width:22px;height:22px;border-radius:7px;background:#F43F5E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
@@ -146,7 +146,7 @@ function buildDestinationMarkerHtml(label: string, subtitle: string): string {
           </svg>
         </div>
         <div style="line-height:1.15;">
-          <div style="font-size:10.5px;font-weight:800;color:#111827;">${escapeHtml(label)}</div>
+          <div style="font-size:10.5px;font-weight:800;color:#1A241E;">${escapeHtml(label)}</div>
           <div style="font-size:9px;color:#4B5563;font-weight:600;max-width:140px;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(subtitle)}</div>
         </div>
       </div>
@@ -157,27 +157,27 @@ function buildDestinationMarkerHtml(label: string, subtitle: string): string {
 
 function buildCheckpointDotHtml(): string {
   return `
-    <div style="width:12px;height:12px;border-radius:9999px;background:#7A907C;border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,0.28);cursor:pointer;"></div>
+    <div style="width:12px;height:12px;border-radius:9999px;background:#97A87A;border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,0.28);cursor:pointer;"></div>
   `;
 }
 
 function buildTruckPopupHtml(mapState: ResolvedCargoMapState): string {
   return `
-    <div style="min-width:220px;max-width:265px;padding:12px 13px;background:#FFFFFF;color:#111827;">
+    <div style="min-width:220px;max-width:265px;padding:12px 13px;background:#FFFFFF;color:#1A241E;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-        <span style="font-size:11px;font-weight:800;color:#1E3A2B;">${escapeHtml(mapState.fleet.fleetName)}</span>
-        <span style="font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:9999px;background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;">${escapeHtml(mapState.truckStatusBadge)}</span>
+        <span style="font-size:11px;font-weight:800;color:#1A241E;">${escapeHtml(mapState.fleet.fleetName)}</span>
+        <span style="font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:9999px;background:#ECFDF5;color:#047857;border:1px solid #D1FAE5;">${escapeHtml(mapState.truckStatusBadge)}</span>
       </div>
-      <div style="font-size:11px;font-weight:700;color:#1F2937;margin-bottom:2px;">${escapeHtml(mapState.packageLabel)}</div>
+      <div style="font-size:11px;font-weight:700;color:#1A241E;margin-bottom:2px;">${escapeHtml(mapState.packageLabel)}</div>
       <div style="font-size:10.5px;color:#4B5563;margin-bottom:6px;">
-        Lokasi terkini: <strong style="color:#111827;">${escapeHtml(mapState.truckLocationLabel)}</strong>
+        Lokasi terkini: <strong style="color:#1A241E;">${escapeHtml(mapState.truckLocationLabel)}</strong>
       </div>
       <div style="font-size:10px;color:#6B7280;line-height:1.45;padding-top:6px;border-top:1px solid #F3F4F6;">
         ${escapeHtml(mapState.latestEventDescription)}
       </div>
       ${
         mapState.trackingNumber
-          ? `<div style="margin-top:7px;font-size:9.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#374151;background:#F9FAFB;padding:4px 7px;border-radius:6px;border:1px solid #E5E7EB;">Resi: <strong>${escapeHtml(mapState.trackingNumber)}</strong> • ${escapeHtml(mapState.fleet.vehiclePlate)}</div>`
+          ? `<div style="margin-top:7px;font-size:9.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#4B5563;background:#F9FAFB;padding:4px 7px;border-radius:6px;border:1px solid #E5E7EB;">Resi: <strong>${escapeHtml(mapState.trackingNumber)}</strong> • ${escapeHtml(mapState.fleet.vehiclePlate)}</div>`
           : ''
       }
     </div>
@@ -279,10 +279,10 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
       }).addTo(overlayGroup);
     }
 
-    // Completed Cargo Route Segment (Dark Forest Green #1E3A2B)
+    // Completed Cargo Route Segment (Dark Charcoal-Pine #1A241E)
     if (mapState.traveledPath.length >= 2) {
       L.polyline(mapState.traveledPath, {
-        color: '#1E3A2B',
+        color: '#1A241E',
         weight: 4.5,
         opacity: 0.95,
         lineCap: 'round',
@@ -290,10 +290,10 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
       }).addTo(overlayGroup);
     }
 
-    // Remaining Cargo Route Segment (Golden Amber Dashed #F6B73C)
+    // Remaining Cargo Route Segment (Warm Amber Dashed #DB9558)
     if (mapState.remainingPath.length >= 2 && !mapState.isDelivered) {
       L.polyline(mapState.remainingPath, {
-        color: '#D99B16',
+        color: '#DB9558',
         weight: 4,
         dashArray: '8, 9',
         opacity: 0.95,
@@ -323,7 +323,7 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
         zIndexOffset: 200,
       })
         .bindPopup(
-          `<div style="padding:10px 12px;max-width:220px;"><div style="font-size:11px;font-weight:800;color:#1E3A2B;">${escapeHtml(mapState.originLabel)}</div><div style="font-size:10px;color:#4B5563;margin-top:2px;">${escapeHtml(mapState.originSubtitle)}</div></div>`,
+          `<div style="padding:10px 12px;max-width:220px;"><div style="font-size:11px;font-weight:800;color:#1A241E;">${escapeHtml(mapState.originLabel)}</div><div style="font-size:10px;color:#4B5563;margin-top:2px;">${escapeHtml(mapState.originSubtitle)}</div></div>`,
           { className: 'ruma-leaflet-popup' }
         )
         .addTo(overlayGroup);
@@ -347,7 +347,7 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
         zIndexOffset: 220,
       })
         .bindPopup(
-          `<div style="padding:10px 12px;max-width:230px;"><div style="font-size:11px;font-weight:800;color:#BE123C;">${escapeHtml(mapState.destinationLabel)}</div><div style="font-size:10.5px;font-weight:700;color:#111827;margin-top:2px;">${escapeHtml(mapState.destinationSubtitle)}</div><div style="font-size:9.5px;color:#6B7280;margin-top:3px;">Titik wilayah kota tujuan ditampilkan tanpa alamat rumah demi menjaga privasi pembeli.</div></div>`,
+          `<div style="padding:10px 12px;max-width:230px;"><div style="font-size:11px;font-weight:800;color:#BE123C;">${escapeHtml(mapState.destinationLabel)}</div><div style="font-size:10.5px;font-weight:700;color:#1A241E;margin-top:2px;">${escapeHtml(mapState.destinationSubtitle)}</div><div style="font-size:9.5px;color:#6B7280;margin-top:3px;">Titik wilayah kota tujuan ditampilkan tanpa alamat rumah demi menjaga privasi pembeli.</div></div>`,
           { className: 'ruma-leaflet-popup' }
         )
         .addTo(overlayGroup);
@@ -373,9 +373,9 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
       L.marker(cp.coords, { icon: cpIcon, zIndexOffset: 250 })
         .bindPopup(
           `<div style="padding:10px 12px;max-width:230px;">
-            <div style="font-size:10.5px;font-weight:800;color:#1E3A2B;">${escapeHtml(cp.location)}</div>
+            <div style="font-size:10.5px;font-weight:800;color:#1A241E;">${escapeHtml(cp.location)}</div>
             <div style="font-size:9.5px;color:#6B7280;margin-top:2px;">${escapeHtml(formatDateTime(cp.eventTime))} WIB</div>
-            <div style="font-size:10px;color:#374151;margin-top:5px;line-height:1.4;">${escapeHtml(cp.description)}</div>
+            <div style="font-size:10px;color:#4B5563;margin-top:5px;line-height:1.4;">${escapeHtml(cp.description)}</div>
           </div>`,
           { className: 'ruma-leaflet-popup' }
         )
@@ -459,7 +459,7 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
       : 'Standby di Warehouse Tangerang';
 
   return (
-    <div className="relative w-full h-80 sm:h-96 rounded-xl overflow-hidden border border-gray-200 bg-[#EBF0F5] isolate z-0">
+    <div className="relative w-full h-80 sm:h-96 rounded-xl overflow-hidden border border-[#E5E7EB] bg-[#FCFBF8] isolate z-0">
       {/* Real Interactive Leaflet Map Mount Node */}
       <div
         ref={containerRef}
@@ -474,9 +474,9 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
           type="button"
           onClick={handleFocusTruck}
           title="Pusatkan peta ke posisi Mobil Box"
-          className="px-2.5 py-1.5 rounded-lg bg-white/95 hover:bg-white text-[#1E3A2B] border border-gray-200/90 shadow-sm text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="px-2.5 py-1.5 rounded-lg bg-white/95 hover:bg-white text-[#1A241E] border border-[#E5E7EB] shadow-sm text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
         >
-          <LocateFixed className="w-3.5 h-3.5 text-[#1E3A2B]" />
+          <LocateFixed className="w-3.5 h-3.5 text-[#DB9558]" />
           <span className="hidden sm:inline">Posisi Mobil Box</span>
         </button>
 
@@ -485,7 +485,7 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
             type="button"
             onClick={handleFitFullRoute}
             title="Lihat seluruh rute pengiriman"
-            className="px-2.5 py-1.5 rounded-lg bg-white/95 hover:bg-white text-gray-700 border border-gray-200/90 shadow-sm text-[11px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-2.5 py-1.5 rounded-lg bg-white/95 hover:bg-white text-[#4B5563] border border-[#E5E7EB] shadow-sm text-[11px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Maximize2 className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Lihat Rute</span>
@@ -498,32 +498,32 @@ export function CargoLeafletCanvas({ mapState }: CargoLeafletCanvasProps) {
             setBasemap((prev) => (prev === 'voyager' ? 'osm' : 'voyager'))
           }
           title="Ganti gaya peta (CARTO Voyager / OpenStreetMap)"
-          className="px-2.5 py-1.5 rounded-lg bg-white/95 hover:bg-white text-gray-700 border border-gray-200/90 shadow-sm text-[11px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
+          className="px-2.5 py-1.5 rounded-lg bg-white/95 hover:bg-white text-[#4B5563] border border-[#E5E7EB] shadow-sm text-[11px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
         >
-          <Layers className="w-3.5 h-3.5 text-[#7A907C]" />
+          <Layers className="w-3.5 h-3.5 text-[#97A87A]" />
           <span>{basemap === 'voyager' ? 'Modern' : 'OSM'}</span>
         </button>
       </div>
 
       {/* Bottom-Left Live GPS Telemetry Mini Bar (Matches legacy-ui TrackOrderPage) */}
-      <div className="absolute bottom-3 left-3 z-[450] max-w-[calc(100%-5rem)] bg-white/92 backdrop-blur-xs px-3 py-1.5 rounded-lg border border-gray-200/90 shadow-sm text-[10.5px] text-gray-600 flex flex-wrap items-center gap-x-3 gap-y-1 pointer-events-auto">
+      <div className="absolute bottom-3 left-3 z-[450] max-w-[calc(100%-5rem)] bg-white/92 backdrop-blur-xs px-3 py-1.5 rounded-lg border border-[#E5E7EB] shadow-sm text-[10.5px] text-[#4B5563] flex flex-wrap items-center gap-x-3 gap-y-1 pointer-events-auto">
         <span className="flex items-center gap-1.5">
-          <Navigation className="w-3 h-3 text-[#1E3A2B] shrink-0" />
+          <Navigation className="w-3 h-3 text-[#DB9558] shrink-0" />
           <span>
-            Jarak Tempuh: <strong className="text-gray-900">{distanceText}</strong>
+            Jarak Tempuh: <strong className="text-[#1A241E]">{distanceText}</strong>
           </span>
         </span>
-        <span className="text-gray-300 hidden sm:inline">•</span>
+        <span className="text-[#D1D5DB] hidden sm:inline">•</span>
         <span>
           Status Jalur:{' '}
-          <strong className="text-gray-900">
+          <strong className="text-[#1A241E]">
             {mapState.fleet.trafficStatus}
           </strong>
         </span>
-        <span className="text-gray-300 hidden md:inline">•</span>
+        <span className="text-[#D1D5DB] hidden md:inline">•</span>
         <span className="hidden md:inline">
           Progres:{' '}
-          <strong className="text-[#1E3A2B]">{mapState.progressPercent}%</strong>
+          <strong className="text-[#97A87A]">{mapState.progressPercent}%</strong>
         </span>
       </div>
     </div>

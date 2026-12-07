@@ -11,23 +11,23 @@ export const metadata: Metadata = {
 
 export default function AboutUsPage() {
   return (
-    <div className="bg-white min-h-screen text-[#18181B]">
+    <div className="bg-white min-h-screen text-[#1A241E]">
       {/* 1. TOP BREADCRUMB HEADER */}
-      <div className="border-b border-[#EAEAEA] bg-[#FAFAFA]/70 backdrop-blur-xs">
+      <div className="border-b border-[#F3F4F6] bg-[#FCFBF8]/90 backdrop-blur-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
           <nav
-            className="flex items-center gap-2 text-xs sm:text-sm text-[#71717A]"
+            className="flex items-center gap-2 text-xs sm:text-sm text-[#6B7280]"
             aria-label="Breadcrumb"
           >
             <Link
               href="/"
-              className="flex items-center gap-1.5 hover:text-[#1E3A2B] transition-colors font-medium"
+              className="flex items-center gap-1.5 hover:text-[#1A241E] transition-colors font-medium"
             >
               <Home className="w-3.5 h-3.5" />
               <span>Home</span>
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#A1A1AA]" />
-            <span className="font-semibold text-[#18181B]">About Us</span>
+            <ChevronRight className="w-3.5 h-3.5 text-[#9CA3AF]" />
+            <span className="font-semibold text-[#1A241E]">About Us</span>
           </nav>
         </div>
       </div>
@@ -36,19 +36,19 @@ export default function AboutUsPage() {
         {/* 2. OUR STORY HERO SECTION */}
         <section className="text-center max-w-4xl mx-auto">
           <div className="inline-flex items-center justify-center gap-2.5 mb-4">
-            <span className="w-6 h-0.5 bg-[#FAB836] rounded-full" />
-            <span className="text-sm font-semibold text-[#52525B] tracking-wide">
+            <span className="w-6 h-0.5 bg-[#DB9558] rounded-full" />
+            <span className="text-sm font-semibold text-[#DB9558] tracking-wide">
               Our Story
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.15] text-[#18181B]">
-            Crafted Comfort: <span className="text-[#1E3A2B]">Quality</span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.15] text-[#1A241E]">
+            Crafted Comfort: <span className="text-[#1A241E]">Quality</span>
             <br />
-            <span className="text-[#1E3A2B]">Materials, Enduring Designs</span>
+            <span className="text-[#1A241E]">Materials, Enduring Designs</span>
           </h1>
 
-          <p className="mt-5 sm:mt-6 text-sm sm:text-base md:text-lg text-[#52525B] max-w-3xl mx-auto leading-relaxed font-normal">
+          <p className="mt-5 sm:mt-6 text-sm sm:text-base md:text-lg text-[#4B5563] max-w-3xl mx-auto leading-relaxed font-normal">
             Website furniture rumah ini dibuat dengan tangan terampil pengrajin
             lokal tanpa bahan import namun mampu bersaing yang berkualitas
             tinggi. Kami mendedikasikan setiap desain untuk menghadirkan
@@ -62,7 +62,7 @@ export default function AboutUsPage() {
             <div className="h-14 sm:h-16 flex items-center justify-center px-4 select-none">
               <svg
                 viewBox="0 0 280 65"
-                className="w-48 sm:w-56 h-auto text-[#27272A]"
+                className="w-48 sm:w-56 h-auto text-[#1A241E]"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
                 aria-hidden="true"
@@ -90,10 +90,10 @@ export default function AboutUsPage() {
               </svg>
             </div>
 
-            <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#18181B] mt-1">
+            <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#1A241E] mt-1">
               <span>Muhammad Arriza Risky</span>
-              <span className="text-[#FAB836] text-base leading-none">•</span>
-              <span className="text-[#71717A] font-medium">Founder &amp; CEO</span>
+              <span className="text-[#DB9558] text-base leading-none">•</span>
+              <span className="text-[#6B7280] font-medium">Founder &amp; CEO</span>
             </div>
           </div>
         </section>
@@ -102,7 +102,7 @@ export default function AboutUsPage() {
         <section className="mt-12 sm:mt-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
             <div className="md:col-span-6 lg:col-span-6">
-              <div className="relative h-full min-h-[380px] sm:min-h-[480px] md:min-h-[520px] rounded-[28px] overflow-hidden bg-[#F4F4F5] border border-gray-100 shadow-2xs group">
+              <div className="relative h-full min-h-[380px] sm:min-h-[480px] md:min-h-[520px] rounded-[28px] overflow-hidden bg-[#F3F4F6] border border-[#F3F4F6] shadow-2xs group">
                 <Image
                   src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=85"
                   alt="Pengrajin kayu lokal Ruma Furniture mengamplas kayu solid dengan teliti"
@@ -113,7 +113,7 @@ export default function AboutUsPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 pointer-events-none" />
                 <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <span className="bg-[#1E3A2B]/90 backdrop-blur-xs text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">
+                  <span className="bg-[#1A241E]/90 backdrop-blur-xs text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">
                     Pengrajin Lokal Indonesia
                   </span>
                   <p className="text-xs sm:text-sm font-medium text-white/95 leading-relaxed drop-shadow-xs">
@@ -125,7 +125,7 @@ export default function AboutUsPage() {
             </div>
 
             <div className="md:col-span-6 lg:col-span-6 flex flex-col gap-5 sm:gap-6">
-              <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-[28px] overflow-hidden bg-[#F4F4F5] border border-gray-100 shadow-2xs group flex-1">
+              <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-[28px] overflow-hidden bg-[#F3F4F6] border border-[#F3F4F6] shadow-2xs group flex-1">
                 <Image
                   src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85"
                   alt="Pengoperasian mesin presisi pengeboran dan pembentukan kayu di workshop Ruma"
@@ -135,7 +135,7 @@ export default function AboutUsPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 pointer-events-none" />
                 <div className="absolute bottom-4 left-5 right-5 text-white">
-                  <span className="bg-[#FAB836] text-[#18181B] text-[10px] font-extrabold px-2.5 py-0.5 rounded-md uppercase tracking-wider mb-1 inline-block">
+                  <span className="bg-[#DB9558] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-md uppercase tracking-wider mb-1 inline-block">
                     Presisi Ergonomis
                   </span>
                   <p className="text-xs text-white/90 font-medium line-clamp-1">
@@ -145,7 +145,7 @@ export default function AboutUsPage() {
                 </div>
               </div>
 
-              <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-[28px] overflow-hidden bg-[#F4F4F5] border border-gray-100 shadow-2xs group flex-1">
+              <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-[28px] overflow-hidden bg-[#F3F4F6] border border-[#F3F4F6] shadow-2xs group flex-1">
                 <Image
                   src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1200&q=85"
                   alt="Alat pengukur siku baja dan ketam kayu di atas meja kerja pengrajin kayu lokal"
@@ -155,7 +155,7 @@ export default function AboutUsPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 pointer-events-none" />
                 <div className="absolute bottom-4 left-5 right-5 text-white">
-                  <span className="bg-white/90 backdrop-blur-xs text-[#18181B] text-[10px] font-extrabold px-2.5 py-0.5 rounded-md uppercase tracking-wider mb-1 inline-block">
+                  <span className="bg-[#FCF9EA]/95 backdrop-blur-xs text-[#1A241E] text-[10px] font-extrabold px-2.5 py-0.5 rounded-md uppercase tracking-wider mb-1 inline-block">
                     100% Kayu Solid Legal
                   </span>
                   <p className="text-xs text-white/90 font-medium line-clamp-1">
@@ -167,50 +167,50 @@ export default function AboutUsPage() {
             </div>
           </div>
 
-          {/* 4. GOLDEN YELLOW STATS BANNER */}
-          <div className="mt-8 sm:mt-10 bg-[#FAB836] rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 md:p-10 shadow-sm text-[#18181B]">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-4 divide-y sm:divide-y-0 lg:divide-x divide-[#18181B]/15">
+          {/* 4. WARM CREAM STATS BANNER */}
+          <div className="mt-8 sm:mt-10 bg-[#FCF9EA] border border-[#FDE68A] rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 md:p-10 shadow-sm text-[#1A241E]">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-4 divide-y sm:divide-y-0 lg:divide-x divide-[#FDE68A]">
               <div className="text-center pt-2 sm:pt-0">
-                <div className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#18181B] leading-none mb-1.5">
+                <div className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#1A241E] leading-none mb-1.5">
                   25+
                 </div>
-                <div className="text-sm sm:text-base font-semibold text-[#18181B]/85">
+                <div className="text-sm sm:text-base font-semibold text-[#6B7280]">
                   Years
                 </div>
               </div>
 
               <div className="text-center pt-2 sm:pt-0">
-                <div className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#18181B] leading-none mb-1.5">
+                <div className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#1A241E] leading-none mb-1.5">
                   180+
                 </div>
-                <div className="text-sm sm:text-base font-semibold text-[#18181B]/85">
+                <div className="text-sm sm:text-base font-semibold text-[#6B7280]">
                   Stores
                 </div>
               </div>
 
               <div className="text-center pt-2 sm:pt-0">
-                <div className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#18181B] leading-none mb-1.5">
+                <div className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#1A241E] leading-none mb-1.5">
                   100k+
                 </div>
-                <div className="text-sm sm:text-base font-semibold text-[#18181B]/85">
+                <div className="text-sm sm:text-base font-semibold text-[#6B7280]">
                   Customers
                 </div>
               </div>
 
               <div className="text-center pt-4 sm:pt-0">
-                <div className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#18181B] leading-none mb-1.5">
+                <div className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#1A241E] leading-none mb-1.5">
                   35+
                 </div>
-                <div className="text-sm sm:text-base font-semibold text-[#18181B]/85">
+                <div className="text-sm sm:text-base font-semibold text-[#6B7280]">
                   Awards
                 </div>
               </div>
 
               <div className="text-center pt-4 sm:pt-0 col-span-2 sm:col-span-1">
-                <div className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#18181B] leading-none mb-1.5">
+                <div className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#1A241E] leading-none mb-1.5">
                   98%
                 </div>
-                <div className="text-sm sm:text-base font-semibold text-[#18181B]/85">
+                <div className="text-sm sm:text-base font-semibold text-[#6B7280]">
                   Satisfied
                 </div>
               </div>
@@ -222,7 +222,7 @@ export default function AboutUsPage() {
         <section className="mt-20 sm:mt-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
             <div className="lg:col-span-5 flex">
-              <div className="relative w-full min-h-[440px] sm:min-h-[500px] lg:min-h-[560px] rounded-[28px] sm:rounded-[32px] overflow-hidden bg-[#27272A] shadow-xs group">
+              <div className="relative w-full min-h-[440px] sm:min-h-[500px] lg:min-h-[560px] rounded-[28px] sm:rounded-[32px] overflow-hidden bg-[#1A241E] shadow-xs group">
                 <Image
                   src="/images/artisan-carpenter-quality.webp"
                   alt="Pengrajin kayu Ruma Furniture memegang meteran kayu di bengkel kerja"
@@ -231,11 +231,11 @@ export default function AboutUsPage() {
                   className="object-cover object-center group-hover:scale-102 transition-transform duration-700 ease-out"
                 />
 
-                <div className="absolute inset-3.5 sm:inset-4 rounded-[20px] sm:rounded-[24px] border border-white/70 pointer-events-none" />
+                <div className="absolute inset-3.5 sm:inset-4 rounded-[20px] sm:rounded-[24px] border border-[#FDE68A]/70 pointer-events-none" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 pointer-events-none" />
 
                 <div className="absolute bottom-6 left-6 right-6 text-white pointer-events-none">
-                  <span className="bg-[#1E3A2B]/90 backdrop-blur-xs text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-1.5 inline-block">
+                  <span className="bg-[#1A241E]/90 backdrop-blur-xs text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-1.5 inline-block">
                     100% Pengrajin Lokal
                   </span>
                   <p className="text-xs sm:text-sm font-medium text-white/95 leading-relaxed drop-shadow-xs">
@@ -247,9 +247,9 @@ export default function AboutUsPage() {
             </div>
 
             <div className="lg:col-span-7 flex">
-              <div className="relative w-full bg-[#FAFAFA] rounded-[28px] sm:rounded-[32px] p-7 sm:p-10 lg:p-12 border border-gray-100/90 shadow-2xs flex flex-col justify-between overflow-hidden">
+              <div className="relative w-full bg-[#FAFAF7] rounded-[28px] sm:rounded-[32px] p-7 sm:p-10 lg:p-12 border border-[#F3F4F6] shadow-2xs flex flex-col justify-between overflow-hidden">
                 <svg
-                  className="absolute top-4 right-6 w-32 h-24 text-[#D4D4D8] pointer-events-none select-none"
+                  className="absolute top-4 right-6 w-32 h-24 text-[#DB9558]/40 pointer-events-none select-none"
                   viewBox="0 0 120 80"
                   fill="currentColor"
                   aria-hidden="true"
@@ -269,20 +269,20 @@ export default function AboutUsPage() {
 
                 <div className="relative z-10">
                   <div className="inline-flex items-center gap-2.5 mb-3.5">
-                    <span className="w-5 h-0.5 bg-[#FAB836] rounded-full" />
-                    <span className="text-xs sm:text-sm font-semibold text-[#52525B] tracking-wide">
+                    <span className="w-5 h-0.5 bg-[#DB9558] rounded-full" />
+                    <span className="text-xs sm:text-sm font-semibold text-[#DB9558] tracking-wide">
                       Our Product Quality
                     </span>
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-extrabold text-[#18181B] tracking-tight leading-[1.18]">
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-extrabold text-[#1A241E] tracking-tight leading-[1.18]">
                     Setting the{' '}
-                    <span className="text-[#1E3A2B]">Standard for</span>
+                    <span className="text-[#1A241E]">Standard for</span>
                     <br />
-                    <span className="text-[#1E3A2B]">Quality Furniture</span>
+                    <span className="text-[#1A241E]">Quality Furniture</span>
                   </h2>
 
-                  <p className="mt-4 sm:mt-5 text-xs sm:text-sm md:text-base text-[#52525B] leading-relaxed max-w-2xl font-normal">
+                  <p className="mt-4 sm:mt-5 text-xs sm:text-sm md:text-base text-[#4B5563] leading-relaxed max-w-2xl font-normal">
                     Website furniture rumah ini dibuat dengan tangan terampil
                     pengrajin lokal tanpa bahan import namun mampu bersaing yang
                     berkualitas tinggi. Kami mendedikasikan setiap detail untuk
@@ -294,10 +294,10 @@ export default function AboutUsPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mt-8 sm:mt-10">
                     <div className="flex flex-col">
                       <div className="relative w-12 h-12 mb-4 shrink-0">
-                        <div className="absolute right-0 bottom-0 w-8 h-8 rounded-full bg-[#FAB836] opacity-95" />
+                        <div className="absolute right-0 bottom-0 w-8 h-8 rounded-full bg-[#FDE68A] opacity-95" />
                         <svg
                           viewBox="0 0 36 36"
-                          className="relative z-10 w-11 h-11 text-[#1E3A2B]"
+                          className="relative z-10 w-11 h-11 text-[#1A241E]"
                           fill="none"
                           stroke="currentColor"
                           strokeWidth="2.2"
@@ -308,14 +308,14 @@ export default function AboutUsPage() {
                           <ellipse cx="18" cy="18" rx="14" ry="14" />
                           <path d="M18 7 C 23.5 7, 28 11.5, 28 18 C 28 23.5, 23.5 28, 18 28 C 12.5 28, 8 23.5, 8 18 C 8 12.5, 12.5 7, 18 7" />
                           <path d="M18 11.5 C 21.5 11.5, 24 14, 24 18 C 24 21.5, 21.5 24, 18 24 C 14.5 24, 12 21.5, 12 18 C 12 14.5, 14.5 11.5, 18 11.5" />
-                          <circle cx="18" cy="18" r="2.5" fill="#1E3A2B" />
+                          <circle cx="18" cy="18" r="2.5" fill="#1A241E" />
                         </svg>
                       </div>
 
-                      <h3 className="font-extrabold text-base sm:text-lg text-[#18181B] mb-1.5">
+                      <h3 className="font-extrabold text-base sm:text-lg text-[#1A241E] mb-1.5">
                         Best Quality Wood
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                         Mengutamakan kayu solid Mahoni &amp; Jati oven Nusantara
                         bersertifikasi SVLK tanpa bahan impor, tahan susut, dan
                         kokoh menahan beban berat.
@@ -324,10 +324,10 @@ export default function AboutUsPage() {
 
                     <div className="flex flex-col">
                       <div className="relative w-12 h-12 mb-4 shrink-0">
-                        <div className="absolute right-0 bottom-0 w-8 h-8 rounded-full bg-[#FAB836] opacity-95" />
+                        <div className="absolute right-0 bottom-0 w-8 h-8 rounded-full bg-[#D1FAE5] opacity-95" />
                         <svg
                           viewBox="0 0 36 36"
-                          className="relative z-10 w-11 h-11 text-[#1E3A2B]"
+                          className="relative z-10 w-11 h-11 text-[#1A241E]"
                           fill="none"
                           stroke="currentColor"
                           strokeWidth="2.2"
@@ -344,10 +344,10 @@ export default function AboutUsPage() {
                         </svg>
                       </div>
 
-                      <h3 className="font-extrabold text-base sm:text-lg text-[#18181B] mb-1.5">
+                      <h3 className="font-extrabold text-base sm:text-lg text-[#1A241E] mb-1.5">
                         Comfort-Driven Design
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                         Desain ergonomis multifungsi ramah hunian kompak dan
                         rumah urban Indonesia, memaksimalkan efisiensi ruang
                         tanpa mengorbankan kenyamanan.
@@ -356,17 +356,17 @@ export default function AboutUsPage() {
                   </div>
                 </div>
 
-                <div className="relative z-10 mt-8 pt-6 border-t border-gray-200/80 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-[#27272A]">
+                <div className="relative z-10 mt-8 pt-6 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-[#1A241E]">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#1E3A2B]" />
+                    <span className="w-2 h-2 rounded-full bg-[#1A241E]" />
                     <span>Nol Bahan Impor</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#FAB836]" />
+                    <span className="w-2 h-2 rounded-full bg-[#DB9558]" />
                     <span>Garansi Struktur 5 Tahun</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#1E3A2B]" />
+                    <span className="w-2 h-2 rounded-full bg-[#97A87A]" />
                     <span>Uji Beban 200kg</span>
                   </div>
                 </div>
@@ -380,18 +380,18 @@ export default function AboutUsPage() {
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-10 sm:mb-12">
               <div className="inline-flex items-center gap-2 mb-2">
-                <span className="w-5 h-0.5 bg-[#FAB836] rounded-full" />
-                <span className="text-xs sm:text-sm font-semibold text-[#52525B] tracking-wide">
+                <span className="w-5 h-0.5 bg-[#DB9558] rounded-full" />
+                <span className="text-xs sm:text-sm font-semibold text-[#DB9558] tracking-wide">
                   Our Team
                 </span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-[42px] font-extrabold text-[#18181B] tracking-tight leading-tight">
-                Meet <span className="text-[#1E3A2B]">Our Team</span>
+              <h2 className="text-3xl sm:text-4xl md:text-[42px] font-extrabold text-[#1A241E] tracking-tight leading-tight">
+                Meet <span className="text-[#1A241E]">Our Team</span>
               </h2>
             </div>
 
             <div className="w-full max-w-[340px] sm:max-w-[370px] mx-auto">
-              <div className="relative aspect-[4/4.8] rounded-[28px] sm:rounded-[32px] overflow-hidden bg-[#EDEDED] shadow-xs group">
+              <div className="relative aspect-[4/4.8] rounded-[28px] sm:rounded-[32px] overflow-hidden bg-[#F3F4F6] shadow-xs group">
                 <Image
                   src="/images/ceo-image.webp"
                   alt="Muhammad Arriza Risky - CEO, Furniture"
@@ -402,33 +402,33 @@ export default function AboutUsPage() {
               </div>
 
               <div className="text-center mt-4">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#18181B] tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#1A241E] tracking-tight">
                   Muhammad Arriza Risky
                 </h3>
-                <p className="text-xs sm:text-sm font-medium text-[#71717A] mt-1">
+                <p className="text-xs sm:text-sm font-medium text-[#6B7280] mt-1">
                   [ Founder &amp; CEO, Ruma Furniture ]
                 </p>
               </div>
 
-              <div className="mt-8 bg-[#FAFAFA] rounded-[24px] p-6 border border-gray-100/90 text-center shadow-2xs">
-                <p className="text-xs sm:text-sm text-[#52525B] italic leading-relaxed">
+              <div className="mt-8 bg-[#FAFAF7] rounded-[24px] p-6 border border-[#F3F4F6] text-center shadow-2xs">
+                <p className="text-xs sm:text-sm text-[#4B5563] italic leading-relaxed">
                   &ldquo;Kami percaya bahwa rumah yang nyaman dan lapang tidak
                   harus ditebus dengan furnitur impor yang mahal. Dari tangan
                   para pengrajin lokal berbakat Nusantara, lahir karya
                   berkualitas tinggi yang menjawab kebutuhan ruang nyata hunian
                   modern Indonesia.&rdquo;
                 </p>
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-gray-200/60">
-                  <span className="text-[11px] font-bold bg-white text-[#27272A] px-2.5 py-1 rounded-full border border-gray-200 shadow-2xs flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3 h-3 text-[#1E3A2B]" /> 100%
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-[#E5E7EB]">
+                  <span className="text-[11px] font-bold bg-white text-[#1A241E] px-2.5 py-1 rounded-full border border-[#E5E7EB] shadow-2xs flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3 h-3 text-[#97A87A]" /> 100%
                     Karya Lokal
                   </span>
-                  <span className="text-[11px] font-bold bg-white text-[#27272A] px-2.5 py-1 rounded-full border border-gray-200 shadow-2xs flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3 h-3 text-[#1E3A2B]" /> Tanpa
+                  <span className="text-[11px] font-bold bg-white text-[#1A241E] px-2.5 py-1 rounded-full border border-[#E5E7EB] shadow-2xs flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3 h-3 text-[#DB9558]" /> Tanpa
                     Bahan Impor
                   </span>
-                  <span className="text-[11px] font-bold bg-white text-[#27272A] px-2.5 py-1 rounded-full border border-gray-200 shadow-2xs flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3 h-3 text-[#1E3A2B]" /> Standar
+                  <span className="text-[11px] font-bold bg-white text-[#1A241E] px-2.5 py-1 rounded-full border border-[#E5E7EB] shadow-2xs flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3 h-3 text-[#97A87A]" /> Standar
                     Internasional
                   </span>
                 </div>
@@ -440,65 +440,65 @@ export default function AboutUsPage() {
         {/* 7. CRAFTSMANSHIP JOURNEY */}
         <section className="mt-20 sm:mt-28">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#18181B] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A241E] tracking-tight">
               Tahapan Pembuatan{' '}
-              <span className="text-[#1E3A2B]">Berkualitas</span>
+              <span className="text-[#DB9558]">Berkualitas</span>
             </h2>
-            <p className="mt-2 text-sm text-[#52525B]">
+            <p className="mt-2 text-sm text-[#4B5563]">
               Transparansi proses produksi dari kayu gelondongan legal hingga
               siap mempercantik hunian Anda.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 rounded-2xl bg-white border border-[#EAEAEA] flex flex-col">
-              <span className="text-2xl font-black text-[#FAB836] mb-2">
+            <div className="p-6 rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6] flex flex-col">
+              <span className="text-2xl font-black text-[#DB9558] mb-2">
                 01
               </span>
-              <h4 className="font-bold text-base text-[#18181B] mb-1.5">
+              <h4 className="font-bold text-base text-[#1A241E] mb-1.5">
                 Seleksi &amp; Oven Kiln-Dry
               </h4>
-              <p className="text-xs text-[#71717A] leading-relaxed">
+              <p className="text-xs text-[#6B7280] leading-relaxed">
                 Kayu Mahoni &amp; Jati lokal dikeringkan melalui sistem kiln-dry
                 hingga kadar air di bawah 12% agar tahan cuaca dan anti susut.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-[#EAEAEA] flex flex-col">
-              <span className="text-2xl font-black text-[#FAB836] mb-2">
+            <div className="p-6 rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6] flex flex-col">
+              <span className="text-2xl font-black text-[#97A87A] mb-2">
                 02
               </span>
-              <h4 className="font-bold text-base text-[#18181B] mb-1.5">
+              <h4 className="font-bold text-base text-[#1A241E] mb-1.5">
                 Desain Ergonomis Hemat Ruang
               </h4>
-              <p className="text-xs text-[#71717A] leading-relaxed">
+              <p className="text-xs text-[#6B7280] leading-relaxed">
                 Pemotongan presisi dengan toleransi minimal agar mekanisme lipat
                 dan fitur multifungsi beroperasi mulus selama puluhan tahun.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-[#EAEAEA] flex flex-col">
-              <span className="text-2xl font-black text-[#FAB836] mb-2">
+            <div className="p-6 rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6] flex flex-col">
+              <span className="text-2xl font-black text-[#DB9558] mb-2">
                 03
               </span>
-              <h4 className="font-bold text-base text-[#18181B] mb-1.5">
+              <h4 className="font-bold text-base text-[#1A241E] mb-1.5">
                 Sentuhan Tangan &amp; Sambungan Pasak
               </h4>
-              <p className="text-xs text-[#71717A] leading-relaxed">
+              <p className="text-xs text-[#6B7280] leading-relaxed">
                 Pengrajin menyusun konstruksi purus-pasak tradisional yang
                 terbukti lebih kokoh daripada paku biasa tanpa bahan kimia
                 berbahaya.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white border border-[#EAEAEA] flex flex-col">
-              <span className="text-2xl font-black text-[#FAB836] mb-2">
+            <div className="p-6 rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6] flex flex-col">
+              <span className="text-2xl font-black text-[#97A87A] mb-2">
                 04
               </span>
-              <h4 className="font-bold text-base text-[#18181B] mb-1.5">
+              <h4 className="font-bold text-base text-[#1A241E] mb-1.5">
                 Finishing Ramah Lingkungan &amp; QC
               </h4>
-              <p className="text-xs text-[#71717A] leading-relaxed">
+              <p className="text-xs text-[#6B7280] leading-relaxed">
                 Pelapisan cat water-based non-toxic beraroma netral, dilanjutkan
                 uji beban ganda sebelum dikemas dengan kardus daur ulang.
               </p>
@@ -507,7 +507,7 @@ export default function AboutUsPage() {
         </section>
 
         {/* 8. SERVICE PERKS BAR */}
-        <section className="mt-20 sm:mt-28 pt-10 pb-6 border-t border-[#EAEAEA]">
+        <section className="mt-20 sm:mt-28 pt-10 pb-6 border-t border-[#F3F4F6]">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-16 py-4">
             <div className="flex items-center gap-4 sm:gap-5">
               <div className="w-12 h-12 sm:w-13 sm:h-13 shrink-0 flex items-center justify-center">
@@ -517,9 +517,9 @@ export default function AboutUsPage() {
                   fill="none"
                   aria-hidden="true"
                 >
-                  <circle cx="33" cy="30" r="11.5" fill="#FAB836" />
+                  <circle cx="33" cy="30" r="11.5" fill="#FDE68A" />
                   <g
-                    stroke="#1E3A2B"
+                    stroke="#1A241E"
                     strokeWidth="2.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -534,10 +534,10 @@ export default function AboutUsPage() {
                 </svg>
               </div>
               <div>
-                <h4 className="font-bold text-base sm:text-lg text-[#18181B] leading-snug">
+                <h4 className="font-bold text-base sm:text-lg text-[#1A241E] leading-snug">
                   Free Shipping
                 </h4>
-                <p className="text-xs sm:text-sm text-[#52525B] mt-0.5 leading-normal">
+                <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5 leading-normal">
                   Bebas ongkir Jabodetabek &amp; packing kayu aman
                 </p>
               </div>
@@ -551,9 +551,9 @@ export default function AboutUsPage() {
                   fill="none"
                   aria-hidden="true"
                 >
-                  <circle cx="17" cy="31" r="11.5" fill="#FAB836" />
+                  <circle cx="17" cy="31" r="11.5" fill="#D1FAE5" />
                   <g
-                    stroke="#1E3A2B"
+                    stroke="#1A241E"
                     strokeWidth="2.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -565,17 +565,17 @@ export default function AboutUsPage() {
                       cx="34"
                       cy="23.5"
                       r="1.3"
-                      stroke="#1E3A2B"
+                      stroke="#1A241E"
                       strokeWidth="2"
                     />
                   </g>
                 </svg>
               </div>
               <div>
-                <h4 className="font-bold text-base sm:text-lg text-[#18181B] leading-snug">
+                <h4 className="font-bold text-base sm:text-lg text-[#1A241E] leading-snug">
                   Flexible Payment
                 </h4>
-                <p className="text-xs sm:text-sm text-[#52525B] mt-0.5 leading-normal">
+                <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5 leading-normal">
                   VA, QRIS, E-Wallet &amp; cicilan 0% aman
                 </p>
               </div>
@@ -589,9 +589,9 @@ export default function AboutUsPage() {
                   fill="none"
                   aria-hidden="true"
                 >
-                  <circle cx="27" cy="27" r="11.5" fill="#FAB836" />
+                  <circle cx="27" cy="27" r="11.5" fill="#FDE68A" />
                   <g
-                    stroke="#1E3A2B"
+                    stroke="#1A241E"
                     strokeWidth="2.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -603,10 +603,10 @@ export default function AboutUsPage() {
                 </svg>
               </div>
               <div>
-                <h4 className="font-bold text-base sm:text-lg text-[#18181B] leading-snug">
+                <h4 className="font-bold text-base sm:text-lg text-[#1A241E] leading-snug">
                   24×7 Support
                 </h4>
-                <p className="text-xs sm:text-sm text-[#52525B] mt-0.5 leading-normal">
+                <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5 leading-normal">
                   Konsultasi dimensi &amp; garansi purna jual responsif
                 </p>
               </div>
@@ -615,30 +615,30 @@ export default function AboutUsPage() {
         </section>
 
         {/* 9. CALL TO ACTION */}
-        <section className="mt-14 mb-8 bg-gradient-to-br from-[#1E3A2B] to-[#14271D] rounded-[32px] p-8 sm:p-12 text-center text-white relative overflow-hidden shadow-lg">
-          <div className="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-[#FAB836]/10 blur-2xl pointer-events-none" />
+        <section className="mt-14 mb-8 bg-gradient-to-br from-[#1A241E] to-[#111914] rounded-[32px] p-8 sm:p-12 text-center text-white relative overflow-hidden shadow-lg border border-[#1F2937]">
+          <div className="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-[#DB9558]/15 blur-2xl pointer-events-none" />
           <div className="relative z-10 max-w-2xl mx-auto">
-            <span className="text-[#FAB836] font-bold text-xs uppercase tracking-widest mb-2 inline-block">
+            <span className="text-[#DB9558] font-bold text-xs uppercase tracking-widest mb-2 inline-block">
               Ruma Smart Living
             </span>
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
               Siap Menghadirkan Furnitur Berkualitas di Rumah Anda?
             </h3>
-            <p className="text-white/80 text-sm sm:text-base mb-8">
+            <p className="text-[#D1D5DB] text-sm sm:text-base mb-8">
               Jelajahi beragam katalog furnitur hemat ruang buatan tangan
               pengrajin lokal Indonesia bergaransi 5 tahun.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 href="/catalog"
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#FAB836] text-[#18181B] font-bold text-sm rounded-full hover:bg-[#FDBA2D] transition-colors shadow-md flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#DB9558] text-white font-bold text-sm rounded-full hover:bg-[#DB9558]/90 transition-colors shadow-md flex items-center justify-center gap-2"
               >
                 <span>Lihat Katalog Furnitur</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/blog"
-                className="w-full sm:w-auto px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-full transition-colors border border-white/20 text-center"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#1F2937] hover:bg-[#1F2937]/80 text-white font-bold text-sm rounded-full transition-colors border border-[#4B5563] text-center"
               >
                 <span>Baca Artikel &amp; Desain Blog</span>
               </Link>

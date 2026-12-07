@@ -318,10 +318,10 @@ export function ProductFormModal({
       aria-label={titleByMode[modalState.mode]}
     >
       <div
-        className="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-gray-100 max-h-[92vh] flex flex-col"
+        className="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-[#F3F4F6] max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#1E3A2B] text-white p-5 sm:px-7 flex items-center justify-between gap-4">
+        <div className="bg-[#1A241E] text-white p-5 sm:px-7 flex items-center justify-between gap-4">
           <h3 className="font-bold text-base sm:text-lg truncate">
             {titleByMode[modalState.mode]}
           </h3>
@@ -353,13 +353,13 @@ export function ProductFormModal({
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Kategori
                   </label>
                   <select
                     value={categoryId}
                     onChange={(e) => setCategoryId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs sm:text-sm"
                   >
                     {categories.map((cat) => (
                       <option key={cat.id} value={cat.id}>
@@ -370,7 +370,7 @@ export function ProductFormModal({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Tipe Ruangan
                   </label>
                   <input
@@ -378,14 +378,14 @@ export function ProductFormModal({
                     value={roomType}
                     onChange={(e) => setRoomType(e.target.value)}
                     placeholder="Living Room / Office / Bedroom"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs sm:text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Nama Produk *
                   </label>
                   <input
@@ -394,12 +394,12 @@ export function ProductFormModal({
                     minLength={3}
                     value={name}
                     onChange={(e) => handleNameChange(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs sm:text-sm"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Slug URL *
                   </label>
                   <input
@@ -410,25 +410,25 @@ export function ProductFormModal({
                       setSlugTouched(true);
                       setSlug(e.target.value);
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 font-mono text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] font-mono text-xs"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="block font-bold text-gray-800 text-xs">
+                <label className="block font-bold text-[#1A241E] text-xs">
                   Tagline Singkat
                 </label>
                 <input
                   type="text"
                   value={tagline}
                   onChange={(e) => setTagline(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs sm:text-sm"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block font-bold text-gray-800 text-xs">
+                <label className="block font-bold text-[#1A241E] text-xs">
                   Deskripsi Produk * (min. 10 karakter)
                 </label>
                 <textarea
@@ -437,13 +437,13 @@ export function ProductFormModal({
                   minLength={10}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs sm:text-sm resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Harga Dasar (Rp) *
                   </label>
                   <input
@@ -452,12 +452,12 @@ export function ProductFormModal({
                     min={1000}
                     value={basePrice}
                     onChange={(e) => setBasePrice(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs sm:text-sm"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Harga Coret (Opsional)
                   </label>
                   <input
@@ -465,12 +465,12 @@ export function ProductFormModal({
                     min={1000}
                     value={originalPrice}
                     onChange={(e) => setOriginalPrice(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs sm:text-sm"
                   />
                 </div>
 
                 <div className="space-y-1 col-span-2 sm:col-span-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Biaya Jasa Rakit (Rp)
                   </label>
                   <input
@@ -479,18 +479,18 @@ export function ProductFormModal({
                     disabled={!assemblyAvailable}
                     value={assemblyFee}
                     onChange={(e) => setAssemblyFee(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm disabled:bg-gray-100"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs sm:text-sm disabled:bg-[#F3F4F6]"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-4 pt-1 text-xs font-semibold text-gray-700">
+              <div className="flex flex-wrap gap-4 pt-1 text-xs font-semibold text-[#4B5563]">
                 <label className="inline-flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={isActive}
                     onChange={(e) => setIsActive(e.target.checked)}
-                    className="accent-[#1E3A2B] w-4 h-4"
+                    className="accent-[#1A241E] w-4 h-4"
                   />
                   <span>Tampilkan di Katalog (Aktif)</span>
                 </label>
@@ -500,7 +500,7 @@ export function ProductFormModal({
                     type="checkbox"
                     checked={isSpaceSaver}
                     onChange={(e) => setIsSpaceSaver(e.target.checked)}
-                    className="accent-[#1E3A2B] w-4 h-4"
+                    className="accent-[#1A241E] w-4 h-4"
                   />
                   <span>Space Saver</span>
                 </label>
@@ -510,7 +510,7 @@ export function ProductFormModal({
                     type="checkbox"
                     checked={isBestSeller}
                     onChange={(e) => setIsBestSeller(e.target.checked)}
-                    className="accent-[#1E3A2B] w-4 h-4"
+                    className="accent-[#1A241E] w-4 h-4"
                   />
                   <span>Best Seller</span>
                 </label>
@@ -520,7 +520,7 @@ export function ProductFormModal({
                     type="checkbox"
                     checked={assemblyAvailable}
                     onChange={(e) => setAssemblyAvailable(e.target.checked)}
-                    className="accent-[#1E3A2B] w-4 h-4"
+                    className="accent-[#1A241E] w-4 h-4"
                   />
                   <span>Jasa Rakit Tersedia</span>
                 </label>
@@ -529,8 +529,8 @@ export function ProductFormModal({
           )}
 
           {modalState.mode !== 'edit_product' && (
-            <div className="space-y-4 pt-2 border-t border-gray-100">
-              <h4 className="font-bold text-gray-900 text-xs uppercase tracking-wider">
+            <div className="space-y-4 pt-2 border-t border-[#F3F4F6]">
+              <h4 className="font-bold text-[#1A241E] text-xs uppercase tracking-wider">
                 {modalState.mode === 'create_product'
                   ? 'Varian SKU Pertama'
                   : 'Detail Varian SKU'}
@@ -538,7 +538,7 @@ export function ProductFormModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Kode SKU *
                   </label>
                   <input
@@ -547,12 +547,12 @@ export function ProductFormModal({
                     value={sku}
                     onChange={(e) => setSku(e.target.value.toUpperCase())}
                     placeholder="RK-NEW-OAK-01"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 font-mono text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] font-mono text-xs"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Warna *
                   </label>
                   <input
@@ -560,12 +560,12 @@ export function ProductFormModal({
                     required
                     value={colorName}
                     onChange={(e) => setColorName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Hex Warna *
                   </label>
                   <div className="flex items-center gap-2">
@@ -573,14 +573,14 @@ export function ProductFormModal({
                       type="color"
                       value={/^#[0-9A-Fa-f]{6}$/.test(colorHex) ? colorHex : '#C8A97E'}
                       onChange={(e) => setColorHex(e.target.value.toUpperCase())}
-                      className="w-10 h-10 rounded-lg border border-gray-200 cursor-pointer shrink-0"
+                      className="w-10 h-10 rounded-lg border border-[#E5E7EB] cursor-pointer shrink-0"
                     />
                     <input
                       type="text"
                       required
                       value={colorHex}
                       onChange={(e) => setColorHex(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-gray-200 font-mono text-xs"
+                      className="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] font-mono text-xs"
                     />
                   </div>
                 </div>
@@ -588,7 +588,7 @@ export function ProductFormModal({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Material *
                   </label>
                   <input
@@ -596,12 +596,12 @@ export function ProductFormModal({
                     required
                     value={materialName}
                     onChange={(e) => setMaterialName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Harga SKU (Rp) *
                   </label>
                   <input
@@ -610,12 +610,12 @@ export function ProductFormModal({
                     min={1000}
                     value={variantPrice}
                     onChange={(e) => setVariantPrice(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Stok *
                   </label>
                   <input
@@ -624,14 +624,14 @@ export function ProductFormModal({
                     min={0}
                     value={stock}
                     onChange={(e) => setStock(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Panjang (cm)
                   </label>
                   <input
@@ -641,11 +641,11 @@ export function ProductFormModal({
                     max={500}
                     value={lengthCm}
                     onChange={(e) => setLengthCm(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Lebar (cm)
                   </label>
                   <input
@@ -655,11 +655,11 @@ export function ProductFormModal({
                     max={500}
                     value={widthCm}
                     onChange={(e) => setWidthCm(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Tinggi (cm)
                   </label>
                   <input
@@ -669,11 +669,11 @@ export function ProductFormModal({
                     max={500}
                     value={heightCm}
                     onChange={(e) => setHeightCm(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block font-bold text-gray-800 text-xs">
+                  <label className="block font-bold text-[#1A241E] text-xs">
                     Berat (gram)
                   </label>
                   <input
@@ -683,18 +683,18 @@ export function ProductFormModal({
                     max={500000}
                     value={weightGram}
                     onChange={(e) => setWeightGram(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] text-xs"
                   />
                 </div>
               </div>
 
               {/* Photo Upload to `product-media` */}
               <div className="space-y-2">
-                <label className="block font-bold text-gray-800 text-xs">
+                <label className="block font-bold text-[#1A241E] text-xs">
                   Foto Varian (Bucket <code>product-media</code> / Path Lokal) *
                 </label>
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="w-16 h-16 rounded-xl border border-gray-200 bg-gray-50 overflow-hidden relative shrink-0">
+                  <div className="w-16 h-16 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] overflow-hidden relative shrink-0">
                     {imageUrl && (
                       <ImageWithSkeleton
                         src={imageUrl}
@@ -711,18 +711,18 @@ export function ProductFormModal({
                       required
                       value={imageUrl}
                       onChange={(e) => setImageUrl(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-xl border border-gray-200 font-mono text-[11px]"
+                      className="w-full px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] text-[#1A241E] font-mono text-[11px]"
                     />
                     <button
                       type="button"
                       disabled={isUploadingImage}
                       onClick={() => fileInputRef.current?.click()}
-                      className="px-3.5 py-1.5 rounded-full border border-gray-300 bg-[#F7F8FA] hover:bg-white text-xs font-semibold text-gray-800 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      className="px-3.5 py-1.5 rounded-full border border-[#E5E7EB] bg-[#FCFBF8] hover:bg-white text-xs font-semibold text-[#1A241E] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       {isUploadingImage ? (
-                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1E3A2B]" />
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#DB9558]" />
                       ) : (
-                        <Upload className="w-3.5 h-3.5 text-[#1E3A2B]" />
+                        <Upload className="w-3.5 h-3.5 text-[#DB9558]" />
                       )}
                       <span>
                         {isUploadingImage
@@ -744,19 +744,19 @@ export function ProductFormModal({
             </div>
           )}
 
-          <div className="pt-3 border-t border-gray-100 flex items-center justify-end gap-2.5">
+          <div className="pt-3 border-t border-[#F3F4F6] flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-full border border-gray-200 hover:bg-gray-50 text-gray-700 font-semibold text-xs cursor-pointer"
+              className="px-5 py-2.5 rounded-full border border-[#E5E7EB] hover:bg-[#FCFBF8] text-[#4B5563] font-semibold text-xs cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={isSubmitting || isUploadingImage}
-              className="px-6 py-2.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white font-semibold text-xs inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-xs inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>{isSubmitting ? 'Menyimpan...' : 'Simpan Perubahan'}</span>

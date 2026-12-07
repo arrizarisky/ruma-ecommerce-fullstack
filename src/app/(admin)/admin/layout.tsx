@@ -36,19 +36,19 @@ export default async function AdminLayout({
     (user.email ? user.email.split('@')[0] : 'Admin RUMA');
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F8FA] text-[#222222]">
+    <div className="min-h-screen flex flex-col bg-[#FAFAF7] text-[#1A241E]">
       {/* Top Admin Bar */}
-      <header className="sticky top-0 z-40 bg-white border-b border-[#EAEAEA] shadow-2xs">
+      <header className="sticky top-0 z-40 bg-white border-b border-[#F3F4F6] shadow-2xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link
               href="/admin/shipments"
               className="flex items-center gap-2.5 group"
             >
-              <span className="font-brand font-black text-2xl tracking-tight text-[#18181B]">
-                Ruma<span className="text-[#FAB836]">.</span>
+              <span className="font-brand font-black text-2xl tracking-tight text-[#1A241E]">
+                Ruma<span className="text-[#DB9558]">.</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1E3A2B] text-white">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1A241E] text-white">
                 Admin Panel
               </span>
             </Link>
@@ -57,14 +57,14 @@ export default async function AdminLayout({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F7F8FA] border border-gray-200 text-xs">
-              <PackageCheck className="w-3.5 h-3.5 text-[#7A907C]" />
-              <span className="font-semibold text-gray-800">{adminName}</span>
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FCFBF8] border border-[#E5E7EB] text-xs">
+              <PackageCheck className="w-3.5 h-3.5 text-[#97A87A]" />
+              <span className="font-semibold text-[#1A241E]">{adminName}</span>
             </div>
 
             <Link
               href="/account"
-              className="px-3 py-1.5 rounded-full border border-gray-200 hover:bg-gray-50 text-gray-700 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 rounded-full border border-[#E5E7EB] hover:bg-[#FCFBF8] text-[#4B5563] hover:text-[#1A241E] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
             >
               <User className="w-3.5 h-3.5" />
               <span>Akun</span>
@@ -72,9 +72,9 @@ export default async function AdminLayout({
 
             <Link
               href="/"
-              className="px-3.5 py-1.5 rounded-full bg-[#1E3A2B] hover:bg-[#284E3A] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-1.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-3.5 h-3.5 text-[#DB9558]" />
               <span>Ke Toko</span>
             </Link>
           </div>
