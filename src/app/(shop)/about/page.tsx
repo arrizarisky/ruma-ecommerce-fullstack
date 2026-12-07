@@ -412,11 +412,8 @@ export default function AboutUsPage() {
 
               <div className="mt-8 bg-[#FAFAF7] rounded-[24px] p-6 border border-[#F3F4F6] text-center shadow-2xs">
                 <p className="text-xs sm:text-sm text-[#4B5563] italic leading-relaxed">
-                  &ldquo;Kami percaya bahwa rumah yang nyaman dan lapang tidak
-                  harus ditebus dengan furnitur impor yang mahal. Dari tangan
-                  para pengrajin lokal berbakat Nusantara, lahir karya
-                  berkualitas tinggi yang menjawab kebutuhan ruang nyata hunian
-                  modern Indonesia.&rdquo;
+                  &ldquo;Apik tanpa impor. Berkualitas sepenuh hati.
+                  Karya pengrajin lokal untuk rumah anda.&rdquo;
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-[#E5E7EB]">
                   <span className="text-[11px] font-bold bg-white text-[#1A241E] px-2.5 py-1 rounded-full border border-[#E5E7EB] shadow-2xs flex items-center gap-1.5">

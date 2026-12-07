@@ -1033,7 +1033,7 @@ export function MoodboardCanvas({
   };
 
   return (
-    <div className="max-w-[1600px] mx-auto px-2.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-5">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-6 space-y-4 sm:space-y-5">
       {/* Header Banner + DB Controls */}
       <div className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#F3F4F6] space-y-3 sm:space-y-4 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
@@ -1378,7 +1378,7 @@ export function MoodboardCanvas({
           className={
             isFullscreen
               ? 'flex-1 min-h-0 flex flex-col p-2 sm:p-3 overflow-hidden'
-              : 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] gap-4 sm:gap-5 xl:gap-6 items-start max-w-[1600px] mx-auto'
+              : 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px] gap-4 sm:gap-5 xl:gap-6 items-start w-full'
           }
         >
           {/* Left / Fullscreen: Spacious Interactive Canvas */}
