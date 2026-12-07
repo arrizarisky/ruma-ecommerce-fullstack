@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Box, ShieldAlert, Truck } from 'lucide-react';
+import { Box, ShieldAlert, Sofa, Truck } from 'lucide-react';
 
 const ADMIN_NAV_ITEMS = [
   {
@@ -16,6 +16,12 @@ const ADMIN_NAV_ITEMS = [
     label: 'Produk & Varian',
     shortLabel: 'Produk',
     icon: Box,
+  },
+  {
+    href: '/admin/rooms',
+    label: 'Shop by Room',
+    shortLabel: 'Shop by Room',
+    icon: Sofa,
   },
   {
     href: '/admin/claims',

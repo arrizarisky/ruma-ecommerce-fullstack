@@ -14,6 +14,8 @@ const ALLOWED_ADMIN_IMPORTERS = new Set([
   'src/app/api/admin/shipments/route.ts',
   'src/app/api/admin/products/route.ts',
   'src/app/api/admin/claims/route.ts',
+  'src/app/api/admin/rooms/route.ts',
+  'src/app/api/admin/rooms/[id]/route.ts',
 ]);
 
 const ALLOWED_NEXT_PUBLIC_VARS = new Set([

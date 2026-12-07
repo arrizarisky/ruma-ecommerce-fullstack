@@ -84,10 +84,13 @@ export interface CatalogProduct {
 export interface RoomHotspotItem {
   id: string;
   roomId: string;
+  roomSceneId: string;
   productId: string;
+  variantId: string | null;
   defaultVariantId: string | null;
   xPercent: number;
   yPercent: number;
+  sortOrder: number;
   note: string | null;
   product: CatalogProduct | null;
   variant: CatalogVariant | null;
@@ -96,11 +99,16 @@ export interface RoomHotspotItem {
 export interface RoomWithHotspots {
   id: string;
   name: string;
+  title: string;
+  subtitle: string;
   slug: string;
   roomType: string;
   dimensionsLabel: string;
   description: string;
   coverImageUrl: string;
+  imageUrl: string;
+  bundleDiscountPercent: number;
+  sortOrder: number;
   hotspots: RoomHotspotItem[];
 }
 

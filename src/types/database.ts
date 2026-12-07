@@ -675,29 +675,41 @@ export type Database = {
       };
       room_hotspots: {
         Row: {
+          created_at: string;
           default_variant_id: string | null;
           id: string;
           note: string | null;
           product_id: string;
-          room_id: string;
+          room_id: string | null;
+          room_scene_id: string;
+          sort_order: number;
+          variant_id: string | null;
           x_percent: number;
           y_percent: number;
         };
         Insert: {
+          created_at?: string;
           default_variant_id?: string | null;
           id?: string;
           note?: string | null;
           product_id: string;
-          room_id: string;
+          room_id?: string | null;
+          room_scene_id: string;
+          sort_order?: number;
+          variant_id?: string | null;
           x_percent: number;
           y_percent: number;
         };
         Update: {
+          created_at?: string;
           default_variant_id?: string | null;
           id?: string;
           note?: string | null;
           product_id?: string;
-          room_id?: string;
+          room_id?: string | null;
+          room_scene_id?: string;
+          sort_order?: number;
+          variant_id?: string | null;
           x_percent?: number;
           y_percent?: number;
         };
@@ -723,7 +735,66 @@ export type Database = {
             referencedRelation: 'rooms';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'room_hotspots_room_scene_id_fkey';
+            columns: ['room_scene_id'];
+            isOneToOne: false;
+            referencedRelation: 'room_scenes';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'room_hotspots_variant_id_fkey';
+            columns: ['variant_id'];
+            isOneToOne: false;
+            referencedRelation: 'product_variants';
+            referencedColumns: ['id'];
+          },
         ];
+      };
+      room_scenes: {
+        Row: {
+          bundle_discount_percent: number;
+          created_at: string;
+          description: string;
+          dimensions_label: string;
+          id: string;
+          image_url: string;
+          is_active: boolean;
+          slug: string;
+          sort_order: number;
+          subtitle: string;
+          title: string;
+          updated_at: string;
+        };
+        Insert: {
+          bundle_discount_percent?: number;
+          created_at?: string;
+          description?: string;
+          dimensions_label?: string;
+          id?: string;
+          image_url: string;
+          is_active?: boolean;
+          slug?: string;
+          sort_order?: number;
+          subtitle: string;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          bundle_discount_percent?: number;
+          created_at?: string;
+          description?: string;
+          dimensions_label?: string;
+          id?: string;
+          image_url?: string;
+          is_active?: boolean;
+          slug?: string;
+          sort_order?: number;
+          subtitle?: string;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
       };
       rooms: {
         Row: {

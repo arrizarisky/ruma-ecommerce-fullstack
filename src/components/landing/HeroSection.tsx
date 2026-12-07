@@ -27,11 +27,19 @@ const CUSTOMER_AVATARS = [
 ];
 
 export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
+  const [prevRooms, setPrevRooms] = useState<RoomWithHotspots[]>(rooms);
   const [roomsQueue, setRoomsQueue] = useState<RoomWithHotspots[]>(rooms);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [offsetPx, setOffsetPx] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+
+  if (prevRooms !== rooms) {
+    setPrevRooms(rooms);
+    setRoomsQueue(rooms);
+    setIsTransitioning(false);
+    setOffsetPx(0);
+  }
 
   const handleNextRoom = useCallback(() => {
     if (isTransitioning || roomsQueue.length <= 1) return;
@@ -275,7 +283,7 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
                       {room.roomType}
                     </h3>
                     <p className="text-[10px] text-[#6B7280] font-medium truncate">
-                      {room.dimensionsLabel}
+                      {room.dimensionsLabel || `${room.hotspots.length} Produk`}
                     </p>
                   </div>
 
@@ -392,7 +400,9 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
                           {room.roomType}
                         </h3>
                         <p className="text-xs sm:text-sm text-[#6B7280] font-medium mt-0.5 truncate">
-                          {room.dimensionsLabel} • {room.hotspots.length} Produk
+                          {room.dimensionsLabel
+                            ? `${room.dimensionsLabel} • ${room.hotspots.length} Produk`
+                            : `${room.hotspots.length} Produk Terkurasi`}
                         </p>
                       </div>
 

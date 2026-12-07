@@ -31,12 +31,23 @@ export function ShopByRoomModal({
   onClose,
 }: ShopByRoomModalProps) {
   const { addItem, addItemsBatch, mutatingVariantIds } = useCart();
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+  const [prevInitialSlug, setPrevInitialSlug] = useState(initialRoomSlug);
   const [selectedSlug, setSelectedSlug] = useState<string>(
     initialRoomSlug || rooms[0]?.slug || 'studio'
   );
   const [activeHotspotId, setActiveHotspotId] = useState<string | null>(null);
   const [hoveredHotspotId, setHoveredHotspotId] = useState<string | null>(null);
   const [currency, setCurrency] = useState<'IDR' | 'USD'>('IDR');
+
+  if (prevIsOpen !== isOpen || prevInitialSlug !== initialRoomSlug) {
+    setPrevIsOpen(isOpen);
+    setPrevInitialSlug(initialRoomSlug);
+    if (isOpen && initialRoomSlug) {
+      setSelectedSlug(initialRoomSlug);
+      setActiveHotspotId(null);
+    }
+  }
 
   const activeScene = useMemo(() => {
     return rooms.find((r) => r.slug === selectedSlug) ?? rooms[0] ?? null;
@@ -51,12 +62,18 @@ export function ShopByRoomModal({
   const activeHotspot =
     sceneHotspots.find((h) => h.id === activeHotspotId) ?? null;
 
+  const discountPercent = activeScene.bundleDiscountPercent ?? 10;
   const totalBundleIdr = sceneHotspots.reduce(
     (sum, item) => sum + (item.variant?.price ?? item.product.basePrice),
     0
   );
-  const bundleDiscountIdr = Math.round(totalBundleIdr * 0.1);
+  const bundleDiscountIdr = Math.round(
+    totalBundleIdr * (discountPercent / 100)
+  );
   const finalBundleIdr = totalBundleIdr - bundleDiscountIdr;
+  const availableBundleItems = sceneHotspots.filter(
+    (h) => (h.variant ?? h.product.defaultVariant).stock > 0
+  );
 
   const formatPrice = (priceIdr: number) => {
     if (currency === 'USD') {
@@ -374,7 +391,8 @@ export function ShopByRoomModal({
                   {activeScene.name}
                 </h3>
                 <p className="text-sm text-[#4B5563] leading-relaxed">
-                  {activeScene.description}
+                  {activeScene.description ||
+                    'Tata letak ruang kompak terkurasi dengan kombinasi furnitur multifungsi RUMA.'}
                 </p>
 
                 <div className="pt-4 border-t border-[#F3F4F6] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
@@ -383,7 +401,7 @@ export function ShopByRoomModal({
                       Dimensi Ruang
                     </span>
                     <span className="font-bold text-[#1A241E]">
-                      {activeScene.dimensionsLabel}
+                      {activeScene.dimensionsLabel || 'Ruang Kompak'}
                     </span>
                   </div>
                   <div className="space-y-1 bg-[#FCFBF8] border border-[#F3F4F6] p-3.5 rounded-2xl">
@@ -399,7 +417,9 @@ export function ShopByRoomModal({
                       Benefit Paket
                     </span>
                     <span className="font-bold text-[#97A87A]">
-                      Diskon Bundle 10%
+                      {discountPercent > 0
+                        ? `Diskon Bundle ${discountPercent}%`
+                        : 'Paket Ruang Terkurasi'}
                     </span>
                   </div>
                 </div>
@@ -413,12 +433,19 @@ export function ShopByRoomModal({
                   <h3 className="font-bold text-base text-[#1A241E]">
                     Furnitur Terpasang ({sceneHotspots.length})
                   </h3>
-                  <span className="text-xs font-bold text-[#97A87A] bg-[#ECFDF5] px-2.5 py-1 rounded-full border border-[#D1FAE5]">
-                    Hemat 10%
-                  </span>
+                  {discountPercent > 0 && (
+                    <span className="text-xs font-bold text-[#97A87A] bg-[#ECFDF5] px-2.5 py-1 rounded-full border border-[#D1FAE5]">
+                      Hemat {discountPercent}%
+                    </span>
+                  )}
                 </div>
 
-                <div className="space-y-3.5">
+                {sceneHotspots.length === 0 ? (
+                  <div className="p-6 rounded-2xl bg-[#FCFBF8] border border-dashed border-[#E5E7EB] text-center text-xs text-[#6B7280]">
+                    Belum ada produk terpasang pada inspirasi ruangan ini.
+                  </div>
+                ) : (
+                  <div className="space-y-3.5">
                   {sceneHotspots.map((item, idx) => {
                     const isHighlighted =
                       hoveredHotspotId === item.id ||
@@ -493,19 +520,26 @@ export function ShopByRoomModal({
                       </div>
                     );
                   })}
-                </div>
+                  </div>
+                )}
 
                 {/* Bundle Summary Box */}
                 <div className="p-5 rounded-2xl bg-[#FCF9EA] border border-[#FDE68A]/70 space-y-4">
                   <div className="space-y-2 text-xs">
                     <div className="flex justify-between text-[#6B7280]">
                       <span>Total Eceran ({sceneHotspots.length} item):</span>
-                      <span className="line-through font-medium">
+                      <span
+                        className={
+                          discountPercent > 0
+                            ? 'line-through font-medium'
+                            : 'font-medium'
+                        }
+                      >
                         {formatPrice(totalBundleIdr)}
                       </span>
                     </div>
                     <div className="flex justify-between text-[#97A87A] font-medium">
-                      <span>Diskon Paket Ruangan (10%):</span>
+                      <span>Diskon Paket Ruangan ({discountPercent}%):</span>
                       <span className="font-bold">
                         -{formatPrice(bundleDiscountIdr)}
                       </span>
@@ -523,18 +557,14 @@ export function ShopByRoomModal({
                   <button
                     type="button"
                     id="buy-room-bundle-btn"
+                    disabled={availableBundleItems.length === 0}
                     onClick={async () => {
-                      const bundleItems = sceneHotspots
-                        .filter(
-                          (h) =>
-                            (h.variant ?? h.product.defaultVariant).stock > 0
-                        )
-                        .map((h) => ({
-                          variantId: (h.variant ?? h.product.defaultVariant).id,
-                          quantity: 1,
-                          includeAssembly: false,
-                          productName: h.product.name,
-                        }));
+                      const bundleItems = availableBundleItems.map((h) => ({
+                        variantId: (h.variant ?? h.product.defaultVariant).id,
+                        quantity: 1,
+                        includeAssembly: false,
+                        productName: h.product.name,
+                      }));
 
                       const res = await addItemsBatch(bundleItems, {
                         label: `Paket "${activeScene.name}"`,
@@ -544,7 +574,7 @@ export function ShopByRoomModal({
                         onClose();
                       }
                     }}
-                    className="w-full py-3.5 px-6 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer group"
+                    className="w-full py-3.5 px-6 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer group disabled:opacity-45 disabled:cursor-not-allowed"
                   >
                     <ShoppingBag className="w-4 h-4 text-[#DB9558]" />
                     <span>Beli Seluruh Paket</span>

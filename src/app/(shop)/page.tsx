@@ -3,7 +3,7 @@ import { LandingView } from '@/components/landing/LandingView';
 import { getPublishedBlogPosts } from '@/lib/queries/blog';
 import { getAllActiveProducts } from '@/lib/queries/products';
 import { getSmartRecommendations } from '@/lib/queries/recommendations';
-import { getActiveRooms } from '@/lib/queries/rooms';
+import { getActiveRoomScenes } from '@/lib/queries/rooms';
 import {
   cleanSearchParams,
   homeSearchParamsSchema,
@@ -28,7 +28,7 @@ export default async function HomePage(props: PageProps<'/'>) {
 
   const [products, rooms, recommendations, blogPosts] = await Promise.all([
     getAllActiveProducts(),
-    getActiveRooms(),
+    getActiveRoomScenes(),
     getSmartRecommendations(),
     getPublishedBlogPosts({ limit: 3 }),
   ]);
