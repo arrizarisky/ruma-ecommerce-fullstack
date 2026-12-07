@@ -16,6 +16,8 @@ const ALLOWED_ADMIN_IMPORTERS = new Set([
   'src/app/api/admin/claims/route.ts',
   'src/app/api/admin/rooms/route.ts',
   'src/app/api/admin/rooms/[id]/route.ts',
+  'src/app/api/admin/blog/route.ts',
+  'src/app/api/admin/blog/[id]/route.ts',
 ]);
 
 const ALLOWED_NEXT_PUBLIC_VARS = new Set([
@@ -92,9 +94,11 @@ async function main() {
   assert.equal(
     adminImporters.length,
     ALLOWED_ADMIN_IMPORTERS.size,
-    'Expected all 6 allowlisted routes to import admin client'
+    `Expected all ${ALLOWED_ADMIN_IMPORTERS.size} allowlisted routes to import admin client`
   );
-  console.log('PASS 2: supabase/admin.ts strictly limited to 6 allowlisted routes');
+  console.log(
+    `PASS 2: supabase/admin.ts strictly limited to ${ALLOWED_ADMIN_IMPORTERS.size} allowlisted routes`
+  );
 
   // 3. Verify 0 localStorage/sessionStorage/authStorage/dangerouslySetInnerHTML/eval
   const forbiddenPatterns: { label: string; regex: RegExp }[] = [

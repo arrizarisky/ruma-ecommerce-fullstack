@@ -15,6 +15,7 @@ import { useWishlist } from '@/components/account/WishlistContext';
 import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate, formatRupiah } from '@/lib/formatters';
+import { isNextConfiguredImageSrc } from '@/lib/image-src';
 import {
   parseBlogMarkdown,
   parseInlineFormatting,
@@ -24,17 +25,11 @@ import type { BlogPostDetail, BlogPostSummary } from '@/types/catalog';
 interface BlogArticleViewProps {
   post: BlogPostDetail;
   otherPosts: BlogPostSummary[];
+  categories: string[];
 }
 
 const AUTHOR_AVATAR =
   'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80';
-
-const EDITORIAL_CATEGORIES = [
-  'Sofa',
-  'Materials',
-  'Design',
-  'Space Saving',
-];
 
 function FormattedText({ text }: { text: string }) {
   const segments = parseInlineFormatting(text);
@@ -53,15 +48,25 @@ function FormattedText({ text }: { text: string }) {
   );
 }
 
-export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
+export function BlogArticleView({
+  post,
+  otherPosts,
+  categories,
+}: BlogArticleViewProps) {
   const { isWishlisted, toggleWishlist } = useWishlist();
   const { addItem, mutatingVariantIds } = useCart();
   const [copiedLink, setCopiedLink] = useState(false);
 
   const parsed = parseBlogMarkdown(post.contentMarkdown);
-  const firstChar = parsed.intro.charAt(0) || post.title.charAt(0) || 'R';
-  const introRest = parsed.intro.slice(1);
+  const firstIntroParagraph = parsed.introParagraphs[0] ?? '';
+  const extraIntroParagraphs = parsed.introParagraphs.slice(1);
+  const firstChar = firstIntroParagraph.charAt(0) || post.title.charAt(0) || 'R';
+  const introRest = firstIntroParagraph.slice(1);
   const alsoRead = otherPosts[0] ?? null;
+  const canOptimizeCover = isNextConfiguredImageSrc(post.coverImageUrl);
+  const sidebarCategories = categories.includes(post.category)
+    ? categories
+    : [post.category, ...categories];
 
   const handleCopyLink = () => {
     navigator.clipboard?.writeText(window.location.href);
@@ -133,6 +138,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
               src={post.coverImageUrl}
               alt={post.title}
               fill
+              unoptimized={!canOptimizeCover}
               preload
               sizes="(max-width: 1152px) 100vw, 1152px"
               className="object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
@@ -220,16 +226,45 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
 
           {/* Center Main Content */}
           <div className="lg:col-span-7 space-y-8">
-            {/* Drop-cap Intro */}
-            {parsed.intro && (
-              <div className="text-[#4B5563] leading-relaxed text-sm sm:text-base">
-                <div className="float-left mr-3 mb-1 w-9 h-9 rounded-full bg-[#FCF9EA] border border-[#FDE68A] text-[#DB9558] font-black text-xl flex items-center justify-center shadow-xs select-none">
-                  {firstChar.toUpperCase()}
+            {/* Drop-cap Intro & Supporting Intro Paragraphs */}
+            {firstIntroParagraph && (
+              <div className="space-y-4">
+                <div className="text-[#4B5563] leading-relaxed text-sm sm:text-base">
+                  <div className="float-left mr-3 mb-1 w-9 h-9 rounded-full bg-[#FCF9EA] border border-[#FDE68A] text-[#DB9558] font-black text-xl flex items-center justify-center shadow-xs select-none">
+                    {firstChar.toUpperCase()}
+                  </div>
+                  <p className="inline">
+                    <FormattedText text={introRest} />
+                  </p>
                 </div>
-                <p className="inline">
-                  <FormattedText text={introRest} />
-                </p>
+
+                {extraIntroParagraphs.map((paragraph, idx) => (
+                  <p
+                    key={`intro-p-${idx}`}
+                    className="text-[#4B5563] text-sm sm:text-base leading-relaxed clear-both"
+                  >
+                    <FormattedText text={paragraph} />
+                  </p>
+                ))}
               </div>
+            )}
+
+            {parsed.introBullets.length > 0 && (
+              <ul className="space-y-3.5 pt-1">
+                {parsed.introBullets.map((tip, tIdx) => (
+                  <li
+                    key={`intro-bullet-${tIdx}`}
+                    className="flex items-start gap-3 text-[#4B5563] text-sm sm:text-base leading-relaxed"
+                  >
+                    <div className="w-4 h-4 rounded-full bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-center shrink-0 mt-1">
+                      <div className="w-2 h-2 rounded-full bg-[#DB9558]" />
+                    </div>
+                    <span>
+                      <FormattedText text={tip} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
             )}
 
             {/* Dynamic Markdown Sections */}
@@ -239,32 +274,45 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                   {sec.title}
                 </h3>
 
-                {sec.paragraphs.map((p, pIdx) => (
-                  <p
-                    key={pIdx}
-                    className="text-[#4B5563] text-sm sm:text-base leading-relaxed"
-                  >
-                    <FormattedText text={p} />
-                  </p>
-                ))}
-
-                {sec.bullets.length > 0 && (
-                  <ul className="space-y-3.5 pt-1">
-                    {sec.bullets.map((tip, tIdx) => (
-                      <li
-                        key={tIdx}
-                        className="flex items-start gap-3 text-[#4B5563] text-sm sm:text-base leading-relaxed"
+                {sec.blocks.map((block, bIdx) => {
+                  if (block.type === 'subheading') {
+                    return (
+                      <h4
+                        key={`blk-sub-${bIdx}`}
+                        className="text-base sm:text-lg font-bold text-[#1A241E] pt-1"
                       >
-                        <div className="w-4 h-4 rounded-full bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-center shrink-0 mt-1">
-                          <div className="w-2 h-2 rounded-full bg-[#DB9558]" />
-                        </div>
-                        <span>
-                          <FormattedText text={tip} />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                        {block.text}
+                      </h4>
+                    );
+                  }
+                  if (block.type === 'bullets') {
+                    return (
+                      <ul key={`blk-list-${bIdx}`} className="space-y-3.5 pt-1">
+                        {block.items.map((tip, tIdx) => (
+                          <li
+                            key={tIdx}
+                            className="flex items-start gap-3 text-[#4B5563] text-sm sm:text-base leading-relaxed"
+                          >
+                            <div className="w-4 h-4 rounded-full bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-center shrink-0 mt-1">
+                              <div className="w-2 h-2 rounded-full bg-[#DB9558]" />
+                            </div>
+                            <span>
+                              <FormattedText text={tip} />
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    );
+                  }
+                  return (
+                    <p
+                      key={`blk-p-${bIdx}`}
+                      className="text-[#4B5563] text-sm sm:text-base leading-relaxed"
+                    >
+                      <FormattedText text={block.text} />
+                    </p>
+                  );
+                })}
 
                 {/* Showcase Sub-images after section 2 */}
                 {idx === 1 && (
@@ -341,7 +389,7 @@ export function BlogArticleView({ post, otherPosts }: BlogArticleViewProps) {
                   Blog Categories
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {EDITORIAL_CATEGORIES.map((cat) => {
+                  {sidebarCategories.map((cat) => {
                     const isSelected =
                       post.category.toLowerCase() === cat.toLowerCase();
                     return (

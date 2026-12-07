@@ -1,12 +1,20 @@
+export type BlogSectionBlock =
+  | { type: 'paragraph'; text: string }
+  | { type: 'subheading'; text: string }
+  | { type: 'bullets'; items: string[] };
+
 export interface BlogSection {
   id: string;
   title: string;
   paragraphs: string[];
   bullets: string[];
+  blocks: BlogSectionBlock[];
 }
 
 export interface ParsedBlogContent {
   intro: string;
+  introParagraphs: string[];
+  introBullets: string[];
   sections: BlogSection[];
 }
 
@@ -17,23 +25,28 @@ export interface InlineSegment {
 }
 
 function slugifyHeading(title: string): string {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-');
+  return (
+    title
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, '')
+      .trim()
+      .replace(/\s+/g, '-') || 'bagian'
+  );
 }
 
 /**
  * Safely parses editorial markdown without `dangerouslySetInnerHTML`,
- * supporting `## Heading` sections, `- ` bullet points, and inline `*italic*` / `**bold**`.
+ * supporting `## Heading` sections, `### Subheading`, `- ` / `* ` bullet lists,
+ * blank-line paragraph separation, and inline `*italic*` / `**bold**`.
  */
 export function parseBlogMarkdown(markdown: string): ParsedBlogContent {
   const lines = markdown.split(/\r?\n/);
-  const introLines: string[] = [];
+  const introParagraphs: string[] = [];
+  const introBullets: string[] = [];
   const sections: BlogSection[] = [];
   let currentSection: BlogSection | null = null;
   let paragraphBuffer: string[] = [];
+  let pendingBullets: string[] = [];
 
   const flushParagraph = () => {
     const text = paragraphBuffer.join(' ').trim();
@@ -41,8 +54,21 @@ export function parseBlogMarkdown(markdown: string): ParsedBlogContent {
     if (!text) return;
     if (currentSection) {
       currentSection.paragraphs.push(text);
+      currentSection.blocks.push({ type: 'paragraph', text });
     } else {
-      introLines.push(text);
+      introParagraphs.push(text);
+    }
+  };
+
+  const flushBullets = () => {
+    if (pendingBullets.length === 0) return;
+    const items = [...pendingBullets];
+    pendingBullets = [];
+    if (currentSection) {
+      currentSection.bullets.push(...items);
+      currentSection.blocks.push({ type: 'bullets', items });
+    } else {
+      introBullets.push(...items);
     }
   };
 
@@ -51,38 +77,66 @@ export function parseBlogMarkdown(markdown: string): ParsedBlogContent {
 
     if (!line) {
       flushParagraph();
+      flushBullets();
       continue;
     }
 
-    if (line.startsWith('## ')) {
+    if (line.startsWith('## ') || line.startsWith('# ')) {
       flushParagraph();
-      const title = line.replace(/^##\s+/, '').trim();
+      flushBullets();
+      const title = line.replace(/^#{1,2}\s+/, '').trim();
+      if (!title) continue;
       currentSection = {
-        id: `section-${slugifyHeading(title)}`,
+        id: `section-${slugifyHeading(title)}-${sections.length + 1}`,
         title,
         paragraphs: [],
         bullets: [],
+        blocks: [],
       };
       sections.push(currentSection);
       continue;
     }
 
-    if (line.startsWith('- ')) {
+    if (line.startsWith('### ')) {
       flushParagraph();
-      const bullet = line.replace(/^-\s+/, '').trim();
+      flushBullets();
+      const subTitle = line.replace(/^###\s+/, '').trim();
+      if (!subTitle) continue;
       if (currentSection) {
-        currentSection.bullets.push(bullet);
+        currentSection.blocks.push({ type: 'subheading', text: subTitle });
+      } else {
+        currentSection = {
+          id: `section-${slugifyHeading(subTitle)}-${sections.length + 1}`,
+          title: subTitle,
+          paragraphs: [],
+          bullets: [],
+          blocks: [],
+        };
+        sections.push(currentSection);
       }
       continue;
     }
 
+    if (line.startsWith('- ') || line.startsWith('* ')) {
+      flushParagraph();
+      const bullet = line.replace(/^[-*]\s+/, '').trim();
+      if (bullet) {
+        pendingBullets.push(bullet);
+      }
+      continue;
+    }
+
+    flushBullets();
     paragraphBuffer.push(line);
   }
 
   flushParagraph();
+  flushBullets();
 
   return {
-    intro: introLines.join(' '),
+    intro: introParagraphs.join('\n\n'),
+    introParagraphs,
+    introBullets,
     sections,
   };
 }

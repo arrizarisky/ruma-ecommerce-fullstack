@@ -1,9 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Calendar, ChevronRight, Clock, Home } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  ChevronRight,
+  Clock,
+  Home,
+  Search,
+} from 'lucide-react';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate } from '@/lib/formatters';
-import { getPublishedBlogPosts } from '@/lib/queries/blog';
+import {
+  getPublishedBlogCategories,
+  getPublishedBlogPosts,
+} from '@/lib/queries/blog';
 import {
   blogSearchParamsSchema,
   cleanSearchParams,
@@ -15,18 +26,21 @@ export const metadata: Metadata = {
     'Kumpulan panduan menata kamar kos, apartemen studio, pemilihan material kayu solid, dan perawatan furnitur multifungsi RUMA.',
 };
 
-const CATEGORIES = ['Semua', 'Sofa', 'Materials', 'Design', 'Space Saving'];
-
 export default async function BlogIndexPage(props: PageProps<'/blog'>) {
   const rawSearch = await props.searchParams;
   const parsed = blogSearchParamsSchema.safeParse(cleanSearchParams(rawSearch));
   const activeCategory = parsed.success ? parsed.data.category : undefined;
   const searchQuery = parsed.success ? parsed.data.q : undefined;
 
-  const posts = await getPublishedBlogPosts({
-    category: activeCategory,
-    q: searchQuery,
-  });
+  const [posts, dbCategories] = await Promise.all([
+    getPublishedBlogPosts({
+      category: activeCategory,
+      q: searchQuery,
+    }),
+    getPublishedBlogCategories(),
+  ]);
+
+  const categoryPills = ['Semua', ...dbCategories];
 
   return (
     <div className="min-h-screen bg-white text-[#1A241E]">
@@ -38,14 +52,18 @@ export default async function BlogIndexPage(props: PageProps<'/blog'>) {
             <span>Ruma Editorial Journal</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1A241E] tracking-tight">
-            Inspirasi &amp; Panduan <span className="text-[#DB9558]">Ruang Kompak</span>
+            Inspirasi &amp; Panduan{' '}
+            <span className="text-[#DB9558]">Ruang Kompak</span>
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-[#4B5563] max-w-2xl mx-auto">
             Tips praktis memaksimalkan ruang terbatas kamar kos &amp; apartemen
             studio bersama kurator desain interior RUMA.
           </p>
           <div className="flex items-center justify-center gap-2 text-xs text-[#6B7280] pt-1">
-            <Link href="/" className="hover:text-[#1A241E] flex items-center gap-1">
+            <Link
+              href="/"
+              className="hover:text-[#1A241E] flex items-center gap-1"
+            >
               <Home className="w-3.5 h-3.5" />
               <span>Home</span>
             </Link>
@@ -55,31 +73,57 @@ export default async function BlogIndexPage(props: PageProps<'/blog'>) {
         </div>
       </div>
 
-      {/* Filter Pills */}
+      {/* Filter Pills & Search */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
-          {CATEGORIES.map((cat) => {
-            const isSelected =
-              (cat === 'Semua' && !activeCategory) ||
-              activeCategory?.toLowerCase() === cat.toLowerCase();
-            const href =
-              cat === 'Semua'
-                ? '/blog'
-                : `/blog?category=${encodeURIComponent(cat)}`;
-            return (
-              <Link
-                key={cat}
-                href={href}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors ${
-                  isSelected
-                    ? 'bg-[#1A241E] text-white shadow-xs'
-                    : 'bg-[#FCFBF8] text-[#4B5563] border border-[#E5E7EB] hover:bg-[#F3F4F6] hover:text-[#1A241E]'
-                }`}
-              >
-                {cat}
-              </Link>
-            );
-          })}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+            {categoryPills.map((cat) => {
+              const isSelected =
+                (cat === 'Semua' && !activeCategory) ||
+                activeCategory?.toLowerCase() === cat.toLowerCase();
+              const params = new URLSearchParams();
+              if (cat !== 'Semua') {
+                params.set('category', cat);
+              }
+              if (searchQuery) {
+                params.set('q', searchQuery);
+              }
+              const qs = params.toString();
+              const href = qs ? `/blog?${qs}` : '/blog';
+
+              return (
+                <Link
+                  key={cat}
+                  href={href}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors ${
+                    isSelected
+                      ? 'bg-[#1A241E] text-white shadow-xs'
+                      : 'bg-[#FCFBF8] text-[#4B5563] border border-[#E5E7EB] hover:bg-[#F3F4F6] hover:text-[#1A241E]'
+                  }`}
+                >
+                  {cat}
+                </Link>
+              );
+            })}
+          </div>
+
+          <form
+            action="/blog"
+            method="get"
+            className="relative w-full md:w-72 shrink-0"
+          >
+            {activeCategory && (
+              <input type="hidden" name="category" value={activeCategory} />
+            )}
+            <Search className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              name="q"
+              defaultValue={searchQuery ?? ''}
+              placeholder="Cari artikel jurnal RUMA..."
+              className="w-full pl-9 pr-4 py-2 rounded-full border border-[#E5E7EB] bg-[#FAFAF7] text-xs sm:text-sm text-[#1A241E] placeholder:text-[#9CA3AF] focus:outline-none focus:bg-white focus:border-[#1A241E]"
+            />
+          </form>
         </div>
 
         {posts.length === 0 ? (

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Box, ShieldAlert, Sofa, Truck } from 'lucide-react';
+import { BookOpen, Box, ShieldAlert, Sofa, Truck } from 'lucide-react';
 
 const ADMIN_NAV_ITEMS = [
   {
@@ -24,6 +24,12 @@ const ADMIN_NAV_ITEMS = [
     icon: Sofa,
   },
   {
+    href: '/admin/blog',
+    label: 'Blog & Jurnal',
+    shortLabel: 'Blog',
+    icon: BookOpen,
+  },
+  {
     href: '/admin/claims',
     label: 'Klaim Garansi',
     shortLabel: 'Klaim',
@@ -31,42 +37,13 @@ const ADMIN_NAV_ITEMS = [
   },
 ] as const;
 
-export function AdminNavLinks({ mobile = false }: { mobile?: boolean }) {
+export function AdminNavLinks() {
   const pathname = usePathname();
-
-  if (mobile) {
-    return (
-      <nav
-        aria-label="Navigasi Admin Mobile"
-        className="md:hidden border-t border-[#F3F4F6] px-4 py-2 flex items-center gap-1.5 overflow-x-auto bg-[#FCFBF8]"
-      >
-        {ADMIN_NAV_ITEMS.map((item) => {
-          const isActive =
-            pathname === item.href || pathname.startsWith(`${item.href}/`);
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
-                isActive
-                  ? 'bg-[#1A241E] text-white'
-                  : 'bg-white border border-[#E5E7EB] text-[#4B5563] hover:bg-[#FAFAF7]'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{item.shortLabel}</span>
-            </Link>
-          );
-        })}
-      </nav>
-    );
-  }
 
   return (
     <nav
       aria-label="Navigasi Admin"
-      className="hidden md:flex items-center gap-1.5 pl-4 border-l border-[#E5E7EB]"
+      className="flex flex-nowrap items-center gap-2 py-2.5 overflow-x-auto no-scrollbar"
     >
       {ADMIN_NAV_ITEMS.map((item) => {
         const isActive =
@@ -76,16 +53,20 @@ export function AdminNavLinks({ mobile = false }: { mobile?: boolean }) {
           <Link
             key={item.href}
             href={item.href}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-colors ${
+            aria-current={isActive ? 'page' : undefined}
+            className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-colors border ${
               isActive
-                ? 'bg-[#FCF9EA] border border-[#FDE68A] text-[#1A241E]'
-                : 'text-[#4B5563] hover:text-[#1A241E] hover:bg-[#F3F4F6]'
+                ? 'bg-[#1A241E] border-[#1A241E] text-white shadow-2xs'
+                : 'bg-white border-[#E5E7EB] text-[#4B5563] hover:text-[#1A241E] hover:bg-[#FAFAF7]'
             }`}
           >
             <Icon
-              className={`w-3.5 h-3.5 ${isActive ? 'text-[#DB9558]' : ''}`}
+              className={`w-3.5 h-3.5 shrink-0 ${
+                isActive ? 'text-[#DB9558]' : 'text-[#6B7280]'
+              }`}
             />
-            <span>{item.label}</span>
+            <span className="sm:hidden">{item.shortLabel}</span>
+            <span className="hidden sm:inline">{item.label}</span>
           </Link>
         );
       })}

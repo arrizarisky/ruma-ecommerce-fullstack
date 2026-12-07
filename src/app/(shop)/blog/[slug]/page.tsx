@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { BlogArticleView } from '@/components/blog/BlogArticleView';
 import {
   getBlogPostBySlug,
+  getPublishedBlogCategories,
   getPublishedBlogPosts,
 } from '@/lib/queries/blog';
 
@@ -13,7 +14,7 @@ export async function generateMetadata(
   const post = await getBlogPostBySlug(slug);
 
   if (!post) {
-    return { title: 'Artikel Tidak Ditemukan | Ruma.' };
+    notFound();
   }
 
   return {
@@ -27,9 +28,10 @@ export default async function BlogDetailPage(
 ) {
   const { slug } = await props.params;
 
-  const [post, allPosts] = await Promise.all([
+  const [post, allPosts, categories] = await Promise.all([
     getBlogPostBySlug(slug),
     getPublishedBlogPosts({ limit: 6 }),
+    getPublishedBlogCategories(),
   ]);
 
   if (!post) {
@@ -38,5 +40,11 @@ export default async function BlogDetailPage(
 
   const otherPosts = allPosts.filter((item) => item.slug !== post.slug);
 
-  return <BlogArticleView post={post} otherPosts={otherPosts} />;
+  return (
+    <BlogArticleView
+      post={post}
+      otherPosts={otherPosts}
+      categories={categories}
+    />
+  );
 }

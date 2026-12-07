@@ -451,7 +451,7 @@ export function Navbar({
                 </button>
 
                 <Link
-                  href="/blog/sofa-guide"
+                  href="/blog"
                   id="nav-link-blog"
                   className={`text-sm sm:text-base font-semibold transition-colors whitespace-nowrap py-1 border-b-2 ${
                     isBlog

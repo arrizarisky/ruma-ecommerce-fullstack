@@ -424,7 +424,7 @@ export function NavbarMobileDrawer({
                   </button>
                   <span className="text-[#D1D5DB]">|</span>
                   <Link
-                    href="/blog/sofa-guide"
+                    href="/blog"
                     onClick={onClose}
                     className={`py-1.5 px-2 transition-colors ${
                       isBlog

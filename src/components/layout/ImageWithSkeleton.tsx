@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Image as ImageIcon } from 'lucide-react';
+import { isNextConfiguredImageSrc } from '@/lib/image-src';
 
 export interface ImageWithSkeletonProps {
   src: string;
@@ -45,6 +46,7 @@ export function ImageWithSkeleton({
   const isLoaded = loadedSrc === src;
   const hasError = errorSrc === src;
   const shouldPreload = preload ?? priority;
+  const canOptimize = isNextConfiguredImageSrc(src);
 
   return (
     <div
@@ -69,6 +71,7 @@ export function ImageWithSkeleton({
           src={src}
           alt={alt}
           fill
+          unoptimized={!canOptimize}
           sizes={sizes}
           preload={shouldPreload}
           onLoad={() => setLoadedSrc(src)}
