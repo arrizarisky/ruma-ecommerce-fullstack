@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   CalculatorIcon,
   CheckCircleIcon,
@@ -52,7 +53,7 @@ export function InstallmentPreviewModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
   const safeTotal = Number.isFinite(totalAmount)
     ? Math.max(0, Math.round(totalAmount))
@@ -61,9 +62,9 @@ export function InstallmentPreviewModal({
   const shortfall = Math.max(0, INSTALLMENT_MIN_AMOUNT - safeTotal);
   const monthlyPayment = calculateInstallmentPerMonth(safeTotal, selectedTenor);
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs animate-in fade-in duration-200 overflow-y-auto"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs animate-in fade-in duration-200 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -299,6 +300,7 @@ export function InstallmentPreviewModal({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

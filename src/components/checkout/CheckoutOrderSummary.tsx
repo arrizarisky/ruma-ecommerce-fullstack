@@ -79,7 +79,8 @@ export function CheckoutOrderSummary({
     : Math.max(0, subtotal + assemblyTotal + (shippingCost ?? 0) - discountAmount);
 
   return (
-    <div className="bg-white border border-[#F3F4F6] rounded-2xl p-6 sm:p-7 shadow-xs lg:sticky lg:top-24 space-y-5">
+    <>
+      <div className="bg-white border border-[#F3F4F6] rounded-2xl p-6 sm:p-7 shadow-xs lg:sticky lg:top-24 space-y-5">
       <div className="flex items-center justify-between">
         <h2 className="text-lg sm:text-xl font-bold text-[#1A241E] tracking-tight">
           Ringkasan Pesanan
@@ -91,14 +92,14 @@ export function CheckoutOrderSummary({
         )}
       </div>
 
-      {checkoutMode === 'buy_now' && !pendingSession && (
+      {/* {checkoutMode === 'buy_now' && !pendingSession && (
         <div
           id="checkout-buy-now-badge"
           className="px-3.5 py-2.5 rounded-xl bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857] text-xs font-semibold leading-snug"
         >
           Beli Langsung • Item lain di keranjang Anda tetap tersimpan
         </div>
-      )}
+      )} */}
 
       <div className="divide-y divide-[#F3F4F6] text-sm">
         <div className="py-3 flex items-center justify-between">
@@ -272,6 +273,7 @@ export function CheckoutOrderSummary({
           <span>Mendukung pelacakan resi multi-koli resmi</span>
         </div>
       </div>
+      </div>
 
       <InstallmentPreviewModal
         totalAmount={grandTotal}
@@ -283,6 +285,6 @@ export function CheckoutOrderSummary({
             : 'Total tagihan live (produk, rakit & ongkir terpilih)'
         }
       />
-    </div>
+    </>
   );
 }
