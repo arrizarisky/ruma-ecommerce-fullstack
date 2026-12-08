@@ -1,170 +1,85 @@
-# Ruma. — E-Commerce Furnitur Multifungsi & Dekorasi Hunian Kompak
+# RUMA — E-Commerce Furnitur Multifungsi & Dekorasi Ruang Kompak
 
-Platform e-commerce *full-stack serverless* berbahasa Indonesia untuk segmen hunian terbatas (kamar kos, apartemen studio, dan rumah pertama), dibangun menggunakan **Next.js 16.5 App Router**, **TypeScript (`strict: true`)**, **Tailwind CSS v4**, **Supabase (PostgreSQL + Auth + Storage)**, **Upstash Redis Rate Limiter**, dan **Midtrans Snap Sandbox**.
+**RUMA** adalah platform perdagangan elektronik (*e-commerce*) berbasis web yang berfokus pada penyediaan furnitur multifungsi, hemat ruang (*space-saving*), dan dekorasi bergaya **Japandi Warm Organic**. Aplikasi ini dirancang khusus untuk menjawab kebutuhan penghuni kamar kos, apartemen studio, dan hunian mungil agar dapat menata ruang terbatas secara estetis, fungsional, dan presisi.
 
----
-
-## Fitur Utama
-
-1. **Eksplorasi Ruang Kompak & Smart Dimension Filter (`/`, `/catalog`):**
-   - Penyaringan furnitur berindeks berdasarkan batas maksimal **Panjang × Lebar × Tinggi (cm)**, jenis ruangan, warna, dan rentang harga.
-   - **Shop by Room Interaktif:** Peta pin (*hotspot*) berbasis koordinat `x_percent` dan `y_percent` pada foto ruangan nyata (*Apartemen Studio 21 m²*, *Kamar Kos 3×3.5 m*, dll.).
-   - **Compare Drawer & Moodboard Canvas (`/moodboard`):** Bandingkan hingga 3 produk berdampingan dan tata ruang pada kanvas interaktif yang tersinkron ke tabel `moodboards`.
-   - **AR Preview (`ARViewerModal`):** Pratinjau dimensi furnitur di ruangan nyata (*client-only* tanpa SSR).
-2. **Keranjang, Kalkulasi Kargo Volumetrik & Jasa Perakitan (`/cart`, `/checkout`):**
-   - Kalkulasi ongkir server-side menggunakan berat tertagih tertinggi antara berat aktual dan volumetrik: $\lceil \max(\text{weight\_gram}/1000,\ (P \times L \times T)/4000) \rceil \times \text{qty}$.
-   - Opsi *add-on* **Jasa Perakitan di Tempat** per item produk.
-3. **Pembayaran Aman Midtrans Snap Sandbox & Stok Atomik:**
-   - Anti-*price tampering* (harga mutlak diambil di PostgreSQL) dan pemotongan stok atomik via RPC `create_order_atomic` (`SELECT ... FOR UPDATE`).
-   - Verifikasi webhook Midtrans memakai `SHA-512` + `crypto.timingSafeEqual` secara idempoten dengan pemulihan stok otomatis (`restore_order_stock_atomic`).
-4. **Pelacakan Multi-Paket ala Shopee (`/track`, `/orders/[orderCode]`):**
-   - 1 invoice dapat dipecah menjadi $1..N$ resi pengiriman (`shipments`) dengan kronologi `shipment_events` dan peta rute kargo.
-   - `/track` bersifat publik terbatas (*rate-limited*) dan **bebas PII** (tidak pernah mengirim alamat rumah, nomor HP, atau nama penerima).
-5. **Purna Jual Terverifikasi & Panel Admin Simulator (`/account`, `/admin/*`):**
-   - **Verified Reviews:** Maksimal 1 ulasan per `order_item_id` untuk pesanan `delivered`/`completed`, lengkap dengan foto (`review-media`) dan tag ukuran ruang.
-   - **Pusat Klaim Garansi Video Privat:** Unggah video *unboxing* `.mp4`/`.webm` (validasi *magic bytes*) ke bucket privat `warranty-evidence` yang hanya diakses via **Signed URL 300 detik**.
-   - **Admin Panel (`/admin/shipments`, `/admin/products`, `/admin/claims`):** Pecah paket, geser tahapan kurir 1-klik (*Dikemas → Dijemput → Transit → Diantar → Tiba*), kelola katalog/SKU, dan tinjau klaim garansi.
+Proyek ini dikembangkan untuk memenuhi **Tugas Mata Kuliah E-Commerce**, dengan menyimulasikan ekosistem bisnis belanja daring secara menyeluruh (*end-to-end*)—mulai dari penemuan produk berbasis ukuran ruangan, perencanaan tata letak interaktif, simulasi cicilan 0% dan pembayaran digital, pengiriman kargo multi-paket, hingga layanan purna jual dan pengelolaan toko oleh admin.
 
 ---
 
-## Arsitektur Keamanan (*Defense-in-Depth*)
+## Tujuan Aplikasi
 
-```mermaid
-flowchart LR
-    Browser["Browser / Mobile UI"] -->|HTTPS + Security Headers| Proxy["src/proxy.ts\n(SSR Cookie Refresh + Upstash Rate Limit + Admin Guard)"]
-    Proxy --> Shop["Next.js App Router & API\n(Zod v4 z.strictObject + Bounded JSON)"]
-    Shop -->|"HttpOnly Cookie (@supabase/ssr)"| RLS[("Supabase PostgreSQL\n19 Tabel RLS + Atomic RPC")]
-    Shop -->|"AES-256-GCM (12-Byte IV)"| Crypto["src/lib/crypto.ts\n(Enkripsi PII Server-Side)"]
-    Crypto --> RLS
-    Shop -->|"Snap API v2"| Midtrans["Midtrans Sandbox"]
-    Midtrans -->|"POST Webhook (SHA-512 timingSafeEqual)"| Webhook["/api/webhooks/midtrans"]
-    Webhook -->|"service_role RPC"| RLS
-    Shop -->|"Magic Bytes Check + TTL 300s"| Storage["Supabase Storage\n(Public Media & Private Warranty Video)"]
-```
-
-| Lapisan | Implementasi Teknis |
-| :--- | :--- |
-| **Autentikasi & Sesi** | `@supabase/ssr` murni berbasis **HttpOnly Cookies** (`src/proxy.ts` + `src/lib/supabase/server.ts`). Tidak ada token/sesi di `localStorage` atau `sessionStorage`. |
-| **Enkripsi PII at Rest** | Kolom `profiles.phone_encrypted`, `user_addresses.{phone,address}_encrypted`, dan `orders.shipping_address_encrypted` dienkripsi server-side memakai **AES-256-GCM** (`ivHex:authTagHex:cipherHex`, IV 12-byte unik per record). |
-| **Isolasi `service_role`** | `src/lib/supabase/admin.ts` (`server-only`) hanya boleh diimpor di `/api/webhooks/midtrans`, `/api/track`, `/api/checkout`, dan `/api/admin/**`. |
-| **Rate Limiting** | Upstash Redis sliding window (`5 req/min` pada `/api/auth/*` & `/api/checkout`; `10 req/min` pada `/api/track`), *fail-closed* di produksi jika Redis tidak terkonfigurasi. |
-| **Validasi Input & Upload** | Seluruh payload API divalidasi dengan Zod v4 (`z.strictObject()` / `z.looseObject()` khusus webhook) dan batas byte eksplisit; upload gambar/video diverifikasi lewat **magic bytes**. |
-| **HTTP Security Headers** | `Content-Security-Policy` (whitelist Midtrans Sandbox & Supabase), `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, dan `Permissions-Policy` di `next.config.ts`. |
+1. **Mengatasi Masalah Kesalahan Ukuran Furnitur:** Membantu pembeli memastikan bahwa meja, kursi, sofa, maupun rak penyimpanan yang dibeli benar-benar muat di ruangan mereka melalui fitur pencarian berbasis dimensi nyata (`Panjang × Lebar × Tinggi` dalam cm).
+2. **Menyediakan Solusi Hunian Ruang Terbatas:** Menghadirkan katalog furnitur lipat, modular, dan 2-in-1 (seperti *sofa bed* dan meja lipat dinding) yang memaksimalkan setiap sudut ruang tanpa terasa sempit.
+3. **Memberikan Pengalaman Belanja Visual & Interaktif:** Memudahkan pengguna membayangkan penataan furnitur sebelum membeli lewat inspirasi ruangan siap pakai (*Shop by Room*) dan kanvas perencanaan denah (*Moodboard 2D*).
+4. **Menyederhanakan Pengiriman & Perakitan:** Menyediakan kalkulasi ongkos kirim kargo yang transparan sesuai volume barang serta pilihan layanan **Jasa Perakitan di Tempat**.
+5. **Mewujudkan Transaksi & Purna Jual yang Transparan:** Menghadirkan sistem pembayaran fleksibel (termasuk simulasi cicilan 0%), pelacakan status pengiriman per paket, serta pengajuan klaim garansi berbasis bukti video.
 
 ---
 
-## Struktur Direktori
+## Apa Saja yang Bisa Dilakukan di Aplikasi?
 
-```text
-ruma-ecommerce-fullstack/
-├── AGENTS.md
-├── next.config.ts
-├── docs/
-│   ├── PRD_TRD.md                 # Spesifikasi produk & arsitektur teknis
-│   ├── erd.md                     # Skema 19 entitas PostgreSQL + RLS + RPC
-│   ├── MIGRATION_MAP.md           # Arsip pemetaan migrasi UI awal -> App Router
-│   └── DEMO_GUIDE.md              # Skenario presentasi & verifikasi akademik
-├── public/
-│   └── images/                    # 6 aset .webp teroptimasi (< 185 KB)
-├── scripts/
-│   ├── test-crypto.ts             # Uji AES-256-GCM (round-trip & tamper detection)
-│   ├── test-checkout-core.ts      # Uji volumetrik, SHA-512 Midtrans, & order code
-│   ├── test-phase4a-tracking.ts   # Uji state machine multi-paket & RLS tracking
-│   ├── test-phase4b-aftersales.ts # Uji magic bytes, signed URL, & after-sales
-│   ├── test-phase5-security.ts    # Audit statis keamanan & bundle produksi
-│   └── simulate-midtrans-webhook.ts
-├── supabase/
-│   ├── migrations/
-│   │   ├── 0001_initial_schema.sql
-│   │   ├── 0002_rls_policies.sql
-│   │   ├── 0003_atomic_checkout_rpc.sql
-│   │   ├── 0004_rooms_and_blog.sql
-│   │   ├── 0005_product_presentation.sql
-│   │   └── 0006_storage_rls_policies.sql
-│   └── seed.sql                   # Data awal kategori, produk, varian, rooms, & blog
-└── src/
-    ├── proxy.ts                   # Auth refresh, route guard, & auth rate limiter
-    ├── app/
-    │   ├── layout.tsx, error.tsx, not-found.tsx, robots.ts, sitemap.ts
-    │   ├── (shop)/                # Halaman publik & pelanggan
-    │   ├── (admin)/admin/         # Panel admin (/shipments, /products, /claims)
-    │   └── api/                   # Route Handlers tervalidasi Zod v4
-    ├── components/                # Komponen modular per domain
-    ├── lib/                       # crypto, midtrans, shipping, ratelimit, storage, supabase, validators
-    └── types/                     # Definisi TypeScript strict & skema database
-```
+### 1. Fitur untuk Pelanggan (Pembeli)
+* **Jelajah Katalog & Filter Dimensi Pintar:** Mencari produk berdasarkan kategori, jenis ruangan (*Bedroom*, *Living Room*, *Work & Dining*), rentang harga, serta batas maksimal ukuran **Panjang, Lebar, dan Tinggi (cm)**.
+* **Detail Produk & Kustomisasi Varian:** Memilih variasi warna kain/kayu dan material dengan perubahan harga, ketersediaan stok, serta rincian dimensi fisik secara langsung.
+* **Shop by Room Interaktif:** Melihat foto ruangan yang sudah ditata, mengklik nomor pin pada tiap furnitur untuk melihat detail harga/ukuran, atau membeli seluruh paket furnitur dalam satu ruangan dengan diskon khusus.
+* **Studio Moodboard 2D (Denah Ruangan Interaktif):**
+  * Mengatur ukuran panjang dan lebar ruangan secara bebas atau memilih preset ruangan (seperti *Kamar Kos 3×3 m* atau *Studio 4×5 m*).
+  * Mengubah bentuk denah ruangan (**Persegi Panjang** maupun **Bentuk L** untuk ruangan dengan sudut kamar mandi/balkon) dan menggeser garis dinding langsung di kanvas.
+  * Memuat koleksi furnitur ke kanvas, memutar posisi, menyesuaikan tata letak, serta menggunakan **Mode Layar Penuh Miring (Landscape)** saat diakses melalui ponsel.
+* **Perbandingan Produk (*Compare*) & Wishlist:** Menyimpan produk favorit ke daftar keinginan dan membandingkan spesifikasi ukuran, material, serta harga 2–3 produk secara berdampingan.
+* **Keranjang Belanja, Jasa Perakitan & Simulasi Cicilan 0%:** Mengatur jumlah barang, mencentang opsi tambahan **Jasa Perakitan**, serta mengecek simulasi cicilan ringan **0% (tenor 3, 6, dan 12 bulan)**.
+* **Buku Alamat & Checkout Terpadu:** Menyimpan beberapa alamat pengiriman, menghitung ongkos kirim kargo otomatis, dan menyelesaikan pembayaran melalui pop-up pembayaran digital.
+* **Pelacakan Pengiriman Multi-Paket & Lacak Cepat:** Memantau perjalanan pesanan secara bertahap (*Dikemas → Dijemput Kurir → Dalam Transit → Diantar → Tiba*), baik melalui halaman detail pesanan maupun fitur publik **Lacak Pesanan** menggunakan kode pesanan dan email.
+* **Layanan Purna Jual (Panduan Rakit, Ulasan & Klaim Garansi):**
+  * Mengakses panduan perakitan digital setelah pesanan tiba.
+  * Memberikan ulasan terverifikasi lengkap dengan label ukuran ruangan pembeli.
+  * Mengajukan klaim garansi dengan mengunggah bukti video *unboxing*.
+* **Jurnal & Inspirasi Ruang (Blog):** Membaca artikel tips penataan ruang sempit yang terhubung langsung dengan produk terkait untuk dibeli.
+
+### 2. Fitur untuk Admin (Pengelola Toko)
+* **Manajemen Katalog Produk & Varian SKU:** Menambah produk baru, mengubah harga, memperbarui stok tiap varian warna/material, dan mengatur biaya jasa perakitan.
+* **Pengelolaan Shop by Room:** Menambahkan foto inspirasi ruangan baru serta menempatkan dan menggeser titik pin produk secara visual di atas foto ruangan.
+* **Manajemen Pengiriman & Simulator Kurir:** Memecah satu pesanan pelanggan menjadi beberapa paket pengiriman (*split shipment*) dan memperbarui tahapan status pengiriman secara langsung agar dapat dipantau oleh pembeli.
+* **Peninjauan Klaim Garansi:** Memeriksa video bukti keluhan pelanggan dan memperbarui status persetujuan klaim garansi.
+* **Manajemen Jurnal & Blog:** Membuat, menyunting, menerbitkan, atau menghapus artikel inspirasi tata ruang.
 
 ---
 
-## Environment Variables
+## Cara Penggunaan Aplikasi
 
-Salin `.env.example` menjadi `.env.local` sebelum menjalankan aplikasi:
+### A. Panduan Belanja (Alur Pembeli)
+1. **Jelajahi Produk:** Buka halaman **Beranda** atau **Katalog**, lalu gunakan **Filter Dimensi** jika ingin mencari furnitur sesuai ukuran kamar. Anda juga dapat membuka menu **Ruangan (Shop by Room)** atau **Moodboard** untuk merancang tata letak terlebih dahulu.
+2. **Pilih Varian & Masukkan Keranjang:** Buka produk yang diinginkan, pilih varian warna/material, lalu klik **Tambah ke Keranjang** (atau klik **Beli Seluruh Paket** pada fitur *Shop by Room*).
+3. **Atur Keranjang & Jasa Rakit:** Buka halaman **Keranjang**, sesuaikan jumlah barang, centang **Jasa Perakitan** bila diperlukan, dan cek simulasi cicilan 0% sebelum menekan tombol **Checkout**.
+4. **Masuk Akun & Isi Alamat:** Masuk menggunakan akun pelanggan (atau daftar akun baru pada halaman **Daftar**), pilih atau tambahkan alamat tujuan pengiriman, lalu pilih layanan kurir kargo.
+5. **Selesaikan Pembayaran:** Klik **Bayar Sekarang** untuk membuka jendela pembayaran digital dan selesaikan transaksi sesuai metode yang dipilih.
+6. **Pantau Pengiriman & Purna Jual:** Cek status pesanan secara berkala di menu **Akun Saya → Riwayat Pesanan** atau melalui halaman **Lacak Pesanan**. Setelah paket berstatus **Tiba (Delivered)**, Anda dapat menulis ulasan atau mengajukan klaim garansi bila ditemukan kendala.
 
-### Variabel Publik (`NEXT_PUBLIC_*` — Hanya 3 Variabel Diizinkan)
-
-| Variabel | Keterangan |
-| :--- | :--- |
-| `NEXT_PUBLIC_SUPABASE_URL` | URL proyek Supabase (`https://<project-ref>.supabase.co`). |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Publishable / Anon key Supabase (tunduk penuh pada RLS). |
-| `NEXT_PUBLIC_MIDTRANS_CLIENT_KEY` | Client key Midtrans Sandbox (`SB-Mid-client-...`) untuk memuat Snap.js. |
-
-### Variabel Server-Only (Dilarang Keras Memakai Prefiks `NEXT_PUBLIC_`)
-
-| Variabel | Keterangan |
-| :--- | :--- |
-| `SUPABASE_SERVICE_ROLE_KEY` | Secret / Service Role key Supabase (khusus `src/lib/supabase/admin.ts`). |
-| `MIDTRANS_SERVER_KEY` | Server key Midtrans Sandbox (`SB-Mid-server-...`) untuk Snap API & signature. |
-| `MIDTRANS_SIGNATURE_SECRET_KEY` | Opsional; fallback otomatis ke `MIDTRANS_SERVER_KEY` jika kosong. |
-| `PII_ENCRYPTION_KEY` | Kunci 32-byte (64 karakter hex) untuk enkripsi AES-256-GCM PII. Generate: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
-| `UPSTASH_REDIS_REST_URL` | Endpoint REST Upstash Redis untuk rate limiter produksi. |
-| `UPSTASH_REDIS_REST_TOKEN` | Token autentikasi Upstash Redis. |
-| `RAJAONGKIR_API_KEY` | Opsional; otomatis fallback ke matriks kargo internal jika kosong. |
-| `SITE_URL` | Opsional; origin situs server-side (di Vercel otomatis memakai `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`). |
+### B. Panduan Pengelolaan Toko (Alur Admin)
+1. **Masuk ke Panel Admin:** Login menggunakan akun dengan hak akses **Admin**, lalu buka halaman **`/admin`**.
+2. **Kelola Konten & Katalog:** Gunakan menu **Produk**, **Shop by Room**, dan **Blog & Jurnal** untuk menambah atau memperbarui barang dagangan, pin ruangan, maupun artikel.
+3. **Proses Pesanan Masuk:** Setelah pelanggan menyelesaikan pembayaran, buka menu **Pengiriman** untuk membuat nomor resi (dapat dibagi ke beberapa paket jika barang berukuran besar) dan perbarui status pengiriman secara bertahap hingga paket diterima pelanggan.
+4. **Tindak Lanjuti Garansi:** Buka menu **Klaim Garansi** untuk meninjau video bukti dari pelanggan dan memberikan keputusan klaim.
 
 ---
 
-## Setup Lokal & Pengujian
+## Akses Aplikasi & Panduan Pembayaran (Midtrans Sandbox)
 
-### 1. Instalasi & Database Supabase
-1. Pasang dependensi: `npm install`
-2. Di **Supabase SQL Editor**, jalankan migrasi secara berurutan: `0001_initial_schema.sql` → `0002_rls_policies.sql` → `0003_atomic_checkout_rpc.sql` → `0004_rooms_and_blog.sql` → `0005_product_presentation.sql` → `0006_storage_rls_policies.sql`.
-3. Jalankan `supabase/seed.sql` untuk mengisi katalog produk, ruangan *Shop by Room*, dan artikel blog.
-4. Buat dua akun uji di **Supabase Auth → Users**: `customer@ruma.test` dan `admin@ruma.test` (password: `RumaDemo#2026`, centang *Auto Confirm*), lalu ubah role admin via SQL:
-   ```sql
-   UPDATE public.profiles SET role = 'admin' WHERE id = '<UUID_ADMIN>';
-   ```
+Aplikasi **RUMA** menggunakan **Midtrans Sandbox (Mode Simulasi)** sebagai gerbang pembayaran daring. Seluruh transaksi yang dilakukan di dalam aplikasi bersifat **simulasi pengujian** sehingga tidak memotong saldo bank, dompet digital, maupun limit kartu kredit sungguhan.
 
-### 2. Menjalankan Server & Suite Pengujian
+### 1. Akun Akses Pengujian
+Penguji atau dosen penilai dapat mendaftarkan akun baru langsung melalui halaman **Daftar (`/register`)**, atau menggunakan akun demonstrasi berikut:
+* **Akun Pelanggan (Pembeli):** `customer@ruma.test`
+* **Akun Pengelola (Admin):** `admin@ruma.test`
 
-```powershell
-# Jalankan development server
-npm run dev
-
-# Suite regresi & audit keamanan
-npm run test:crypto       # Uji enkripsi-dekripsi AES-256-GCM (1.000+ kasus)
-npm run test:checkout     # Uji kalkulasi kargo volumetrik, order code, & signature SHA-512
-npm run test:tracking     # Uji state machine multi-paket & isolasi tracking non-PII
-npm run test:aftersales   # Uji magic bytes upload, Signed URL 300s, & after-sales
-npm run test:security     # Audit statis keamanan, allowlist admin, SEO, & bundle produksi
-
-# Simulasi webhook Midtrans lokal (saat `npm run dev` aktif)
-npm run webhook:simulate -- --order RUMA-2026-XXXXXX --amount 1250000 --status settlement
-
-# Verifikasi typegen, TypeScript strict, ESLint, & production build
-npx next typegen
-npx tsc --noEmit
-npm run lint
-npm run build
-```
-
----
-
-## Deployment ke Vercel
-
-1. Hubungkan repositori ke **Vercel** dan pastikan *Framework Preset* adalah **Next.js**.
-2. Isi seluruh variabel dari `.env.example` pada **Vercel → Project Settings → Environment Variables**.
-3. Setelah *deploy* sukses, salin domain produksi (`https://<domain-anda>.vercel.app`) lalu daftarkan **Payment Notification URL** di **Midtrans Sandbox Dashboard → Settings → Configuration** menjadi:
-   ```text
-   https://<domain-anda>.vercel.app/api/webhooks/midtrans
-   ```
-4. Buka `/login` dan gunakan skenario pada [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) untuk menguji alur *end-to-end*.
+### 2. Langkah Melakukan Simulasi Pembayaran
+1. Pada halaman **Checkout**, pastikan alamat pengiriman dan kurir kargo sudah dipilih, lalu tekan tombol **Bayar Sekarang**.
+2. Jendela pembayaran **Midtrans Snap** akan tampil dengan pilihan kanal pembayaran berikut:
+   * **Virtual Account (Transfer Bank):** BCA, Mandiri, BNI, BRI, dan Permata.
+   * **QRIS & E-Wallet:** GoPay dan ShopeePay.
+   * **Kartu Kredit & Cicilan 0%:** Tersedia pilihan tenor **3 Bulan, 6 Bulan, dan 12 Bulan (bunga 0%)** untuk total transaksi minimal **Rp 500.000**.
+3. Pilih salah satu metode pembayaran pada pop-up hingga muncul **Nomor Virtual Account**, **Kode QR**, atau formulir pembayaran kartu.
+4. Untuk menyimulasikan pelunasan pembayaran:
+   * **Pembayaran Virtual Account / QRIS:** Salin nomor Virtual Account atau kode pembayaran yang muncul, buka situs **Midtrans Sandbox Payment Simulator** (`https://simulator.sandbox.midtrans.com`), pilih kanal bank/QRIS yang sesuai, tempel kode pembayaran, lalu klik **Pay**.
+   * **Pembayaran Kartu Kredit / Cicilan 0%:** Pada pop-up Midtrans Snap, pilih metode **Kartu Kredit**, masukkan nomor kartu uji resmi Midtrans **`4811 1111 1111 1114`** (masa berlaku `12/28`, CVV `123`), pilih opsi **Cicilan 0% (3 / 6 / 12 Bulan)** bila diinginkan, lalu masukkan kode OTP simulasi **`112233`**.
+5. Setelah simulasi pembayaran berhasil, tutup pop-up pembayaran dan periksa menu **Akun Saya → Riwayat Pesanan**. Status pesanan akan otomatis berubah menjadi **Dibayar** dan siap diproses pengirimannya melalui Panel Admin.
