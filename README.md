@@ -1,85 +1,194 @@
-# RUMA — E-Commerce Furnitur Multifungsi & Dekorasi Ruang Kompak
+<div align="center">
 
-**RUMA** adalah platform perdagangan elektronik (*e-commerce*) berbasis web yang berfokus pada penyediaan furnitur multifungsi, hemat ruang (*space-saving*), dan dekorasi bergaya **Japandi Warm Organic**. Aplikasi ini dirancang khusus untuk menjawab kebutuhan penghuni kamar kos, apartemen studio, dan hunian mungil agar dapat menata ruang terbatas secara estetis, fungsional, dan presisi.
+<img src="src/app/apple-icon.png" alt="Logo RUMA" width="88" height="88" />
 
-Proyek ini dikembangkan untuk memenuhi **Tugas Mata Kuliah E-Commerce**, dengan menyimulasikan ekosistem bisnis belanja daring secara menyeluruh (*end-to-end*)—mulai dari penemuan produk berbasis ukuran ruangan, perencanaan tata letak interaktif, simulasi cicilan 0% dan pembayaran digital, pengiriman kargo multi-paket, hingga layanan purna jual dan pengelolaan toko oleh admin.
+<h1>Ruma. — E-Commerce Furnitur Multifungsi &amp; Dekorasi Ruang</h1>
+
+<p>
+  Platform belanja daring bergaya <strong>Japandi Warm Organic</strong> untuk penghuni kamar kos, apartemen studio, dan hunian kompak — menata ruang terbatas agar lebih estetis, fungsional, dan presisi.
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Next.js-16.5-1A241E?style=flat-square&logo=next.js&logoColor=white" alt="Next.js 16.5" />
+  <img src="https://img.shields.io/badge/React-19.3-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19.3" />
+  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Supabase-PostgreSQL-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Midtrans-Sandbox-DB9558?style=flat-square" alt="Midtrans Sandbox" />
+</p>
+
+<p>
+  <a href="#tentang-ruma">Tentang RUMA</a> •
+  <a href="#tujuan-aplikasi">Tujuan</a> •
+  <a href="#apa-saja-yang-bisa-dilakukan-di-aplikasi">Fitur Utama</a> •
+  <a href="#cara-penggunaan-aplikasi">Panduan Pakai</a> •
+  <a href="#akses-aplikasi--panduan-pembayaran-midtrans-sandbox">Simulasi Pembayaran</a> •
+  <a href="#tentang-pemrakarsa">Pemrakarsa</a>
+</p>
+
+</div>
+
+---
+
+## Tentang RUMA
+
+**RUMA** (`Ruma.`) adalah platform perdagangan elektronik (*e-commerce*) berbasis web yang berfokus pada penyediaan furnitur multifungsi, hemat ruang (*space-saving*), dan dekorasi bergaya **Japandi Warm Organic**. Aplikasi ini hadir khusus untuk membantu penghuni kamar kos, apartemen studio, dan hunian mungil agar dapat menata ruang terbatas secara nyaman, estetis, dan tepat ukuran.
+
+> [!NOTE]
+> **Konteks Akademik — Tugas Mata Kuliah E-Commerce**  
+> Proyek ini menyimulasikan ekosistem bisnis belanja daring secara menyeluruh (*end-to-end*): mulai dari penemuan produk berbasis ukuran ruangan, perencanaan denah interaktif, simulasi cicilan 0% dan pembayaran digital, pengiriman kargo multi-paket, hingga layanan purna jual dan pengelolaan toko oleh admin.
 
 ---
 
 ## Tujuan Aplikasi
 
-1. **Mengatasi Masalah Kesalahan Ukuran Furnitur:** Membantu pembeli memastikan bahwa meja, kursi, sofa, maupun rak penyimpanan yang dibeli benar-benar muat di ruangan mereka melalui fitur pencarian berbasis dimensi nyata (`Panjang × Lebar × Tinggi` dalam cm).
-2. **Menyediakan Solusi Hunian Ruang Terbatas:** Menghadirkan katalog furnitur lipat, modular, dan 2-in-1 (seperti *sofa bed* dan meja lipat dinding) yang memaksimalkan setiap sudut ruang tanpa terasa sempit.
-3. **Memberikan Pengalaman Belanja Visual & Interaktif:** Memudahkan pengguna membayangkan penataan furnitur sebelum membeli lewat inspirasi ruangan siap pakai (*Shop by Room*) dan kanvas perencanaan denah (*Moodboard 2D*).
-4. **Menyederhanakan Pengiriman & Perakitan:** Menyediakan kalkulasi ongkos kirim kargo yang transparan sesuai volume barang serta pilihan layanan **Jasa Perakitan di Tempat**.
-5. **Mewujudkan Transaksi & Purna Jual yang Transparan:** Menghadirkan sistem pembayaran fleksibel (termasuk simulasi cicilan 0%), pelacakan status pengiriman per paket, serta pengajuan klaim garansi berbasis bukti video.
+| No. | Tantangan Ruang Kompak | Solusi yang Dihadirkan RUMA |
+| :---: | :--- | :--- |
+| **1** | **Risiko salah ukuran furnitur** | Pencarian dan filter berbasis dimensi nyata (`Panjang × Lebar × Tinggi` dalam cm) agar meja, kursi, sofa, maupun rak benar-benar muat di ruangan. |
+| **2** | **Keterbatasan luas hunian** | Katalog furnitur lipat, modular, dan 2-in-1 (seperti *sofa bed* dan meja lipat dinding) untuk memaksimalkan setiap sudut ruang tanpa terasa sempit. |
+| **3** | **Sulit membayangkan tata letak** | Inspirasi ruangan siap pakai (*Shop by Room*) dan kanvas perencanaan denah interaktif (*Studio Moodboard 2D*) sebelum memutuskan membeli. |
+| **4** | **Ongkir kargo & perakitan rumit** | Kalkulasi ongkos kirim kargo yang transparan sesuai volume barang serta pilihan layanan **Jasa Perakitan di Tempat**. |
+| **5** | **Transaksi & purna jual kurang jelas** | Pembayaran fleksibel (termasuk simulasi cicilan 0%), pelacakan status pengiriman per paket, serta pengajuan klaim garansi berbasis bukti video. |
 
 ---
 
 ## Apa Saja yang Bisa Dilakukan di Aplikasi?
 
 ### 1. Fitur untuk Pelanggan (Pembeli)
-* **Jelajah Katalog & Filter Dimensi Pintar:** Mencari produk berdasarkan kategori, jenis ruangan (*Bedroom*, *Living Room*, *Work & Dining*), rentang harga, serta batas maksimal ukuran **Panjang, Lebar, dan Tinggi (cm)**.
-* **Detail Produk & Kustomisasi Varian:** Memilih variasi warna kain/kayu dan material dengan perubahan harga, ketersediaan stok, serta rincian dimensi fisik secara langsung.
-* **Shop by Room Interaktif:** Melihat foto ruangan yang sudah ditata, mengklik nomor pin pada tiap furnitur untuk melihat detail harga/ukuran, atau membeli seluruh paket furnitur dalam satu ruangan dengan diskon khusus.
-* **Studio Moodboard 2D (Denah Ruangan Interaktif):**
-  * Mengatur ukuran panjang dan lebar ruangan secara bebas atau memilih preset ruangan (seperti *Kamar Kos 3×3 m* atau *Studio 4×5 m*).
-  * Mengubah bentuk denah ruangan (**Persegi Panjang** maupun **Bentuk L** untuk ruangan dengan sudut kamar mandi/balkon) dan menggeser garis dinding langsung di kanvas.
-  * Memuat koleksi furnitur ke kanvas, memutar posisi, menyesuaikan tata letak, serta menggunakan **Mode Layar Penuh Miring (Landscape)** saat diakses melalui ponsel.
-* **Perbandingan Produk (*Compare*) & Wishlist:** Menyimpan produk favorit ke daftar keinginan dan membandingkan spesifikasi ukuran, material, serta harga 2–3 produk secara berdampingan.
-* **Keranjang Belanja, Jasa Perakitan & Simulasi Cicilan 0%:** Mengatur jumlah barang, mencentang opsi tambahan **Jasa Perakitan**, serta mengecek simulasi cicilan ringan **0% (tenor 3, 6, dan 12 bulan)**.
-* **Buku Alamat & Checkout Terpadu:** Menyimpan beberapa alamat pengiriman, menghitung ongkos kirim kargo otomatis, dan menyelesaikan pembayaran melalui pop-up pembayaran digital.
-* **Pelacakan Pengiriman Multi-Paket & Lacak Cepat:** Memantau perjalanan pesanan secara bertahap (*Dikemas → Dijemput Kurir → Dalam Transit → Diantar → Tiba*), baik melalui halaman detail pesanan maupun fitur publik **Lacak Pesanan** menggunakan kode pesanan dan email.
-* **Layanan Purna Jual (Panduan Rakit, Ulasan & Klaim Garansi):**
-  * Mengakses panduan perakitan digital setelah pesanan tiba.
-  * Memberikan ulasan terverifikasi lengkap dengan label ukuran ruangan pembeli.
-  * Mengajukan klaim garansi dengan mengunggah bukti video *unboxing*.
-* **Jurnal & Inspirasi Ruang (Blog):** Membaca artikel tips penataan ruang sempit yang terhubung langsung dengan produk terkait untuk dibeli.
+
+#### Eksplorasi & Perencanaan Ruang
+* **Jelajah Katalog & Filter Dimensi Pintar (`/catalog`):** Cari produk berdasarkan kategori, jenis ruangan (*Bedroom*, *Living Room*, *Work & Dining*), rentang harga, serta batas maksimal ukuran **Panjang, Lebar, dan Tinggi (cm)**.
+* **Detail Produk, Varian & AR Preview (`/products/[slug]`):** Pilih variasi warna kain/kayu dan material dengan pembaruan harga, ketersediaan stok, rincian dimensi fisik secara langsung, serta pratinjau dimensi di ruangan nyata (**Lihat di Ruanganmu**).
+* **Shop by Room Interaktif:** Lihat foto ruangan yang sudah ditata, klik nomor pin (*hotspot*) pada tiap furnitur untuk melihat detail harga dan ukuran, atau beli seluruh paket furnitur dalam satu ruangan sekaligus.
+* **Studio Moodboard 2D (`/moodboard`):**
+  * Atur ukuran panjang dan lebar ruangan secara bebas atau pilih preset ruangan (seperti *Kamar Kos 3×3 m* atau *Studio 4×5 m*).
+  * Ubah bentuk denah ruangan (**Persegi Panjang** maupun **Bentuk L** untuk ruangan dengan sudut kamar mandi/balkon) serta geser garis dinding langsung di kanvas.
+  * Masukkan koleksi furnitur ke kanvas, putar posisi, sesuaikan tata letak, dan gunakan **Mode Layar Penuh Miring (Landscape)** saat diakses melalui ponsel.
+* **Perbandingan Produk (*Compare*) & Wishlist (`/wishlist`):** Simpan produk favorit ke daftar keinginan dan bandingkan spesifikasi ukuran, material, serta harga 2–3 produk secara berdampingan.
+
+#### Keranjang, Pengiriman & Transaksi
+* **Keranjang Belanja, Jasa Perakitan & Cicilan 0% (`/cart`):** Atur jumlah barang, centang opsi tambahan **Jasa Perakitan**, serta cek simulasi cicilan ringan **0% (tenor 3, 6, dan 12 bulan)**.
+* **Buku Alamat & Checkout Terpadu (`/account`, `/checkout`):** Simpan beberapa alamat pengiriman terenkripsi, hitung ongkos kirim kargo otomatis (berat aktual vs. volumetrik), dan selesaikan pembayaran melalui pop-up pembayaran digital Midtrans Snap.
+* **Pelacakan Multi-Paket & Lacak Cepat (`/track`, `/orders/[orderCode]`):** Pantau perjalanan pesanan secara bertahap (*Dikemas → Dijemput Kurir → Dalam Transit → Diantar → Tiba*), baik melalui halaman detail pesanan maupun halaman publik **Lacak Pesanan** menggunakan kode pesanan dan email.
+
+#### Layanan Purna Jual & Jurnal
+* **Panduan Rakit, Ulasan Terverifikasi & Klaim Garansi Video:**
+  * Akses panduan perakitan digital setelah pesanan tiba.
+  * Berikan ulasan terverifikasi lengkap dengan label ukuran ruangan pembeli dan foto.
+  * Ajukan klaim garansi dengan mengunggah video bukti *unboxing* secara aman.
+* **Jurnal & Inspirasi Ruang (`/blog`):** Baca artikel tips penataan ruang sempit yang terhubung langsung dengan produk terkait untuk dibeli.
+
+---
 
 ### 2. Fitur untuk Admin (Pengelola Toko)
-* **Manajemen Katalog Produk & Varian SKU:** Menambah produk baru, mengubah harga, memperbarui stok tiap varian warna/material, dan mengatur biaya jasa perakitan.
-* **Pengelolaan Shop by Room:** Menambahkan foto inspirasi ruangan baru serta menempatkan dan menggeser titik pin produk secara visual di atas foto ruangan.
-* **Manajemen Pengiriman & Simulator Kurir:** Memecah satu pesanan pelanggan menjadi beberapa paket pengiriman (*split shipment*) dan memperbarui tahapan status pengiriman secara langsung agar dapat dipantau oleh pembeli.
-* **Peninjauan Klaim Garansi:** Memeriksa video bukti keluhan pelanggan dan memperbarui status persetujuan klaim garansi.
-* **Manajemen Jurnal & Blog:** Membuat, menyunting, menerbitkan, atau menghapus artikel inspirasi tata ruang.
+
+| Modul Pengelolaan | Rute | Kemampuan Utama |
+| :--- | :--- | :--- |
+| **Produk & Varian SKU** | `/admin/products` | Menambah produk baru, mengubah harga, memperbarui stok tiap varian warna/material, dan mengatur biaya jasa perakitan. |
+| **Shop by Room** | `/admin/rooms` | Menambahkan foto inspirasi ruangan baru serta menempatkan dan menggeser titik pin produk secara visual di atas foto ruangan. |
+| **Pengiriman & Simulator Kurir** | `/admin/shipments` | Memecah satu pesanan pelanggan menjadi beberapa paket pengiriman (*split shipment*) dan memperbarui tahapan status pengiriman secara langsung. |
+| **Klaim Garansi** | `/admin/claims` | Memeriksa video bukti keluhan pelanggan melalui tautan aman dan memperbarui status persetujuan klaim garansi. |
+| **Jurnal & Blog** | `/admin/blog` | Membuat, menyunting, menerbitkan, atau menghapus artikel inspirasi tata ruang. |
 
 ---
 
 ## Cara Penggunaan Aplikasi
 
 ### A. Panduan Belanja (Alur Pembeli)
-1. **Jelajahi Produk:** Buka halaman **Beranda** atau **Katalog**, lalu gunakan **Filter Dimensi** jika ingin mencari furnitur sesuai ukuran kamar. Anda juga dapat membuka menu **Ruangan (Shop by Room)** atau **Moodboard** untuk merancang tata letak terlebih dahulu.
-2. **Pilih Varian & Masukkan Keranjang:** Buka produk yang diinginkan, pilih varian warna/material, lalu klik **Tambah ke Keranjang** (atau klik **Beli Seluruh Paket** pada fitur *Shop by Room*).
-3. **Atur Keranjang & Jasa Rakit:** Buka halaman **Keranjang**, sesuaikan jumlah barang, centang **Jasa Perakitan** bila diperlukan, dan cek simulasi cicilan 0% sebelum menekan tombol **Checkout**.
-4. **Masuk Akun & Isi Alamat:** Masuk menggunakan akun pelanggan (atau daftar akun baru pada halaman **Daftar**), pilih atau tambahkan alamat tujuan pengiriman, lalu pilih layanan kurir kargo.
-5. **Selesaikan Pembayaran:** Klik **Bayar Sekarang** untuk membuka jendela pembayaran digital dan selesaikan transaksi sesuai metode yang dipilih.
-6. **Pantau Pengiriman & Purna Jual:** Cek status pesanan secara berkala di menu **Akun Saya → Riwayat Pesanan** atau melalui halaman **Lacak Pesanan**. Setelah paket berstatus **Tiba (Delivered)**, Anda dapat menulis ulasan atau mengajukan klaim garansi bila ditemukan kendala.
+
+1. **Jelajahi Produk:** Buka **Beranda** (`/`) atau **Katalog** (`/catalog`), lalu gunakan **Filter Dimensi** untuk mencari furnitur sesuai ukuran kamar. Anda juga dapat membuka **Shop by Room** atau **Moodboard** (`/moodboard`) untuk merancang tata letak lebih dulu.
+2. **Pilih Varian & Masukkan Keranjang:** Buka detail produk yang diinginkan, pilih varian warna/material, lalu klik **Tambah ke Keranjang** (atau klik **Beli Seluruh Paket** pada *Shop by Room*).
+3. **Atur Keranjang & Jasa Rakit:** Buka halaman **Keranjang** (`/cart`), sesuaikan jumlah barang, centang **Jasa Perakitan** bila diperlukan, dan cek simulasi cicilan 0% sebelum menekan **Checkout**.
+4. **Masuk Akun & Isi Alamat:** Masuk pada halaman **Login** (`/login`) atau buat akun baru di **Daftar** (`/register`), pilih atau tambahkan alamat tujuan pengiriman, lalu pilih layanan kurir kargo.
+5. **Selesaikan Pembayaran:** Pada halaman **Checkout** (`/checkout`), klik **Bayar Sekarang** untuk membuka jendela pembayaran digital dan selesaikan transaksi sesuai metode yang dipilih.
+6. **Pantau Pengiriman & Purna Jual:** Cek status pesanan secara berkala di **Akun Saya → Riwayat Pesanan** (`/account`) atau melalui **Lacak Pesanan** (`/track`). Setelah paket berstatus **Tiba (`delivered`)**, Anda dapat menulis ulasan terverifikasi atau mengajukan klaim garansi bila ditemukan kendala.
 
 ### B. Panduan Pengelolaan Toko (Alur Admin)
+
 1. **Masuk ke Panel Admin:** Login menggunakan akun dengan hak akses **Admin**, lalu buka halaman **`/admin`**.
-2. **Kelola Konten & Katalog:** Gunakan menu **Produk**, **Shop by Room**, dan **Blog & Jurnal** untuk menambah atau memperbarui barang dagangan, pin ruangan, maupun artikel.
-3. **Proses Pesanan Masuk:** Setelah pelanggan menyelesaikan pembayaran, buka menu **Pengiriman** untuk membuat nomor resi (dapat dibagi ke beberapa paket jika barang berukuran besar) dan perbarui status pengiriman secara bertahap hingga paket diterima pelanggan.
-4. **Tindak Lanjuti Garansi:** Buka menu **Klaim Garansi** untuk meninjau video bukti dari pelanggan dan memberikan keputusan klaim.
+2. **Kelola Konten & Katalog:** Gunakan menu **Produk**, **Shop by Room**, dan **Blog & Jurnal** untuk menambah atau memperbarui katalog, pin ruangan, maupun artikel.
+3. **Proses Pesanan Masuk:** Setelah pelanggan menyelesaikan pembayaran, buka menu **Pengiriman** (`/admin/shipments`) untuk membuat nomor resi (dapat dipecah ke beberapa paket jika barang berukuran besar) dan perbarui status pengiriman secara bertahap hingga paket diterima pelanggan.
+4. **Tindak Lanjuti Garansi:** Buka menu **Klaim Garansi** (`/admin/claims`) untuk meninjau video bukti dari pelanggan dan memberikan keputusan persetujuan klaim.
 
 ---
 
 ## Akses Aplikasi & Panduan Pembayaran (Midtrans Sandbox)
 
-Aplikasi **RUMA** menggunakan **Midtrans Sandbox (Mode Simulasi)** sebagai gerbang pembayaran daring. Seluruh transaksi yang dilakukan di dalam aplikasi bersifat **simulasi pengujian** sehingga tidak memotong saldo bank, dompet digital, maupun limit kartu kredit sungguhan.
+> [!IMPORTANT]
+> **Lingkungan Simulasi Pengujian**  
+> Aplikasi **RUMA** menggunakan **Midtrans Sandbox** sebagai gerbang pembayaran daring. Seluruh transaksi bersifat simulasi pengujian sehingga **tidak memotong saldo bank, dompet digital, maupun limit kartu kredit sungguhan**.
 
 ### 1. Akun Akses Pengujian
-Penguji atau dosen penilai dapat mendaftarkan akun baru langsung melalui halaman **Daftar (`/register`)**, atau menggunakan akun demonstrasi berikut:
-* **Akun Pelanggan (Pembeli):** `customer@ruma.test`
-* **Akun Pengelola (Admin):** `admin@ruma.test`
 
-### 2. Langkah Melakukan Simulasi Pembayaran
+Penguji atau dosen penilai dapat mendaftarkan akun baru melalui halaman **`/register`**, atau langsung menggunakan fitur **1-Click Demo Autofill** yang tersedia di halaman **`/login`**:
+
+| Peran | Email | Kata Sandi | Akses Utama |
+| :--- | :--- | :--- | :--- |
+| **Pelanggan (Pembeli)** | `customer@ruma.test` | `RumaDemo#2026` | Wishlist, Moodboard, Buku Alamat, Checkout, Lacak Pesanan, Ulasan & Klaim Garansi |
+| **Pengelola (Admin)** | `admin@ruma.test` | `RumaDemo#2026` | Panel `/admin` (Produk, Ruangan, Split Paket & Simulator Kurir, Klaim Garansi, Blog) |
+
+### 2. Kanal & Langkah Simulasi Pembayaran
+
+| Metode Pembayaran | Kanal Tersedia di Midtrans Snap | Cara Menyimulasikan Pelunasan |
+| :--- | :--- | :--- |
+| **Virtual Account** | BCA, Mandiri, BNI, BRI, Permata | Salin nomor VA yang muncul di pop-up Snap, lalu bayar melalui **Midtrans Sandbox Payment Simulator**. |
+| **QRIS & E-Wallet** | GoPay, ShopeePay | Salin kode pembayaran / QR dari pop-up Snap, lalu selesaikan lewat **Midtrans Sandbox Payment Simulator**. |
+| **Kartu Kredit & Cicilan 0%** | Tenor **3, 6, dan 12 Bulan** *(min. Rp 500.000)* | Masukkan detail kartu uji Midtrans langsung di pop-up Snap beserta kode OTP simulasi. |
+
 1. Pada halaman **Checkout**, pastikan alamat pengiriman dan kurir kargo sudah dipilih, lalu tekan tombol **Bayar Sekarang**.
-2. Jendela pembayaran **Midtrans Snap** akan tampil dengan pilihan kanal pembayaran berikut:
-   * **Virtual Account (Transfer Bank):** BCA, Mandiri, BNI, BRI, dan Permata.
-   * **QRIS & E-Wallet:** GoPay dan ShopeePay.
-   * **Kartu Kredit & Cicilan 0%:** Tersedia pilihan tenor **3 Bulan, 6 Bulan, dan 12 Bulan (bunga 0%)** untuk total transaksi minimal **Rp 500.000**.
-3. Pilih salah satu metode pembayaran pada pop-up hingga muncul **Nomor Virtual Account**, **Kode QR**, atau formulir pembayaran kartu.
-4. Untuk menyimulasikan pelunasan pembayaran:
-   * **Pembayaran Virtual Account / QRIS:** Salin nomor Virtual Account atau kode pembayaran yang muncul, buka situs **Midtrans Sandbox Payment Simulator** (`https://simulator.sandbox.midtrans.com`), pilih kanal bank/QRIS yang sesuai, tempel kode pembayaran, lalu klik **Pay**.
-   * **Pembayaran Kartu Kredit / Cicilan 0%:** Pada pop-up Midtrans Snap, pilih metode **Kartu Kredit**, masukkan nomor kartu uji resmi Midtrans **`4811 1111 1111 1114`** (masa berlaku `12/28`, CVV `123`), pilih opsi **Cicilan 0% (3 / 6 / 12 Bulan)** bila diinginkan, lalu masukkan kode OTP simulasi **`112233`**.
-5. Setelah simulasi pembayaran berhasil, tutup pop-up pembayaran dan periksa menu **Akun Saya → Riwayat Pesanan**. Status pesanan akan otomatis berubah menjadi **Dibayar** dan siap diproses pengirimannya melalui Panel Admin.
+2. Jendela **Midtrans Snap** akan muncul; pilih salah satu metode pembayaran hingga tampil **Nomor Virtual Account**, **Kode QR**, atau formulir **Kartu Kredit**.
+3. Selesaikan simulasi pembayaran menggunakan data uji di bawah ini, lalu tutup pop-up pembayaran. Status pesanan pada **Akun Saya → Riwayat Pesanan** akan otomatis berubah menjadi **Dibayar (`paid`)** dan siap diproses di Panel Admin.
+
+> [!TIP]
+> **Data Uji Resmi Midtrans Sandbox**
+> * **Payment Simulator (VA / QRIS):** [`simulator.sandbox.midtrans.com`](https://simulator.sandbox.midtrans.com/)
+> * **Kartu Kredit / Cicilan 0%:** `4811 1111 1111 1114` · **Exp:** `12/30` · **CVV:** `123` · **OTP:** `112233`
+
+---
+
+<details>
+<summary><strong>Dokumentasi Teknis & Panduan Menjalankan Secara Lokal (Klik untuk Membuka)</strong></summary>
+
+<br />
+
+Bagi penguji yang ingin meninjau spesifikasi sistem atau menjalankan proyek ini di lingkungan lokal:
+
+* **Dokumen Referensi:**
+  * [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md) — Skenario demonstrasi *end-to-end* terstruktur (< 5 menit) beserta langkah audit keamanan.
+  * [`docs/PRD_TRD.md`](docs/PRD_TRD.md) — Spesifikasi produk, formula berat kargo volumetrik, dan ketentuan keamanan aplikasi.
+  * [`docs/erd.md`](docs/erd.md) — Skema basis data PostgreSQL, kebijakan *Row Level Security* (RLS), dan fungsi atomik.
+* **Ringkasan Menjalankan Lokal:**
+  1. Pasang dependensi dengan `npm install`.
+  2. Salin `.env.example` menjadi `.env.local` dan lengkapi kunci Supabase, `PII_ENCRYPTION_KEY`, Upstash Redis, serta Midtrans Sandbox.
+  3. Terapkan berkas SQL di `supabase/migrations/` (`0001` sampai `0007`) serta `supabase/seed.sql` pada **Supabase SQL Editor**.
+  4. Jalankan server lokal dengan `npm run dev`.
+* **Skrip Verifikasi (`package.json`):**
+  * `npm run typecheck` · `npm run lint` · `npm run build`
+  * `npm run test:crypto` · `npm run test:checkout` · `npm run test:tracking` · `npm run test:aftersales` · `npm run test:security`
+
+</details>
+
+---
+
+## Tentang Pemrakarsa
+
+<div align="center">
+
+<h3>Muhammad Arriza Risky</h3>
+<p><strong>Founder &amp; Creator — RUMA</strong></p>
+
+<p>
+  Pemrakarsa konsep bisnis, arah produk, dan pengalaman belanja <strong>RUMA</strong> — lahir dari gagasan untuk membantu penghuni kamar kos, apartemen studio, dan hunian menata ruang hidup secara lebih fungsional, hangat, dan presisi.
+</p>
+
+<p>
+  <a href="https://github.com/arrizarisky">
+    <img src="https://img.shields.io/badge/GitHub-@arrizarisky-1A241E?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Muhammad Arriza Risky" />
+  </a>
+</p>
+
+<br />
+
+<sub>Dibuat dengan penuh dedikasi untuk Tugas Mata Kuliah E-Commerce · <strong>Ruma.</strong></sub>
+
+</div>
