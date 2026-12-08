@@ -165,7 +165,7 @@ export function OrdersTab({
             </p>
             <p className="text-xs text-[#4B5563]">
               {highlightedOrder.status === 'pending_payment'
-                ? 'Status pembayaran akan diperbarui otomatis setelah notifikasi webhook Midtrans diterima.'
+                ? 'Status pembayaran akan diperbarui otomatis segera setelah pembayaran Anda terverifikasi.'
                 : 'Pembayaran telah dikonfirmasi dan pesanan Anda siap diproses.'}
             </p>
           </div>

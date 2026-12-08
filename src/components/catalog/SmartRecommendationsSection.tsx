@@ -72,8 +72,8 @@ export function SmartRecommendationsSection({
             <span className="text-[#DB9558]">Pilihan Cerdas</span>
           </h2>
           <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed line-clamp-2 md:line-clamp-none">
-            Kurasi cerdas dari katalog PostgreSQL RUMA berdasarkan keselarasan
-            ruangan, fungsi ganda, dan proporsi dimensi untuk hunian kompak.
+            Kurasi cerdas dari koleksi RUMA berdasarkan keselarasan ruangan,
+            fungsi ganda, dan proporsi dimensi untuk hunian kompak.
           </p>
         </div>
 

@@ -194,8 +194,8 @@ export function FooterModalTrigger({
                   <p>
                     Kami berkomitmen penuh untuk melindungi informasi pribadi
                     Anda. Setiap data transaksi, alamat pengiriman kargo, dan
-                    nomor telepon dilindungi dengan enkripsi AES-256-GCM dan
-                    transportasi TLS 1.3.
+                    nomor kontak Anda dijaga kerahasiaannya dengan standar
+                    keamanan tinggi.
                   </p>
                   <p>
                     Data yang kami kumpulkan semata-mata digunakan untuk

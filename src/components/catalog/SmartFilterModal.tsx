@@ -393,7 +393,8 @@ export function SmartFilterModal({
                 className="w-4 h-4 rounded text-[#1A241E] accent-[#1A241E]"
               />
               <span className="text-xs text-[#1A241E] font-medium">
-                Hanya produk Hemat Ruang (Bisa dilipat / ada storage rahasia)
+                Hanya produk Hemat Ruang (Bisa dilipat / ada kompartemen
+                tersembunyi)
               </span>
             </label>
 

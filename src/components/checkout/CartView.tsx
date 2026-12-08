@@ -153,7 +153,7 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
               </h1>
               <p className="text-sm text-[#6B7280] max-w-sm mx-auto leading-relaxed">
                 Seluruh item keranjang, pilihan jasa perakitan, dan estimasi
-                ongkir kargo Anda disimpan aman di database akun RUMA.
+                ongkir kargo Anda tersimpan aman di akun RUMA.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -405,7 +405,7 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                   <Scale className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
                   <span>
                     Maksimal 20 unit per varian. Harga produk &amp; biaya rakit
-                    tervalidasi langsung dari PostgreSQL.
+                    selalu diperbarui sesuai katalog resmi RUMA.
                   </span>
                 </p>
                 <button
@@ -562,7 +562,7 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                   </div>
                   <div className="flex items-center gap-2">
                     <Lock className="w-4 h-4 text-[#97A87A] shrink-0" />
-                    <span>Pembayaran Midtrans Terenkripsi SSL</span>
+                    <span>Transaksi Aman &amp; Terverifikasi Otomatis</span>
                   </div>
                 </div>
               </div>

@@ -183,7 +183,7 @@ export function ProfileTab({
             </p>
             <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#047857] bg-[#ECFDF5] px-2.5 py-0.5 rounded-full">
               <ShieldCheck className="w-3.5 h-3.5 text-[#97A87A]" />
-              <span>Nomor Telepon Terenkripsi</span>
+              <span>Kontak Terlindungi</span>
             </div>
           </div>
         </div>
@@ -254,7 +254,8 @@ export function ProfileTab({
             className="w-full px-5 py-3.5 rounded-full border border-[#E5E7EB] bg-[#F3F4F6] text-[#6B7280] text-sm cursor-not-allowed"
           />
           <p className="text-[11px] text-[#9CA3AF] px-2">
-            Email terikat pada sesi autentikasi kuat.
+            Email ini terhubung langsung dengan akun RUMA Anda untuk keamanan
+            akses.
           </p>
         </div>
 
@@ -268,7 +269,7 @@ export function ProfileTab({
             </label>
             <span className="inline-flex items-center gap-1 text-[11px] text-[#97A87A] font-semibold">
               <Lock className="w-3 h-3" />
-              <span>Disimpan terenkripsi</span>
+              <span>Dijaga kerahasiaannya</span>
             </span>
           </div>
           <input

@@ -161,7 +161,7 @@ export function WriteReviewModal({
       onSubmitted(item.id);
       onClose();
     } catch {
-      setErrorMessage('Gagal menghubungi server. Coba beberapa saat lagi.');
+      setErrorMessage('Koneksi terganggu. Mohon coba beberapa saat lagi.');
     } finally {
       setIsSubmitting(false);
     }

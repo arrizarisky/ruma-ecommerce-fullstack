@@ -15,7 +15,7 @@ import { createClient } from '@/lib/supabase/server';
 export const metadata: Metadata = {
   title: 'Akun Saya | Ruma.',
   description:
-    'Kelola profil, buku alamat terenkripsi, riwayat pesanan multi-paket, dan klaim garansi furnitur RUMA Anda.',
+    'Kelola profil, buku alamat aman, riwayat pesanan multi-paket, dan klaim garansi furnitur RUMA Anda.',
 };
 
 function normalizeTabParam(tab?: string): AccountTabKey {

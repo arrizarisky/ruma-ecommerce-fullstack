@@ -25,7 +25,8 @@ export function CheckoutItemsReview({
             <span>2. Rincian Furnitur &amp; Jasa Perakitan</span>
           </h2>
           <p className="text-xs text-[#6B7280] mt-0.5">
-            Harga &amp; dimensi divalidasi langsung dari database PostgreSQL.
+            Harga &amp; spesifikasi dimensi telah disesuaikan dengan katalog
+            resmi RUMA.
           </p>
         </div>
         <span className="text-xs font-semibold text-[#4B5563] bg-[#F3F4F6] px-3 py-1 rounded-full">

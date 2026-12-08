@@ -4,7 +4,7 @@ import { RegisterForm } from '@/components/account/RegisterForm';
 export const metadata: Metadata = {
   title: 'Daftar Akun — Ruma.',
   description:
-    'Buat akun Ruma baru untuk menyimpan koleksi furnitur favorit, Moodboard 2D, dan alamat terenkripsi.',
+    'Buat akun Ruma baru untuk menyimpan koleksi furnitur favorit, Moodboard 2D, dan buku alamat pengiriman Anda.',
 };
 
 interface RegisterPageProps {

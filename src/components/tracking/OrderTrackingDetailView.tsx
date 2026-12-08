@@ -100,7 +100,7 @@ export function OrderTrackingDetailView({
         setSelectedShipmentId(body.data.shipments[0]?.id ?? null);
       }
     } catch {
-      setRefreshError('Gagal menghubungi server. Coba beberapa saat lagi.');
+      setRefreshError('Koneksi terganggu. Mohon coba beberapa saat lagi.');
     } finally {
       setIsRefreshing(false);
     }
@@ -450,7 +450,7 @@ export function OrderTrackingDetailView({
 
               <div className="pt-2 border-t border-[#F3F4F6] text-[11px] text-[#6B7280] flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
-                <span>Snapshot alamat terenkripsi AES-256-GCM</span>
+                <span>Alamat pengiriman terlindungi &amp; terjaga kerahasiaannya</span>
               </div>
             </div>
 

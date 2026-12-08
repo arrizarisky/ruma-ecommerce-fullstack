@@ -86,7 +86,8 @@ export function CheckoutAddressQuickForm({
           <p className="text-[11px] text-[#6B7280] flex items-center gap-1 mt-0.5">
             <Lock className="w-3 h-3 text-[#97A87A]" />
             <span>
-              Alamat &amp; nomor telepon dienkripsi AES-256-GCM sebelum disimpan.
+              Data alamat dan nomor kontak Anda dijaga kerahasiaannya dan hanya
+              digunakan untuk pengiriman.
             </span>
           </p>
         </div>

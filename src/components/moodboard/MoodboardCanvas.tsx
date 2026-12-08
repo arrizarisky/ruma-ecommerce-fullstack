@@ -1514,7 +1514,7 @@ export function MoodboardCanvas({
                     {hasUnsavedChanges
                       ? 'Perubahan belum disimpan'
                       : activeMoodboardId
-                        ? 'Tersinkronisasi dengan Database'
+                        ? 'Tersimpan di Akun Anda'
                         : 'Siap disimpan ke akun Anda'}
                   </span>
                 </div>

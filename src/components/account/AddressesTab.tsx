@@ -134,8 +134,8 @@ export function AddressesTab({
 
       onFeedback(
         editingId
-          ? 'Alamat pengiriman berhasil diperbarui & dienkripsi ulang.'
-          : 'Alamat pengiriman baru berhasil disimpan & dienkripsi.'
+          ? 'Alamat pengiriman berhasil diperbarui dengan aman.'
+          : 'Alamat pengiriman baru berhasil disimpan dengan aman.'
       );
       resetForm();
     } catch {
@@ -237,8 +237,8 @@ export function AddressesTab({
           <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5 flex items-center gap-1.5">
             <Lock className="w-3.5 h-3.5 text-[#97A87A]" />
             <span>
-              Alamat lengkap &amp; nomor penerima dilindungi enkripsi AES-256-GCM
-              di database.
+              Data alamat dan nomor kontak Anda dijaga kerahasiaannya dan hanya
+              digunakan untuk keperluan pengiriman.
             </span>
           </p>
         </div>
@@ -534,7 +534,7 @@ export function AddressesTab({
               {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>
                 {isSubmitting
-                  ? 'Mengenkripsi & Menyimpan...'
+                  ? 'Menyimpan Alamat...'
                   : editingId
                     ? 'Simpan Perubahan Alamat'
                     : 'Tambah Alamat'}

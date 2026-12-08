@@ -37,8 +37,8 @@ export function CheckoutAddressSection({
           <p className="text-xs text-[#6B7280] mt-0.5 flex items-center gap-1.5">
             <Lock className="w-3.5 h-3.5 text-[#97A87A]" />
             <span>
-              Snapshot alamat pengiriman dienkripsi ulang dengan AES-256-GCM saat
-              checkout.
+              Detail alamat pengiriman Anda dijaga kerahasiaannya untuk
+              keperluan pengantaran pesanan ini.
             </span>
           </p>
         </div>

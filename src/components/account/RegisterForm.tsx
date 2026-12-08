@@ -635,8 +635,8 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
                   Privasi &amp; Data Terjaga
                 </h3>
                 <p className="text-xs sm:text-sm text-[#6B7280] mt-1 leading-relaxed">
-                  Nomor telepon dan alamat Anda dienkripsi AES-256-GCM sebelum
-                  disimpan.
+                  Data alamat, nomor kontak, dan transaksi Anda dilindungi
+                  sepenuhnya.
                 </p>
               </div>
             </div>

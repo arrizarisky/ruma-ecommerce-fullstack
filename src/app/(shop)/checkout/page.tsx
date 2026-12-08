@@ -8,7 +8,7 @@ import { createClient } from '@/lib/supabase/server';
 export const metadata: Metadata = {
   title: 'Checkout | Ruma.',
   description:
-    'Pilih alamat pengiriman terenkripsi, hitung ongkir kargo volumetrik, dan selesaikan pembayaran aman via Midtrans Snap.',
+    'Pilih alamat pengiriman, hitung ongkir kargo, dan selesaikan pembayaran aman bersama RUMA.',
 };
 
 export default async function CheckoutPage() {

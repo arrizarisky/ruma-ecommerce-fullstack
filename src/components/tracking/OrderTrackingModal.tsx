@@ -178,7 +178,7 @@ export function OrderTrackingModal({
             <div className="py-14 flex flex-col items-center justify-center gap-3 text-[#6B7280]">
               <Loader2 className="w-7 h-7 animate-spin text-[#DB9558]" />
               <p className="text-xs sm:text-sm font-medium">
-                Mengambil timeline paket dari server...
+                Memuat riwayat perjalanan paket Anda...
               </p>
             </div>
           ) : errorMessage ? (

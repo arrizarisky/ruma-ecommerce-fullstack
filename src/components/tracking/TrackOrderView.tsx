@@ -80,7 +80,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
       setSelectedShipmentId(body.data.shipments[0]?.id ?? null);
     } catch {
       setErrorMessage(
-        'Tidak dapat menghubungi server pelacakan. Silakan coba lagi.'
+        'Koneksi terganggu saat melacak pesanan. Silakan coba lagi.'
       );
     } finally {
       setIsLoading(false);
@@ -117,8 +117,8 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] text-xs text-[#047857] font-semibold">
                 <Lock className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
                 <span>
-                  Privasi Terjaga: Lacak publik tidak menampilkan alamat rumah,
-                  nomor HP, maupun nama penerima.
+                  Demi keamanan dan privasi Anda, rincian alamat pengiriman
+                  hanya ditampilkan saat Anda masuk ke akun.
                 </span>
               </div>
             </div>

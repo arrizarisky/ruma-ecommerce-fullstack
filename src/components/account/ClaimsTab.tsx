@@ -181,7 +181,7 @@ export function ClaimsTab({
       );
       router.refresh();
     } catch {
-      setFormError('Gagal menghubungi server. Coba beberapa saat lagi.');
+      setFormError('Koneksi terganggu. Mohon coba beberapa saat lagi.');
     } finally {
       setIsSubmitting(false);
     }
@@ -230,7 +230,7 @@ export function ClaimsTab({
     } catch {
       setVideoErrorByClaimId((prev) => ({
         ...prev,
-        [claimId]: 'Gagal menghubungi server untuk Signed URL video.',
+        [claimId]: 'Gagal memuat video bukti. Mohon coba beberapa saat lagi.',
       }));
     } finally {
       setLoadingVideoClaimIds((prev) => ({ ...prev, [claimId]: false }));
@@ -300,12 +300,11 @@ export function ClaimsTab({
               </div>
               <div>
                 <h3 className="text-sm sm:text-base font-bold text-[#1A241E]">
-                  Formulir Klaim Garansi Berbasis Video Privat
+                  Formulir Pengajuan Klaim Garansi
                 </h3>
                 <p className="text-xs text-[#4B5563] mt-0.5">
-                  Video disimpan di bucket privat terisolasi dan hanya dapat
-                  diputar via tautan bertanda tangan 300 detik oleh Anda dan
-                  tim verifikator RUMA.
+                  Video bukti Anda tersimpan secara privat dan hanya dapat
+                  ditinjau oleh tim garansi RUMA.
                 </p>
               </div>
             </div>
@@ -447,7 +446,8 @@ export function ClaimsTab({
                     Pilih Video Bukti Unboxing (.mp4 / .webm)
                   </span>
                   <span className="text-[11px] text-[#9CA3AF]">
-                    Header biner file akan divalidasi di server sebelum disimpan
+                    Format dan kelayakan video akan diperiksa otomatis sebelum
+                    disimpan
                   </span>
                 </button>
               )}
@@ -561,8 +561,8 @@ export function ClaimsTab({
                         )}
                         <span>
                           {isLoadingVideo
-                            ? 'Membuat Signed URL...'
-                            : 'Putar Video Bukti (Signed URL 5 Menit)'}
+                            ? 'Memuat Video...'
+                            : 'Putar Video Bukti'}
                         </span>
                       </button>
                     ) : (
@@ -571,8 +571,8 @@ export function ClaimsTab({
                           <span className="inline-flex items-center gap-1.5 font-semibold text-[#047857]">
                             <Clock className="w-3.5 h-3.5 text-[#97A87A]" />
                             <span>
-                              Tautan Signed URL privat berlaku {videoState.expiresIn}{' '}
-                              detik (5 menit)
+                              Video bukti ditampilkan secara privat untuk
+                              keamanan akun Anda
                             </span>
                           </span>
                           <button

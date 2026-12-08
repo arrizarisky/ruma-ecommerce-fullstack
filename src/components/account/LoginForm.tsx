@@ -563,8 +563,8 @@ export function LoginForm({ nextPath }: LoginFormProps) {
                   Privasi &amp; Data Terjaga
                 </h3>
                 <p className="text-xs sm:text-sm text-[#6B7280] mt-1 leading-relaxed">
-                  Informasi profil, alamat kirim, dan histori pesanan tersimpan
-                  dengan enkripsi AES-256-GCM.
+                  Informasi profil, alamat kirim, dan riwayat pesanan Anda
+                  dilindungi sepenuhnya.
                 </p>
               </div>
             </div>

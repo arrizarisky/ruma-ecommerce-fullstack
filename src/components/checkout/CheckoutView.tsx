@@ -394,8 +394,8 @@ export function CheckoutView({
                       </h1>
                       <p className="text-xs sm:text-sm text-[#6B7280] mt-1 leading-relaxed">
                         {snapClosedNotice
-                          ? 'Popup Midtrans Snap ditutup sebelum pembayaran selesai. Klik "Lanjutkan Pembayaran Midtrans" di kanan untuk membuka kembali.'
-                          : 'Stok dan total tagihan telah dikunci aman di server. Selesaikan pembayaran melalui popup Midtrans Snap atau Simulator Sandbox.'}
+                          ? 'Jendela pembayaran Midtrans ditutup sebelum transaksi selesai. Klik "Lanjutkan Pembayaran Midtrans" di kanan untuk membuka kembali.'
+                          : 'Stok dan total tagihan Anda telah diamankan. Silakan selesaikan pembayaran melalui jendela pembayaran Midtrans.'}
                       </p>
                     </div>
                   </div>

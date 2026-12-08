@@ -230,9 +230,9 @@ export function AccountShell({
                   Keluar dari Akun
                 </h2>
                 <p className="text-sm text-[#6B7280] leading-relaxed">
-                  Apakah Anda yakin ingin keluar dari sesi aman
-                  akun RUMA ini? Keranjang belanja, wishlist, dan alamat Anda
-                  tetap tersimpan aman di database.
+                  Apakah Anda yakin ingin keluar dari akun RUMA Anda? Keranjang
+                  belanja, wishlist, dan alamat pengiriman Anda tetap tersimpan
+                  dengan aman.
                 </p>
 
                 <div className="pt-3 flex items-center gap-3">
@@ -339,10 +339,11 @@ export function AccountShell({
                   </div>
                   <div>
                     <h4 className="text-sm sm:text-base font-bold text-[#1A241E]">
-                      Privasi AES-256-GCM
+                      Privasi &amp; Data Terjamin
                     </h4>
                     <p className="text-xs text-[#6B7280] mt-0.5 leading-relaxed">
-                      Alamat dan telepon dienkripsi di level server.
+                      Informasi alamat, kontak, dan transaksi Anda dilindungi
+                      sepenuhnya.
                     </p>
                   </div>
                 </div>

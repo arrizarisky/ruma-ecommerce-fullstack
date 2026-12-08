@@ -133,7 +133,7 @@ export function CheckoutOrderSummary({
             </div>
             <div className="text-[11px] text-[#6B7280] truncate">
               {grandTotal >= INSTALLMENT_MIN_AMOUNT
-                ? 'Tersedia tenor 3x, 6x, 12x di Midtrans Snap'
+                ? 'Tersedia tenor 3x, 6x, 12x saat pembayaran'
                 : 'Tersedia mulai transaksi min. Rp 500.000'}
             </div>
           </div>
@@ -161,7 +161,7 @@ export function CheckoutOrderSummary({
             rel="noopener noreferrer"
             className="w-full py-2.5 px-4 rounded-full border border-[#E5E7EB] hover:bg-[#FCFBF8] text-[#4B5563] font-semibold text-xs flex items-center justify-center gap-1.5"
           >
-            <span>Buka Halaman Midtrans Hosted</span>
+            <span>Buka Halaman Pembayaran Midtrans</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
 
@@ -200,8 +200,8 @@ export function CheckoutOrderSummary({
 
           <p className="text-[11px] text-[#9CA3AF] text-center leading-relaxed">
             {snapReady
-              ? 'Popup pembayaran Midtrans Snap siap digunakan.'
-              : 'Jika popup terblokir, Anda akan diarahkan ke halaman aman Midtrans.'}
+              ? 'Layanan pembayaran aman Midtrans siap digunakan.'
+              : 'Jika jendela pembayaran terblokir, Anda akan diarahkan ke halaman aman Midtrans.'}
           </p>
         </div>
       )}

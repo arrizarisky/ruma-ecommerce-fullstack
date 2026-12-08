@@ -94,8 +94,8 @@ export function CartSummaryDrawer({
                 Masuk untuk Mengakses Keranjang
               </div>
               <p className="text-xs text-[#6B7280] max-w-xs mx-auto leading-relaxed">
-                Keranjang belanja Anda disimpan aman di database akun RUMA agar
-                tetap sinkron di semua perangkat.
+                Keranjang belanja Anda tersimpan aman di akun RUMA agar mudah
+                diakses dari perangkat mana saja.
               </p>
               <div className="pt-2 flex items-center justify-center gap-2.5">
                 <Link

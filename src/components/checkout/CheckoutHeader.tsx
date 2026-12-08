@@ -34,7 +34,7 @@ export function CheckoutHeader() {
 
           <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#ECFDF5] text-[#047857] border border-[#D1FAE5] text-xs font-semibold">
             <Lock className="w-3.5 h-3.5 text-[#97A87A]" />
-            <span>Midtrans Sandbox</span>
+            <span>Pembayaran Aman Midtrans</span>
           </div>
         </div>
       </div>
