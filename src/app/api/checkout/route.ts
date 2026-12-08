@@ -122,9 +122,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { address_id, courier_service, promo_code, items } = parsed.data;
+    const { address_id, courier_service, promo_code, items, checkout_mode } =
+      parsed.data;
+    const isBuyNow = checkout_mode === 'buy_now';
 
-    // 4. Verify DB cart_items sync (create_order_atomic clears all user cart_items)
+    // 4. Load user's existing cart_items (used for cart sync validation or buy_now preservation)
     const { data: dbCartRows, error: cartFetchError } = await supabase
       .from('cart_items')
       .select('variant_id, quantity, include_assembly')
@@ -139,24 +141,26 @@ export async function POST(request: NextRequest) {
     }
 
     const cartRows = dbCartRows ?? [];
-    const cartMap = new Map(cartRows.map((row) => [row.variant_id, row]));
+    if (!isBuyNow) {
+      const cartMap = new Map(cartRows.map((row) => [row.variant_id, row]));
 
-    const isCartSynced =
-      cartRows.length > 0 &&
-      cartRows.length === items.length &&
-      items.every((item) => {
-        const dbRow = cartMap.get(item.variant_id);
-        return Boolean(dbRow && dbRow.quantity === item.quantity);
-      });
+      const isCartSynced =
+        cartRows.length > 0 &&
+        cartRows.length === items.length &&
+        items.every((item) => {
+          const dbRow = cartMap.get(item.variant_id);
+          return Boolean(dbRow && dbRow.quantity === item.quantity);
+        });
 
-    if (!isCartSynced) {
-      return NextResponse.json(
-        {
-          error:
-            'Isi keranjang Anda telah berubah atau tidak sinkron. Silakan muat ulang halaman checkout.',
-        },
-        { status: 409, headers: rateResult.headers }
-      );
+      if (!isCartSynced) {
+        return NextResponse.json(
+          {
+            error:
+              'Isi keranjang Anda telah berubah atau tidak sinkron. Silakan muat ulang halaman checkout.',
+          },
+          { status: 409, headers: rateResult.headers }
+        );
+      }
     }
 
     // 5. Verify address ownership via RLS, decrypt, build snapshot, re-encrypt with fresh IV
@@ -369,6 +373,31 @@ export async function POST(request: NextRequest) {
     }
 
     const orderResult = rpcParsed.data;
+
+    // Preserve existing cart_items when checkout_mode === 'buy_now'
+    // (create_order_atomic clears cart_items by user_id; restore untouched cart rows immediately)
+    if (isBuyNow && cartRows.length > 0) {
+      const nowIso = new Date().toISOString();
+      const { error: preserveCartErr } = await supabase
+        .from('cart_items')
+        .upsert(
+          cartRows.map((row) => ({
+            user_id: user.id,
+            variant_id: row.variant_id,
+            quantity: row.quantity,
+            include_assembly: row.include_assembly,
+            updated_at: nowIso,
+          })),
+          { onConflict: 'user_id,variant_id' }
+        );
+
+      if (preserveCartErr) {
+        console.error(
+          '[POST /api/checkout] Failed preserving cart_items in buy_now mode:',
+          preserveCartErr.message
+        );
+      }
+    }
 
     // 8. Fetch authoritative order_items snapshots & request Midtrans Snap token
     const { data: createdItems, error: orderItemsError } = await admin

@@ -56,6 +56,7 @@ export const checkoutItemSchema = z.strictObject({
 export const checkoutBodySchema = z.strictObject({
   address_id: z.uuid({ error: 'ID alamat pengiriman tidak valid.' }),
   courier_service: courierServiceSchema,
+  checkout_mode: z.enum(['cart', 'buy_now']).optional(),
   promo_code: z
     .string({ error: 'Kode promo harus berupa teks.' })
     .trim()

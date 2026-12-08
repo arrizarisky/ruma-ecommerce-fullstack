@@ -17,15 +17,13 @@ import {
 } from '@/lib/formatters';
 import type { CartSummary } from '@/types/cart';
 import type { CheckoutSuccessResponse } from '@/types/checkout';
-import type {
-  AppliedPromoState,
-  AvailablePromoVoucherDTO,
-} from '@/types/promo';
+import type { AppliedPromoState } from '@/types/promo';
 import type { ShippingQuoteOption } from '@/types/shipping';
 import { InstallmentPreviewModal } from './InstallmentPreviewModal';
 import { PromoCodeSection } from './PromoCodeSection';
 
 interface CheckoutOrderSummaryProps {
+  checkoutMode?: 'cart' | 'buy_now';
   summary: CartSummary;
   selectedCourier: ShippingQuoteOption | null;
   hasStockIssue: boolean;
@@ -33,7 +31,6 @@ interface CheckoutOrderSummaryProps {
   isSubmitting: boolean;
   snapReady: boolean;
   pendingSession: CheckoutSuccessResponse | null;
-  availablePromos: AvailablePromoVoucherDTO[];
   appliedPromo: AppliedPromoState | null;
   isValidatingPromo: boolean;
   promoError: string | null;
@@ -44,6 +41,7 @@ interface CheckoutOrderSummaryProps {
 }
 
 export function CheckoutOrderSummary({
+  checkoutMode = 'cart',
   summary,
   selectedCourier,
   hasStockIssue,
@@ -51,7 +49,6 @@ export function CheckoutOrderSummary({
   isSubmitting,
   snapReady,
   pendingSession,
-  availablePromos,
   appliedPromo,
   isValidatingPromo,
   promoError,
@@ -93,6 +90,15 @@ export function CheckoutOrderSummary({
           </span>
         )}
       </div>
+
+      {checkoutMode === 'buy_now' && !pendingSession && (
+        <div
+          id="checkout-buy-now-badge"
+          className="px-3.5 py-2.5 rounded-xl bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857] text-xs font-semibold leading-snug"
+        >
+          Beli Langsung • Item lain di keranjang Anda tetap tersimpan
+        </div>
+      )}
 
       <div className="divide-y divide-[#F3F4F6] text-sm">
         <div className="py-3 flex items-center justify-between">
@@ -154,8 +160,6 @@ export function CheckoutOrderSummary({
 
       {!pendingSession && (
         <PromoCodeSection
-          subtotal={summary.subtotal}
-          availablePromos={availablePromos}
           appliedPromo={appliedPromo}
           isValidating={isValidatingPromo}
           errorMessage={promoError}

@@ -408,6 +408,95 @@ async function main() {
   console.log(
     'PASS 5: Promo calculation, 30-day window, Snap discount item_details & strict Zod schemas verified'
   );
+
+  // 6. Direct Buy Now URL builder/parser & checkout_mode validation
+  const {
+    buildBuyNowUrl,
+    parseBuyNowItemsParam,
+    parseBuyNowSearchParams,
+  } = await import('../src/lib/buy-now');
+
+  const v1 = '11111111-1111-4111-8111-111111111111';
+  const v2 = '22222222-2222-4222-8222-222222222222';
+
+  const singleUrl = buildBuyNowUrl([
+    { variantId: v1, quantity: 2, includeAssembly: true },
+  ]);
+  const singleParams = new URL(singleUrl, 'http://localhost:3000').searchParams;
+  const parsedSingle = parseBuyNowSearchParams({
+    mode: singleParams.get('mode') ?? undefined,
+    items: singleParams.get('items') ?? undefined,
+  });
+  assert.equal(parsedSingle.isBuyNow, true);
+  assert.deepEqual(parsedSingle.items, [
+    { variantId: v1, quantity: 2, includeAssembly: true },
+  ]);
+
+  const multiUrl = buildBuyNowUrl([
+    { variantId: v1, quantity: 1, includeAssembly: false },
+    { variantId: v2, quantity: 3, includeAssembly: true },
+  ]);
+  const multiParams = new URL(multiUrl, 'http://localhost:3000').searchParams;
+  const parsedMulti = parseBuyNowSearchParams({
+    mode: multiParams.get('mode') ?? undefined,
+    items: multiParams.get('items') ?? undefined,
+  });
+  assert.equal(parsedMulti.isBuyNow, true);
+  assert.deepEqual(parsedMulti.items, [
+    { variantId: v1, quantity: 1, includeAssembly: false },
+    { variantId: v2, quantity: 3, includeAssembly: true },
+  ]);
+
+  // Invalid / manipulative buy_now params must return null
+  for (const badItems of [
+    undefined,
+    '',
+    'not-a-uuid:1:0',
+    `${v1}:0:0`,
+    `${v1}:21:0`,
+    `${v1}:1:2`,
+    `${v1}:1`,
+    `${v1}:1:0,${v1}:2:0`,
+  ]) {
+    assert.equal(parseBuyNowItemsParam(badItems), null);
+  }
+  assert.deepEqual(
+    parseBuyNowSearchParams({ mode: 'cart', items: `${v1}:1:0` }),
+    { isBuyNow: false, items: null }
+  );
+
+  // checkoutBodySchema accepts checkout_mode 'buy_now' and rejects tampering
+  assert.equal(
+    checkoutBodySchema.safeParse({
+      address_id: v1,
+      courier_service: 'jne_trucking',
+      checkout_mode: 'buy_now',
+      items: [{ variant_id: v2, quantity: 1, include_assembly: false }],
+    }).success,
+    true
+  );
+  assert.equal(
+    checkoutBodySchema.safeParse({
+      address_id: v1,
+      courier_service: 'jne_trucking',
+      checkout_mode: 'invalid_mode',
+      items: [{ variant_id: v2, quantity: 1, include_assembly: false }],
+    }).success,
+    false
+  );
+  assert.equal(
+    checkoutBodySchema.safeParse({
+      address_id: v1,
+      courier_service: 'jne_trucking',
+      checkout_mode: 'buy_now',
+      price: 1,
+      items: [{ variant_id: v2, quantity: 1, include_assembly: false }],
+    }).success,
+    false
+  );
+  console.log(
+    'PASS 6: Direct Buy Now URL parser/builder & checkout_mode Zod validation verified'
+  );
 }
 
 main().catch((err) => {

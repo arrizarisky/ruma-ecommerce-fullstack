@@ -1,6 +1,11 @@
 'use client';
 
-import { PackageBoxIcon, WrenchAssemblyIcon } from '@/components/ui/RumaIcons';
+import {
+  MinusIcon,
+  PackageBoxIcon,
+  PlusIcon,
+  WrenchAssemblyIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDimensions, formatRupiah } from '@/lib/formatters';
 import type { CartItemWithDetails } from '@/types/cart';
@@ -9,12 +14,14 @@ interface CheckoutItemsReviewProps {
   items: CartItemWithDetails[];
   mutatingVariantIds: string[];
   onToggleAssembly: (variantId: string, includeAssembly: boolean) => void;
+  onChangeQuantity?: (variantId: string, quantity: number) => void;
 }
 
 export function CheckoutItemsReview({
   items,
   mutatingVariantIds,
   onToggleAssembly,
+  onChangeQuantity,
 }: CheckoutItemsReviewProps) {
   return (
     <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#F3F4F6] shadow-2xs space-y-5">
@@ -63,6 +70,48 @@ export function CheckoutItemsReview({
                           {item.quantity}
                         </span>
                       </p>
+                      {onChangeQuantity && (
+                        <div className="mt-2 inline-flex items-center gap-1 rounded-full border border-[#E5E7EB] bg-[#FCFBF8] px-1 py-0.5">
+                          <button
+                            type="button"
+                            disabled={isMutating || item.quantity <= 1}
+                            onClick={() =>
+                              onChangeQuantity(
+                                item.variantId,
+                                Math.max(1, item.quantity - 1)
+                              )
+                            }
+                            aria-label={`Kurangi jumlah ${item.productName}`}
+                            className="w-6 h-6 rounded-full flex items-center justify-center text-[#6B7280] hover:text-[#1A241E] hover:bg-white transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                          >
+                            <MinusIcon className="w-3 h-3" />
+                          </button>
+                          <span className="w-7 text-center text-xs font-semibold text-[#1A241E] select-none">
+                            {item.quantity}
+                          </span>
+                          <button
+                            type="button"
+                            disabled={
+                              isMutating ||
+                              item.quantity >=
+                                Math.min(20, Math.max(1, item.stock))
+                            }
+                            onClick={() =>
+                              onChangeQuantity(
+                                item.variantId,
+                                Math.min(
+                                  Math.min(20, Math.max(1, item.stock)),
+                                  item.quantity + 1
+                                )
+                              )
+                            }
+                            aria-label={`Tambah jumlah ${item.productName}`}
+                            className="w-6 h-6 rounded-full flex items-center justify-center text-[#6B7280] hover:text-[#1A241E] hover:bg-white transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                          >
+                            <PlusIcon className="w-3 h-3" />
+                          </button>
+                        </div>
+                      )}
                     </div>
 
                     <div className="text-right shrink-0">

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { CartView } from '@/components/checkout/CartView';
 import { getUserCartWithSummary } from '@/lib/queries/cart';
-import { getAvailablePromosForUser } from '@/lib/queries/promo';
 import { createClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = {
@@ -16,21 +15,12 @@ export default async function CartPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [initialCart, availablePromos] = user
-    ? await Promise.all([
-        getUserCartWithSummary(user.id),
-        getAvailablePromosForUser(supabase, {
-          userId: user.id,
-          userCreatedAt: user.created_at,
-        }),
-      ])
-    : [null, []];
+  const initialCart = user ? await getUserCartWithSummary(user.id) : null;
 
   return (
     <CartView
       initialCart={initialCart}
       isAuthenticated={Boolean(user)}
-      availablePromos={availablePromos}
     />
   );
 }

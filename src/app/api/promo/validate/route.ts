@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { readBoundedJsonBody } from '@/lib/http/read-json-body';
 import { validatePromoCodeForUser } from '@/lib/promo';
 import { enforceRateLimit, getClientIp } from '@/lib/ratelimit';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
 import { validatePromoBodySchema } from '@/lib/validators/promo';
 
@@ -51,8 +52,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const admin = createAdminClient();
     const result = await validatePromoCodeForUser({
-      supabase,
+      supabase: admin,
       userId: user.id,
       userCreatedAt: user.created_at,
       code: parsed.data.code,

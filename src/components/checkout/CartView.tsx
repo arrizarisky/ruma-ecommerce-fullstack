@@ -26,7 +26,6 @@ import {
   INSTALLMENT_MIN_AMOUNT,
 } from '@/lib/formatters';
 import { EMPTY_CART_SUMMARY, type CartPayload } from '@/types/cart';
-import type { AvailablePromoVoucherDTO } from '@/types/promo';
 import { useCart } from './CartContext';
 import { InstallmentPreviewModal } from './InstallmentPreviewModal';
 import { PromoCodeSection } from './PromoCodeSection';
@@ -35,7 +34,6 @@ import { usePromoCode } from './usePromoCode';
 interface CartViewProps {
   initialCart: CartPayload | null;
   isAuthenticated: boolean;
-  availablePromos?: AvailablePromoVoucherDTO[];
 }
 
 function formatUsd(idr: number): string {
@@ -45,7 +43,6 @@ function formatUsd(idr: number): string {
 export function CartView({
   initialCart,
   isAuthenticated,
-  availablePromos = [],
 }: CartViewProps) {
   const {
     cartItems,
@@ -532,8 +529,6 @@ export function CartView({
 
                 <div className="mb-5">
                   <PromoCodeSection
-                    subtotal={activeSummary.subtotal}
-                    availablePromos={availablePromos}
                     appliedPromo={appliedPromo}
                     isValidating={isValidatingPromo}
                     errorMessage={promoError}

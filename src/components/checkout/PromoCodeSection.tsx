@@ -8,14 +8,9 @@ import {
   TagDiscountIcon,
 } from '@/components/ui/RumaIcons';
 import { formatRupiah } from '@/lib/formatters';
-import type {
-  AppliedPromoState,
-  AvailablePromoVoucherDTO,
-} from '@/types/promo';
+import type { AppliedPromoState } from '@/types/promo';
 
 interface PromoCodeSectionProps {
-  subtotal: number;
-  availablePromos: AvailablePromoVoucherDTO[];
   appliedPromo: AppliedPromoState | null;
   isValidating: boolean;
   errorMessage: string | null;
@@ -26,8 +21,6 @@ interface PromoCodeSectionProps {
 }
 
 export function PromoCodeSection({
-  subtotal,
-  availablePromos,
   appliedPromo,
   isValidating,
   errorMessage,
@@ -43,12 +36,6 @@ export function PromoCodeSection({
     const cleaned = inputCode.trim().toUpperCase();
     setInputCode(cleaned);
     onApplyCode(cleaned);
-  };
-
-  const handleChipClick = (code: string) => {
-    if (disabled || isValidating) return;
-    setInputCode(code);
-    onApplyCode(code);
   };
 
   const handleRemove = () => {
@@ -87,8 +74,8 @@ export function PromoCodeSection({
               handleSubmit();
             }
           }}
-          placeholder="Masukkan Kode Promo (contoh: RUMA25)"
-          aria-label="Masukkan Kode Promo (contoh: RUMA25)"
+          placeholder="Masukkan kode promo"
+          aria-label="Masukkan kode promo"
           className="flex-1 min-w-0 px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-[#FAFAF7] focus:bg-white focus:border-[#1A241E] focus:outline-none text-xs font-mono font-semibold text-[#1A241E] placeholder:font-sans placeholder:font-normal placeholder:text-[#9CA3AF] uppercase disabled:opacity-60"
         />
 
@@ -145,81 +132,6 @@ export function PromoCodeSection({
         <p role="alert" className="text-[11px] font-semibold text-red-600">
           {errorMessage}
         </p>
-      )}
-
-      {/* Available Vouchers Chips */}
-      {availablePromos.length > 0 && (
-        <div className="pt-1 space-y-1.5">
-          <p className="text-[11px] font-semibold text-[#6B7280]">
-            Voucher Tersedia (klik untuk langsung pakai):
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {availablePromos.map((voucher) => {
-              const isSelected = appliedPromo?.code === voucher.code;
-              const belowMin =
-                voucher.minPurchaseAmount > 0 &&
-                subtotal < voucher.minPurchaseAmount;
-              const discountLabel =
-                voucher.discountType === 'percentage'
-                  ? `Diskon ${voucher.discountValue}%`
-                  : `Potongan ${formatPrice(voucher.discountValue)}`;
-
-              return (
-                <button
-                  key={voucher.id}
-                  type="button"
-                  disabled={disabled || isValidating}
-                  onClick={() => handleChipClick(voucher.code)}
-                  title={voucher.description ?? voucher.title}
-                  className={`text-left px-2.5 py-1.5 rounded-xl border text-[11px] transition-all cursor-pointer disabled:opacity-50 ${
-                    isSelected
-                      ? 'bg-[#1A241E] border-[#1A241E] text-white shadow-2xs'
-                      : voucher.newUserOnly
-                        ? 'bg-[#FCF9EA] border-[#FDE68A] hover:border-[#DB9558] text-[#1A241E]'
-                        : 'bg-[#FAFAF7] border-[#E5E7EB] hover:border-[#1A241E] text-[#1A241E]'
-                  }`}
-                >
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="font-mono font-extrabold">
-                      {voucher.code}
-                    </span>
-                    <span
-                      className={`font-semibold ${
-                        isSelected ? 'text-[#DB9558]' : 'text-[#92400E]'
-                      }`}
-                    >
-                      · {discountLabel}
-                    </span>
-                    {voucher.newUserOnly && (
-                      <span
-                        className={`px-1.5 py-0.2 rounded-full text-[9px] font-bold ${
-                          isSelected
-                            ? 'bg-white/15 text-white'
-                            : 'bg-[#DB9558] text-[#1A241E]'
-                        }`}
-                      >
-                        Pengguna Baru
-                      </span>
-                    )}
-                  </div>
-                  {(voucher.minPurchaseAmount > 0 || voucher.newUserOnly) && (
-                    <div
-                      className={`text-[10px] mt-0.5 ${
-                        isSelected ? 'text-white/80' : 'text-[#6B7280]'
-                      }`}
-                    >
-                      {belowMin
-                        ? `Min. belanja ${formatPrice(voucher.minPurchaseAmount)}`
-                        : voucher.minPurchaseAmount > 0
-                          ? `Min. ${formatPrice(voucher.minPurchaseAmount)}`
-                          : 'Pesanan pertama ≤ 30 hari'}
-                    </div>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
       )}
     </div>
   );

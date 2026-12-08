@@ -30,7 +30,7 @@ export function ShopByRoomModal({
   initialRoomSlug,
   onClose,
 }: ShopByRoomModalProps) {
-  const { addItem, addItemsBatch, mutatingVariantIds } = useCart();
+  const { buyNow, buyNowBatch, mutatingVariantIds } = useCart();
   const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
   const [prevInitialSlug, setPrevInitialSlug] = useState(initialRoomSlug);
   const [selectedSlug, setSelectedSlug] = useState<string>(
@@ -346,15 +346,13 @@ export function ShopByRoomModal({
                                 mutatingVariantIds.includes(chosenVariant.id)
                               }
                               onClick={async () => {
-                                const res = await addItem({
+                                await buyNow({
                                   variantId: chosenVariant.id,
                                   quantity: 1,
                                   includeAssembly: false,
                                   productName: activeHotspot.product.name,
                                 });
-                                if (res.redirectedToLogin) {
-                                  onClose();
-                                }
+                                onClose();
                               }}
                               className="py-2 px-3.5 bg-[#1A241E] hover:bg-[#1A241E]/90 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs disabled:opacity-45 disabled:cursor-not-allowed"
                             >
@@ -563,16 +561,10 @@ export function ShopByRoomModal({
                         variantId: (h.variant ?? h.product.defaultVariant).id,
                         quantity: 1,
                         includeAssembly: false,
-                        productName: h.product.name,
                       }));
 
-                      const res = await addItemsBatch(bundleItems, {
-                        label: `Paket "${activeScene.name}"`,
-                        redirectToCart: true,
-                      });
-                      if (res.ok || res.redirectedToLogin) {
-                        onClose();
-                      }
+                      await buyNowBatch(bundleItems);
+                      onClose();
                     }}
                     className="w-full py-3.5 px-6 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer group disabled:opacity-45 disabled:cursor-not-allowed"
                   >

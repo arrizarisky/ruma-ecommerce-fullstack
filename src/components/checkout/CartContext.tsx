@@ -11,6 +11,7 @@ import {
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { AlertInfoIcon, CheckIcon } from '@/components/ui/RumaIcons';
+import { buildBuyNowUrl, type BuyNowItemInput } from '@/lib/buy-now';
 import {
   EMPTY_CART_SUMMARY,
   type CartItemWithDetails,
@@ -44,6 +45,7 @@ interface CartContextValue {
     options?: { label?: string; openDrawer?: boolean; redirectToCart?: boolean }
   ) => Promise<AddToCartResult>;
   buyNow: (input: AddToCartInput) => Promise<AddToCartResult>;
+  buyNowBatch: (items: BuyNowItemInput[]) => Promise<AddToCartResult>;
   updateItem: (
     variantId: string,
     patch: { quantity?: number; includeAssembly?: boolean }
@@ -329,15 +331,37 @@ export function CartProvider({
     ]
   );
 
+  const buyNowBatch = useCallback(
+    async (items: BuyNowItemInput[]): Promise<AddToCartResult> => {
+      if (items.length === 0) {
+        showToast('Tidak ada produk tersedia untuk dibeli.', 'error');
+        return { ok: false };
+      }
+
+      const targetUrl = buildBuyNowUrl(items);
+      if (!isAuthenticated) {
+        showToast('Masuk ke akun RUMA untuk melanjutkan pembelian.');
+        router.push(`/login?next=${encodeURIComponent(targetUrl)}`);
+        return { ok: false, redirectedToLogin: true };
+      }
+
+      router.push(targetUrl);
+      return { ok: true };
+    },
+    [isAuthenticated, router, showToast]
+  );
+
   const buyNow = useCallback(
     async (input: AddToCartInput): Promise<AddToCartResult> => {
-      const result = await addItem(input);
-      if (result.ok) {
-        router.push('/checkout');
-      }
-      return result;
+      return buyNowBatch([
+        {
+          variantId: input.variantId,
+          quantity: input.quantity ?? 1,
+          includeAssembly: input.includeAssembly ?? false,
+        },
+      ]);
     },
-    [addItem, router]
+    [buyNowBatch]
   );
 
   const updateItem = useCallback(
@@ -502,6 +526,7 @@ export function CartProvider({
       addItem,
       addItemsBatch,
       buyNow,
+      buyNowBatch,
       updateItem,
       removeItem,
       clearCart,
@@ -520,6 +545,7 @@ export function CartProvider({
       addItem,
       addItemsBatch,
       buyNow,
+      buyNowBatch,
       updateItem,
       removeItem,
       clearCart,

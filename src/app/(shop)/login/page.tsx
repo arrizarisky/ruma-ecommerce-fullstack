@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 };
 
 interface LoginPageProps {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; redirect?: string }>;
 }
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
-  const { next } = await searchParams;
-  return <LoginForm nextPath={next} />;
+  const { next, redirect } = await searchParams;
+  return <LoginForm nextPath={next ?? redirect} />;
 }

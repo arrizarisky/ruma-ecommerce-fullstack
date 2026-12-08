@@ -9,11 +9,15 @@ import {
   CartBagIcon,
   CheckCircleIcon,
 } from '@/components/ui/RumaIcons';
+import { computeCartSummary } from '@/lib/cart-summary';
 import { formatRupiah } from '@/lib/formatters';
 import type { UserAddressDTO } from '@/types/account';
-import { EMPTY_CART_SUMMARY, type CartPayload } from '@/types/cart';
+import {
+  EMPTY_CART_SUMMARY,
+  type CartItemWithDetails,
+  type CartPayload,
+} from '@/types/cart';
 import type { CheckoutSuccessResponse } from '@/types/checkout';
-import type { AvailablePromoVoucherDTO } from '@/types/promo';
 import type {
   ShippingCalculationResult,
   ShippingQuoteOption,
@@ -29,19 +33,20 @@ import { SandboxTestingCard } from './SandboxTestingCard';
 import { usePromoCode } from './usePromoCode';
 
 interface CheckoutViewProps {
+  checkoutMode?: 'cart' | 'buy_now';
   initialCart: CartPayload;
   initialAddresses: UserAddressDTO[];
   initialPromoCode?: string | null;
-  availablePromos?: AvailablePromoVoucherDTO[];
 }
 
 export function CheckoutView({
+  checkoutMode = 'cart',
   initialCart,
   initialAddresses,
   initialPromoCode = null,
-  availablePromos = [],
 }: CheckoutViewProps) {
   const router = useRouter();
+  const isBuyNow = checkoutMode === 'buy_now';
   const {
     cartItems,
     summary,
@@ -51,13 +56,34 @@ export function CheckoutView({
     refreshCart,
   } = useCart();
 
-  useEffect(() => {
-    hydrateCart(initialCart);
-  }, [hydrateCart, initialCart]);
+  const [buyNowItems, setBuyNowItems] = useState<CartItemWithDetails[]>(
+    initialCart.items
+  );
+  const [prevInitialCart, setPrevInitialCart] = useState(initialCart);
+  if (prevInitialCart !== initialCart) {
+    setPrevInitialCart(initialCart);
+    if (isBuyNow) {
+      setBuyNowItems(initialCart.items);
+    }
+  }
 
-  const items = cartItems ?? initialCart.items;
-  const activeSummary =
-    cartItems !== null ? summary : initialCart.summary ?? EMPTY_CART_SUMMARY;
+  useEffect(() => {
+    if (!isBuyNow) {
+      hydrateCart(initialCart);
+    }
+  }, [hydrateCart, initialCart, isBuyNow]);
+
+  const buyNowSummary = useMemo(
+    () => computeCartSummary(buyNowItems),
+    [buyNowItems]
+  );
+
+  const items = isBuyNow ? buyNowItems : (cartItems ?? initialCart.items);
+  const activeSummary = isBuyNow
+    ? buyNowSummary
+    : cartItems !== null
+      ? summary
+      : (initialCart.summary ?? EMPTY_CART_SUMMARY);
 
   const [addresses, setAddresses] =
     useState<UserAddressDTO[]>(initialAddresses);
@@ -236,9 +262,52 @@ export function CheckoutView({
 
   const handleToggleAssembly = useCallback(
     (variantId: string, includeAssembly: boolean) => {
+      if (isBuyNow) {
+        setBuyNowItems((prev) =>
+          prev.map((item) => {
+            if (item.variantId !== variantId) return item;
+            const effectiveAssembly =
+              Boolean(includeAssembly) && Boolean(item.assemblyAvailable);
+            return {
+              ...item,
+              includeAssembly: effectiveAssembly,
+              lineAssemblyFee: effectiveAssembly
+                ? item.assemblyFee * item.quantity
+                : 0,
+            };
+          })
+        );
+        return;
+      }
       void updateItem(variantId, { includeAssembly });
     },
-    [updateItem]
+    [isBuyNow, updateItem]
+  );
+
+  const handleChangeBuyNowQuantity = useCallback(
+    (variantId: string, nextQuantity: number) => {
+      setBuyNowItems((prev) =>
+        prev.map((item) => {
+          if (item.variantId !== variantId) return item;
+          const clampedQty = Math.min(
+            20,
+            Math.max(1, Math.min(Math.max(1, item.stock), nextQuantity))
+          );
+          const effectiveAssembly =
+            Boolean(item.includeAssembly) && Boolean(item.assemblyAvailable);
+          return {
+            ...item,
+            quantity: clampedQty,
+            lineChargeableWeightKg: item.unitChargeableWeightKg * clampedQty,
+            lineSubtotal: item.price * clampedQty,
+            lineAssemblyFee: effectiveAssembly
+              ? item.assemblyFee * clampedQty
+              : 0,
+          };
+        })
+      );
+    },
+    []
   );
 
   const openSnapPayment = useCallback(
@@ -301,6 +370,7 @@ export function CheckoutView({
         body: JSON.stringify({
           address_id: selectedAddress.id,
           courier_service: selectedCourier.code,
+          checkout_mode: checkoutMode,
           ...(appliedPromo ? { promo_code: appliedPromo.code } : {}),
           items: items.map((item) => ({
             variant_id: item.variantId,
@@ -311,7 +381,11 @@ export function CheckoutView({
       });
 
       if (res.status === 401) {
-        router.push('/login?next=/checkout');
+        const nextUrl =
+          typeof window !== 'undefined'
+            ? `${window.location.pathname}${window.location.search}`
+            : '/checkout';
+        router.push(`/login?next=${encodeURIComponent(nextUrl)}`);
         return;
       }
 
@@ -327,13 +401,19 @@ export function CheckoutView({
         setSubmitError(message);
 
         if (res.status === 409) {
-          await refreshCart();
+          if (isBuyNow) {
+            router.refresh();
+          } else {
+            await refreshCart();
+          }
         }
         return;
       }
 
       setPendingSession(json);
-      void refreshCart();
+      if (!isBuyNow) {
+        void refreshCart();
+      }
       openSnapPayment(json);
     } catch {
       setSubmitError(
@@ -365,11 +445,14 @@ export function CheckoutView({
             </div>
             <div className="space-y-2">
               <h1 className="text-xl sm:text-2xl font-bold text-[#1A241E]">
-                Keranjang Belanja Kosong
+                {isBuyNow
+                  ? 'Item Beli Langsung Tidak Tersedia'
+                  : 'Keranjang Belanja Kosong'}
               </h1>
               <p className="text-sm text-[#6B7280] max-w-sm mx-auto leading-relaxed">
-                Tambahkan furnitur ke keranjang terlebih dahulu sebelum
-                melanjutkan ke halaman checkout dan pembayaran Midtrans.
+                {isBuyNow
+                  ? 'Tautan Beli Sekarang tidak valid atau produk sedang tidak aktif. Silakan pilih ulang furnitur dari katalog.'
+                  : 'Tambahkan furnitur ke keranjang terlebih dahulu sebelum melanjutkan ke halaman checkout dan pembayaran Midtrans.'}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -475,8 +558,11 @@ export function CheckoutView({
 
                   <CheckoutItemsReview
                     items={items}
-                    mutatingVariantIds={mutatingVariantIds}
+                    mutatingVariantIds={isBuyNow ? [] : mutatingVariantIds}
                     onToggleAssembly={handleToggleAssembly}
+                    onChangeQuantity={
+                      isBuyNow ? handleChangeBuyNowQuantity : undefined
+                    }
                   />
 
                   <CheckoutCourierSection
@@ -498,6 +584,7 @@ export function CheckoutView({
 
             <div className="lg:col-span-5 xl:col-span-4">
               <CheckoutOrderSummary
+                checkoutMode={checkoutMode}
                 summary={activeSummary}
                 selectedCourier={selectedCourier}
                 hasStockIssue={hasStockIssue}
@@ -505,7 +592,6 @@ export function CheckoutView({
                 isSubmitting={isSubmitting}
                 snapReady={snapReady}
                 pendingSession={pendingSession}
-                availablePromos={availablePromos}
                 appliedPromo={appliedPromo}
                 isValidatingPromo={isValidatingPromo}
                 promoError={promoError}
