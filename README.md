@@ -5,7 +5,7 @@
 <h1>Ruma. — E-Commerce Furnitur Multifungsi &amp; Dekorasi Ruang</h1>
 
 <p>
-  Platform belanja daring bergaya <strong>Japandi Warm Organic</strong> untuk penghuni kamar kos, apartemen studio, dan hunian kompak — menata ruang terbatas agar lebih estetis, fungsional, dan presisi.
+  Platform belanja daring bergaya <strong>Japandi Warm Organic</strong> yang menghadirkan furnitur berkualitas wajar dengan harga terjangkau — menjangkau penghuni kamar kos, apartemen studio, pasangan muda perkotaan, hingga keluarga di kabupaten dan desa yang sedang membangun atau merenovasi rumah.
 </p>
 
 <p>
@@ -22,7 +22,7 @@
   <a href="#tujuan-aplikasi">Tujuan</a> •
   <a href="#apa-saja-yang-bisa-dilakukan-di-aplikasi">Fitur Utama</a> •
   <a href="#cara-penggunaan-aplikasi">Panduan Pakai</a> •
-  <a href="#akses-aplikasi--panduan-pembayaran-midtrans-sandbox">Simulasi Pembayaran</a> •
+  <a href="#akses-aplikasi--panduan-pembayaran-midtrans-sandbox">Simulasi Bayar</a> •
   <a href="#tentang-pemrakarsa">Pemrakarsa</a>
 </p>
 
@@ -32,23 +32,23 @@
 
 ## Tentang RUMA
 
-**RUMA** (`Ruma.`) adalah platform perdagangan elektronik (*e-commerce*) berbasis web yang berfokus pada penyediaan furnitur multifungsi, hemat ruang (*space-saving*), dan dekorasi bergaya **Japandi Warm Organic**. Aplikasi ini hadir khusus untuk membantu penghuni kamar kos, apartemen studio, dan hunian mungil agar dapat menata ruang terbatas secara nyaman, estetis, dan tepat ukuran.
+**RUMA** (`Ruma.`) adalah platform perdagangan elektronik (*e-commerce*) berbasis web yang berfokus pada penyediaan furnitur multifungsi, hemat ruang (*space-saving*), dan dekorasi rumah bergaya **Japandi Warm Organic**. Kebutuhan masyarakat terhadap furnitur bersifat berkelanjutan seiring pembangunan dan renovasi rumah di perkotaan maupun di kabupaten dan desa — RUMA hadir untuk memberikan pengalaman belanja furnitur daring dengan **harga terjangkau, kualitas wajar yang konsisten, pengiriman kargo hingga luar kota/desa, serta jaminan garansi setara toko fisik**.
 
 > [!NOTE]
-> **Konteks Akademik — Tugas Mata Kuliah E-Commerce**  
-> Proyek ini menyimulasikan ekosistem bisnis belanja daring secara menyeluruh (*end-to-end*): mulai dari penemuan produk berbasis ukuran ruangan, perencanaan denah interaktif, simulasi cicilan 0% dan pembayaran digital, pengiriman kargo multi-paket, hingga layanan purna jual dan pengelolaan toko oleh admin.
+> **Konteks Akademik — Tugas Mata Kuliah E-Commerce (`TRPL-7D`)**  
+> Proyek ini menyimulasikan ekosistem bisnis belanja daring secara menyeluruh (*end-to-end*): mulai dari penemuan produk berbasis ukuran ruangan, perencanaan denah interaktif, simulasi cicilan 0% dan pembayaran digital, pengiriman kargo multi-paket hingga kabupaten/desa, hingga layanan purna jual dan pengelolaan toko oleh admin.
 
 ---
 
 ## Tujuan Aplikasi
 
-| No. | Tantangan Ruang Kompak | Solusi yang Dihadirkan RUMA |
+| No. | Tantangan Belanja Furnitur | Solusi yang Dihadirkan RUMA |
 | :---: | :--- | :--- |
 | **1** | **Risiko salah ukuran furnitur** | Pencarian dan filter berbasis dimensi nyata (`Panjang × Lebar × Tinggi` dalam cm) agar meja, kursi, sofa, maupun rak benar-benar muat di ruangan. |
-| **2** | **Keterbatasan luas hunian** | Katalog furnitur lipat, modular, dan 2-in-1 (seperti *sofa bed* dan meja lipat dinding) untuk memaksimalkan setiap sudut ruang tanpa terasa sempit. |
-| **3** | **Sulit membayangkan tata letak** | Inspirasi ruangan siap pakai (*Shop by Room*) dan kanvas perencanaan denah interaktif (*Studio Moodboard 2D*) sebelum memutuskan membeli. |
-| **4** | **Ongkir kargo & perakitan rumit** | Kalkulasi ongkos kirim kargo yang transparan sesuai volume barang serta pilihan layanan **Jasa Perakitan di Tempat**. |
-| **5** | **Transaksi & purna jual kurang jelas** | Pembayaran fleksibel (termasuk simulasi cicilan 0%), pelacakan status pengiriman per paket, serta pengajuan klaim garansi berbasis bukti video. |
+| **2** | **Keterbatasan luas & efisiensi ruang** | Katalog furnitur lipat, modular, dan 2-in-1 (seperti *sofa bed* dan meja lipat dinding) dengan harga terjangkau dan kualitas wajar untuk hunian kompak, rumah baru, maupun kamar kos. |
+| **3** | **Sulit membayangkan tata letak** | Inspirasi ruangan siap pakai (*Shop by Room* — beli satuan atau paket set) serta kanvas perencanaan denah interaktif (*Studio Moodboard 2D*). |
+| **4** | **Ongkir kargo & perakitan rumit** | Kalkulasi ongkos kirim kargo yang transparan hingga luar kota/kabupaten/desa serta pilihan layanan **Jasa Perakitan di Tempat**. |
+| **5** | **Kepercayaan & purna jual online** | Cicilan 0% & pembayaran digital aman, pelacakan status pengiriman per paket, ulasan pembeli terverifikasi, dan klaim garansi berbasis video setara toko fisik. |
 
 ---
 
@@ -59,7 +59,7 @@
 #### Eksplorasi & Perencanaan Ruang
 * **Jelajah Katalog & Filter Dimensi Pintar (`/catalog`):** Cari produk berdasarkan kategori, jenis ruangan (*Bedroom*, *Living Room*, *Work & Dining*), rentang harga, serta batas maksimal ukuran **Panjang, Lebar, dan Tinggi (cm)**.
 * **Detail Produk, Varian & AR Preview (`/products/[slug]`):** Pilih variasi warna kain/kayu dan material dengan pembaruan harga, ketersediaan stok, rincian dimensi fisik secara langsung, serta pratinjau dimensi di ruangan nyata (**Lihat di Ruanganmu**).
-* **Shop by Room Interaktif:** Lihat foto ruangan yang sudah ditata, klik nomor pin (*hotspot*) pada tiap furnitur untuk melihat detail harga dan ukuran, atau beli seluruh paket furnitur dalam satu ruangan sekaligus.
+* **Shop by Room Interaktif (Satuan & Paket Set):** Lihat foto ruangan yang sudah ditata, klik nomor pin (*hotspot*) pada tiap furnitur untuk melihat detail harga dan ukuran, atau beli seluruh **paket set** satu ruangan sekaligus.
 * **Studio Moodboard 2D (`/moodboard`):**
   * Atur ukuran panjang dan lebar ruangan secara bebas atau pilih preset ruangan (seperti *Kamar Kos 3×3 m* atau *Studio 4×5 m*).
   * Ubah bentuk denah ruangan (**Persegi Panjang** maupun **Bentuk L** untuk ruangan dengan sudut kamar mandi/balkon) serta geser garis dinding langsung di kanvas.
@@ -68,15 +68,15 @@
 
 #### Keranjang, Pengiriman & Transaksi
 * **Keranjang Belanja, Jasa Perakitan & Cicilan 0% (`/cart`):** Atur jumlah barang, centang opsi tambahan **Jasa Perakitan**, serta cek simulasi cicilan ringan **0% (tenor 3, 6, dan 12 bulan)**.
-* **Buku Alamat & Checkout Terpadu (`/account`, `/checkout`):** Simpan beberapa alamat pengiriman terenkripsi, hitung ongkos kirim kargo otomatis (berat aktual vs. volumetrik), dan selesaikan pembayaran melalui pop-up pembayaran digital Midtrans Snap.
+* **Buku Alamat & Checkout Terpadu (`/account`, `/checkout`):** Simpan beberapa alamat pengiriman terenkripsi (menjangkau kota hingga kabupaten/desa), hitung ongkos kirim kargo otomatis (berat aktual vs. volumetrik), dan selesaikan pembayaran melalui pop-up pembayaran digital Midtrans Snap.
 * **Pelacakan Multi-Paket & Lacak Cepat (`/track`, `/orders/[orderCode]`):** Pantau perjalanan pesanan secara bertahap (*Dikemas → Dijemput Kurir → Dalam Transit → Diantar → Tiba*), baik melalui halaman detail pesanan maupun halaman publik **Lacak Pesanan** menggunakan kode pesanan dan email.
 
 #### Layanan Purna Jual & Jurnal
 * **Panduan Rakit, Ulasan Terverifikasi & Klaim Garansi Video:**
   * Akses panduan perakitan digital setelah pesanan tiba.
-  * Berikan ulasan terverifikasi lengkap dengan label ukuran ruangan pembeli dan foto.
-  * Ajukan klaim garansi dengan mengunggah video bukti *unboxing* secara aman.
-* **Jurnal & Inspirasi Ruang (`/blog`):** Baca artikel tips penataan ruang sempit yang terhubung langsung dengan produk terkait untuk dibeli.
+  * Berikan ulasan terverifikasi lengkap dengan label ukuran ruangan pembeli dan foto untuk membangun kepercayaan sesama pembeli.
+  * Ajukan klaim garansi dengan mengunggah video bukti *unboxing* secara aman apabila terjadi kendala pengiriman.
+* **Jurnal & Inspirasi Ruang (`/blog`):** Baca artikel edukatif seputar cara memilih, merawat, dan menata furnitur yang terhubung langsung dengan produk terkait untuk dibeli.
 
 ---
 
@@ -96,7 +96,7 @@
 
 ### A. Panduan Belanja (Alur Pembeli)
 
-1. **Jelajahi Produk:** Buka **Beranda** (`/`) atau **Katalog** (`/catalog`), lalu gunakan **Filter Dimensi** untuk mencari furnitur sesuai ukuran kamar. Anda juga dapat membuka **Shop by Room** atau **Moodboard** (`/moodboard`) untuk merancang tata letak lebih dulu.
+1. **Jelajahi Produk:** Buka **Beranda** (`/`) atau **Katalog** (`/catalog`), lalu gunakan **Filter Dimensi** untuk mencari furnitur sesuai ukuran ruangan. Anda juga dapat membuka **Shop by Room** atau **Moodboard** (`/moodboard`) untuk merancang tata letak lebih dulu.
 2. **Pilih Varian & Masukkan Keranjang:** Buka detail produk yang diinginkan, pilih varian warna/material, lalu klik **Tambah ke Keranjang** (atau klik **Beli Seluruh Paket** pada *Shop by Room*).
 3. **Atur Keranjang & Jasa Rakit:** Buka halaman **Keranjang** (`/cart`), sesuaikan jumlah barang, centang **Jasa Perakitan** bila diperlukan, dan cek simulasi cicilan 0% sebelum menekan **Checkout**.
 4. **Masuk Akun & Isi Alamat:** Masuk pada halaman **Login** (`/login`) atau buat akun baru di **Daftar** (`/register`), pilih atau tambahkan alamat tujuan pengiriman, lalu pilih layanan kurir kargo.
@@ -178,7 +178,11 @@ Bagi penguji yang ingin meninjau spesifikasi sistem atau menjalankan proyek ini 
 <p><strong>Founder &amp; Creator — RUMA</strong></p>
 
 <p>
-  Pemrakarsa konsep bisnis, arah produk, dan pengalaman belanja <strong>RUMA</strong> — lahir dari gagasan untuk membantu penghuni kamar kos, apartemen studio, dan hunian menata ruang hidup secara lebih fungsional, hangat, dan presisi.
+  <strong>NIM:</strong> 2305181056 &nbsp;·&nbsp; <strong>Kelas:</strong> TRPL-7D &nbsp;·&nbsp; <strong>Mata Kuliah:</strong> E-Commerce
+</p>
+
+<p>
+  Pemrakarsa konsep bisnis, arah produk, dan pengalaman belanja <strong>RUMA</strong> — lahir dari gagasan untuk membantu penghuni hunian kompak maupun keluarga yang sedang membangun dan merenovasi rumah di kota hingga kabupaten dan desa mendapatkan furnitur berkualitas wajar dengan harga terjangkau.
 </p>
 
 <p>
