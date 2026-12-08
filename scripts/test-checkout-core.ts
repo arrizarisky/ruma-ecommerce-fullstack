@@ -268,6 +268,146 @@ async function main() {
   assert.equal(jakselJne.cost % 1000, 0);
   assert.equal(makassarJne.cost % 1000, 0);
   console.log('PASS 4: Volumetric math & deterministic cargo matrix verified');
+
+  // 5. Promo Discount Math, 30-day New User Window & Snap Promo Item Details
+  const {
+    calculatePromoDiscount,
+    isNewUserWithinWindow,
+    normalizePromoCode,
+  } = await import('../src/lib/promo');
+  const { validatePromoBodySchema } = await import('../src/lib/validators/promo');
+  const { checkoutBodySchema } = await import('../src/lib/validators/checkout');
+  const { createAdminPromoBodySchema } = await import(
+    '../src/lib/validators/admin-promos'
+  );
+
+  assert.equal(normalizePromoCode(' ruma25 '), 'RUMA25');
+
+  // Percentage without max cap (RUMA25 = 25% of 899,000 = 224,750)
+  assert.equal(
+    calculatePromoDiscount(
+      { discount_type: 'percentage', discount_value: 25, max_discount_amount: null },
+      899_000
+    ),
+    224_750
+  );
+  // Percentage with max cap (25% of 2,000,000 = 500,000 -> capped at 300,000)
+  assert.equal(
+    calculatePromoDiscount(
+      { discount_type: 'percentage', discount_value: 25, max_discount_amount: 300_000 },
+      2_000_000
+    ),
+    300_000
+  );
+  // Fixed discount capped at subtotal
+  assert.equal(
+    calculatePromoDiscount(
+      { discount_type: 'fixed', discount_value: 50_000, max_discount_amount: null },
+      1_000_000
+    ),
+    50_000
+  );
+  assert.equal(
+    calculatePromoDiscount(
+      { discount_type: 'fixed', discount_value: 500_000, max_discount_amount: null },
+      300_000
+    ),
+    300_000
+  );
+
+  const now = new Date('2026-12-09T00:00:00.000Z');
+  assert.equal(isNewUserWithinWindow('2026-12-01T00:00:00.000Z', now), true);
+  assert.equal(isNewUserWithinWindow('2026-11-09T00:00:00.000Z', now), true); // exact 30 days
+  assert.equal(isNewUserWithinWindow('2026-11-08T23:59:59.000Z', now), false); // > 30 days
+
+  // Snap payload with promo discount keeps item_details sum === gross_amount
+  // Also tests installment threshold: subtotal 550k + shipping 50k - 25% (137.5k) = 462.5k (< 500k -> no installment)
+  const promoSnapPayload = buildSnapPayload({
+    orderCode: 'RUMA-2026-PROMO1',
+    grandTotal: 462_500,
+    shippingCost: 50_000,
+    courierLabel: 'JNE Trucking (JTR)',
+    discountAmount: 137_500,
+    promoCode: 'RUMA25',
+    promoTitle: 'Diskon Pengguna Baru 25%',
+    customerName: 'User Baru',
+    orderItems: [
+      {
+        variant_id: '11111111-1111-4111-8111-111111111111',
+        product_name_snapshot: 'Kursi Lipat RUMA',
+        variant_label_snapshot: 'Sage / Birch',
+        unit_price_snapshot: 550_000,
+        quantity: 1,
+        include_assembly: false,
+        assembly_fee_snapshot: 0,
+      },
+    ],
+  });
+  assert.ok(promoSnapPayload.item_details);
+  const promoLine = promoSnapPayload.item_details.find(
+    (item) => item.id === 'PROMO-RUMA25'
+  );
+  assert.deepEqual(promoLine, {
+    id: 'PROMO-RUMA25',
+    name: 'Diskon Pengguna Baru 25%',
+    price: -137_500,
+    quantity: 1,
+  });
+  assert.equal(
+    promoSnapPayload.item_details.reduce((s, it) => s + it.price * it.quantity, 0),
+    462_500
+  );
+  assert.deepEqual(promoSnapPayload.credit_card, { secure: true });
+
+  // Strict Zod v4 checks for promo & checkout schemas
+  assert.equal(
+    validatePromoBodySchema.safeParse({ code: 'RUMA25', subtotal: 500_000 }).success,
+    true
+  );
+  assert.equal(
+    validatePromoBodySchema.safeParse({
+      code: 'RUMA25',
+      subtotal: 500_000,
+      discountAmount: 999_999,
+    }).success,
+    false
+  );
+  assert.equal(
+    checkoutBodySchema.safeParse({
+      address_id: '11111111-1111-4111-8111-111111111111',
+      courier_service: 'jne_trucking',
+      promo_code: 'RUMA25',
+      items: [
+        {
+          variant_id: '22222222-2222-4222-8222-222222222222',
+          quantity: 1,
+          include_assembly: false,
+        },
+      ],
+    }).success,
+    true
+  );
+  assert.equal(
+    createAdminPromoBodySchema.safeParse({
+      code: 'HEMAT 50',
+      title: 'Promo Invalid Spasi',
+      discount_type: 'fixed',
+      discount_value: 50_000,
+    }).success,
+    false
+  );
+  assert.equal(
+    createAdminPromoBodySchema.safeParse({
+      code: 'OVER100',
+      title: 'Promo Persen Invalid',
+      discount_type: 'percentage',
+      discount_value: 150,
+    }).success,
+    false
+  );
+  console.log(
+    'PASS 5: Promo calculation, 30-day window, Snap discount item_details & strict Zod schemas verified'
+  );
 }
 
 main().catch((err) => {

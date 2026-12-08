@@ -17,8 +17,13 @@ import {
 } from '@/lib/formatters';
 import type { CartSummary } from '@/types/cart';
 import type { CheckoutSuccessResponse } from '@/types/checkout';
+import type {
+  AppliedPromoState,
+  AvailablePromoVoucherDTO,
+} from '@/types/promo';
 import type { ShippingQuoteOption } from '@/types/shipping';
 import { InstallmentPreviewModal } from './InstallmentPreviewModal';
+import { PromoCodeSection } from './PromoCodeSection';
 
 interface CheckoutOrderSummaryProps {
   summary: CartSummary;
@@ -28,6 +33,12 @@ interface CheckoutOrderSummaryProps {
   isSubmitting: boolean;
   snapReady: boolean;
   pendingSession: CheckoutSuccessResponse | null;
+  availablePromos: AvailablePromoVoucherDTO[];
+  appliedPromo: AppliedPromoState | null;
+  isValidatingPromo: boolean;
+  promoError: string | null;
+  onApplyPromoCode: (code: string) => void;
+  onRemovePromo: () => void;
   onPayNow: () => void;
   onResumeSnap: () => void;
 }
@@ -40,6 +51,12 @@ export function CheckoutOrderSummary({
   isSubmitting,
   snapReady,
   pendingSession,
+  availablePromos,
+  appliedPromo,
+  isValidatingPromo,
+  promoError,
+  onApplyPromoCode,
+  onRemovePromo,
   onPayNow,
   onResumeSnap,
 }: CheckoutOrderSummaryProps) {
@@ -54,9 +71,15 @@ export function CheckoutOrderSummary({
   const assemblyTotal = pendingSession
     ? pendingSession.totals.assembly_total
     : summary.assemblyTotal;
+  const discountAmount = pendingSession
+    ? pendingSession.totals.discount_amount
+    : (appliedPromo?.discountAmount ?? 0);
+  const activePromoCode = pendingSession
+    ? pendingSession.totals.promo_code
+    : (appliedPromo?.code ?? null);
   const grandTotal = pendingSession
     ? pendingSession.totals.grand_total
-    : subtotal + assemblyTotal + (shippingCost ?? 0);
+    : Math.max(0, subtotal + assemblyTotal + (shippingCost ?? 0) - discountAmount);
 
   return (
     <div className="bg-white border border-[#F3F4F6] rounded-2xl p-6 sm:p-7 shadow-xs lg:sticky lg:top-24 space-y-5">
@@ -102,6 +125,20 @@ export function CheckoutOrderSummary({
           </span>
         </div>
 
+        {discountAmount > 0 && (
+          <div className="py-3 flex items-center justify-between text-[#047857]">
+            <span className="font-semibold">
+              Diskon Promo ({activePromoCode ?? 'PROMO'})
+            </span>
+            <span
+              id="checkout-discount-amount"
+              className="font-extrabold shrink-0"
+            >
+              -{formatRupiah(discountAmount)}
+            </span>
+          </div>
+        )}
+
         <div className="pt-4 pb-1 flex items-center justify-between">
           <span className="text-base font-bold text-[#1A241E]">
             Total Tagihan
@@ -114,6 +151,19 @@ export function CheckoutOrderSummary({
           </span>
         </div>
       </div>
+
+      {!pendingSession && (
+        <PromoCodeSection
+          subtotal={summary.subtotal}
+          availablePromos={availablePromos}
+          appliedPromo={appliedPromo}
+          isValidating={isValidatingPromo}
+          errorMessage={promoError}
+          disabled={isSubmitting}
+          onApplyCode={onApplyPromoCode}
+          onRemovePromo={onRemovePromo}
+        />
+      )}
 
       <button
         type="button"

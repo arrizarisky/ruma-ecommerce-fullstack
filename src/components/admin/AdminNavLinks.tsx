@@ -7,6 +7,7 @@ import {
   PackageBoxIcon,
   ShieldAlertIcon,
   SofaIcon,
+  TagDiscountIcon,
   TruckDeliveryIcon,
 } from '@/components/ui/RumaIcons';
 
@@ -22,6 +23,12 @@ const ADMIN_NAV_ITEMS = [
     label: 'Produk & Varian',
     shortLabel: 'Produk',
     icon: PackageBoxIcon,
+  },
+  {
+    href: '/admin/promos',
+    label: 'Kode Promo',
+    shortLabel: 'Promo',
+    icon: TagDiscountIcon,
   },
   {
     href: '/admin/rooms',

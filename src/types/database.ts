@@ -38,6 +38,8 @@ export type ClaimStatus =
   | 'rejected'
   | 'resolved';
 
+export type PromoDiscountType = 'percentage' | 'fixed';
+
 export type Database = {
   public: {
     Tables: {
@@ -318,9 +320,11 @@ export type Database = {
           assembly_total: number;
           courier_service: string;
           created_at: string;
+          discount_amount: number;
           grand_total: number;
           id: string;
           order_code: string;
+          promo_code: string | null;
           shipping_address_encrypted: string;
           shipping_city_name: string;
           shipping_cost: number;
@@ -333,9 +337,11 @@ export type Database = {
           assembly_total?: number;
           courier_service: string;
           created_at?: string;
+          discount_amount?: number;
           grand_total: number;
           id?: string;
           order_code: string;
+          promo_code?: string | null;
           shipping_address_encrypted: string;
           shipping_city_name: string;
           shipping_cost?: number;
@@ -348,9 +354,11 @@ export type Database = {
           assembly_total?: number;
           courier_service?: string;
           created_at?: string;
+          discount_amount?: number;
           grand_total?: number;
           id?: string;
           order_code?: string;
+          promo_code?: string | null;
           shipping_address_encrypted?: string;
           shipping_city_name?: string;
           shipping_cost?: number;
@@ -368,6 +376,66 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      promo_codes: {
+        Row: {
+          code: string;
+          created_at: string;
+          description: string | null;
+          discount_type: PromoDiscountType;
+          discount_value: number;
+          expires_at: string | null;
+          id: string;
+          is_active: boolean;
+          max_discount_amount: number | null;
+          min_purchase_amount: number;
+          new_user_only: boolean;
+          per_user_limit: number;
+          starts_at: string;
+          title: string;
+          updated_at: string;
+          usage_limit: number | null;
+          used_count: number;
+        };
+        Insert: {
+          code: string;
+          created_at?: string;
+          description?: string | null;
+          discount_type: PromoDiscountType;
+          discount_value: number;
+          expires_at?: string | null;
+          id?: string;
+          is_active?: boolean;
+          max_discount_amount?: number | null;
+          min_purchase_amount?: number;
+          new_user_only?: boolean;
+          per_user_limit?: number;
+          starts_at?: string;
+          title: string;
+          updated_at?: string;
+          usage_limit?: number | null;
+          used_count?: number;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          description?: string | null;
+          discount_type?: PromoDiscountType;
+          discount_value?: number;
+          expires_at?: string | null;
+          id?: string;
+          is_active?: boolean;
+          max_discount_amount?: number | null;
+          min_purchase_amount?: number;
+          new_user_only?: boolean;
+          per_user_limit?: number;
+          starts_at?: string;
+          title?: string;
+          updated_at?: string;
+          usage_limit?: number | null;
+          used_count?: number;
+        };
+        Relationships: [];
       };
       payments: {
         Row: {
@@ -1069,8 +1137,10 @@ export type Database = {
       create_order_atomic: {
         Args: {
           p_courier_service: string;
+          p_discount_amount?: number;
           p_items: Json;
           p_order_code: string;
+          p_promo_code?: string | null;
           p_shipping_address_encrypted: string;
           p_shipping_city_name: string;
           p_shipping_cost: number;

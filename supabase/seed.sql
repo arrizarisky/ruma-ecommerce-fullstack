@@ -2284,4 +2284,32 @@ WHERE id IN (
   SELECT id FROM auth.users WHERE email = 'customer@ruma.test'
 );
 
+-- 7. PROMO CODES (Voucher Pengguna Baru RUMA25)
+INSERT INTO public.promo_codes (
+  code,
+  title,
+  description,
+  discount_type,
+  discount_value,
+  max_discount_amount,
+  min_purchase_amount,
+  usage_limit,
+  per_user_limit,
+  new_user_only,
+  is_active
+) VALUES (
+  'RUMA25',
+  'Diskon Pengguna Baru 25%',
+  'Potongan 25% khusus pesanan pertama dalam 30 hari sejak pendaftaran akun.',
+  'percentage',
+  25,
+  NULL,
+  0,
+  NULL,
+  1,
+  TRUE,
+  TRUE
+)
+ON CONFLICT (code) DO NOTHING;
+
 COMMIT;

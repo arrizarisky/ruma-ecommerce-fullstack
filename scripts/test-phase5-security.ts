@@ -18,6 +18,8 @@ const ALLOWED_ADMIN_IMPORTERS = new Set([
   'src/app/api/admin/rooms/[id]/route.ts',
   'src/app/api/admin/blog/route.ts',
   'src/app/api/admin/blog/[id]/route.ts',
+  'src/app/api/admin/promos/route.ts',
+  'src/app/api/admin/promos/[id]/route.ts',
 ]);
 
 const ALLOWED_NEXT_PUBLIC_VARS = new Set([

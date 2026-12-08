@@ -50,6 +50,8 @@ export async function getAuthenticatedOrderDetailByCode(
       subtotal,
       assembly_total,
       shipping_cost,
+      promo_code,
+      discount_amount,
       grand_total,
       shipping_address_encrypted,
       shipping_city_name,
@@ -250,6 +252,8 @@ export async function getAuthenticatedOrderDetailByCode(
     subtotal: data.subtotal,
     assembly_total: data.assembly_total,
     shipping_cost: data.shipping_cost,
+    promo_code: data.promo_code ?? null,
+    discount_amount: data.discount_amount ?? 0,
     grand_total: data.grand_total,
     shipping_city_name: data.shipping_city_name,
     shipping_address: parseShippingAddressSnapshot(

@@ -478,6 +478,16 @@ export function OrderTrackingDetailView({
                     {formatRupiah(order.shipping_cost)}
                   </span>
                 </div>
+                {order.discount_amount > 0 && (
+                  <div className="flex justify-between text-[#047857]">
+                    <span>
+                      Diskon Promo ({order.promo_code ?? 'PROMO'})
+                    </span>
+                    <span className="font-bold">
+                      -{formatRupiah(order.discount_amount)}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between text-sm sm:text-base font-extrabold text-[#1A241E] pt-2.5 border-t border-[#F3F4F6]">
                   <span>Total</span>
                   <span className="text-[#DB9558]">

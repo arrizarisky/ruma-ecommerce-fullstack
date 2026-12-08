@@ -26,19 +26,27 @@ import {
   INSTALLMENT_MIN_AMOUNT,
 } from '@/lib/formatters';
 import { EMPTY_CART_SUMMARY, type CartPayload } from '@/types/cart';
+import type { AvailablePromoVoucherDTO } from '@/types/promo';
 import { useCart } from './CartContext';
 import { InstallmentPreviewModal } from './InstallmentPreviewModal';
+import { PromoCodeSection } from './PromoCodeSection';
+import { usePromoCode } from './usePromoCode';
 
 interface CartViewProps {
   initialCart: CartPayload | null;
   isAuthenticated: boolean;
+  availablePromos?: AvailablePromoVoucherDTO[];
 }
 
 function formatUsd(idr: number): string {
   return `$${(idr / 15000).toFixed(2)}`;
 }
 
-export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
+export function CartView({
+  initialCart,
+  isAuthenticated,
+  availablePromos = [],
+}: CartViewProps) {
   const {
     cartItems,
     summary,
@@ -63,6 +71,26 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
     cartItems !== null
       ? summary
       : (initialCart?.summary ?? EMPTY_CART_SUMMARY);
+
+  const {
+    appliedPromo,
+    isValidating: isValidatingPromo,
+    promoError,
+    applyCode,
+    removePromo,
+  } = usePromoCode({
+    subtotal: activeSummary.subtotal,
+    disabled: !isAuthenticated || items.length === 0,
+  });
+
+  const discountAmount = appliedPromo?.discountAmount ?? 0;
+  const estimatedTotalAfterDiscount = Math.max(
+    0,
+    activeSummary.estimatedTotalBeforeShipping - discountAmount
+  );
+  const checkoutHref = appliedPromo
+    ? `/checkout?promo=${encodeURIComponent(appliedPromo.code)}`
+    : '/checkout';
 
   const hasStockIssue = items.some(
     (item) => item.stock <= 0 || item.quantity > item.stock
@@ -483,6 +511,17 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                     </div>
                   )}
 
+                  {appliedPromo && discountAmount > 0 && (
+                    <div className="flex items-center justify-between text-[#047857]">
+                      <span className="font-medium">
+                        Diskon Promo ({appliedPromo.code})
+                      </span>
+                      <span className="font-bold">
+                        -{formatPrice(discountAmount)}
+                      </span>
+                    </div>
+                  )}
+
                   <div className="flex items-center justify-between text-[#4B5563]">
                     <span>Ongkir Kargo</span>
                     <span className="font-semibold text-[#1A241E] text-xs">
@@ -491,13 +530,26 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                   </div>
                 </div>
 
+                <div className="mb-5">
+                  <PromoCodeSection
+                    subtotal={activeSummary.subtotal}
+                    availablePromos={availablePromos}
+                    appliedPromo={appliedPromo}
+                    isValidating={isValidatingPromo}
+                    errorMessage={promoError}
+                    formatPrice={formatPrice}
+                    onApplyCode={(code) => void applyCode(code)}
+                    onRemovePromo={removePromo}
+                  />
+                </div>
+
                 <div className="pt-4 border-t border-[#E5E7EB] mb-6">
                   <div className="flex items-baseline justify-between">
                     <span className="text-base sm:text-lg font-bold text-[#1A241E]">
                       Estimasi Total
                     </span>
                     <span className="text-xl sm:text-2xl font-extrabold text-[#1A241E]">
-                      {formatPrice(activeSummary.estimatedTotalBeforeShipping)}
+                      {formatPrice(estimatedTotalAfterDiscount)}
                     </span>
                   </div>
                   <div className="mt-1.5 flex justify-end">
@@ -509,11 +561,11 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                     >
                       <CalculatorIcon className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
                       <span className="underline decoration-[#DB9558]/50 underline-offset-2 group-hover:decoration-[#1A241E]">
-                        {activeSummary.estimatedTotalBeforeShipping >=
+                        {estimatedTotalAfterDiscount >=
                         INSTALLMENT_MIN_AMOUNT
                           ? `atau cicilan 0% mulai ${formatPrice(
                               calculateInstallmentPerMonth(
-                                activeSummary.estimatedTotalBeforeShipping,
+                                estimatedTotalAfterDiscount,
                                 12
                               )
                             )}/bln (3x–12x)`
@@ -534,7 +586,7 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
                   </button>
                 ) : (
                   <Link
-                    href="/checkout"
+                    href={checkoutHref}
                     id="cart-proceed-checkout-btn"
                     className="w-full py-3.5 px-6 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-bold text-sm sm:text-base transition-all shadow-sm flex items-center justify-center gap-2 group active:scale-98"
                   >
@@ -572,10 +624,10 @@ export function CartView({ initialCart, isAuthenticated }: CartViewProps) {
       </div>
 
       <InstallmentPreviewModal
-        totalAmount={activeSummary.estimatedTotalBeforeShipping}
+        totalAmount={estimatedTotalAfterDiscount}
         isOpen={isInstallmentModalOpen}
         onClose={() => setIsInstallmentModalOpen(false)}
-        contextLabel="Estimasi keranjang belanja (sebelum ongkir kargo)"
+        contextLabel="Estimasi keranjang belanja (setelah diskon promo, sebelum ongkir kargo)"
       />
     </div>
   );

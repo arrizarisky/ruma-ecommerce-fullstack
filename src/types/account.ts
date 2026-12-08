@@ -63,6 +63,8 @@ export interface AccountOrderSummary {
   subtotal: number;
   assemblyTotal: number;
   shippingCost: number;
+  promoCode: string | null;
+  discountAmount: number;
   grandTotal: number;
   shippingCityName: string;
   shippingAddressSnapshot: ShippingAddressSnapshot | null;

@@ -171,6 +171,8 @@ export async function getUserOrdersSummary(
       subtotal,
       assembly_total,
       shipping_cost,
+      promo_code,
+      discount_amount,
       grand_total,
       shipping_address_encrypted,
       shipping_city_name,
@@ -261,6 +263,8 @@ export async function getUserOrdersSummary(
         subtotal: row.subtotal,
         assemblyTotal: row.assembly_total,
         shippingCost: row.shipping_cost,
+        promoCode: row.promo_code ?? null,
+        discountAmount: row.discount_amount ?? 0,
         grandTotal: row.grand_total,
         shippingCityName: row.shipping_city_name,
         shippingAddressSnapshot: parseShippingAddressSnapshot(

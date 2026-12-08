@@ -2,6 +2,8 @@ export interface CheckoutTotals {
   subtotal: number;
   assembly_total: number;
   shipping_cost: number;
+  discount_amount: number;
+  promo_code: string | null;
   grand_total: number;
 }
 

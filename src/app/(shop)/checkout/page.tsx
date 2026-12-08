@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { CheckoutView } from '@/components/checkout/CheckoutView';
 import { getUserAddresses } from '@/lib/queries/account';
 import { getUserCartWithSummary } from '@/lib/queries/cart';
+import { getAvailablePromosForUser } from '@/lib/queries/promo';
 import { createClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = {
@@ -11,25 +12,49 @@ export const metadata: Metadata = {
     'Pilih alamat pengiriman, hitung ongkir kargo, dan selesaikan pembayaran aman bersama RUMA.',
 };
 
-export default async function CheckoutPage() {
+function normalizePromoQueryParam(raw: string | string[] | undefined): string | null {
+  const val = Array.isArray(raw) ? raw[0] : raw;
+  if (!val) return null;
+  const trimmed = val.trim().toUpperCase();
+  if (!trimmed || trimmed.length > 32) return null;
+  return trimmed;
+}
+
+export default async function CheckoutPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ promo?: string | string[] }>;
+}) {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
+  const resolvedSearchParams = await searchParams;
+  const initialPromoCode = normalizePromoQueryParam(resolvedSearchParams.promo);
+
   if (!user) {
-    redirect('/login?next=/checkout');
+    const nextUrl = initialPromoCode
+      ? `/checkout?promo=${encodeURIComponent(initialPromoCode)}`
+      : '/checkout';
+    redirect(`/login?next=${encodeURIComponent(nextUrl)}`);
   }
 
-  const [initialCart, initialAddresses] = await Promise.all([
+  const [initialCart, initialAddresses, availablePromos] = await Promise.all([
     getUserCartWithSummary(user.id),
     getUserAddresses(user.id),
+    getAvailablePromosForUser(supabase, {
+      userId: user.id,
+      userCreatedAt: user.created_at,
+    }),
   ]);
 
   return (
     <CheckoutView
       initialCart={initialCart}
       initialAddresses={initialAddresses}
+      initialPromoCode={initialPromoCode}
+      availablePromos={availablePromos}
     />
   );
 }

@@ -13,6 +13,7 @@ import { formatRupiah } from '@/lib/formatters';
 import type { UserAddressDTO } from '@/types/account';
 import { EMPTY_CART_SUMMARY, type CartPayload } from '@/types/cart';
 import type { CheckoutSuccessResponse } from '@/types/checkout';
+import type { AvailablePromoVoucherDTO } from '@/types/promo';
 import type {
   ShippingCalculationResult,
   ShippingQuoteOption,
@@ -25,15 +26,20 @@ import { CheckoutItemsReview } from './CheckoutItemsReview';
 import { CheckoutOrderSummary } from './CheckoutOrderSummary';
 import { MidtransSnapScript } from './MidtransSnapScript';
 import { SandboxTestingCard } from './SandboxTestingCard';
+import { usePromoCode } from './usePromoCode';
 
 interface CheckoutViewProps {
   initialCart: CartPayload;
   initialAddresses: UserAddressDTO[];
+  initialPromoCode?: string | null;
+  availablePromos?: AvailablePromoVoucherDTO[];
 }
 
 export function CheckoutView({
   initialCart,
   initialAddresses,
+  initialPromoCode = null,
+  availablePromos = [],
 }: CheckoutViewProps) {
   const router = useRouter();
   const {
@@ -78,6 +84,18 @@ export function CheckoutView({
   const [snapClosedNotice, setSnapClosedNotice] = useState(false);
   const [pendingSession, setPendingSession] =
     useState<CheckoutSuccessResponse | null>(null);
+
+  const {
+    appliedPromo,
+    isValidating: isValidatingPromo,
+    promoError,
+    applyCode: applyPromoCode,
+    removePromo,
+  } = usePromoCode({
+    subtotal: activeSummary.subtotal,
+    initialCode: initialPromoCode,
+    disabled: Boolean(pendingSession) || items.length === 0,
+  });
 
   const selectedAddress = useMemo(
     () => addresses.find((a) => a.id === selectedAddressId) ?? null,
@@ -283,6 +301,7 @@ export function CheckoutView({
         body: JSON.stringify({
           address_id: selectedAddress.id,
           courier_service: selectedCourier.code,
+          ...(appliedPromo ? { promo_code: appliedPromo.code } : {}),
           items: items.map((item) => ({
             variant_id: item.variantId,
             quantity: item.quantity,
@@ -330,7 +349,8 @@ export function CheckoutView({
     Boolean(selectedCourier) &&
     items.length > 0 &&
     !hasStockIssue &&
-    !shippingLoading;
+    !shippingLoading &&
+    !isValidatingPromo;
 
   return (
     <div className="min-h-screen bg-[#FAFAF7] text-[#1A241E] pb-24">
@@ -421,6 +441,12 @@ export function CheckoutView({
                             pendingSession.totals.assembly_total
                         )}
                       </div>
+                      {pendingSession.totals.discount_amount > 0 && (
+                        <div className="text-[11px] font-semibold text-[#047857] mt-0.5">
+                          Diskon {pendingSession.totals.promo_code ?? 'Promo'}: -
+                          {formatRupiah(pendingSession.totals.discount_amount)}
+                        </div>
+                      )}
                     </div>
                     <div>
                       <div className="text-[#9CA3AF]">Total Tagihan</div>
@@ -479,6 +505,12 @@ export function CheckoutView({
                 isSubmitting={isSubmitting}
                 snapReady={snapReady}
                 pendingSession={pendingSession}
+                availablePromos={availablePromos}
+                appliedPromo={appliedPromo}
+                isValidatingPromo={isValidatingPromo}
+                promoError={promoError}
+                onApplyPromoCode={(code) => void applyPromoCode(code)}
+                onRemovePromo={removePromo}
                 onPayNow={() => void handlePayNow()}
                 onResumeSnap={() =>
                   pendingSession && openSnapPayment(pendingSession)

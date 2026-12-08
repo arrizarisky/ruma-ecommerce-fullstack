@@ -100,6 +100,8 @@ export interface AuthenticatedOrderDetailDTO {
   subtotal: number;
   assembly_total: number;
   shipping_cost: number;
+  promo_code: string | null;
+  discount_amount: number;
   grand_total: number;
   shipping_city_name: string;
   shipping_address: ShippingAddressSnapshot | null;

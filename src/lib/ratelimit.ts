@@ -2,7 +2,7 @@ import 'server-only';
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
 
-export type RateLimitBucket = 'auth' | 'checkout' | 'track';
+export type RateLimitBucket = 'auth' | 'checkout' | 'track' | 'promo';
 
 interface BucketConfig {
   requests: number;
@@ -29,6 +29,12 @@ const BUCKET_CONFIGS: Record<RateLimitBucket, BucketConfig> = {
     windowMs: 60_000,
     windowLabel: '1 m',
     prefix: 'ruma:rl:track',
+  },
+  promo: {
+    requests: 30,
+    windowMs: 60_000,
+    windowLabel: '1 m',
+    prefix: 'ruma:rl:promo',
   },
 };
 

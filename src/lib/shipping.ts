@@ -17,6 +17,7 @@ export interface VariantDimensionRecord {
   width_cm: number;
   height_cm: number;
   weight_gram: number;
+  price: number;
   stock: number;
   is_active: boolean;
 }
@@ -230,6 +231,7 @@ export async function loadVariantDimensions(
       width_cm,
       height_cm,
       weight_gram,
+      price,
       stock,
       products (
         name,
@@ -258,6 +260,7 @@ export async function loadVariantDimensions(
       width_cm: row.width_cm,
       height_cm: row.height_cm,
       weight_gram: row.weight_gram,
+      price: row.price,
       stock: row.stock,
       is_active: product.is_active,
     });

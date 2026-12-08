@@ -529,6 +529,16 @@ export function OrdersTab({
                     {formatRupiah(selectedInvoiceOrder.shippingCost)}
                   </span>
                 </div>
+                {selectedInvoiceOrder.discountAmount > 0 && (
+                  <div className="flex justify-between text-[#047857]">
+                    <span>
+                      Diskon Promo ({selectedInvoiceOrder.promoCode ?? 'PROMO'})
+                    </span>
+                    <span className="font-bold">
+                      -{formatRupiah(selectedInvoiceOrder.discountAmount)}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between font-extrabold text-[#1A241E] text-sm sm:text-base pt-2 border-t border-[#E5E7EB]">
                   <span>Total Dibayar</span>
                   <span className="text-[#DB9558]">

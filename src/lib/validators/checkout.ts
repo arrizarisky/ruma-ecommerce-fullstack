@@ -56,6 +56,11 @@ export const checkoutItemSchema = z.strictObject({
 export const checkoutBodySchema = z.strictObject({
   address_id: z.uuid({ error: 'ID alamat pengiriman tidak valid.' }),
   courier_service: courierServiceSchema,
+  promo_code: z
+    .string({ error: 'Kode promo harus berupa teks.' })
+    .trim()
+    .max(32, { error: 'Kode promo maksimal 32 karakter.' })
+    .optional(),
   items: z
     .array(checkoutItemSchema, {
       error: 'Daftar item checkout wajib berupa array.',

@@ -71,6 +71,9 @@ export interface BuildSnapPayloadInput {
   grandTotal: number;
   shippingCost: number;
   courierLabel: string;
+  discountAmount?: number;
+  promoCode?: string | null;
+  promoTitle?: string | null;
   customerName: string;
   customerEmail?: string;
   customerPhone?: string;
@@ -207,6 +210,21 @@ export function buildSnapPayload(
       price: input.shippingCost,
       quantity: 1,
       name: truncateMidtransName(`Kargo: ${input.courierLabel}`),
+    });
+  }
+
+  if (
+    typeof input.discountAmount === 'number' &&
+    input.discountAmount > 0 &&
+    input.promoCode
+  ) {
+    itemDetails.push({
+      id: `PROMO-${input.promoCode}`.slice(0, 50),
+      name: truncateMidtransName(
+        input.promoTitle?.trim() || `Diskon Promo ${input.promoCode}`
+      ),
+      price: -Math.round(input.discountAmount),
+      quantity: 1,
     });
   }
 

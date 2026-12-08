@@ -8,6 +8,7 @@ import {
   createSnapTransaction,
   generateOrderCode,
 } from '@/lib/midtrans';
+import { validatePromoCodeForUser } from '@/lib/promo';
 import { enforceRateLimit, getClientIp } from '@/lib/ratelimit';
 import {
   computeWeightSummary,
@@ -27,6 +28,8 @@ const atomicOrderResultSchema = z.object({
   subtotal: z.number().int().nonnegative(),
   assembly_total: z.number().int().nonnegative(),
   shipping_cost: z.number().int().nonnegative(),
+  promo_code: z.string().nullable().optional().default(null),
+  discount_amount: z.number().int().nonnegative().optional().default(0),
   grand_total: z.number().int().nonnegative(),
 });
 
@@ -46,9 +49,19 @@ function mapAtomicRpcError(message: string): {
     };
   }
   if (
+    message.includes('Kuota penggunaan kode promo') ||
+    message.includes('Batas pemakaian kode promo')
+  ) {
+    return { status: 409, error: message };
+  }
+  if (
     message.includes('Kuantitas tidak valid') ||
     message.includes('Ongkir tidak valid') ||
-    message.includes('Keranjang kosong')
+    message.includes('Keranjang kosong') ||
+    message.includes('Kode promo') ||
+    message.includes('Masa berlaku kode promo') ||
+    message.includes('Minimal belanja produk') ||
+    message.includes('Total tagihan akhir tidak valid')
   ) {
     return { status: 400, error: message };
   }
@@ -109,7 +122,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { address_id, courier_service, items } = parsed.data;
+    const { address_id, courier_service, promo_code, items } = parsed.data;
 
     // 4. Verify DB cart_items sync (create_order_atomic clears all user cart_items)
     const { data: dbCartRows, error: cartFetchError } = await supabase
@@ -260,6 +273,10 @@ export async function POST(request: NextRequest) {
     }
 
     const courierDisplayLabel = formatCourierDisplayLabel(selectedQuote);
+    const authoritativeSubtotal = items.reduce((sum, item) => {
+      const variant = variantsMap.get(item.variant_id);
+      return sum + (variant ? variant.price * item.quantity : 0);
+    }, 0);
 
     // Load customer display name for Midtrans customer_details
     const { data: profileRow } = await supabase
@@ -268,8 +285,38 @@ export async function POST(request: NextRequest) {
       .eq('id', user.id)
       .maybeSingle();
 
-    // 7. Execute atomic PostgreSQL stock deduction & order creation via service_role
     const admin = createAdminClient();
+    const rawPromoCode = promo_code?.trim() ?? '';
+    let validatedPromo: {
+      code: string;
+      title: string;
+      discountAmount: number;
+    } | null = null;
+
+    if (rawPromoCode.length > 0) {
+      const promoCheck = await validatePromoCodeForUser({
+        supabase: admin,
+        userId: user.id,
+        userCreatedAt: user.created_at,
+        code: rawPromoCode,
+        subtotal: authoritativeSubtotal,
+      });
+
+      if (!promoCheck.ok) {
+        return NextResponse.json(
+          { error: promoCheck.error },
+          { status: 400, headers: rateResult.headers }
+        );
+      }
+
+      validatedPromo = {
+        code: promoCheck.code,
+        title: promoCheck.title,
+        discountAmount: promoCheck.discountAmount,
+      };
+    }
+
+    // 7. Execute atomic PostgreSQL stock deduction & order creation via service_role
     let rpcRaw: unknown = null;
     let lastRpcError: { code?: string; message: string } | null = null;
 
@@ -283,6 +330,8 @@ export async function POST(request: NextRequest) {
         p_shipping_city_name: city.cityName,
         p_courier_service: courierDisplayLabel,
         p_items: items,
+        p_promo_code: validatedPromo?.code ?? null,
+        p_discount_amount: validatedPromo?.discountAmount ?? 0,
       });
 
       if (!error) {
@@ -341,6 +390,9 @@ export async function POST(request: NextRequest) {
       grandTotal: orderResult.grand_total,
       shippingCost: orderResult.shipping_cost,
       courierLabel: courierDisplayLabel,
+      discountAmount: orderResult.discount_amount,
+      promoCode: orderResult.promo_code,
+      promoTitle: validatedPromo?.title ?? null,
       customerName:
         profileRow?.full_name?.trim() || addressRow.recipient_name,
       customerEmail: user.email,
@@ -430,6 +482,8 @@ export async function POST(request: NextRequest) {
         subtotal: orderResult.subtotal,
         assembly_total: orderResult.assembly_total,
         shipping_cost: orderResult.shipping_cost,
+        discount_amount: orderResult.discount_amount,
+        promo_code: orderResult.promo_code,
         grand_total: orderResult.grand_total,
       },
     };
