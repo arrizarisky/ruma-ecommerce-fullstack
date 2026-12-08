@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { Loader2, Lock, X } from 'lucide-react';
+import { CloseIcon, LockPrivacyIcon, SpinnerIcon } from '@/components/ui/RumaIcons';
 import {
   findShippingCityById,
   SHIPPING_CITIES,
@@ -84,7 +84,7 @@ export function CheckoutAddressQuickForm({
             Tambah Alamat Pengiriman Baru
           </h3>
           <p className="text-[11px] text-[#6B7280] flex items-center gap-1 mt-0.5">
-            <Lock className="w-3 h-3 text-[#97A87A]" />
+            <LockPrivacyIcon className="w-3 h-3 text-[#97A87A]" />
             <span>
               Data alamat dan nomor kontak Anda dijaga kerahasiaannya dan hanya
               digunakan untuk pengiriman.
@@ -99,7 +99,7 @@ export function CheckoutAddressQuickForm({
             aria-label="Tutup form alamat"
             className="w-8 h-8 rounded-full bg-white border border-[#E5E7EB] flex items-center justify-center text-[#6B7280] hover:text-[#1A241E] cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <CloseIcon className="w-4 h-4" />
           </button>
         )}
       </div>
@@ -263,7 +263,7 @@ export function CheckoutAddressQuickForm({
           disabled={isSubmitting}
           className="px-5 py-2 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
         >
-          {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+          {isSubmitting && <SpinnerIcon className="w-3.5 h-3.5 animate-spin" />}
           <span>Simpan &amp; Gunakan Alamat</span>
         </button>
       </div>

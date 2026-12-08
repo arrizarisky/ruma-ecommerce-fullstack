@@ -12,32 +12,32 @@ import {
 } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  AlertCircle,
-  Check,
-  CheckCircle2,
-  Copy,
-  Eye,
-  FolderPlus,
-  Info,
-  Layers,
-  Loader2,
-  Lock,
-  Magnet,
-  Maximize2,
-  Menu,
-  Minimize2,
-  Move,
-  Plus,
-  RotateCcw,
-  RotateCw,
-  Ruler,
-  Save,
-  ShoppingBag,
-  Sparkles,
-  Trash2,
-  ZoomIn,
-  ZoomOut,
-} from 'lucide-react';
+  AlertInfoIcon,
+  CartBagIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  CopyIcon,
+  EyeQuickViewIcon,
+  FolderPlusIcon,
+  InfoCircleIcon,
+  LayersIcon,
+  LockPrivacyIcon,
+  MagnetIcon,
+  MaximizeIcon,
+  MenuHamburgerIcon,
+  MinimizeIcon,
+  MoveIcon,
+  PlusIcon,
+  RotateCcwIcon,
+  RotateCwIcon,
+  RulerDimensionIcon,
+  SaveIcon,
+  SparkleBadgeIcon,
+  SpinnerIcon,
+  TrashDeleteIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
+} from '@/components/ui/RumaIcons';
 import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { ARViewerDynamic } from '@/components/product/ARViewerDynamic';
@@ -1504,12 +1504,12 @@ export function MoodboardCanvas({
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857] text-[11px] sm:text-xs font-bold">
-                <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#97A87A]" />
+                <LayersIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#97A87A]" />
                 <span>Studio Moodboard 2D Interaktif</span>
               </div>
               {isAuthenticated ? (
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#FCF9EA] border border-[#FDE68A] text-[#1A241E] text-[11px] sm:text-xs font-bold">
-                  <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#DB9558]" />
+                  <CheckCircleIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#DB9558]" />
                   <span>
                     {hasUnsavedChanges
                       ? 'Perubahan belum disimpan'
@@ -1520,7 +1520,7 @@ export function MoodboardCanvas({
                 </div>
               ) : (
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A] text-[11px] sm:text-xs font-bold">
-                  <Lock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#DB9558]" />
+                  <LockPrivacyIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#DB9558]" />
                   <span>Mode Tamu — Masuk untuk Menyimpan</span>
                 </div>
               )}
@@ -1541,7 +1541,7 @@ export function MoodboardCanvas({
               onClick={handleResetCanvas}
               className="px-3 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-semibold text-[#6B7280] hover:text-[#DC2626] hover:bg-[#DC2626]/10 border border-[#E5E7EB] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcwIcon className="w-3.5 h-3.5" />
               <span>Reset Furnitur</span>
             </button>
 
@@ -1554,7 +1554,7 @@ export function MoodboardCanvas({
                   : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-[#FCFBF8]'
               }`}
             >
-              <Magnet className="w-3.5 h-3.5" />
+              <MagnetIcon className="w-3.5 h-3.5" />
               <span>Magnet 20cm: {snapToGrid ? 'Aktif' : 'Bebas'}</span>
             </button>
 
@@ -1584,7 +1584,7 @@ export function MoodboardCanvas({
                     : 'bg-white text-[#1A241E] hover:bg-[#FCFBF8]'
                 }`}
               >
-                <Ruler className="w-3 h-3" />
+                <RulerDimensionIcon className="w-3 h-3" />
                 <span>
                   {activePresetKey === 'custom'
                     ? floorplan.shape === 'l-shape'
@@ -1635,7 +1635,7 @@ export function MoodboardCanvas({
                 onClick={handleNewBoard}
                 className="px-3 py-2 rounded-xl border border-[#E5E7EB] hover:bg-[#FCFBF8] text-xs font-semibold text-[#1A241E] flex items-center gap-1.5 cursor-pointer"
               >
-                <FolderPlus className="w-3.5 h-3.5 text-[#DB9558]" />
+                <FolderPlusIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                 <span>Moodboard Baru</span>
               </button>
             )}
@@ -1650,9 +1650,9 @@ export function MoodboardCanvas({
                 className="px-3 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {isDeleting ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <SpinnerIcon className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <TrashDeleteIcon className="w-3.5 h-3.5" />
                 )}
                 <span>Hapus</span>
               </button>
@@ -1666,9 +1666,9 @@ export function MoodboardCanvas({
               className="flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-bold shadow-xs flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
             >
               {isSaving ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <SpinnerIcon className="w-4 h-4 animate-spin" />
               ) : (
-                <Save className="w-4 h-4 text-[#DB9558]" />
+                <SaveIcon className="w-4 h-4 text-[#DB9558]" />
               )}
               <span>
                 {isSaving
@@ -1712,9 +1712,9 @@ export function MoodboardCanvas({
               }`}
             >
               {toast.variant === 'error' ? (
-                <AlertCircle className="w-3.5 h-3.5" />
+                <AlertInfoIcon className="w-3.5 h-3.5" />
               ) : (
-                <Check className="w-3 h-3 stroke-3" />
+                <CheckIcon className="w-3 h-3" />
               )}
             </div>
             <span>{toast.message}</span>
@@ -1732,7 +1732,7 @@ export function MoodboardCanvas({
                 className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 shadow-2xs cursor-pointer transition-colors whitespace-nowrap"
                 aria-label="Buka Koleksi Furnitur"
               >
-                <Menu className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#DB9558]" />
+                <MenuHamburgerIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#DB9558]" />
                 <span>Furnitur</span>
               </button>
 
@@ -1742,7 +1742,7 @@ export function MoodboardCanvas({
                 className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] text-[#047857] text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
                 aria-label="Atur Ukuran dan Bentuk Denah"
               >
-                <Ruler className="w-3.5 h-3.5 text-[#047857]" />
+                <RulerDimensionIcon className="w-3.5 h-3.5 text-[#047857]" />
                 <span>Atur Denah</span>
               </button>
 
@@ -1753,7 +1753,7 @@ export function MoodboardCanvas({
                 title="Kembali ke Tampilan Normal (Esc)"
                 aria-label="Kembali ke Mode Normal"
               >
-                <Minimize2 className="w-3.5 h-3.5 text-[#DB9558]" />
+                <MinimizeIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                 <span>Normal</span>
               </button>
             </div>
@@ -1781,7 +1781,7 @@ export function MoodboardCanvas({
                 title="Toggle Magnet Grid 20cm"
                 aria-label="Toggle Magnet Grid"
               >
-                <Magnet className="w-3 h-3" />
+                <MagnetIcon className="w-3 h-3" />
                 <span className="hidden md:inline">Grid</span>
               </button>
 
@@ -1793,7 +1793,7 @@ export function MoodboardCanvas({
                   aria-label="Perkecil Zoom Kanvas"
                   className="p-1 rounded-lg text-[#1A241E] hover:bg-white disabled:opacity-40 cursor-pointer"
                 >
-                  <ZoomOut className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  <ZoomOutIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </button>
                 <button
                   type="button"
@@ -1810,7 +1810,7 @@ export function MoodboardCanvas({
                   aria-label="Perbesar Zoom Kanvas"
                   className="p-1 rounded-lg text-[#1A241E] hover:bg-white disabled:opacity-40 cursor-pointer"
                 >
-                  <ZoomIn className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  <ZoomInIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </button>
               </div>
             </div>
@@ -1833,9 +1833,9 @@ export function MoodboardCanvas({
                 className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-white hover:bg-[#FCFBF8] border border-[#E5E7EB] text-[#1A241E] text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 cursor-pointer disabled:opacity-60 whitespace-nowrap"
               >
                 {isSaving ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <SpinnerIcon className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <Save className="w-3.5 h-3.5 text-[#DB9558]" />
+                  <SaveIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                 )}
                 <span>{isSaving ? 'Simpan...' : 'Simpan'}</span>
               </button>
@@ -1846,7 +1846,7 @@ export function MoodboardCanvas({
                 disabled={canvasItems.length === 0}
                 className="px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 cursor-pointer disabled:opacity-50 whitespace-nowrap"
               >
-                <ShoppingBag className="w-3.5 h-3.5 text-[#DB9558]" />
+                <CartBagIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                 <span className="hidden md:inline">Beli Paket</span>
                 <span className="md:hidden">Beli</span>
               </button>
@@ -1874,7 +1874,7 @@ export function MoodboardCanvas({
               <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 pb-3 border-b border-[#F3F4F6] text-xs">
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                   <span className="font-bold text-[#1A241E] flex items-center gap-1.5 text-xs sm:text-sm">
-                    <Move className="w-4 h-4 text-[#97A87A]" />
+                    <MoveIcon className="w-4 h-4 text-[#97A87A]" />
                     <span>
                       {canvasItems.length}/{MAX_MOODBOARD_ITEMS} Furnitur
                     </span>
@@ -1901,7 +1901,7 @@ export function MoodboardCanvas({
                     className="px-2.5 py-1.5 text-[11px] sm:text-xs rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer font-bold border bg-[#ECFDF5] text-[#047857] border-[#A7F3D0] hover:bg-[#D1FAE5]"
                     aria-label="Atur Ukuran dan Bentuk Denah"
                   >
-                    <Ruler className="w-3.5 h-3.5 text-[#047857]" />
+                    <RulerDimensionIcon className="w-3.5 h-3.5 text-[#047857]" />
                     <span>Atur Denah</span>
                   </button>
 
@@ -1914,7 +1914,7 @@ export function MoodboardCanvas({
                       aria-label="Perkecil Zoom Kanvas"
                       className="p-1 rounded-lg text-[#1A241E] hover:bg-white disabled:opacity-40 cursor-pointer"
                     >
-                      <ZoomOut className="w-3.5 h-3.5" />
+                      <ZoomOutIcon className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
@@ -1931,7 +1931,7 @@ export function MoodboardCanvas({
                       aria-label="Perbesar Zoom Kanvas"
                       className="p-1 rounded-lg text-[#1A241E] hover:bg-white disabled:opacity-40 cursor-pointer"
                     >
-                      <ZoomIn className="w-3.5 h-3.5" />
+                      <ZoomInIcon className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
@@ -1940,7 +1940,7 @@ export function MoodboardCanvas({
                     onClick={handleResetCanvas}
                     className="px-2 py-1.5 text-[11px] sm:text-xs text-[#4B5563] hover:text-[#1A241E] hover:bg-[#F3F4F6] rounded-xl transition-colors flex items-center gap-1 cursor-pointer font-medium"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
+                    <RotateCcwIcon className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Tata Ulang</span>
                   </button>
 
@@ -1952,7 +1952,7 @@ export function MoodboardCanvas({
                     }}
                     className="px-2 py-1.5 text-[11px] sm:text-xs text-[#DC2626] hover:bg-red-50 rounded-xl transition-colors flex items-center gap-1 cursor-pointer font-medium"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <TrashDeleteIcon className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Bersihkan</span>
                   </button>
 
@@ -1963,7 +1963,7 @@ export function MoodboardCanvas({
                     className="inline-flex lg:hidden px-2.5 py-1.5 text-[11px] bg-[#1A241E] text-white rounded-xl items-center gap-1.5 font-bold cursor-pointer shadow-2xs"
                     aria-label="Buka Koleksi Furnitur"
                   >
-                    <Menu className="w-3.5 h-3.5 text-[#DB9558]" />
+                    <MenuHamburgerIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                     <span>Furnitur</span>
                   </button>
 
@@ -1975,7 +1975,7 @@ export function MoodboardCanvas({
                     title="Buka Mode Layar Penuh"
                     aria-label="Buka Mode Layar Penuh"
                   >
-                    <Maximize2 className="w-3.5 h-3.5 text-[#DB9558]" />
+                    <MaximizeIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                     <span>Layar Penuh</span>
                   </button>
                 </div>
@@ -2030,7 +2030,7 @@ export function MoodboardCanvas({
                 {isCanvasDragOver && (
                   <div className="absolute inset-0 bg-[#97A87A]/10 backdrop-blur-2xs flex flex-col items-center justify-center pointer-events-none z-50">
                     <div className="bg-white/95 px-5 py-3 rounded-2xl shadow-xl border border-[#97A87A] flex items-center gap-3">
-                      <Plus className="w-5 h-5 text-[#97A87A] animate-bounce" />
+                      <PlusIcon className="w-5 h-5 text-[#97A87A] animate-bounce" />
                       <div>
                         <div className="text-sm font-bold text-[#1A241E]">
                           Lepaskan di Sini!
@@ -2253,7 +2253,7 @@ export function MoodboardCanvas({
                                 title="Quick View Furnitur"
                                 aria-label={`Quick View ${item.product.name}`}
                               >
-                                <Eye className="w-3.5 h-3.5" />
+                                <EyeQuickViewIcon className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 type="button"
@@ -2264,7 +2264,7 @@ export function MoodboardCanvas({
                                 title="Putar 45°"
                                 aria-label="Putar 45 derajat"
                               >
-                                <RotateCw className="w-3.5 h-3.5" />
+                                <RotateCwIcon className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 type="button"
@@ -2275,7 +2275,7 @@ export function MoodboardCanvas({
                                 title="Perbesar Skala"
                                 aria-label="Perbesar ukuran"
                               >
-                                <ZoomIn className="w-3.5 h-3.5" />
+                                <ZoomInIcon className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 type="button"
@@ -2286,7 +2286,7 @@ export function MoodboardCanvas({
                                 title="Perkecil Skala"
                                 aria-label="Perkecil ukuran"
                               >
-                                <ZoomOut className="w-3.5 h-3.5" />
+                                <ZoomOutIcon className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 type="button"
@@ -2295,7 +2295,7 @@ export function MoodboardCanvas({
                                 title="Duplikat"
                                 aria-label="Duplikat furnitur"
                               >
-                                <Copy className="w-3.5 h-3.5" />
+                                <CopyIcon className="w-3.5 h-3.5" />
                               </button>
                               <span className="w-px h-4 bg-white/20 mx-0.5" />
                               <button
@@ -2307,7 +2307,7 @@ export function MoodboardCanvas({
                                 title="Hapus"
                                 aria-label="Hapus dari kanvas"
                               >
-                                <Trash2 className="w-3.5 h-3.5" />
+                                <TrashDeleteIcon className="w-3.5 h-3.5" />
                               </button>
                             </div>
                           </div>
@@ -2319,7 +2319,7 @@ export function MoodboardCanvas({
                   {canvasItems.length === 0 && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-[#9CA3AF] pointer-events-none p-4 text-center">
                       <div className="w-12 h-12 rounded-2xl bg-white/90 border border-[#E5E7EB] flex items-center justify-center mb-2 shadow-xs">
-                        <Move className="w-6 h-6 text-[#97A87A]" />
+                        <MoveIcon className="w-6 h-6 text-[#97A87A]" />
                       </div>
                       <h3 className="font-bold text-[#1A241E] text-sm mb-0.5">
                         Denah Kosong
@@ -2337,7 +2337,7 @@ export function MoodboardCanvas({
             {!isFullscreen && (
               <div className="mt-3 pt-3 border-t border-[#F3F4F6] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6B7280]">
                 <div className="flex items-center gap-2">
-                  <Info className="w-4 h-4 text-[#97A87A] shrink-0" />
+                  <InfoCircleIcon className="w-4 h-4 text-[#97A87A] shrink-0" />
                   <span>
                     Tap furnitur untuk putar 45°, ganti warna varian, atau Quick
                     View; tarik handle di dinding untuk ubah ukuran ruangan.
@@ -2389,7 +2389,7 @@ export function MoodboardCanvas({
               <div className="bg-[#FCFBF8] p-4 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#F3F4F6] space-y-3.5">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-bold text-[#1A241E] mb-1">
-                    <Sparkles className="w-4 h-4 text-[#DB9558]" />
+                    <SparkleBadgeIcon className="w-4 h-4 text-[#DB9558]" />
                     <span>Ringkasan Komposisi Ruangan</span>
                   </div>
                   <p className="text-xs text-[#6B7280]">
@@ -2438,7 +2438,7 @@ export function MoodboardCanvas({
                   disabled={canvasItems.length === 0}
                   className="w-full py-3 px-5 rounded-2xl font-bold text-xs sm:text-sm bg-[#1A241E] hover:bg-[#1A241E]/90 text-white transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <ShoppingBag className="w-4 h-4 text-[#DB9558]" />
+                  <CartBagIcon className="w-4 h-4 text-[#DB9558]" />
                   <span>Beli Paket Komposisi ({canvasItems.length} Item)</span>
                 </button>
               </div>

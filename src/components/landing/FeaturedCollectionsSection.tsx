@@ -2,7 +2,12 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Heart, Maximize2, ShoppingBag, Star } from 'lucide-react';
+import {
+  CartBagIcon,
+  HeartIcon,
+  MaximizeIcon,
+  StarRatingIcon,
+} from '@/components/ui/RumaIcons';
 import { useWishlist } from '@/components/account/WishlistContext';
 import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
@@ -146,7 +151,7 @@ export function FeaturedCollectionsSection({
                         : 'bg-white text-[#1A241E] hover:text-red-500 border-[#F3F4F6]'
                     }`}
                   >
-                    <Heart className={`w-3.5 h-3.5 md:w-4.5 md:h-4.5 ${wishlisted ? 'fill-red-500 text-red-500' : ''}`} />
+                    <HeartIcon filled={wishlisted} className={`w-3.5 h-3.5 md:w-4.5 md:h-4.5 ${wishlisted ? 'text-red-500' : ''}`} />
                   </button>
 
                   <Link
@@ -154,7 +159,7 @@ export function FeaturedCollectionsSection({
                     title="Lihat Detail Produk"
                     className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-[#1A241E] hover:text-[#DB9558] transition-transform hover:scale-110 border border-[#F3F4F6]"
                   >
-                    <Maximize2 className="w-3.5 h-3.5 md:w-4.5 md:h-4.5" />
+                    <MaximizeIcon className="w-3.5 h-3.5 md:w-4.5 md:h-4.5" />
                   </Link>
 
                   <button
@@ -174,7 +179,7 @@ export function FeaturedCollectionsSection({
                     }
                     className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-[#1A241E] hover:text-[#DB9558] transition-transform hover:scale-110 cursor-pointer border border-[#F3F4F6] disabled:opacity-45 disabled:cursor-not-allowed"
                   >
-                    <ShoppingBag className="w-3.5 h-3.5 md:w-4.5 md:h-4.5" />
+                    <CartBagIcon className="w-3.5 h-3.5 md:w-4.5 md:h-4.5" />
                   </button>
                 </div>
 
@@ -242,7 +247,7 @@ export function FeaturedCollectionsSection({
                     {product.categoryName}
                   </span>
                   <div className="flex items-center gap-0.5 md:gap-1 shrink-0">
-                    <Star className="w-3 h-3 md:w-3.5 md:h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                    <StarRatingIcon filled className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#F59E0B]" />
                     <span className="font-extrabold text-[#1A241E]">
                       {product.rating !== null && product.reviewCount > 0
                         ? product.rating.toFixed(1)

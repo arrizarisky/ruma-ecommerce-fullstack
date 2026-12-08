@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, Lock } from 'lucide-react';
+import { ArrowLeftIcon, LockPrivacyIcon } from '@/components/ui/RumaIcons';
 
 export function CheckoutHeader() {
   return (
@@ -28,12 +28,12 @@ export function CheckoutHeader() {
             id="checkout-back-to-cart-btn"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B5563] hover:text-[#1A241E] transition-colors px-3 py-1.5 rounded-lg border border-[#E5E7EB] hover:bg-[#FCFBF8]"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeftIcon className="w-3.5 h-3.5" />
             <span>Kembali ke Keranjang</span>
           </Link>
 
           <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#ECFDF5] text-[#047857] border border-[#D1FAE5] text-xs font-semibold">
-            <Lock className="w-3.5 h-3.5 text-[#97A87A]" />
+            <LockPrivacyIcon className="w-3.5 h-3.5 text-[#97A87A]" />
             <span>Pembayaran Aman Midtrans</span>
           </div>
         </div>

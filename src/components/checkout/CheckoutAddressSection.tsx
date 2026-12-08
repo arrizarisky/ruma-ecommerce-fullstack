@@ -2,7 +2,12 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Check, Lock, MapPin, Plus } from 'lucide-react';
+import {
+  CheckIcon,
+  LockPrivacyIcon,
+  MapPinIcon,
+  PlusIcon,
+} from '@/components/ui/RumaIcons';
 import type { UserAddressDTO } from '@/types/account';
 import { CheckoutAddressQuickForm } from './CheckoutAddressQuickForm';
 
@@ -31,11 +36,11 @@ export function CheckoutAddressSection({
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F3F4F6]">
         <div>
           <h2 className="text-lg sm:text-xl font-bold text-[#1A241E] tracking-tight flex items-center gap-2">
-            <MapPin className="w-5 h-5 text-[#DB9558]" />
+            <MapPinIcon className="w-5 h-5 text-[#DB9558]" />
             <span>1. Alamat Pengiriman Kargo</span>
           </h2>
           <p className="text-xs text-[#6B7280] mt-0.5 flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-[#97A87A]" />
+            <LockPrivacyIcon className="w-3.5 h-3.5 text-[#97A87A]" />
             <span>
               Detail alamat pengiriman Anda dijaga kerahasiaannya untuk
               keperluan pengantaran pesanan ini.
@@ -51,7 +56,7 @@ export function CheckoutAddressSection({
               onClick={() => setShowQuickForm(true)}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#1A241E] text-[#1A241E] hover:bg-[#1A241E]/5 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <PlusIcon className="w-3.5 h-3.5" />
               <span>Alamat Baru</span>
             </button>
           )}
@@ -112,7 +117,7 @@ export function CheckoutAddressSection({
                         : 'border-[#D1D5DB] bg-white'
                     }`}
                   >
-                    {isSelected && <Check className="w-3 h-3" />}
+                    {isSelected && <CheckIcon className="w-3 h-3" />}
                   </div>
                 </div>
               </button>

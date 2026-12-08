@@ -1,7 +1,13 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { AlertCircle, Box, Loader2, Plus, Sparkles } from 'lucide-react';
+import {
+  AlertInfoIcon,
+  PackageBoxIcon,
+  PlusIcon,
+  SparkleBadgeIcon,
+  SpinnerIcon,
+} from '@/components/ui/RumaIcons';
 import { generateSuggestedTrackingNumber } from '@/lib/constants/shipment-simulator';
 import type {
   AdminOrderFulfillmentDTO,
@@ -188,7 +194,7 @@ export function SplitShipmentForm({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1A241E]">
-          <Box className="w-4 h-4 text-[#DB9558]" />
+          <PackageBoxIcon className="w-4 h-4 text-[#DB9558]" />
           <span>
             Buat / Pecah Paket Pengiriman ({unassignedItems.length} item belum
             terpaket)
@@ -292,7 +298,7 @@ export function SplitShipmentForm({
               onClick={handleRegenerateTracking}
               className="text-[10px] font-bold text-[#DB9558] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
             >
-              <Sparkles className="w-3 h-3" />
+              <SparkleBadgeIcon className="w-3 h-3" />
               <span>Generate</span>
             </button>
           </div>
@@ -321,7 +327,7 @@ export function SplitShipmentForm({
 
       {errorMessage && (
         <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <AlertInfoIcon className="w-4 h-4 shrink-0 mt-0.5" />
           <span className="font-semibold">{errorMessage}</span>
         </div>
       )}
@@ -333,9 +339,9 @@ export function SplitShipmentForm({
           className="px-5 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
         >
           {isSubmitting ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            <SpinnerIcon className="w-3.5 h-3.5 animate-spin" />
           ) : (
-            <Plus className="w-3.5 h-3.5" />
+            <PlusIcon className="w-3.5 h-3.5" />
           )}
           <span>
             {isSubmitting

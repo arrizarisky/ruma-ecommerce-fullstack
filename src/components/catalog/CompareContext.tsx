@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { Scale, X } from 'lucide-react';
+import { CloseIcon, ScaleCompareIcon } from '@/components/ui/RumaIcons';
 import type { CatalogProduct } from '@/types/catalog';
 import { CompareDrawer } from './CompareDrawer';
 
@@ -96,7 +96,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
           className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-30 bg-[#1A241E] text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl shadow-xl flex items-center justify-between gap-3 border border-[#1F2937] animate-in slide-in-from-bottom-4 max-w-[92vw] sm:max-w-md"
         >
           <div className="flex items-center gap-2 text-xs truncate">
-            <Scale className="w-4 h-4 text-[#DB9558] shrink-0" />
+            <ScaleCompareIcon className="w-4 h-4 text-[#DB9558] shrink-0" />
             <span className="truncate">
               <strong>{comparedProducts.length}</strong>/3 produk komparasi
             </span>
@@ -118,7 +118,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
               title="Hapus daftar komparasi"
               aria-label="Hapus daftar komparasi"
             >
-              <X className="w-3.5 h-3.5" />
+              <CloseIcon className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>

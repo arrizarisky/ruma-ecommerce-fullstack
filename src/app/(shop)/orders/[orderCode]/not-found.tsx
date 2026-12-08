@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { PackageSearch } from 'lucide-react';
+import { PackageSearchIcon } from '@/components/ui/RumaIcons';
 
 export default function OrderNotFound() {
   return (
     <div className="min-h-[65vh] bg-[#FAFAF7] flex items-center justify-center px-4 py-16">
       <div className="max-w-md w-full bg-white rounded-3xl border border-[#F3F4F6] shadow-xs p-8 text-center space-y-5">
         <div className="w-14 h-14 rounded-2xl bg-[#FCF9EA] border border-[#FDE68A] flex items-center justify-center mx-auto text-[#DB9558]">
-          <PackageSearch className="w-7 h-7" />
+          <PackageSearchIcon className="w-7 h-7" />
         </div>
 
         <div className="space-y-2">

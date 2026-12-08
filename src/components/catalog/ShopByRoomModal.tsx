@@ -3,15 +3,15 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import {
-  ArrowRight,
-  Compass,
-  Ruler,
-  ShieldCheck,
-  ShoppingBag,
-  Truck,
-  Wrench,
-  X,
-} from 'lucide-react';
+  ArrowRightIcon,
+  CartBagIcon,
+  CloseIcon,
+  CompassIcon,
+  RulerDimensionIcon,
+  ShieldWarrantyIcon,
+  TruckDeliveryIcon,
+  WrenchAssemblyIcon,
+} from '@/components/ui/RumaIcons';
 import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDimensions, formatRupiah } from '@/lib/formatters';
@@ -136,7 +136,7 @@ export function ShopByRoomModal({
                 onClick={onClose}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F3F4F6] hover:bg-[#E5E7EB] text-[#1A241E] text-xs font-bold transition-colors cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <CloseIcon className="w-4 h-4" />
                 <span>Tutup</span>
               </button>
             </div>
@@ -288,7 +288,7 @@ export function ShopByRoomModal({
                             className="absolute top-3 right-3 text-[#9CA3AF] hover:text-[#1A241E] p-1 rounded-full hover:bg-[#F3F4F6] cursor-pointer"
                             aria-label="Tutup tooltip"
                           >
-                            <X className="w-3.5 h-3.5" />
+                            <CloseIcon className="w-3.5 h-3.5" />
                           </button>
 
                           <div className="flex gap-3 items-start">
@@ -314,7 +314,7 @@ export function ShopByRoomModal({
                           </div>
 
                           <div className="mt-3 text-[11px] text-[#4B5563] bg-[#FCFBF8] border border-[#F3F4F6] px-2.5 py-1.5 rounded-xl flex items-center gap-1.5 font-medium">
-                            <Ruler className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
+                            <RulerDimensionIcon className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
                             <span>
                               Dimensi:{' '}
                               {formatDimensions({
@@ -358,7 +358,7 @@ export function ShopByRoomModal({
                               }}
                               className="py-2 px-3.5 bg-[#1A241E] hover:bg-[#1A241E]/90 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs disabled:opacity-45 disabled:cursor-not-allowed"
                             >
-                              <ShoppingBag className="w-3.5 h-3.5 text-[#DB9558]" />
+                              <CartBagIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                               <span>Beli</span>
                             </button>
                           </div>
@@ -384,7 +384,7 @@ export function ShopByRoomModal({
               {/* Room Concept Card */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#F3F4F6] shadow-xs space-y-4">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#DB9558]">
-                  <Compass className="w-4 h-4" />
+                  <CompassIcon className="w-4 h-4" />
                   <span>Konsep Tata Letak &amp; Sirkulasi</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-[#1A241E] leading-snug">
@@ -515,7 +515,7 @@ export function ShopByRoomModal({
                           title={`Detail ${item.product.name}`}
                           aria-label={`Detail ${item.product.name}`}
                         >
-                          <ArrowRight className="w-4 h-4" />
+                          <ArrowRightIcon className="w-4 h-4" />
                         </Link>
                       </div>
                     );
@@ -576,22 +576,22 @@ export function ShopByRoomModal({
                     }}
                     className="w-full py-3.5 px-6 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer group disabled:opacity-45 disabled:cursor-not-allowed"
                   >
-                    <ShoppingBag className="w-4 h-4 text-[#DB9558]" />
+                    <CartBagIcon className="w-4 h-4 text-[#DB9558]" />
                     <span>Beli Seluruh Paket</span>
-                    <ArrowRight className="w-4 h-4 text-[#DB9558] group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRightIcon className="w-4 h-4 text-[#DB9558] group-hover:translate-x-0.5 transition-transform" />
                   </button>
 
                   <div className="pt-2 border-t border-[#FDE68A]/70 space-y-1.5 text-[11px] text-[#4B5563]">
                     <div className="flex items-center gap-2">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
+                      <ShieldWarrantyIcon className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
                       <span>Garansi 2 Tahun Resmi Ruma</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Truck className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
+                      <TruckDeliveryIcon className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
                       <span>Pengiriman BlindVan Terlindungi</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Wrench className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
+                      <WrenchAssemblyIcon className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
                       <span>Opsi Perakitan Teknisi Tersedia</span>
                     </div>
                   </div>

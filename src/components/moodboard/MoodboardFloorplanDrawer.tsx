@@ -2,14 +2,14 @@
 
 import { useState } from 'react';
 import {
-  ArrowLeftRight,
-  Check,
-  Minus,
-  Plus,
-  Ruler,
-  Square,
-  X,
-} from 'lucide-react';
+  ArrowLeftRightIcon,
+  CheckIcon,
+  CloseIcon,
+  MinusIcon,
+  PlusIcon,
+  RulerDimensionIcon,
+  SquareRoomIcon,
+} from '@/components/ui/RumaIcons';
 import {
   computeFloorplanGeometry,
   CUTOUT_CORNER_OPTIONS,
@@ -84,7 +84,7 @@ function DimensionStepperField({
             aria-label={`Kurangi ${label} ${step} cm`}
             className="w-7 h-7 rounded-lg bg-[#F3F4F6] hover:bg-[#E5E7EB] disabled:opacity-40 text-[#1A241E] flex items-center justify-center cursor-pointer transition-colors"
           >
-            <Minus className="w-3.5 h-3.5" />
+            <MinusIcon className="w-3.5 h-3.5" />
           </button>
 
           <div className="relative flex items-center">
@@ -134,7 +134,7 @@ function DimensionStepperField({
             aria-label={`Tambah ${label} ${step} cm`}
             className="w-7 h-7 rounded-lg bg-[#F3F4F6] hover:bg-[#E5E7EB] disabled:opacity-40 text-[#1A241E] flex items-center justify-center cursor-pointer transition-colors"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <PlusIcon className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
@@ -273,7 +273,7 @@ export function MoodboardFloorplanDrawer({
         <div className="px-4 py-3 border-b border-[#F3F4F6] bg-[#FCFBF8] flex items-center justify-between gap-2 shrink-0">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <Ruler className="w-4 h-4 text-[#97A87A] shrink-0" />
+              <RulerDimensionIcon className="w-4 h-4 text-[#97A87A] shrink-0" />
               <h2 className="font-extrabold text-sm sm:text-base text-[#1A241E] truncate">
                 Atur Denah Ruangan
               </h2>
@@ -291,7 +291,7 @@ export function MoodboardFloorplanDrawer({
             aria-label="Tutup Pengaturan Denah"
             className="p-2 rounded-xl bg-white border border-[#E5E7EB] text-[#6B7280] hover:text-[#1A241E] hover:bg-[#F3F4F6] transition-colors cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" />
+            <CloseIcon className="w-4 h-4" />
           </button>
         </div>
 
@@ -373,7 +373,7 @@ export function MoodboardFloorplanDrawer({
                     <div className="text-xs font-bold flex items-center justify-between gap-1">
                       <span className="truncate">{preset.label}</span>
                       {isActive && (
-                        <Check className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
+                        <CheckIcon className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
                       )}
                     </div>
                     <div
@@ -415,7 +415,7 @@ export function MoodboardFloorplanDrawer({
                 className="px-2.5 py-1.5 rounded-xl bg-[#F3F4F6] hover:bg-[#E5E7EB] text-[#1A241E] text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors shrink-0"
                 title="Tukar Lebar & Panjang Ruangan"
               >
-                <ArrowLeftRight className="w-3 h-3 text-[#97A87A]" />
+                <ArrowLeftRightIcon className="w-3 h-3 text-[#97A87A]" />
                 <span>Tukar</span>
               </button>
             </div>
@@ -477,7 +477,7 @@ export function MoodboardFloorplanDrawer({
                     }`}
                   >
                     {option.key === 'rectangle' ? (
-                      <Square className="w-4 h-4 mt-0.5 text-[#1A241E] shrink-0" />
+                      <SquareRoomIcon className="w-4 h-4 mt-0.5 text-[#1A241E] shrink-0" />
                     ) : (
                       <CornerMiniIcon corner={floorplan.cutoutCorner} />
                     )}

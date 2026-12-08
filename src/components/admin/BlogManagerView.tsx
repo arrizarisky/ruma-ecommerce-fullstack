@@ -4,21 +4,21 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  AlertCircle,
-  BookOpen,
-  Calendar,
-  Check,
-  Clock,
-  ExternalLink,
-  Eye,
-  EyeOff,
-  Loader2,
-  Package,
-  Pencil,
-  Plus,
-  Search,
-  Trash2,
-} from 'lucide-react';
+  AlertInfoIcon,
+  BookOpenIcon,
+  CalendarIcon,
+  CheckIcon,
+  ClockTimerIcon,
+  EditPenIcon,
+  ExternalLinkIcon,
+  EyeOffIcon,
+  EyeQuickViewIcon,
+  PackageBoxIcon,
+  PlusIcon,
+  SearchIcon,
+  SpinnerIcon,
+  TrashDeleteIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate } from '@/lib/formatters';
 import type {
@@ -175,7 +175,7 @@ export function BlogManagerView({
             target="_blank"
             className="px-4 py-2.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FCFBF8] text-[#1A241E] text-xs font-bold inline-flex items-center gap-1.5"
           >
-            <ExternalLink className="w-3.5 h-3.5 text-[#DB9558]" />
+            <ExternalLinkIcon className="w-3.5 h-3.5 text-[#DB9558]" />
             <span>Lihat Blog Publik</span>
           </Link>
 
@@ -185,7 +185,7 @@ export function BlogManagerView({
             onClick={() => setModalState({ mode: 'create' })}
             className="px-5 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-2xs"
           >
-            <Plus className="w-4 h-4" />
+            <PlusIcon className="w-4 h-4" />
             <span>Tulis Artikel Baru</span>
           </button>
         </div>
@@ -201,9 +201,9 @@ export function BlogManagerView({
           }`}
         >
           {toast.variant === 'error' ? (
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <AlertInfoIcon className="w-4 h-4 text-rose-600 shrink-0" />
           ) : (
-            <Check className="w-4 h-4 text-[#047857] shrink-0" />
+            <CheckIcon className="w-4 h-4 text-[#047857] shrink-0" />
           )}
           <span>{toast.message}</span>
         </div>
@@ -255,7 +255,7 @@ export function BlogManagerView({
         </div>
 
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <SearchIcon className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={searchQuery}
@@ -269,7 +269,7 @@ export function BlogManagerView({
       {/* Articles List */}
       {filteredPosts.length === 0 ? (
         <div className="py-16 px-6 text-center rounded-3xl border border-dashed border-[#E5E7EB] bg-white space-y-2">
-          <BookOpen className="w-10 h-10 text-[#D1D5DB] mx-auto" />
+          <BookOpenIcon className="w-10 h-10 text-[#D1D5DB] mx-auto" />
           <p className="text-sm font-bold text-[#1A241E]">
             Belum ada artikel yang cocok
           </p>
@@ -312,19 +312,19 @@ export function BlogManagerView({
                           </span>
 
                           <span className="px-2.5 py-0.5 rounded-full font-semibold bg-[#FAFAF7] border border-[#E5E7EB] text-[#4B5563] inline-flex items-center gap-1">
-                            <Clock className="w-3 h-3 text-[#DB9558]" />
+                            <ClockTimerIcon className="w-3 h-3 text-[#DB9558]" />
                             <span>{post.read_time_minutes} min baca</span>
                           </span>
 
                           <span className="px-2.5 py-0.5 rounded-full font-semibold bg-[#FAFAF7] border border-[#E5E7EB] text-[#4B5563] inline-flex items-center gap-1">
-                            <Package className="w-3 h-3 text-[#97A87A]" />
+                            <PackageBoxIcon className="w-3 h-3 text-[#97A87A]" />
                             <span>
                               {post.related_product_ids.length} produk terkait
                             </span>
                           </span>
 
                           <span className="px-2.5 py-0.5 rounded-full font-medium bg-white border border-[#E5E7EB] text-[#6B7280] inline-flex items-center gap-1">
-                            <Calendar className="w-3 h-3 text-[#9CA3AF]" />
+                            <CalendarIcon className="w-3 h-3 text-[#9CA3AF]" />
                             <span>{formatDate(post.published_at)}</span>
                           </span>
                         </div>
@@ -355,11 +355,11 @@ export function BlogManagerView({
                           }`}
                         >
                           {isToggling ? (
-                            <Loader2 className="w-3 h-3 animate-spin" />
+                            <SpinnerIcon className="w-3 h-3 animate-spin" />
                           ) : post.is_published ? (
-                            <Eye className="w-3 h-3" />
+                            <EyeQuickViewIcon className="w-3 h-3" />
                           ) : (
-                            <EyeOff className="w-3 h-3" />
+                            <EyeOffIcon className="w-3 h-3" />
                           )}
                           <span>{post.is_published ? 'Terbit' : 'Draf'}</span>
                         </button>
@@ -371,7 +371,7 @@ export function BlogManagerView({
                             aria-label={`Buka artikel ${post.title}`}
                             className="p-2 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FAFAF7] text-[#4B5563]"
                           >
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <ExternalLinkIcon className="w-3.5 h-3.5" />
                           </Link>
                         )}
 
@@ -380,7 +380,7 @@ export function BlogManagerView({
                           onClick={() => setModalState({ mode: 'edit', post })}
                           className="px-3.5 py-1.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FAFAF7] text-xs font-bold text-[#1A241E] inline-flex items-center gap-1.5 cursor-pointer"
                         >
-                          <Pencil className="w-3.5 h-3.5 text-[#DB9558]" />
+                          <EditPenIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                           <span>Edit</span>
                         </button>
 
@@ -390,7 +390,7 @@ export function BlogManagerView({
                             onClick={() => setConfirmDeleteId(post.id)}
                             className="px-3 py-1.5 rounded-full border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <TrashDeleteIcon className="w-3.5 h-3.5" />
                             <span>Hapus</span>
                           </button>
                         ) : (
@@ -402,7 +402,7 @@ export function BlogManagerView({
                               className="px-3 py-1.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                             >
                               {isDeleting && (
-                                <Loader2 className="w-3 h-3 animate-spin" />
+                                <SpinnerIcon className="w-3 h-3 animate-spin" />
                               )}
                               <span>Konfirmasi</span>
                             </button>

@@ -4,19 +4,19 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  ArrowLeft,
-  CheckCircle2,
-  ChevronDown,
-  CreditCard,
-  Download,
-  Lock,
-  MapPin,
-  Package,
-  RefreshCw,
-  ShieldCheck,
-  Star,
-  Wrench,
-} from 'lucide-react';
+  ArrowLeftIcon,
+  CheckCircleIcon,
+  ChevronDownIcon,
+  CreditCardIcon,
+  DownloadIcon,
+  LockPrivacyIcon,
+  MapPinIcon,
+  PackageBoxIcon,
+  RefreshIcon,
+  ShieldWarrantyIcon,
+  StarRatingIcon,
+  WrenchAssemblyIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate, formatRupiah } from '@/lib/formatters';
 import type {
@@ -124,7 +124,7 @@ export function OrderTrackingDetailView({
             role="status"
             className="p-3.5 rounded-2xl bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857] text-xs font-semibold flex items-center gap-2"
           >
-            <CheckCircle2 className="w-4 h-4 text-[#97A87A] shrink-0" />
+            <CheckCircleIcon className="w-4 h-4 text-[#97A87A] shrink-0" />
             <span>{reviewSuccessMessage}</span>
           </div>
         )}
@@ -144,7 +144,7 @@ export function OrderTrackingDetailView({
                 </span>
                 {order.payment?.installmentTerm && (
                   <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-xs font-bold border border-[#FDE68A] bg-[#FCF9EA] text-[#92400E]">
-                    <CreditCard className="w-3 h-3 text-[#DB9558]" />
+                    <CreditCardIcon className="w-3 h-3 text-[#DB9558]" />
                     <span>Cicilan 0% ({order.payment.installmentTerm}x)</span>
                   </span>
                 )}
@@ -162,7 +162,7 @@ export function OrderTrackingDetailView({
                 href="/account?tab=orders"
                 className="px-4 py-2 rounded-full border border-[#E5E7EB] hover:border-[#D1D5DB] bg-white text-[#4B5563] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 shadow-2xs"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeftIcon className="w-3.5 h-3.5" />
                 <span>Kembali ke Pesanan</span>
               </Link>
 
@@ -173,7 +173,7 @@ export function OrderTrackingDetailView({
                 disabled={isRefreshing}
                 className="px-4 py-2 rounded-full border border-[#E5E7EB] hover:border-[#1A241E] bg-white text-[#4B5563] text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-2xs disabled:opacity-60"
               >
-                <RefreshCw
+                <RefreshIcon
                   className={`w-3.5 h-3.5 text-[#DB9558] ${
                     isRefreshing ? 'animate-spin' : ''
                   }`}
@@ -189,7 +189,7 @@ export function OrderTrackingDetailView({
                     rel="noopener noreferrer"
                     className="px-4 py-2 rounded-full bg-[#DB9558] hover:bg-[#DB9558]/90 text-[#1A241E] text-xs font-bold transition-all shadow-2xs inline-flex items-center gap-1.5"
                   >
-                    <CreditCard className="w-3.5 h-3.5" />
+                    <CreditCardIcon className="w-3.5 h-3.5" />
                     <span>Lanjutkan Pembayaran</span>
                   </a>
                 )}
@@ -266,7 +266,7 @@ export function OrderTrackingDetailView({
                             />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center text-[#9CA3AF]">
-                              <Package className="w-5 h-5" />
+                              <PackageBoxIcon className="w-5 h-5" />
                             </div>
                           )}
                         </div>
@@ -290,7 +290,7 @@ export function OrderTrackingDetailView({
                           </p>
                           {item.include_assembly && (
                             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#97A87A]">
-                              <Wrench className="w-3 h-3" />
+                              <WrenchAssemblyIcon className="w-3 h-3" />
                               <span>
                                 Termasuk Jasa Perakitan (
                                 {formatRupiah(item.assembly_fee_snapshot)})
@@ -323,7 +323,7 @@ export function OrderTrackingDetailView({
                               rel="noopener noreferrer"
                               className="px-3.5 py-1.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                             >
-                              <Download className="w-3.5 h-3.5 text-[#DB9558]" />
+                              <DownloadIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                               <span>Unduh Panduan Rakit (PDF)</span>
                             </a>
                           )}
@@ -338,11 +338,11 @@ export function OrderTrackingDetailView({
                               }
                               className="px-3.5 py-1.5 rounded-full border border-[#E5E7EB] hover:bg-[#FCFBF8] text-[#1A241E] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                             >
-                              <Wrench className="w-3.5 h-3.5 text-[#97A87A]" />
+                              <WrenchAssemblyIcon className="w-3.5 h-3.5 text-[#97A87A]" />
                               <span>
                                 Langkah Rakit ({item.assembly_steps.length})
                               </span>
-                              <ChevronDown
+                              <ChevronDownIcon
                                 className={`w-3.5 h-3.5 transition-transform ${
                                   isExpanded ? 'rotate-180' : ''
                                 }`}
@@ -357,7 +357,7 @@ export function OrderTrackingDetailView({
                                   href={`/products/${encodeURIComponent(item.product_slug)}?tab=review#product-tabs-section`}
                                   className="px-3.5 py-1.5 rounded-full border border-[#D1FAE5] bg-[#ECFDF5] hover:bg-[#D1FAE5]/50 text-[#047857] text-xs font-semibold inline-flex items-center gap-1.5"
                                 >
-                                  <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                                  <StarRatingIcon filled className="w-3.5 h-3.5 text-[#F59E0B]" />
                                   <span>Lihat Ulasan Anda</span>
                                 </Link>
                               )
@@ -368,20 +368,20 @@ export function OrderTrackingDetailView({
                                 onClick={() => setReviewingItem(item)}
                                 className="px-3.5 py-1.5 rounded-full border border-[#FDE68A] bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#92400E] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                               >
-                                <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                                <StarRatingIcon filled className="w-3.5 h-3.5 text-[#F59E0B]" />
                                 <span>Tulis Ulasan Pembeli</span>
                               </button>
                             )
                           ) : (
                             <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#F3F4F6] text-[#6B7280] text-[11px] font-medium">
-                              <Lock className="w-3 h-3" />
+                              <LockPrivacyIcon className="w-3 h-3" />
                               <span>Ulasan terbuka saat semua paket tiba</span>
                             </span>
                           )}
                         </>
                       ) : (
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3F4F6] text-[#6B7280] text-[11px] font-medium">
-                          <Lock className="w-3 h-3" />
+                          <LockPrivacyIcon className="w-3 h-3" />
                           <span>
                             Panduan rakit &amp; ulasan terbuka setelah paket
                             tiba (delivered)
@@ -430,7 +430,7 @@ export function OrderTrackingDetailView({
             {/* Decrypted Address Card (Owner / Admin Only) */}
             <div className="bg-white rounded-2xl border border-[#F3F4F6] p-6 shadow-xs space-y-3">
               <div className="flex items-center gap-2 text-sm font-bold text-[#1A241E]">
-                <MapPin className="w-4 h-4 text-[#DB9558]" />
+                <MapPinIcon className="w-4 h-4 text-[#DB9558]" />
                 <span>Alamat Tujuan Pengiriman</span>
               </div>
 
@@ -449,7 +449,7 @@ export function OrderTrackingDetailView({
               </div>
 
               <div className="pt-2 border-t border-[#F3F4F6] text-[11px] text-[#6B7280] flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
+                <CheckCircleIcon className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
                 <span>Alamat pengiriman terlindungi &amp; terjaga kerahasiaannya</span>
               </div>
             </div>
@@ -488,7 +488,7 @@ export function OrderTrackingDetailView({
                   <div className="flex justify-between items-center text-xs pt-1 text-[#92400E]">
                     <span className="font-medium">Skema Pembayaran</span>
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FCF9EA] border border-[#FDE68A] font-bold">
-                      <CreditCard className="w-3 h-3 text-[#DB9558]" />
+                      <CreditCardIcon className="w-3 h-3 text-[#DB9558]" />
                       <span>Cicilan 0% ({order.payment.installmentTerm}x)</span>
                     </span>
                   </div>
@@ -497,7 +497,7 @@ export function OrderTrackingDetailView({
 
               <div className="pt-3 border-t border-[#F3F4F6] flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B5563]">
-                  <ShieldCheck className="w-4 h-4 text-[#97A87A]" />
+                  <ShieldWarrantyIcon className="w-4 h-4 text-[#97A87A]" />
                   <span>Purna Jual &amp; Klaim Garansi</span>
                 </span>
                 <Link

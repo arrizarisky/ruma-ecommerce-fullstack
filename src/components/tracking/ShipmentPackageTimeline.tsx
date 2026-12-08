@@ -2,14 +2,14 @@
 
 import { useState } from 'react';
 import {
-  Box,
-  Check,
-  Clock,
-  Copy,
-  MapPin,
-  PackageCheck,
-  Truck,
-} from 'lucide-react';
+  CheckIcon,
+  ClockTimerIcon,
+  CopyIcon,
+  MapPinIcon,
+  PackageBoxIcon,
+  PackageCheckIcon,
+  TruckDeliveryIcon,
+} from '@/components/ui/RumaIcons';
 import { SHIPMENT_STAGE_META } from '@/lib/constants/shipment-simulator';
 import { formatDate, formatDateTime } from '@/lib/formatters';
 import type { OrderStatus, ShipmentStatus } from '@/types/database';
@@ -104,7 +104,7 @@ export function ShipmentPackageTimeline({
       <div className="bg-white rounded-2xl border border-[#F3F4F6] p-6 sm:p-7 shadow-xs space-y-3">
         <div className="flex items-start gap-3.5">
           <div className="w-10 h-10 rounded-xl bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center shrink-0 text-[#DB9558]">
-            <Clock className="w-5 h-5" />
+            <ClockTimerIcon className="w-5 h-5" />
           </div>
           <div className="space-y-1">
             <h3 className="text-sm sm:text-base font-bold text-[#1A241E]">
@@ -164,7 +164,7 @@ export function ShipmentPackageTimeline({
       <div className="bg-[#FCFBF8] p-4 sm:p-5 rounded-2xl border border-[#F3F4F6] space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1A241E]">
-            <Box className="w-4 h-4 text-[#97A87A]" />
+            <PackageBoxIcon className="w-4 h-4 text-[#97A87A]" />
             <span>
               {shipments.length > 1
                 ? `Pengiriman Terbagi ke ${shipments.length} Paket Kargo (Multi-Package)`
@@ -253,9 +253,9 @@ export function ShipmentPackageTimeline({
                   >
                     <span>{pkg.tracking_number}</span>
                     {copiedResi === pkg.tracking_number ? (
-                      <Check className="w-3 h-3 text-[#047857]" />
+                      <CheckIcon className="w-3 h-3 text-[#047857]" />
                     ) : (
-                      <Copy className="w-3 h-3 text-[#6B7280]" />
+                      <CopyIcon className="w-3 h-3 text-[#6B7280]" />
                     )}
                   </button>
                 </div>
@@ -273,7 +273,7 @@ export function ShipmentPackageTimeline({
 
         {unassignedItems.length > 0 && (
           <div className="p-3 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-xs text-[#92400E] flex items-start gap-2.5">
-            <PackageCheck className="w-4 h-4 text-[#DB9558] shrink-0 mt-0.5" />
+            <PackageCheckIcon className="w-4 h-4 text-[#DB9558] shrink-0 mt-0.5" />
             <div>
               <p className="font-bold">
                 {unassignedItems.length} item lainnya masih dalam antrean packing gudang
@@ -328,7 +328,7 @@ export function ShipmentPackageTimeline({
         {viewMode === 'package' && itemsInSelectedPackage.length > 0 && (
           <div className="p-3.5 rounded-xl bg-[#FCFBF8] border border-[#F3F4F6] flex flex-wrap items-center gap-2 text-xs text-[#4B5563]">
             <span className="font-semibold text-[#1A241E] inline-flex items-center gap-1.5">
-              <Truck className="w-3.5 h-3.5 text-[#97A87A]" />
+              <TruckDeliveryIcon className="w-3.5 h-3.5 text-[#97A87A]" />
               Isi Koli:
             </span>
             {itemsInSelectedPackage.map((item) => (
@@ -360,7 +360,7 @@ export function ShipmentPackageTimeline({
                         : 'bg-[#97A87A] text-white'
                     }`}
                   >
-                    <Check className="w-3 h-3 stroke-[2.5]" />
+                    <CheckIcon className="w-3 h-3" />
                   </span>
 
                   <div className="space-y-1">
@@ -383,7 +383,7 @@ export function ShipmentPackageTimeline({
                     </div>
 
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-[#97A87A]">
-                      <MapPin className="w-3.5 h-3.5 shrink-0" />
+                      <MapPinIcon className="w-3.5 h-3.5 shrink-0" />
                       <span>{event.location}</span>
                     </div>
 

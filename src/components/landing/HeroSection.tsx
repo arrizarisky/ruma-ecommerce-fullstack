@@ -4,12 +4,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Armchair,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Sparkles,
-} from 'lucide-react';
+  ArmchairRoomIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  SparkleBadgeIcon,
+} from '@/components/ui/RumaIcons';
 import { motion } from 'motion/react';
 import { formatRupiah } from '@/lib/formatters';
 import type { RoomWithHotspots } from '@/types/catalog';
@@ -130,7 +130,7 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
           <div className="relative inline-block">
             <div className="inline-flex items-center gap-2 md:gap-2.5 px-3 py-1 md:px-4 md:py-2 rounded-full bg-white/90 shadow-2xs border border-[#DB9558]/30">
               <span className="w-5 h-5 md:w-7 md:h-7 rounded-full bg-[#FCF9EA] flex items-center justify-center text-[#DB9558] shrink-0">
-                <Armchair className="w-3 h-3 md:w-3.5 md:h-3.5" />
+                <ArmchairRoomIcon className="w-3 h-3 md:w-3.5 md:h-3.5" />
               </span>
               <span className="text-[11px] sm:text-xs md:text-sm font-semibold text-[#1A241E] tracking-tight">
                 The Best Online Furniture Store
@@ -176,7 +176,7 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
               className="px-4 py-2.5 md:px-8 md:py-3.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-bold text-xs md:text-base flex items-center justify-center gap-1.5 md:gap-2.5 shadow-sm hover:shadow-md transition-all active:scale-[0.98] group whitespace-nowrap"
             >
               <span>Shop Now</span>
-              <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
+              <ArrowRightIcon className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
             </Link>
 
             <button
@@ -184,7 +184,7 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
               onClick={() => onOpenRooms()}
               className="px-4 py-2.5 md:px-0 md:py-0 rounded-full border border-[#E5E7EB] bg-white md:border-0 md:bg-transparent inline-flex items-center justify-center gap-1.5 text-xs md:text-base font-bold text-[#1A241E] hover:text-[#DB9558] md:underline md:underline-offset-4 cursor-pointer transition-colors whitespace-nowrap"
             >
-              <Sparkles className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#DB9558]" />
+              <SparkleBadgeIcon className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#DB9558]" />
               <span>Shop by Room</span>
             </button>
           </div>
@@ -296,7 +296,7 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
                     className="w-7 h-7 rounded-full bg-[#1A241E] text-white flex items-center justify-center shrink-0 shadow-xs"
                     aria-label={`Jelajahi ${room.roomType}`}
                   >
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRightIcon className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
@@ -416,7 +416,7 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
                         title={`Jelajahi ${room.roomType}`}
                         aria-label={`Jelajahi ${room.roomType}`}
                       >
-                        <ArrowUpRight className="w-5 sm:w-6 h-5 sm:h-6" />
+                        <ArrowUpRightIcon className="w-5 sm:w-6 h-5 sm:h-6" />
                       </button>
                     </div>
                   </div>
@@ -433,7 +433,7 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
                 title="Koleksi Ruangan Sebelumnya"
                 aria-label="Previous Room"
               >
-                <ArrowLeft className="w-5 h-5" />
+                <ArrowLeftIcon className="w-5 h-5" />
               </button>
 
               <button
@@ -443,7 +443,7 @@ export function HeroSection({ rooms, onOpenRooms }: HeroSectionProps) {
                 title="Koleksi Ruangan Berikutnya"
                 aria-label="Next Room"
               >
-                <ArrowRight className="w-5 h-5 stroke-[2.5]" />
+                <ArrowRightIcon className="w-5 h-5" />
               </button>
             </div>
           </div>

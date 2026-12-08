@@ -3,12 +3,12 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  Check,
-  RotateCcw,
-  Ruler,
-  SlidersHorizontal,
-  X,
-} from 'lucide-react';
+  CheckIcon,
+  CloseIcon,
+  FilterSlidersIcon,
+  RotateCcwIcon,
+  RulerDimensionIcon,
+} from '@/components/ui/RumaIcons';
 import { formatRupiah } from '@/lib/formatters';
 
 export interface NavbarDimensionFilterValues {
@@ -134,7 +134,7 @@ function NavbarDimensionPopoverContent({
             <div className="p-4 sm:px-5 sm:py-4 border-b border-[#F3F4F6] flex items-center justify-between bg-[#FCFBF8]">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center text-[#DB9558] shrink-0">
-                  <SlidersHorizontal className="w-4 h-4" />
+                  <FilterSlidersIcon className="w-4 h-4" />
                 </div>
                 <div>
                   <h2 className="text-sm sm:text-base font-bold text-[#1A241E] leading-tight">
@@ -151,7 +151,7 @@ function NavbarDimensionPopoverContent({
                 aria-label="Tutup Filter Dimensi"
                 className="p-1.5 rounded-lg text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#1A241E] transition-colors cursor-pointer"
               >
-                <X className="w-4 h-4 sm:w-5 sm:h-5" />
+                <CloseIcon className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
 
@@ -205,7 +205,7 @@ function NavbarDimensionPopoverContent({
               {/* Section 1: Dimensi Maksimal (P x L x T) */}
               <div className="bg-[#FCFBF8] border border-[#F3F4F6] p-3.5 sm:p-4 rounded-xl space-y-3.5">
                 <div className="flex items-center gap-1.5 font-bold text-xs text-[#1A241E]">
-                  <Ruler className="w-4 h-4 text-[#DB9558]" />
+                  <RulerDimensionIcon className="w-4 h-4 text-[#DB9558]" />
                   <span>
                     Dimensi Maksimal Furnitur (Panjang × Lebar × Tinggi)
                   </span>
@@ -395,7 +395,7 @@ function NavbarDimensionPopoverContent({
                           {col.label}
                         </span>
                         {isSelected && (
-                          <Check className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
+                          <CheckIcon className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
                         )}
                       </button>
                     );
@@ -452,7 +452,7 @@ function NavbarDimensionPopoverContent({
                 }}
                 className="px-3 sm:px-4 py-2 text-xs text-[#6B7280] hover:text-[#1A241E] flex items-center gap-1.5 font-medium transition-colors cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcwIcon className="w-3.5 h-3.5" />
                 <span>Reset Filter</span>
               </button>
 

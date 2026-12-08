@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import {
-  Calculator,
-  CheckCircle2,
-  CreditCard,
-  Info,
-  ShieldCheck,
-  Sparkles,
-  X,
-} from 'lucide-react';
+  CalculatorIcon,
+  CheckCircleIcon,
+  CloseIcon,
+  CreditCardIcon,
+  InfoCircleIcon,
+  ShieldWarrantyIcon,
+  SparkleBadgeIcon,
+} from '@/components/ui/RumaIcons';
 import {
   calculateInstallmentPerMonth,
   formatRupiah,
@@ -77,7 +77,7 @@ export function InstallmentPreviewModal({
         <div className="bg-[#1A241E] text-white p-5 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-[#FCF9EA] text-[#1A241E] flex items-center justify-center shrink-0">
-              <Calculator className="w-5 h-5 text-[#DB9558]" />
+              <CalculatorIcon className="w-5 h-5 text-[#DB9558]" />
             </div>
             <div className="min-w-0">
               <h3 className="font-bold text-base sm:text-lg leading-tight text-white">
@@ -95,7 +95,7 @@ export function InstallmentPreviewModal({
             aria-label="Tutup simulasi cicilan"
             className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" />
+            <CloseIcon className="w-4 h-4" />
           </button>
         </div>
 
@@ -120,12 +120,12 @@ export function InstallmentPreviewModal({
             >
               {isEligible ? (
                 <>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#97A87A]" />
+                  <CheckCircleIcon className="w-3.5 h-3.5 text-[#97A87A]" />
                   <span>Memenuhi Syarat</span>
                 </>
               ) : (
                 <>
-                  <Info className="w-3.5 h-3.5 text-[#DB9558]" />
+                  <InfoCircleIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                   <span>Min. Rp 500.000</span>
                 </>
               )}
@@ -141,7 +141,7 @@ export function InstallmentPreviewModal({
                     Pilih Tenor Cicilan 0%
                   </span>
                   <span className="text-[#97A87A] font-semibold inline-flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5" />
+                    <SparkleBadgeIcon className="w-3.5 h-3.5" />
                     <span>Bunga 0% &amp; Bebas Biaya Admin</span>
                   </span>
                 </div>
@@ -220,7 +220,7 @@ export function InstallmentPreviewModal({
               <div className="space-y-3">
                 <div>
                   <span className="text-xs font-bold text-[#1A241E] flex items-center gap-1.5 mb-2">
-                    <CreditCard className="w-3.5 h-3.5 text-[#DB9558]" />
+                    <CreditCardIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                     <span>Bank Kartu Kredit Pendukung</span>
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -236,7 +236,7 @@ export function InstallmentPreviewModal({
                 </div>
 
                 <div className="p-3.5 rounded-2xl bg-[#ECFDF5]/60 border border-[#D1FAE5] flex items-start gap-2.5 text-xs text-[#4B5563]">
-                  <ShieldCheck className="w-4 h-4 text-[#97A87A] shrink-0 mt-0.5" />
+                  <ShieldWarrantyIcon className="w-4 h-4 text-[#97A87A] shrink-0 mt-0.5" />
                   <p className="leading-relaxed">
                     Tenor cicilan (3, 6, atau 12 bulan) dipilih langsung pada
                     langkah <strong>Kartu Kredit</strong> di popup pembayaran{' '}
@@ -249,7 +249,7 @@ export function InstallmentPreviewModal({
             <div className="space-y-4">
               <div className="p-4 sm:p-5 rounded-2xl bg-[#FCFBF8] border border-[#E5E7EB] space-y-2.5">
                 <div className="flex items-start gap-2.5">
-                  <Info className="w-5 h-5 text-[#DB9558] shrink-0 mt-0.5" />
+                  <InfoCircleIcon className="w-5 h-5 text-[#DB9558] shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <h4 className="font-bold text-sm text-[#1A241E]">
                       Minimum Transaksi Cicilan 0% adalah Rp 500.000
@@ -276,7 +276,7 @@ export function InstallmentPreviewModal({
               </div>
 
               <div className="p-3.5 rounded-2xl bg-white border border-[#F3F4F6] text-xs text-[#6B7280] flex items-start gap-2">
-                <CreditCard className="w-4 h-4 text-[#97A87A] shrink-0 mt-0.5" />
+                <CreditCardIcon className="w-4 h-4 text-[#97A87A] shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
                   Jika total tagihan saat checkout (termasuk jasa rakit &amp;
                   ongkir kargo) sudah mencapai <strong>Rp 500.000</strong>, opsi

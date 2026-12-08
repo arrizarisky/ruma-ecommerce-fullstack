@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, XCircle } from 'lucide-react';
+import { CheckIcon, XCircleIcon } from '@/components/ui/RumaIcons';
 import { getShipmentStepIndex } from '@/lib/constants/shipment-simulator';
 import { formatDate } from '@/lib/formatters';
 import type { OrderStatus, ShipmentStatus } from '@/types/database';
@@ -303,7 +303,7 @@ export function TrackingProgressStepper({
     return (
       <div className="bg-rose-50/80 rounded-2xl border border-rose-200 p-5 sm:p-6 flex items-center gap-3.5 text-rose-800">
         <div className="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center shrink-0">
-          <XCircle className="w-5 h-5 text-rose-600" />
+          <XCircleIcon className="w-5 h-5 text-rose-600" />
         </div>
         <div>
           <p className="text-sm font-bold">
@@ -388,9 +388,9 @@ export function TrackingProgressStepper({
                     : 'bg-[#E5E7EB] text-[#9CA3AF]'
                 }`}
               >
-                <Check
+                <CheckIcon
                   className={`w-3.5 h-3.5 ${
-                    isCompleted ? 'stroke-[3]' : 'stroke-[2]'
+                    isCompleted ? 'opacity-100' : 'opacity-70'
                   }`}
                 />
               </div>

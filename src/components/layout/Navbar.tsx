@@ -11,12 +11,12 @@ import {
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
-  ChevronDown,
-  Heart,
-  ShoppingCart,
-  SlidersHorizontal,
-  Truck,
-} from 'lucide-react';
+  ChevronDownIcon,
+  FilterSlidersIcon,
+  HeartIcon,
+  ShoppingCartIcon,
+  TruckDeliveryIcon,
+} from '@/components/ui/RumaIcons';
 import { useWishlist } from '@/components/account/WishlistContext';
 import { useCart } from '@/components/checkout/CartContext';
 import { POPULAR_CITIES, type NavbarUserSummary } from './navbar/nav-data';
@@ -322,9 +322,8 @@ export function Navbar({
                 title="Wishlist Favorit"
                 aria-label="Favorit Saya"
               >
-                <Heart
+                <HeartIcon
                   className="w-5 h-5 md:w-[22px] md:h-[22px]"
-                  strokeWidth={1.8}
                 />
                 {wishlistCount > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 bg-[#1A241E] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
@@ -344,9 +343,8 @@ export function Navbar({
                 title="Keranjang Belanja"
                 aria-label="Keranjang Belanja"
               >
-                <ShoppingCart
+                <ShoppingCartIcon
                   className="w-5 h-5 md:w-[22px] md:h-[22px]"
-                  strokeWidth={1.8}
                 />
                 {cartCount > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 bg-[#DB9558] text-white text-[9px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
@@ -419,7 +417,7 @@ export function Navbar({
                     }`}
                   >
                     <span>Categories</span>
-                    <ChevronDown
+                    <ChevronDownIcon
                       className={`w-4 h-4 transition-transform duration-200 ${
                         isCategoriesOpen
                           ? 'rotate-180 text-[#1A241E]'
@@ -494,7 +492,7 @@ export function Navbar({
                       : 'hover:text-[#1A241E]'
                   }`}
                 >
-                  <Truck className="w-3.5 h-3.5 text-[#DB9558]" />
+                  <TruckDeliveryIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                   <span>Lacak Pesanan</span>
                 </Link>
                 <span className="text-[#D1D5DB]">|</span>
@@ -511,7 +509,7 @@ export function Navbar({
                       : 'hover:text-[#1A241E]'
                   }`}
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#97A87A]" />
+                  <FilterSlidersIcon className="w-3.5 h-3.5 text-[#97A87A]" />
                   <span>Cek Dimensi</span>
                 </button>
               </div>

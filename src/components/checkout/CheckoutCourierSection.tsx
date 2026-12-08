@@ -1,6 +1,12 @@
 'use client';
 
-import { AlertCircle, Check, RefreshCw, Scale, Truck } from 'lucide-react';
+import {
+  AlertInfoIcon,
+  CheckIcon,
+  RefreshIcon,
+  ScaleCompareIcon,
+  TruckDeliveryIcon,
+} from '@/components/ui/RumaIcons';
 import { formatRupiah } from '@/lib/formatters';
 import type {
   ShippingCalculationResult,
@@ -31,7 +37,7 @@ export function CheckoutCourierSection({
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#F3F4F6]">
         <div>
           <h2 className="text-lg sm:text-xl font-bold text-[#1A241E] tracking-tight flex items-center gap-2">
-            <Truck className="w-5 h-5 text-[#DB9558]" />
+            <TruckDeliveryIcon className="w-5 h-5 text-[#DB9558]" />
             <span>3. Pilihan Ekspedisi Kargo Peti Kayu</span>
           </h2>
           <p className="text-xs text-[#6B7280] mt-0.5">
@@ -50,7 +56,7 @@ export function CheckoutCourierSection({
       {shippingResult && (
         <div className="p-3.5 rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6] flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-[#4B5563] font-medium">
-            <Scale className="w-4 h-4 text-[#97A87A] shrink-0" />
+            <ScaleCompareIcon className="w-4 h-4 text-[#97A87A] shrink-0" />
             <span>
               Aktual{' '}
               <strong className="text-[#1A241E]">
@@ -85,7 +91,7 @@ export function CheckoutCourierSection({
       ) : error ? (
         <div className="p-4 rounded-2xl border border-red-200 bg-red-50 flex flex-wrap items-center justify-between gap-3 text-xs text-red-700">
           <span className="flex items-center gap-2 font-medium">
-            <AlertCircle className="w-4 h-4 shrink-0" />
+            <AlertInfoIcon className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </span>
           <button
@@ -93,7 +99,7 @@ export function CheckoutCourierSection({
             onClick={onRetry}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-red-200 text-red-700 font-semibold hover:bg-red-100 cursor-pointer"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
+            <RefreshIcon className="w-3.5 h-3.5" />
             <span>Hitung Ulang</span>
           </button>
         </div>
@@ -125,7 +131,7 @@ export function CheckoutCourierSection({
                     </div>
                     {isSelected && (
                       <span className="w-5 h-5 rounded-full bg-[#1A241E] text-white flex items-center justify-center shrink-0">
-                        <Check className="w-3 h-3" />
+                        <CheckIcon className="w-3 h-3" />
                       </span>
                     )}
                   </div>

@@ -1,6 +1,10 @@
 'use client';
 
-import { Camera, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  CameraARIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import type { CatalogVariant } from '@/types/catalog';
 
@@ -69,7 +73,7 @@ export function ProductGallery({
             aria-label="Foto sebelumnya"
             className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white border border-[#E5E7EB] text-[#1A241E] flex items-center justify-center shadow-lg hover:bg-[#FCFBF8] active:scale-95 transition-all cursor-pointer z-10"
           >
-            <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
+            <ChevronLeftIcon className="w-5 h-5" />
           </button>
         )}
 
@@ -82,7 +86,7 @@ export function ProductGallery({
             aria-label="Foto berikutnya"
             className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#1A241E] text-white flex items-center justify-center shadow-lg hover:bg-[#1A241E]/90 active:scale-95 transition-all cursor-pointer z-10"
           >
-            <ChevronRight className="w-5 h-5 stroke-[2.5]" />
+            <ChevronRightIcon className="w-5 h-5" />
           </button>
         )}
 
@@ -93,7 +97,7 @@ export function ProductGallery({
           id="btn-open-ar-preview"
           className="absolute bottom-4 right-4 bg-white/95 hover:bg-white text-[#1A241E] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md border border-[#E5E7EB] backdrop-blur-xs transition-all hover:scale-105 cursor-pointer z-10"
         >
-          <Camera className="w-4 h-4 text-[#DB9558]" />
+          <CameraARIcon className="w-4 h-4 text-[#DB9558]" />
           <span>Lihat di Ruanganmu (AR)</span>
         </button>
       </div>

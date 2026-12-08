@@ -2,15 +2,15 @@
 
 import { useState, type FormEvent } from 'react';
 import {
-  Check,
-  Loader2,
-  Lock,
-  MapPin,
-  Pencil,
-  Plus,
-  Star,
-  Trash2,
-} from 'lucide-react';
+  CheckIcon,
+  EditPenIcon,
+  LockPrivacyIcon,
+  MapPinIcon,
+  PlusIcon,
+  SpinnerIcon,
+  StarRatingIcon,
+  TrashDeleteIcon,
+} from '@/components/ui/RumaIcons';
 import {
   findShippingCityById,
   SHIPPING_CITIES,
@@ -235,7 +235,7 @@ export function AddressesTab({
             Buku Alamat Tersimpan ({addresses.length})
           </h2>
           <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5 flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-[#97A87A]" />
+            <LockPrivacyIcon className="w-3.5 h-3.5 text-[#97A87A]" />
             <span>
               Data alamat dan nomor kontak Anda dijaga kerahasiaannya dan hanya
               digunakan untuk keperluan pengiriman.
@@ -257,12 +257,12 @@ export function AddressesTab({
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FCFBF8] text-[#1A241E] text-xs font-bold border border-[#E5E7EB]">
-                      <MapPin className="w-3 h-3 text-[#DB9558]" />
+                      <MapPinIcon className="w-3 h-3 text-[#DB9558]" />
                       <span>{addr.label}</span>
                     </span>
                     {addr.isDefault && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1A241E] text-white text-[11px] font-bold">
-                        <Star className="w-3 h-3 fill-[#DB9558] text-[#DB9558]" />
+                        <StarRatingIcon filled className="w-3 h-3 text-[#DB9558]" />
                         <span>Alamat Utama</span>
                       </span>
                     )}
@@ -301,7 +301,7 @@ export function AddressesTab({
                     onClick={() => startEditing(addr)}
                     className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-[#1A241E] cursor-pointer disabled:opacity-50"
                   >
-                    <Pencil className="w-3.5 h-3.5" />
+                    <EditPenIcon className="w-3.5 h-3.5" />
                     <span>Ubah</span>
                   </button>
 
@@ -312,9 +312,9 @@ export function AddressesTab({
                     className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#EF4444] hover:text-[#DC2626] cursor-pointer disabled:opacity-50"
                   >
                     {isBusy ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <SpinnerIcon className="w-3.5 h-3.5 animate-spin" />
                     ) : (
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <TrashDeleteIcon className="w-3.5 h-3.5" />
                     )}
                     <span>Hapus</span>
                   </button>
@@ -325,7 +325,7 @@ export function AddressesTab({
         </div>
       ) : (
         <div className="p-8 rounded-3xl border border-dashed border-[#E5E7EB] bg-[#FCFBF8] text-center space-y-2">
-          <MapPin className="w-8 h-8 text-[#9CA3AF] mx-auto" />
+          <MapPinIcon className="w-8 h-8 text-[#9CA3AF] mx-auto" />
           <p className="text-sm font-semibold text-[#1A241E]">
             Belum ada alamat pengiriman tersimpan
           </p>
@@ -340,7 +340,7 @@ export function AddressesTab({
       <div className="border border-[#F3F4F6] rounded-3xl p-6 sm:p-8 bg-white space-y-5 shadow-2xs">
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-base sm:text-lg font-bold text-[#1A241E] flex items-center gap-2">
-            <Plus className="w-4 h-4 text-[#DB9558]" />
+            <PlusIcon className="w-4 h-4 text-[#DB9558]" />
             <span>
               {editingId ? 'Perbarui Alamat Pengiriman' : 'Tambah Alamat Baru'}
             </span>
@@ -517,7 +517,7 @@ export function AddressesTab({
                   : 'bg-white border-[#D1D5DB]'
               }`}
             >
-              {form.isDefault && <Check className="w-3.5 h-3.5 stroke-3" />}
+              {form.isDefault && <CheckIcon className="w-3.5 h-3.5" />}
             </button>
             <span className="text-xs sm:text-sm font-medium text-[#4B5563]">
               Jadikan sebagai alamat pengiriman utama
@@ -531,7 +531,7 @@ export function AddressesTab({
               disabled={isSubmitting}
               className="py-3 px-8 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white font-semibold text-xs sm:text-sm transition-all shadow-xs cursor-pointer active:scale-95 inline-flex items-center gap-2"
             >
-              {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+              {isSubmitting && <SpinnerIcon className="w-4 h-4 animate-spin" />}
               <span>
                 {isSubmitting
                   ? 'Menyimpan Alamat...'

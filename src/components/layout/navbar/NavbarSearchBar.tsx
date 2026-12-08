@@ -1,7 +1,7 @@
 'use client';
 
 import type { FormEvent, ReactNode } from 'react';
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { FilterSlidersIcon, SearchIcon } from '@/components/ui/RumaIcons';
 
 interface NavbarSearchBarProps {
   variant: 'desktop' | 'mobile';
@@ -31,7 +31,7 @@ export function NavbarSearchBar({
       <div className="flex-1 max-w-xl hidden md:block relative">
         <form onSubmit={onSubmitSearch}>
           <div className="relative flex items-center">
-            <Search className="w-4 h-4 absolute left-4 text-[#9CA3AF] pointer-events-none" />
+            <SearchIcon className="w-4 h-4 absolute left-4 text-[#9CA3AF] pointer-events-none" />
             <input
               id="header-desktop-search-input"
               type="text"
@@ -54,7 +54,7 @@ export function NavbarSearchBar({
               }`}
               title="Filter Dimensi Ruangan"
             >
-              <SlidersHorizontal
+              <FilterSlidersIcon
                 className={`w-3.5 h-3.5 ${
                   isHighlighted ? 'text-white' : 'text-[#DB9558]'
                 }`}
@@ -81,7 +81,7 @@ export function NavbarSearchBar({
     <div className="flex-1 min-w-0 md:hidden">
       <form onSubmit={onSubmitSearch}>
         <div className="relative flex items-center">
-          <Search className="w-3.5 h-3.5 absolute left-2.5 text-[#9CA3AF] pointer-events-none" />
+          <SearchIcon className="w-3.5 h-3.5 absolute left-2.5 text-[#9CA3AF] pointer-events-none" />
           <input
             id="header-mobile-search-input"
             type="text"
@@ -105,7 +105,7 @@ export function NavbarSearchBar({
             title="Filter Dimensi Ruangan"
             aria-label="Filter Dimensi"
           >
-            <SlidersHorizontal
+            <FilterSlidersIcon
               className={`w-3 h-3 shrink-0 ${
                 isHighlighted ? 'text-white' : 'text-[#DB9558]'
               }`}

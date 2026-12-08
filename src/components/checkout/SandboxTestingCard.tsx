@@ -1,13 +1,13 @@
 'use client';
 
-import { ExternalLink, Info } from 'lucide-react';
+import { ExternalLinkIcon, InfoCircleIcon } from '@/components/ui/RumaIcons';
 
 export function SandboxTestingCard() {
   return (
     <div className="p-4 sm:p-5 rounded-2xl border border-[#D1FAE5] bg-[#ECFDF5]/60 space-y-2.5 text-xs">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2 font-bold text-[#1A241E]">
-          <Info className="w-4 h-4 text-[#97A87A] shrink-0" />
+          <InfoCircleIcon className="w-4 h-4 text-[#97A87A] shrink-0" />
           <span>Mode Pengujian Midtrans Sandbox</span>
         </div>
         <a
@@ -17,7 +17,7 @@ export function SandboxTestingCard() {
           className="inline-flex items-center gap-1 font-bold text-[#1A241E] underline hover:text-[#DB9558] shrink-0 transition-colors"
         >
           <span>Payment Simulator</span>
-          <ExternalLink className="w-3 h-3" />
+          <ExternalLinkIcon className="w-3 h-3" />
         </a>
       </div>
 

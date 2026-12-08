@@ -1,6 +1,6 @@
 'use client';
 
-import { Package, Wrench } from 'lucide-react';
+import { PackageBoxIcon, WrenchAssemblyIcon } from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDimensions, formatRupiah } from '@/lib/formatters';
 import type { CartItemWithDetails } from '@/types/cart';
@@ -21,7 +21,7 @@ export function CheckoutItemsReview({
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#F3F4F6]">
         <div>
           <h2 className="text-lg sm:text-xl font-bold text-[#1A241E] tracking-tight flex items-center gap-2">
-            <Package className="w-5 h-5 text-[#DB9558]" />
+            <PackageBoxIcon className="w-5 h-5 text-[#DB9558]" />
             <span>2. Rincian Furnitur &amp; Jasa Perakitan</span>
           </h2>
           <p className="text-xs text-[#6B7280] mt-0.5">
@@ -115,7 +115,7 @@ export function CheckoutItemsReview({
                       }
                       className="w-3.5 h-3.5 rounded border-[#D1D5DB] text-[#1A241E] accent-[#1A241E] cursor-pointer"
                     />
-                    <Wrench className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
+                    <WrenchAssemblyIcon className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
                     <span className="font-medium text-[#1A241E]">
                       Tambah Jasa Rakit Teknisi Resmi RUMA
                     </span>

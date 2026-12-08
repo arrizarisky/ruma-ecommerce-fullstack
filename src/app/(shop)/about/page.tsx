@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, ChevronRight, Home } from 'lucide-react';
+import {
+  ArrowRightIcon,
+  CheckCircleIcon,
+  ChevronRightIcon,
+  HomeIcon,
+} from '@/components/ui/RumaIcons';
 
 export const metadata: Metadata = {
   title: 'About Us — Cerita Pengrajin & Kualitas Lokal | Ruma.',
@@ -23,10 +28,10 @@ export default function AboutUsPage() {
               href="/"
               className="flex items-center gap-1.5 hover:text-[#1A241E] transition-colors font-medium"
             >
-              <Home className="w-3.5 h-3.5" />
+              <HomeIcon className="w-3.5 h-3.5" />
               <span>Home</span>
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#9CA3AF]" />
+            <ChevronRightIcon className="w-3.5 h-3.5 text-[#9CA3AF]" />
             <span className="font-semibold text-[#1A241E]">About Us</span>
           </nav>
         </div>
@@ -417,15 +422,15 @@ export default function AboutUsPage() {
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-[#E5E7EB]">
                   <span className="text-[11px] font-bold bg-white text-[#1A241E] px-2.5 py-1 rounded-full border border-[#E5E7EB] shadow-2xs flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3 h-3 text-[#97A87A]" /> 100%
+                    <CheckCircleIcon className="w-3 h-3 text-[#97A87A]" /> 100%
                     Karya Lokal
                   </span>
                   <span className="text-[11px] font-bold bg-white text-[#1A241E] px-2.5 py-1 rounded-full border border-[#E5E7EB] shadow-2xs flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3 h-3 text-[#DB9558]" /> Tanpa
+                    <CheckCircleIcon className="w-3 h-3 text-[#DB9558]" /> Tanpa
                     Bahan Impor
                   </span>
                   <span className="text-[11px] font-bold bg-white text-[#1A241E] px-2.5 py-1 rounded-full border border-[#E5E7EB] shadow-2xs flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3 h-3 text-[#97A87A]" /> Standar
+                    <CheckCircleIcon className="w-3 h-3 text-[#97A87A]" /> Standar
                     Internasional
                   </span>
                 </div>
@@ -631,7 +636,7 @@ export default function AboutUsPage() {
                 className="w-full sm:w-auto px-8 py-3.5 bg-[#DB9558] text-white font-bold text-sm rounded-full hover:bg-[#DB9558]/90 transition-colors shadow-md flex items-center justify-center gap-2"
               >
                 <span>Lihat Katalog Furnitur</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRightIcon className="w-4 h-4" />
               </Link>
               <Link
                 href="/blog"

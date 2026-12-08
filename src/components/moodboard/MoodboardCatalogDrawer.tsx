@@ -1,7 +1,7 @@
 'use client';
 
 import type { DragEvent } from 'react';
-import { Plus, Search, X } from 'lucide-react';
+import { CloseIcon, PlusIcon, SearchIcon } from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatRupiah } from '@/lib/formatters';
 import type { CatalogProduct } from '@/types/catalog';
@@ -44,7 +44,7 @@ export function MoodboardCatalogContent({
     <div className="flex flex-col gap-3 min-h-0 flex-1">
       <div className="space-y-2.5 shrink-0">
         <div className="relative">
-          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+          <SearchIcon className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
           <input
             type="text"
             placeholder="Cari meja, kursi, sofa bed..."
@@ -112,7 +112,7 @@ export function MoodboardCatalogContent({
                 title={`Muat ${p.name} ke Kanvas`}
                 aria-label={`Muat ${p.name} ke Kanvas`}
               >
-                <Plus className="w-3.5 h-3.5 text-[#DB9558]" />
+                <PlusIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                 <span>{addButtonLabel}</span>
               </button>
             ) : (
@@ -123,7 +123,7 @@ export function MoodboardCatalogContent({
                 title="Tambah ke Kanvas"
                 aria-label={`Tambah ${p.name} ke Kanvas`}
               >
-                <Plus className="w-4 h-4" />
+                <PlusIcon className="w-4 h-4" />
               </button>
             )}
           </div>
@@ -226,7 +226,7 @@ export function MoodboardCatalogDrawer({
             aria-label="Tutup Koleksi Furnitur"
             className="p-2 rounded-xl bg-white border border-[#E5E7EB] text-[#6B7280] hover:text-[#1A241E] hover:bg-[#F3F4F6] transition-colors cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" />
+            <CloseIcon className="w-4 h-4" />
           </button>
         </div>
 

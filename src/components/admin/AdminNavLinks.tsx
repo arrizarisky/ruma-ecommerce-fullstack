@@ -2,38 +2,44 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Box, ShieldAlert, Sofa, Truck } from 'lucide-react';
+import {
+  BookOpenIcon,
+  PackageBoxIcon,
+  ShieldAlertIcon,
+  SofaIcon,
+  TruckDeliveryIcon,
+} from '@/components/ui/RumaIcons';
 
 const ADMIN_NAV_ITEMS = [
   {
     href: '/admin/shipments',
     label: 'Pengiriman & Simulator',
     shortLabel: 'Pengiriman',
-    icon: Truck,
+    icon: TruckDeliveryIcon,
   },
   {
     href: '/admin/products',
     label: 'Produk & Varian',
     shortLabel: 'Produk',
-    icon: Box,
+    icon: PackageBoxIcon,
   },
   {
     href: '/admin/rooms',
     label: 'Shop by Room',
     shortLabel: 'Shop by Room',
-    icon: Sofa,
+    icon: SofaIcon,
   },
   {
     href: '/admin/blog',
     label: 'Blog & Jurnal',
     shortLabel: 'Blog',
-    icon: BookOpen,
+    icon: BookOpenIcon,
   },
   {
     href: '/admin/claims',
     label: 'Klaim Garansi',
     shortLabel: 'Klaim',
-    icon: ShieldAlert,
+    icon: ShieldAlertIcon,
   },
 ] as const;
 

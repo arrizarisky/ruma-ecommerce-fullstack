@@ -4,13 +4,13 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  ArrowRight,
-  ChevronRight,
-  Heart,
-  Maximize2,
-  ShoppingBag,
-  Star,
-} from 'lucide-react';
+  ArrowRightIcon,
+  CartBagIcon,
+  ChevronRightIcon,
+  HeartIcon,
+  MaximizeIcon,
+  StarRatingIcon,
+} from '@/components/ui/RumaIcons';
 import { useWishlist } from '@/components/account/WishlistContext';
 import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
@@ -349,7 +349,7 @@ export function BlogArticleView({
                       className="text-left font-medium text-white/95 hover:text-[#DB9558] transition-colors text-sm sm:text-base group inline-flex items-center gap-1.5"
                     >
                       <span>&ldquo;{alsoRead.title}&rdquo;</span>
-                      <ChevronRight className="w-4 h-4 opacity-70 group-hover:translate-x-1 transition-transform inline" />
+                      <ChevronRightIcon className="w-4 h-4 opacity-70 group-hover:translate-x-1 transition-transform inline" />
                     </Link>
                   </div>
                 )}
@@ -452,7 +452,7 @@ export function BlogArticleView({
                     className="inline-flex items-center justify-center gap-2 bg-[#DB9558] hover:bg-[#DB9558]/90 text-white font-bold text-xs sm:text-sm py-2.5 px-5 rounded-full transition-all active:scale-95 shadow-sm w-fit"
                   >
                     <span>Shop Now</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRightIcon className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
@@ -477,7 +477,7 @@ export function BlogArticleView({
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1A241E] hover:text-[#DB9558] transition-colors group"
               >
                 <span>Lihat Semua Katalog</span>
-                <ArrowRight className="w-4 h-4 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
+                <ArrowRightIcon className="w-4 h-4 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
 
@@ -528,7 +528,7 @@ export function BlogArticleView({
                           title={wishlisted ? 'Hapus dari Wishlist' : 'Tambah ke Wishlist'}
                           aria-label={wishlisted ? `Hapus ${prod.name} dari Wishlist` : `Simpan ${prod.name} ke Wishlist`}
                         >
-                          <Heart className={`w-4 h-4 ${wishlisted ? 'fill-red-500 text-red-500' : ''}`} />
+                          <HeartIcon filled={wishlisted} className={`w-4 h-4 ${wishlisted ? 'text-red-500' : ''}`} />
                         </button>
 
                         <Link
@@ -537,7 +537,7 @@ export function BlogArticleView({
                           title="Lihat Detail Produk"
                           aria-label="Lihat Detail Produk"
                         >
-                          <Maximize2 className="w-4 h-4" />
+                          <MaximizeIcon className="w-4 h-4" />
                         </Link>
 
                         <button
@@ -558,7 +558,7 @@ export function BlogArticleView({
                           title="Tambah ke Keranjang"
                           aria-label="Tambah ke Keranjang"
                         >
-                          <ShoppingBag className="w-4 h-4" />
+                          <CartBagIcon className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
@@ -569,7 +569,7 @@ export function BlogArticleView({
                           {prod.categoryName}
                         </span>
                         <div className="flex items-center gap-1">
-                          <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                          <StarRatingIcon filled className="w-3.5 h-3.5 text-[#F59E0B]" />
                           <span className="text-xs font-bold text-[#1A241E]">
                             {prod.rating !== null && prod.reviewCount > 0
                               ? prod.rating.toFixed(1)
@@ -648,7 +648,7 @@ export function BlogArticleView({
                     </p>
                     <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A241E] underline underline-offset-4 group-hover:text-[#DB9558]">
                       <span>Read More</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
+                      <ArrowRightIcon className="w-3.5 h-3.5 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
                 </Link>

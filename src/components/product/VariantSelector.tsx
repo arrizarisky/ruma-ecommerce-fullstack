@@ -3,16 +3,16 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import {
-  Calculator,
-  Check,
-  Heart,
-  Layers,
-  Minus,
-  Plus,
-  Share2,
-  Star,
-  Wrench,
-} from 'lucide-react';
+  CalculatorIcon,
+  CheckIcon,
+  HeartIcon,
+  MinusIcon,
+  MoodboardIcon,
+  PlusIcon,
+  ShareIcon,
+  StarRatingIcon,
+  WrenchAssemblyIcon,
+} from '@/components/ui/RumaIcons';
 import { useCart } from '@/components/checkout/CartContext';
 import { InstallmentPreviewModal } from '@/components/checkout/InstallmentPreviewModal';
 import {
@@ -155,12 +155,11 @@ export function VariantSelector({
             const filled =
               averageRating !== null && i < Math.round(averageRating);
             return (
-              <Star
+              <StarRatingIcon
                 key={i}
+                filled={filled}
                 className={`w-4 h-4 ${
-                  filled
-                    ? 'fill-[#F59E0B] text-[#F59E0B]'
-                    : 'text-[#D1D5DB]'
+                  filled ? 'text-[#F59E0B]' : 'text-[#D1D5DB]'
                 }`}
               />
             );
@@ -209,7 +208,7 @@ export function VariantSelector({
             onClick={() => setIsInstallmentModalOpen(true)}
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FCF9EA] hover:bg-[#FEF3C7] border border-[#FDE68A] text-[#1A241E] font-bold transition-colors cursor-pointer"
           >
-            <Calculator className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
+            <CalculatorIcon className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
             <span>
               {configuredTotal >= INSTALLMENT_MIN_AMOUNT
                 ? `Mulai ${formatRupiah(monthlyInstallment)}/bln (3x / 6x / 12x)`
@@ -270,7 +269,7 @@ export function VariantSelector({
             className="w-9 h-9 rounded-full flex items-center justify-center text-[#6B7280] hover:text-[#1A241E] hover:bg-[#F3F4F6] disabled:opacity-30 transition-colors cursor-pointer"
             aria-label="Kurangi jumlah"
           >
-            <Minus className="w-3.5 h-3.5" />
+            <MinusIcon className="w-3.5 h-3.5" />
           </button>
           <span
             id="qty-value-display"
@@ -288,7 +287,7 @@ export function VariantSelector({
             className="w-9 h-9 rounded-full flex items-center justify-center text-[#6B7280] hover:text-[#1A241E] hover:bg-[#F3F4F6] disabled:opacity-30 transition-colors cursor-pointer"
             aria-label="Tambah jumlah"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <PlusIcon className="w-3.5 h-3.5" />
           </button>
         </div>
 
@@ -305,7 +304,7 @@ export function VariantSelector({
         >
           {addedSuccess ? (
             <>
-              <Check className="w-4 h-4 text-[#DB9558]" />
+              <CheckIcon className="w-4 h-4 text-[#DB9558]" />
               <span>Ditambahkan!</span>
             </>
           ) : (
@@ -335,7 +334,7 @@ export function VariantSelector({
           aria-label={isWishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
           title={isWishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
         >
-          <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-red-500 text-red-500' : ''}`} />
+          <HeartIcon filled={isWishlisted} className={`w-5 h-5 ${isWishlisted ? 'text-red-500' : ''}`} />
         </button>
       </div>
 
@@ -353,7 +352,7 @@ export function VariantSelector({
             <div className="flex-1 space-y-0.5 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-[#1A241E] flex items-center gap-1.5">
-                  <Wrench className="w-3.5 h-3.5 text-[#97A87A]" />
+                  <WrenchAssemblyIcon className="w-3.5 h-3.5 text-[#97A87A]" />
                   <span>Tambah Jasa Perakitan Teknisi Ruma</span>
                 </span>
                 <span className="font-extrabold text-[#DB9558]">
@@ -393,7 +392,7 @@ export function VariantSelector({
             id="share-copy-link-btn"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1A241E] text-white text-xs font-semibold hover:bg-[#DB9558] transition-colors cursor-pointer"
           >
-            <Share2 className="w-3.5 h-3.5" />
+            <ShareIcon className="w-3.5 h-3.5" />
             <span>{shareCopied ? 'Tautan Tersalin!' : 'Salin Tautan Varian'}</span>
           </button>
         </div>
@@ -407,7 +406,7 @@ export function VariantSelector({
         id="btn-moodboard-simulation"
         className="w-full py-2.5 px-4 rounded-2xl border border-[#E5E7EB] hover:border-[#DB9558] bg-white hover:bg-[#FCF9EA] text-[#4B5563] hover:text-[#1A241E] text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
       >
-        <Layers className="w-3.5 h-3.5 text-[#DB9558]" />
+        <MoodboardIcon className="w-3.5 h-3.5 text-[#DB9558]" />
         <span>Coba Simulasi Tata Letak di Kanvas Moodboard Ruma</span>
       </Link>
 

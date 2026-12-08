@@ -2,12 +2,12 @@
 
 import { useState } from 'react';
 import {
-  Check,
-  RotateCcw,
-  Ruler,
-  SlidersHorizontal,
-  X,
-} from 'lucide-react';
+  CheckIcon,
+  CloseIcon,
+  FilterSlidersIcon,
+  RotateCcwIcon,
+  RulerDimensionIcon,
+} from '@/components/ui/RumaIcons';
 import { formatRupiah } from '@/lib/formatters';
 import type { CatalogCategory, CatalogFilterParams } from '@/types/catalog';
 
@@ -94,7 +94,7 @@ export function SmartFilterModal({
         <div className="p-4 sm:p-5 border-b border-[#F3F4F6] bg-[#FCFBF8] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center text-[#DB9558]">
-              <SlidersHorizontal className="w-4 h-4" />
+              <FilterSlidersIcon className="w-4 h-4" />
             </div>
             <div>
               <h2 className="text-base font-bold text-[#1A241E]">
@@ -111,7 +111,7 @@ export function SmartFilterModal({
             aria-label="Tutup Smart Filter"
             className="p-1.5 rounded-lg text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#1A241E] transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <CloseIcon className="w-5 h-5" />
           </button>
         </div>
 
@@ -159,7 +159,7 @@ export function SmartFilterModal({
           {/* Section 1: Dimensi Maksimal (P x L x T) */}
           <div className="bg-[#FCFBF8] border border-[#F3F4F6] p-4 rounded-xl space-y-4">
             <div className="flex items-center gap-1.5 font-bold text-xs text-[#1A241E]">
-              <Ruler className="w-4 h-4 text-[#DB9558]" />
+              <RulerDimensionIcon className="w-4 h-4 text-[#DB9558]" />
               <span>
                 Dimensi Maksimal Furnitur (Panjang × Lebar × Tinggi)
               </span>
@@ -369,7 +369,7 @@ export function SmartFilterModal({
                       {col.label}
                     </span>
                     {isSelected && (
-                      <Check className="w-3.5 h-3.5 text-[#DB9558]" />
+                      <CheckIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                     )}
                   </button>
                 );
@@ -428,7 +428,7 @@ export function SmartFilterModal({
             }}
             className="px-4 py-2.5 text-xs text-[#6B7280] hover:text-[#1A241E] flex items-center gap-1 font-medium transition-colors cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcwIcon className="w-3.5 h-3.5" />
             <span>Reset Filter</span>
           </button>
 

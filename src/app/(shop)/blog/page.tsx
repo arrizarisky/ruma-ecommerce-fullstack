@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  ArrowRight,
-  BookOpen,
-  Calendar,
-  ChevronRight,
-  Clock,
-  Home,
-  Search,
-} from 'lucide-react';
+  ArrowRightIcon,
+  BookOpenIcon,
+  CalendarIcon,
+  ChevronRightIcon,
+  ClockTimerIcon,
+  HomeIcon,
+  SearchIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate } from '@/lib/formatters';
 import {
@@ -48,7 +48,7 @@ export default async function BlogIndexPage(props: PageProps<'/blog'>) {
       <div className="relative bg-[#FAFAF7] border-b border-[#F3F4F6] py-10 sm:py-16 text-center overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 space-y-3">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-[#DB9558] bg-[#FFFBEB] border border-[#FEF3C7] px-3.5 py-1.5 rounded-full">
-            <BookOpen className="w-3.5 h-3.5" />
+            <BookOpenIcon className="w-3.5 h-3.5" />
             <span>Ruma Editorial Journal</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#1A241E] tracking-tight">
@@ -64,10 +64,10 @@ export default async function BlogIndexPage(props: PageProps<'/blog'>) {
               href="/"
               className="hover:text-[#1A241E] flex items-center gap-1"
             >
-              <Home className="w-3.5 h-3.5" />
+              <HomeIcon className="w-3.5 h-3.5" />
               <span>Home</span>
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#9CA3AF]" />
+            <ChevronRightIcon className="w-3.5 h-3.5 text-[#9CA3AF]" />
             <span className="font-semibold text-[#1A241E]">Blog</span>
           </div>
         </div>
@@ -115,7 +115,7 @@ export default async function BlogIndexPage(props: PageProps<'/blog'>) {
             {activeCategory && (
               <input type="hidden" name="category" value={activeCategory} />
             )}
-            <Search className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <SearchIcon className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               name="q"
@@ -159,7 +159,7 @@ export default async function BlogIndexPage(props: PageProps<'/blog'>) {
                     className="group-hover:scale-105 transition-transform duration-500"
                   />
                   <span className="absolute bottom-3 left-3 bg-white/90 text-[#1A241E] font-bold text-xs px-3 py-1 rounded-full shadow-xs border border-[#F3F4F6] z-10 flex items-center gap-1.5">
-                    <Calendar className="w-3 h-3 text-[#DB9558]" />
+                    <CalendarIcon className="w-3 h-3 text-[#DB9558]" />
                     <span>{formatDate(post.publishedAt)}</span>
                   </span>
                 </div>
@@ -177,7 +177,7 @@ export default async function BlogIndexPage(props: PageProps<'/blog'>) {
                     </span>
                     <span className="text-[#D1D5DB]">•</span>
                     <span className="text-[#6B7280] flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-[#9CA3AF]" />
+                      <ClockTimerIcon className="w-3 h-3 text-[#9CA3AF]" />
                       {post.readTimeMinutes} min baca
                     </span>
                   </div>
@@ -192,7 +192,7 @@ export default async function BlogIndexPage(props: PageProps<'/blog'>) {
 
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A241E] group-hover:text-[#DB9558] underline underline-offset-4">
                     <span>Read More</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRightIcon className="w-3.5 h-3.5 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
               </Link>

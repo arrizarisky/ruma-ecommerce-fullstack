@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Image as ImageIcon } from 'lucide-react';
+import { ImageIcon } from '@/components/ui/RumaIcons';
 import { isNextConfiguredImageSrc } from '@/lib/image-src';
 
 export interface ImageWithSkeletonProps {
@@ -61,7 +61,7 @@ export function ImageWithSkeleton({
 
       {hasError ? (
         <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-[#F3F4F6] text-[#9CA3AF] p-2 text-center rounded-[inherit]">
-          <ImageIcon className="w-6 h-6 sm:w-8 sm:h-8 stroke-1 text-[#9CA3AF] mb-1" />
+          <ImageIcon className="w-6 h-6 sm:w-8 sm:h-8 text-[#9CA3AF] mb-1" />
           <span className="text-[10px] sm:text-xs text-[#9CA3AF]">
             Ruma Furniture
           </span>

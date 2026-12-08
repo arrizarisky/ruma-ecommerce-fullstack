@@ -10,7 +10,7 @@ import {
 } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { AlertCircle, Check } from 'lucide-react';
+import { AlertInfoIcon, CheckIcon } from '@/components/ui/RumaIcons';
 import {
   EMPTY_CART_SUMMARY,
   type CartItemWithDetails,
@@ -551,9 +551,9 @@ export function CartProvider({
             }`}
           >
             {toast.variant === 'error' ? (
-              <AlertCircle className="w-3.5 h-3.5" />
+              <AlertInfoIcon className="w-3.5 h-3.5" />
             ) : (
-              <Check className="w-3 h-3 stroke-3" />
+              <CheckIcon className="w-3 h-3" />
             )}
           </div>
           <span>{toast.message}</span>

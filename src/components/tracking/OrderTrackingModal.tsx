@@ -3,18 +3,18 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
-  AlertCircle,
-  ArrowRight,
-  Box,
-  Download,
-  Loader2,
-  Lock,
-  MapPin,
-  ShieldAlert,
-  Truck,
-  Wrench,
-  X,
-} from 'lucide-react';
+  AlertInfoIcon,
+  ArrowRightIcon,
+  CloseIcon,
+  DownloadIcon,
+  LockPrivacyIcon,
+  MapPinIcon,
+  PackageBoxIcon,
+  ShieldAlertIcon,
+  SpinnerIcon,
+  TruckDeliveryIcon,
+  WrenchAssemblyIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import type { AuthenticatedOrderDetailDTO } from '@/types/tracking';
 import { ShipmentPackageTimeline } from './ShipmentPackageTimeline';
@@ -104,7 +104,7 @@ export function OrderTrackingModal({
         <div className="p-4 sm:p-5 border-b border-[#F3F4F6] flex items-center justify-between bg-[#FCFBF8]">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-[#1A241E] text-white flex items-center justify-center shrink-0">
-              <Truck className="w-5 h-5 text-[#DB9558]" />
+              <TruckDeliveryIcon className="w-5 h-5 text-[#DB9558]" />
             </div>
             <div className="min-w-0">
               <h2 className="text-sm sm:text-base font-bold text-[#1A241E] truncate">
@@ -124,7 +124,7 @@ export function OrderTrackingModal({
             aria-label="Tutup modal pelacakan"
             className="p-1.5 rounded-lg text-[#6B7280] hover:bg-[#F3F4F6] transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <CloseIcon className="w-5 h-5" />
           </button>
         </div>
 
@@ -139,7 +139,7 @@ export function OrderTrackingModal({
                 : 'border-transparent text-[#6B7280] hover:text-[#1A241E]'
             }`}
           >
-            <Box className="w-4 h-4 text-[#97A87A]" />
+            <PackageBoxIcon className="w-4 h-4 text-[#97A87A]" />
             <span>
               Multi-Package ({detail?.shipments.length ?? 0} Koli)
             </span>
@@ -154,7 +154,7 @@ export function OrderTrackingModal({
                 : 'border-transparent text-[#6B7280] hover:text-[#1A241E]'
             }`}
           >
-            <Wrench className="w-4 h-4 text-[#97A87A]" />
+            <WrenchAssemblyIcon className="w-4 h-4 text-[#97A87A]" />
             <span>Panduan Perakitan</span>
           </button>
 
@@ -167,7 +167,7 @@ export function OrderTrackingModal({
                 : 'border-transparent text-[#6B7280] hover:text-[#1A241E]'
             }`}
           >
-            <ShieldAlert className="w-4 h-4 text-[#DB9558]" />
+            <ShieldAlertIcon className="w-4 h-4 text-[#DB9558]" />
             <span>Ulasan &amp; Garansi</span>
           </button>
         </div>
@@ -176,14 +176,14 @@ export function OrderTrackingModal({
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
           {isLoading ? (
             <div className="py-14 flex flex-col items-center justify-center gap-3 text-[#6B7280]">
-              <Loader2 className="w-7 h-7 animate-spin text-[#DB9558]" />
+              <SpinnerIcon className="w-7 h-7 animate-spin text-[#DB9558]" />
               <p className="text-xs sm:text-sm font-medium">
                 Memuat riwayat perjalanan paket Anda...
               </p>
             </div>
           ) : errorMessage ? (
             <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+              <AlertInfoIcon className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
               <p className="font-semibold">{errorMessage}</p>
             </div>
           ) : detail ? (
@@ -200,7 +200,7 @@ export function OrderTrackingModal({
                   />
 
                   <div className="p-4 rounded-xl bg-[#FCFBF8] border border-[#F3F4F6] flex items-start gap-3 text-xs">
-                    <MapPin className="w-4 h-4 text-[#DB9558] shrink-0 mt-0.5" />
+                    <MapPinIcon className="w-4 h-4 text-[#DB9558] shrink-0 mt-0.5" />
                     <div>
                       <div className="font-bold text-[#1A241E]">
                         Tujuan Pengiriman:
@@ -239,7 +239,7 @@ export function OrderTrackingModal({
                             />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center text-[#9CA3AF]">
-                              <Wrench className="w-4 h-4" />
+                              <WrenchAssemblyIcon className="w-4 h-4" />
                             </div>
                           )}
                         </div>
@@ -263,12 +263,12 @@ export function OrderTrackingModal({
                           rel="noopener noreferrer"
                           className="px-4 py-2 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto"
                         >
-                          <Download className="w-3.5 h-3.5 text-[#DB9558]" />
+                          <DownloadIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                           <span>Unduh Manual PDF</span>
                         </a>
                       ) : (
                         <span className="px-3 py-1.5 rounded-xl bg-[#F3F4F6] text-[#6B7280] text-[11px] font-medium inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto">
-                          <Lock className="w-3.5 h-3.5" />
+                          <LockPrivacyIcon className="w-3.5 h-3.5" />
                           <span>Tersedia saat paket tiba</span>
                         </span>
                       )}
@@ -319,7 +319,7 @@ export function OrderTrackingModal({
             className="text-xs font-bold text-[#1A241E] hover:text-[#DB9558] hover:underline inline-flex items-center gap-1 transition-colors"
           >
             <span>Buka Halaman Pelacakan Penuh</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRightIcon className="w-3.5 h-3.5" />
           </Link>
 
           <button

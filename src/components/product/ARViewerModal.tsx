@@ -8,18 +8,18 @@ import {
 } from 'react';
 import Image from 'next/image';
 import {
-  Box,
-  Camera,
-  Check,
-  Move,
-  RotateCw,
-  Ruler,
-  ShieldCheck,
-  ShoppingBag,
-  X,
-  ZoomIn,
-  ZoomOut,
-} from 'lucide-react';
+  CameraARIcon,
+  CheckIcon,
+  MoveIcon,
+  PackageBoxIcon,
+  RotateCwIcon,
+  RulerDimensionIcon,
+  ShieldWarrantyIcon,
+  CartBagIcon,
+  CloseIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
+} from '@/components/ui/RumaIcons';
 import { useCart } from '@/components/checkout/CartContext';
 import { formatDimensions, formatRupiah } from '@/lib/formatters';
 import type { CatalogProduct, CatalogVariant } from '@/types/catalog';
@@ -191,7 +191,7 @@ export function ARViewerModal({
       <div className="absolute top-0 left-0 right-0 z-30 p-4 flex items-center justify-between bg-linear-to-b from-black/80 via-black/40 to-transparent text-white">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-8 h-8 rounded-full bg-[#97A87A] flex items-center justify-center shrink-0">
-            <Camera className="w-4 h-4 text-white" />
+            <CameraARIcon className="w-4 h-4 text-white" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -203,7 +203,7 @@ export function ARViewerModal({
               </span>
               {product.arModelUrl && (
                 <span className="hidden sm:inline-flex items-center gap-1 text-[10px] bg-[#97A87A]/30 text-white px-2 py-0.5 rounded-full">
-                  <Box className="w-3 h-3" />
+                  <PackageBoxIcon className="w-3 h-3" />
                   Model 3D
                 </span>
               )}
@@ -220,7 +220,7 @@ export function ARViewerModal({
           aria-label="Tutup Pratinjau AR"
           className="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer shrink-0"
         >
-          <X className="w-5 h-5" />
+          <CloseIcon className="w-5 h-5" />
         </button>
       </div>
 
@@ -269,7 +269,7 @@ export function ARViewerModal({
         >
           <div className="relative group">
             <div className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#1A241E]/85 backdrop-blur-md border border-white/20 text-white text-[11px] font-mono flex items-center gap-2 shadow-xl whitespace-nowrap">
-              <Ruler className="w-3.5 h-3.5 text-[#DB9558]" />
+              <RulerDimensionIcon className="w-3.5 h-3.5 text-[#DB9558]" />
               <span>
                 {formatDimensions({
                   length: activeVariant.lengthCm,
@@ -299,7 +299,7 @@ export function ARViewerModal({
               </div>
 
               <div className="absolute bottom-4 left-4 bg-[#97A87A] text-white px-2.5 py-1 rounded-lg text-xs font-bold shadow-md flex items-center gap-1">
-                <Move className="w-3 h-3" />
+                <MoveIcon className="w-3 h-3" />
                 <span>Skala 1:1</span>
               </div>
             </div>
@@ -314,7 +314,7 @@ export function ARViewerModal({
         {/* Room Fit Verdict Badge */}
         <div className="absolute top-20 left-1/2 -translate-x-1/2 z-30 max-w-sm w-11/12 bg-white/90 backdrop-blur-md rounded-xl p-2.5 text-center shadow-lg border border-white/30 pointer-events-none">
           <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-[#1A241E]">
-            <ShieldCheck className="w-4 h-4 text-[#97A87A]" />
+            <ShieldWarrantyIcon className="w-4 h-4 text-[#97A87A]" />
             <span>
               Dimensi Aktif: {activeVariant.lengthCm} × {activeVariant.widthCm}{' '}
               × {activeVariant.heightCm} cm
@@ -332,7 +332,7 @@ export function ARViewerModal({
 
         {snapshotTaken && (
           <div className="absolute bottom-32 left-1/2 -translate-x-1/2 z-40 bg-[#97A87A] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-2xl flex items-center gap-2">
-            <Check className="w-4 h-4" />
+            <CheckIcon className="w-4 h-4" />
             <span>Pratinjau snapshot AR berhasil ditangkap!</span>
           </div>
         )}
@@ -376,7 +376,7 @@ export function ARViewerModal({
             title="Putar ke Kiri"
             aria-label="Putar ke Kiri"
           >
-            <RotateCw className="w-4 h-4 -scale-x-100" />
+            <RotateCwIcon className="w-4 h-4 -scale-x-100" />
           </button>
 
           <button
@@ -386,7 +386,7 @@ export function ARViewerModal({
             title="Kecilkan Skala"
             aria-label="Kecilkan Skala"
           >
-            <ZoomOut className="w-4 h-4" />
+            <ZoomOutIcon className="w-4 h-4" />
           </button>
 
           <button
@@ -397,7 +397,7 @@ export function ARViewerModal({
             aria-label="Ambil Foto Snapshot"
           >
             <div className="w-10 h-10 rounded-full bg-white text-[#1A241E] flex items-center justify-center">
-              <Camera className="w-5 h-5 text-[#1A241E]" />
+              <CameraARIcon className="w-5 h-5 text-[#1A241E]" />
             </div>
           </button>
 
@@ -408,7 +408,7 @@ export function ARViewerModal({
             title="Besarkan Skala"
             aria-label="Besarkan Skala"
           >
-            <ZoomIn className="w-4 h-4" />
+            <ZoomInIcon className="w-4 h-4" />
           </button>
 
           <button
@@ -418,7 +418,7 @@ export function ARViewerModal({
             title="Putar ke Kanan"
             aria-label="Putar ke Kanan"
           >
-            <RotateCw className="w-4 h-4" />
+            <RotateCwIcon className="w-4 h-4" />
           </button>
         </div>
 
@@ -452,7 +452,7 @@ export function ARViewerModal({
             }}
             className="px-5 py-2.5 rounded-xl bg-[#DB9558] hover:bg-[#DB9558]/90 text-white font-bold text-xs shadow-lg transition-all flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-45 disabled:cursor-not-allowed"
           >
-            <ShoppingBag className="w-4 h-4" />
+            <CartBagIcon className="w-4 h-4" />
             <span>
               {activeVariant.stock <= 0 ? 'Stok Habis' : 'Beli Sekarang'}
             </span>

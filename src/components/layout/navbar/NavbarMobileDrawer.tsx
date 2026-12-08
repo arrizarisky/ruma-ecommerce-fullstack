@@ -5,24 +5,25 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  ChevronDown,
-  ChevronRight,
-  Heart,
-  Home,
-  Layers,
-  LayoutGrid,
-  Loader2,
-  LogOut,
-  MapPin,
-  Scale,
-  Search,
-  Shield,
-  ShoppingBag,
-  SlidersHorizontal,
-  Sparkles,
-  Truck,
-  X,
-} from 'lucide-react';
+  ArmchairRoomIcon,
+  CartBagIcon,
+  CatalogGridIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  FilterSlidersIcon,
+  HeartIcon,
+  HomeIcon,
+  LayersIcon,
+  LogOutIcon,
+  MapPinIcon,
+  MoodboardIcon,
+  ScaleCompareIcon,
+  SearchIcon,
+  ShieldPlainIcon,
+  SpinnerIcon,
+  TruckDeliveryIcon,
+} from '@/components/ui/RumaIcons';
 import {
   MEGA_MENU_COLUMNS,
   POPULAR_CITIES,
@@ -118,7 +119,7 @@ export function NavbarMobileDrawer({
                   className="p-2 rounded-xl bg-white border border-[#E5E7EB] text-[#6B7280] hover:text-[#1A241E] hover:bg-[#F9FAFB] transition-colors cursor-pointer"
                   aria-label="Tutup Menu"
                 >
-                  <X className="w-5 h-5" />
+                  <CloseIcon className="w-5 h-5" />
                 </button>
               </div>
 
@@ -131,7 +132,7 @@ export function NavbarMobileDrawer({
                 className="p-3.5 border-b border-[#F3F4F6] bg-white"
               >
                 <div className="relative">
-                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                  <SearchIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
                   <input
                     type="text"
                     placeholder="Cari meja, lemari, sofa bed..."
@@ -165,7 +166,7 @@ export function NavbarMobileDrawer({
                           : 'bg-[#F3F4F6] text-[#1A241E]'
                       }`}
                     >
-                      <Home className="w-4.5 h-4.5" />
+                      <HomeIcon className="w-4.5 h-4.5" />
                     </div>
                     <div>
                       <div className="text-xs font-bold leading-tight">
@@ -180,7 +181,7 @@ export function NavbarMobileDrawer({
                       </div>
                     </div>
                   </div>
-                  <ChevronRight
+                  <ChevronRightIcon
                     className={`w-4 h-4 ${
                       isHome ? 'text-white' : 'text-[#9CA3AF]'
                     }`}
@@ -204,7 +205,7 @@ export function NavbarMobileDrawer({
                           : 'bg-[#F3F4F6] text-[#1A241E]'
                       }`}
                     >
-                      <LayoutGrid className="w-4.5 h-4.5" />
+                      <CatalogGridIcon className="w-4.5 h-4.5" />
                     </div>
                     <div>
                       <div className="text-xs font-bold leading-tight">
@@ -219,7 +220,7 @@ export function NavbarMobileDrawer({
                       </div>
                     </div>
                   </div>
-                  <ChevronRight
+                  <ChevronRightIcon
                     className={`w-4 h-4 ${
                       isCatalog ? 'text-white' : 'text-[#9CA3AF]'
                     }`}
@@ -235,7 +236,7 @@ export function NavbarMobileDrawer({
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-lg bg-[#FFFBEB] text-[#DB9558] flex items-center justify-center shrink-0">
-                        <Layers className="w-4.5 h-4.5" />
+                        <LayersIcon className="w-4.5 h-4.5" />
                       </div>
                       <div>
                         <div className="text-xs font-bold text-[#1A241E] leading-tight">
@@ -246,7 +247,7 @@ export function NavbarMobileDrawer({
                         </div>
                       </div>
                     </div>
-                    <ChevronDown
+                    <ChevronDownIcon
                       className={`w-4 h-4 text-[#6B7280] transition-transform ${
                         isCategoriesOpen ? 'rotate-180' : ''
                       }`}
@@ -301,7 +302,7 @@ export function NavbarMobileDrawer({
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#FFFBEB] text-[#DB9558]">
-                      <Sparkles className="w-4.5 h-4.5" />
+                      <ArmchairRoomIcon className="w-4.5 h-4.5" />
                     </div>
                     <div>
                       <div className="text-xs font-bold leading-tight">
@@ -312,7 +313,7 @@ export function NavbarMobileDrawer({
                       </div>
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#9CA3AF]" />
+                  <ChevronRightIcon className="w-4 h-4 text-[#9CA3AF]" />
                 </Link>
 
                 <Link
@@ -332,7 +333,7 @@ export function NavbarMobileDrawer({
                           : 'bg-[#ECFDF5] text-[#97A87A]'
                       }`}
                     >
-                      <Layers className="w-4.5 h-4.5" />
+                      <MoodboardIcon className="w-4.5 h-4.5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
@@ -352,7 +353,7 @@ export function NavbarMobileDrawer({
                       </div>
                     </div>
                   </div>
-                  <ChevronRight
+                  <ChevronRightIcon
                     className={`w-4 h-4 ${
                       isMoodboard ? 'text-white' : 'text-[#9CA3AF]'
                     }`}
@@ -376,7 +377,7 @@ export function NavbarMobileDrawer({
                           : 'bg-[#FFFBEB] text-[#DB9558]'
                       }`}
                     >
-                      <Truck className="w-4.5 h-4.5" />
+                      <TruckDeliveryIcon className="w-4.5 h-4.5" />
                     </div>
                     <div>
                       <div className="text-xs font-bold leading-tight">
@@ -391,7 +392,7 @@ export function NavbarMobileDrawer({
                       </div>
                     </div>
                   </div>
-                  <ChevronRight
+                  <ChevronRightIcon
                     className={`w-4 h-4 ${
                       isOrders ? 'text-white' : 'text-[#9CA3AF]'
                     }`}
@@ -472,7 +473,7 @@ export function NavbarMobileDrawer({
                           </div>
                         </div>
                       </div>
-                      <ChevronRight
+                      <ChevronRightIcon
                         className={`w-4 h-4 shrink-0 ${
                           isAccount ? 'text-white' : 'text-[#9CA3AF]'
                         }`}
@@ -485,7 +486,7 @@ export function NavbarMobileDrawer({
                         onClick={onClose}
                         className="w-full py-2 px-3 rounded-xl bg-[#FCF9EA] text-[#1A241E] text-xs font-bold flex items-center justify-center gap-2"
                       >
-                        <Shield className="w-3.5 h-3.5 text-[#DB9558]" />
+                        <ShieldPlainIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                         <span>Buka Panel Admin</span>
                       </Link>
                     )}
@@ -501,9 +502,9 @@ export function NavbarMobileDrawer({
                       className="w-full py-2 px-3 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
                     >
                       {isLoggingOut ? (
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <SpinnerIcon className="w-3.5 h-3.5 animate-spin" />
                       ) : (
-                        <LogOut className="w-3.5 h-3.5" />
+                        <LogOutIcon className="w-3.5 h-3.5" />
                       )}
                       <span>{isLoggingOut ? 'Keluar...' : 'Keluar Akun'}</span>
                     </button>
@@ -550,7 +551,7 @@ export function NavbarMobileDrawer({
                         : 'border-[#E5E7EB] hover:border-[#97A87A] hover:bg-[#FCFBF8] text-[#1A241E]'
                     }`}
                   >
-                    <SlidersHorizontal className="w-4 h-4 text-[#97A87A] mb-1" />
+                    <FilterSlidersIcon className="w-4 h-4 text-[#97A87A] mb-1" />
                     <span className="text-[11px] font-semibold leading-tight whitespace-nowrap">
                       Filter Dimensi
                     </span>
@@ -561,7 +562,7 @@ export function NavbarMobileDrawer({
                     onClick={onClose}
                     className="p-2.5 rounded-xl border border-[#E5E7EB] hover:border-[#1A241E] hover:bg-[#FCFBF8] flex flex-col items-center justify-center text-center transition-all text-[#1A241E]"
                   >
-                    <Scale className="w-4 h-4 text-[#1A241E] mb-1" />
+                    <ScaleCompareIcon className="w-4 h-4 text-[#1A241E] mb-1" />
                     <span className="text-[11px] font-semibold leading-tight whitespace-nowrap">
                       Komparasi
                     </span>
@@ -573,7 +574,7 @@ export function NavbarMobileDrawer({
                     className="p-2.5 rounded-xl border border-[#E5E7EB] hover:border-[#DB9558] hover:bg-[#FCFBF8] flex flex-col items-center justify-center text-center transition-all text-[#1A241E]"
                   >
                     <div className="relative mb-1">
-                      <Heart className="w-4 h-4 text-[#DB9558]" />
+                      <HeartIcon className="w-4 h-4 text-[#DB9558]" />
                       {wishlistCount > 0 && (
                         <span className="absolute -top-1 -right-2 bg-[#DB9558] text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">
                           {wishlistCount}
@@ -590,7 +591,7 @@ export function NavbarMobileDrawer({
               {/* Location Picker */}
               <div className="p-3.5 border-t border-[#F3F4F6] bg-[#FCFBF8]">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <MapPin className="w-4 h-4 text-[#DB9558]" />
+                  <MapPinIcon className="w-4 h-4 text-[#DB9558]" />
                   <span className="text-xs font-bold text-[#1A241E]">
                     Kota Pengiriman Kargo:
                   </span>
@@ -618,7 +619,7 @@ export function NavbarMobileDrawer({
                 className="w-full py-2.5 px-3.5 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white flex items-center justify-between font-semibold text-xs shadow-md transition-colors"
               >
                 <div className="flex items-center gap-2.5">
-                  <ShoppingBag className="w-4 h-4 text-[#DB9558]" />
+                  <CartBagIcon className="w-4 h-4 text-[#DB9558]" />
                   <span className="whitespace-nowrap">
                     Lihat Keranjang Belanja
                   </span>

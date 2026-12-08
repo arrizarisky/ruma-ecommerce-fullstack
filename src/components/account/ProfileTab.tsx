@@ -4,14 +4,14 @@ import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  CheckCircle2,
-  KeyRound,
-  Loader2,
-  Lock,
-  Mail,
-  Shield,
-  ShieldCheck,
-} from 'lucide-react';
+  CheckCircleIcon,
+  KeyIcon,
+  LockPrivacyIcon,
+  MailIcon,
+  ShieldPlainIcon,
+  ShieldWarrantyIcon,
+  SpinnerIcon,
+} from '@/components/ui/RumaIcons';
 import type { UserProfileDTO } from '@/types/account';
 
 interface ProfileTabProps {
@@ -178,11 +178,11 @@ export function ProfileTab({
               </span>
             </div>
             <p className="text-xs sm:text-sm text-[#6B7280] flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-[#9CA3AF]" />
+              <MailIcon className="w-3.5 h-3.5 text-[#9CA3AF]" />
               <span>{profile.email}</span>
             </p>
             <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#047857] bg-[#ECFDF5] px-2.5 py-0.5 rounded-full">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#97A87A]" />
+              <ShieldWarrantyIcon className="w-3.5 h-3.5 text-[#97A87A]" />
               <span>Kontak Terlindungi</span>
             </div>
           </div>
@@ -193,7 +193,7 @@ export function ProfileTab({
             href="/admin/shipments"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-bold transition-colors self-start sm:self-auto"
           >
-            <Shield className="w-3.5 h-3.5 text-[#DB9558]" />
+            <ShieldPlainIcon className="w-3.5 h-3.5 text-[#DB9558]" />
             <span>Buka Panel Admin</span>
           </Link>
         )}
@@ -268,7 +268,7 @@ export function ProfileTab({
               Nomor Telepon / WhatsApp Aktif
             </label>
             <span className="inline-flex items-center gap-1 text-[11px] text-[#97A87A] font-semibold">
-              <Lock className="w-3 h-3" />
+              <LockPrivacyIcon className="w-3 h-3" />
               <span>Dijaga kerahasiaannya</span>
             </span>
           </div>
@@ -289,7 +289,7 @@ export function ProfileTab({
             disabled={isSaving}
             className="py-3.5 px-9 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white font-semibold text-sm transition-all shadow-xs hover:shadow-md active:scale-95 cursor-pointer inline-flex items-center justify-center gap-2"
           >
-            {isSaving && <Loader2 className="w-4 h-4 animate-spin" />}
+            {isSaving && <SpinnerIcon className="w-4 h-4 animate-spin" />}
             <span>{isSaving ? 'Menyimpan...' : 'Simpan Perubahan'}</span>
           </button>
         </div>
@@ -299,7 +299,7 @@ export function ProfileTab({
       <div className="max-w-2xl rounded-3xl border border-[#F3F4F6] bg-[#FCFBF8] p-6 sm:p-7 space-y-4">
         <div className="flex items-start gap-3.5">
           <div className="w-10 h-10 rounded-2xl bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center text-[#DB9558] shrink-0">
-            <KeyRound className="w-5 h-5" />
+            <KeyIcon className="w-5 h-5" />
           </div>
           <div className="space-y-1 flex-1">
             <h3 className="text-sm sm:text-base font-bold text-[#1A241E]">
@@ -314,7 +314,7 @@ export function ProfileTab({
 
         {resetSent ? (
           <div className="p-3.5 rounded-2xl bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857] text-xs sm:text-sm font-medium flex items-center gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-[#047857] shrink-0" />
+            <CheckCircleIcon className="w-4 h-4 text-[#047857] shrink-0" />
             <span>
               Tautan pemulihan telah dikirim ke{' '}
               <strong>{profile.email}</strong>. Silakan cek kotak masuk Anda.
@@ -327,7 +327,7 @@ export function ProfileTab({
             onClick={() => void handleRequestPasswordReset()}
             className="px-6 py-2.5 rounded-full bg-white hover:bg-[#FAFAF7] border border-[#E5E7EB] text-xs sm:text-sm font-semibold text-[#1A241E] transition-colors cursor-pointer inline-flex items-center gap-2 disabled:opacity-60"
           >
-            {isSendingReset && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+            {isSendingReset && <SpinnerIcon className="w-3.5 h-3.5 animate-spin" />}
             <span>Kirim Tautan Ubah Kata Sandi</span>
           </button>
         )}

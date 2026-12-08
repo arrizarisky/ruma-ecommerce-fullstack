@@ -3,13 +3,13 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowRight,
-  Calculator,
-  ExternalLink,
-  Loader2,
-  PackageCheck,
-  Truck,
-} from 'lucide-react';
+  ArrowRightIcon,
+  CalculatorIcon,
+  ExternalLinkIcon,
+  PackageCheckIcon,
+  SpinnerIcon,
+  TruckDeliveryIcon,
+} from '@/components/ui/RumaIcons';
 import {
   calculateInstallmentPerMonth,
   formatRupiah,
@@ -122,7 +122,7 @@ export function CheckoutOrderSummary({
         className="w-full p-3 rounded-2xl bg-[#FCF9EA] hover:bg-[#FCF9EA]/80 border border-[#FDE68A] flex items-center justify-between gap-2.5 text-left transition-colors cursor-pointer group"
       >
         <div className="flex items-center gap-2 min-w-0">
-          <Calculator className="w-4 h-4 text-[#DB9558] shrink-0" />
+          <CalculatorIcon className="w-4 h-4 text-[#DB9558] shrink-0" />
           <div className="min-w-0">
             <div className="text-xs font-bold text-[#1A241E] truncate">
               {grandTotal >= INSTALLMENT_MIN_AMOUNT
@@ -152,7 +152,7 @@ export function CheckoutOrderSummary({
             className="w-full py-3.5 px-6 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-sm sm:text-base transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Lanjutkan Pembayaran Midtrans</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRightIcon className="w-4 h-4" />
           </button>
 
           <a
@@ -162,7 +162,7 @@ export function CheckoutOrderSummary({
             className="w-full py-2.5 px-4 rounded-full border border-[#E5E7EB] hover:bg-[#FCFBF8] text-[#4B5563] font-semibold text-xs flex items-center justify-center gap-1.5"
           >
             <span>Buka Halaman Pembayaran Midtrans</span>
-            <ExternalLink className="w-3.5 h-3.5" />
+            <ExternalLinkIcon className="w-3.5 h-3.5" />
           </a>
 
           <Link
@@ -185,7 +185,7 @@ export function CheckoutOrderSummary({
           >
             {isSubmitting ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <SpinnerIcon className="w-4 h-4 animate-spin" />
                 <span>Membuat Transaksi Midtrans...</span>
               </>
             ) : (
@@ -193,7 +193,7 @@ export function CheckoutOrderSummary({
                 <span>
                   {hasStockIssue ? 'Periksa Stok Item' : 'Bayar Sekarang'}
                 </span>
-                {!hasStockIssue && <ArrowRight className="w-4 h-4" />}
+                {!hasStockIssue && <ArrowRightIcon className="w-4 h-4" />}
               </>
             )}
           </button>
@@ -210,11 +210,11 @@ export function CheckoutOrderSummary({
         {/* <div className="flex items-center gap-2">
         </div> */}
         <div className="flex items-center gap-2">
-          <PackageCheck className="w-4 h-4 text-[#DB9558] shrink-0" />
+          <PackageCheckIcon className="w-4 h-4 text-[#DB9558] shrink-0" />
           <span>Proteksi Peti Kayu Solid untuk kargo furnitur</span>
         </div>
         <div className="flex items-center gap-2">
-          <Truck className="w-4 h-4 text-[#97A87A] shrink-0" />
+          <TruckDeliveryIcon className="w-4 h-4 text-[#97A87A] shrink-0" />
           <span>Mendukung pelacakan resi multi-koli resmi</span>
         </div>
       </div>

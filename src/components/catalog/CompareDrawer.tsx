@@ -1,7 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Scale, Trash2, X } from 'lucide-react';
+import {
+  ArrowRightIcon,
+  CloseIcon,
+  ScaleCompareIcon,
+  TrashDeleteIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import {
   calculateMonthlyInstallment,
@@ -44,7 +49,7 @@ export function CompareDrawer({
         <div className="p-4 sm:p-5 border-b border-[#F3F4F6] flex items-center justify-between bg-[#FCFBF8]">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-[#1A241E] text-white flex items-center justify-center">
-              <Scale className="w-4 h-4 text-[#DB9558]" />
+              <ScaleCompareIcon className="w-4 h-4 text-[#DB9558]" />
             </div>
             <div>
               <h2 className="text-base font-bold text-[#1A241E]">
@@ -65,7 +70,7 @@ export function CompareDrawer({
                 onClick={onClearAll}
                 className="text-xs text-[#DC2626] hover:underline flex items-center gap-1 font-medium cursor-pointer"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <TrashDeleteIcon className="w-3.5 h-3.5" />
                 <span>Hapus Semua</span>
               </button>
             )}
@@ -75,7 +80,7 @@ export function CompareDrawer({
               aria-label="Tutup Komparasi"
               className="p-1.5 rounded-lg text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#1A241E] transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <CloseIcon className="w-5 h-5" />
             </button>
           </div>
         </div>
@@ -83,7 +88,7 @@ export function CompareDrawer({
         {/* Content Table */}
         {comparedProducts.length === 0 ? (
           <div className="p-12 text-center space-y-3">
-            <Scale className="w-12 h-12 text-[#D1D5DB] mx-auto stroke-1" />
+            <ScaleCompareIcon className="w-12 h-12 text-[#D1D5DB] mx-auto" />
             <div className="text-sm font-bold text-[#1A241E]">
               Daftar Komparasi Masih Kosong
             </div>
@@ -120,7 +125,7 @@ export function CompareDrawer({
                       title="Hapus dari komparasi"
                       aria-label={`Hapus ${prod.name} dari komparasi`}
                     >
-                      <X className="w-3.5 h-3.5" />
+                      <CloseIcon className="w-3.5 h-3.5" />
                     </button>
                     <div className="w-full aspect-4/3 rounded-lg overflow-hidden bg-white mb-2 border border-[#F3F4F6] relative">
                       <ImageWithSkeleton
@@ -142,7 +147,7 @@ export function CompareDrawer({
                       className="mt-2.5 py-1.5 px-3 rounded-lg bg-[#1A241E] text-white text-[11px] font-semibold hover:bg-[#1A241E]/90 flex items-center justify-center gap-1.5 transition-colors"
                     >
                       <span>Lihat Detail</span>
-                      <ArrowRight className="w-3 h-3 text-[#DB9558]" />
+                      <ArrowRightIcon className="w-3 h-3 text-[#DB9558]" />
                     </Link>
                   </div>
                 ))}

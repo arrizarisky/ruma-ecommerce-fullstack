@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from 'react';
 import {
-  ChevronDown,
-  MessageSquare,
-  ShieldCheck,
-  Star,
-  X,
-} from 'lucide-react';
+  ChevronDownIcon,
+  CloseIcon,
+  MessageIcon,
+  ShieldWarrantyIcon,
+  StarRatingIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate } from '@/lib/formatters';
 import type { VerifiedProductReview } from '@/types/catalog';
@@ -66,7 +66,7 @@ export function VerifiedReviews({ reviews }: VerifiedReviewsProps) {
       <div className="max-w-4xl mx-auto">
         <div className="bg-[#FCFBF8] rounded-3xl border border-[#F3F4F6] p-8 sm:p-12 text-center space-y-3">
           <div className="w-12 h-12 rounded-2xl bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center mx-auto text-[#DB9558] shadow-2xs">
-            <MessageSquare className="w-6 h-6" />
+            <MessageIcon className="w-6 h-6" />
           </div>
           <h3 className="text-lg font-bold text-[#1A241E]">
             Belum Ada Ulasan Terverifikasi
@@ -97,11 +97,12 @@ export function VerifiedReviews({ reviews }: VerifiedReviewsProps) {
             </div>
             <div className="flex items-center gap-1 mt-2.5 text-[#F59E0B]">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star
+                <StarRatingIcon
                   key={i}
+                  filled={averageRating !== null && i < Math.round(averageRating)}
                   className={`w-5 h-5 ${
                     averageRating !== null && i < Math.round(averageRating)
-                      ? 'fill-[#F59E0B] text-[#F59E0B]'
+                      ? 'text-[#F59E0B]'
                       : 'text-[#D1D5DB]'
                   }`}
                 />
@@ -169,7 +170,7 @@ export function VerifiedReviews({ reviews }: VerifiedReviewsProps) {
                   <option value="highest">Rating Tertinggi</option>
                   <option value="lowest">Rating Terendah</option>
                 </select>
-                <ChevronDown className="w-3.5 h-3.5 text-[#6B7280] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <ChevronDownIcon className="w-3.5 h-3.5 text-[#6B7280] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
             </div>
           </div>
@@ -190,7 +191,7 @@ export function VerifiedReviews({ reviews }: VerifiedReviewsProps) {
                         {rev.authorDisplayName}
                       </h4>
                       <p className="text-xs text-[#97A87A] font-medium mt-0.5 flex items-center gap-1">
-                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <ShieldWarrantyIcon className="w-3.5 h-3.5" />
                         <span>Pembeli Terverifikasi</span>
                       </p>
                     </div>
@@ -204,12 +205,11 @@ export function VerifiedReviews({ reviews }: VerifiedReviewsProps) {
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
                   <div className="flex items-center text-[#F59E0B]">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
+                      <StarRatingIcon
                         key={i}
+                        filled={i < rev.rating}
                         className={`w-4 h-4 ${
-                          i < rev.rating
-                            ? 'fill-[#F59E0B] text-[#F59E0B]'
-                            : 'text-[#D1D5DB]'
+                          i < rev.rating ? 'text-[#F59E0B]' : 'text-[#D1D5DB]'
                         }`}
                       />
                     ))}
@@ -269,7 +269,7 @@ export function VerifiedReviews({ reviews }: VerifiedReviewsProps) {
                 aria-label="Tutup pratinjau foto ulasan"
                 className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/90 transition-colors z-10 cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <CloseIcon className="w-5 h-5" />
               </button>
               <div className="relative w-full h-full">
                 <ImageWithSkeleton

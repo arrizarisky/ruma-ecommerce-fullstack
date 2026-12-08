@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Quote, Star } from 'lucide-react';
+import { QuoteIcon, StarRatingIcon } from '@/components/ui/RumaIcons';
 
 const TESTIMONIAL_SLIDES = [
   {
@@ -178,9 +178,10 @@ export function TestimonialsSection() {
                       <div className="flex items-center gap-1 md:gap-1.5 pt-0.5">
                         <div className="flex items-center gap-0.5 text-[#F59E0B]">
                           {Array.from({ length: 5 }).map((_, i) => (
-                            <Star
+                            <StarRatingIcon
                               key={i}
-                              className="w-3 h-3 md:w-4 md:h-4 fill-[#F59E0B] text-[#F59E0B]"
+                              filled
+                              className="w-3 h-3 md:w-4 md:h-4 text-[#F59E0B]"
                             />
                           ))}
                         </div>
@@ -192,7 +193,7 @@ export function TestimonialsSection() {
                   </div>
 
                   <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-[#FCF9EA] flex items-center justify-center shrink-0 shadow-xs">
-                    <Quote className="w-3.5 h-3.5 md:w-5 md:h-5 text-[#DB9558] fill-[#DB9558]" />
+                    <QuoteIcon className="w-3.5 h-3.5 md:w-5 md:h-5 text-[#DB9558]" />
                   </div>
                 </div>
 

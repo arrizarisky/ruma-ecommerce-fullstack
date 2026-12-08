@@ -3,15 +3,15 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowLeft,
-  Check,
-  Heart,
-  Layers,
-  LogIn,
-  ShoppingBag,
-  Sparkles,
-  X,
-} from 'lucide-react';
+  ArrowLeftIcon,
+  CartBagIcon,
+  CheckIcon,
+  CloseIcon,
+  HeartIcon,
+  LogInIcon,
+  MoodboardIcon,
+  SparkleBadgeIcon,
+} from '@/components/ui/RumaIcons';
 import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate, formatDimensions, formatRupiah } from '@/lib/formatters';
@@ -85,7 +85,7 @@ export function WishlistView({
     <div className="w-full bg-[#FAFAF7] min-h-screen">
       {toastMessage && (
         <div className="fixed top-20 right-4 sm:right-8 z-50 bg-[#1A241E] text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-semibold border border-[#1F2937] animate-in fade-in slide-in-from-top-3 max-w-sm">
-          <Check className="w-4 h-4 text-[#97A87A] shrink-0" />
+          <CheckIcon className="w-4 h-4 text-[#97A87A] shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -98,7 +98,7 @@ export function WishlistView({
               href="/catalog"
               className="p-2 sm:px-3 sm:py-1.5 rounded-xl border border-[#E5E7EB] hover:bg-white text-[#4B5563] font-semibold text-xs flex items-center gap-1.5 transition-colors shadow-2xs"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeftIcon className="w-3.5 h-3.5" />
               <span>Kembali ke Belanja</span>
             </Link>
             <div className="h-4 w-px bg-[#D1D5DB] hidden sm:block" />
@@ -143,7 +143,7 @@ export function WishlistView({
         {!isAuthenticated ? (
           <div className="bg-white rounded-3xl border border-[#F3F4F6] p-10 sm:p-14 text-center space-y-4 shadow-2xs">
             <div className="w-14 h-14 rounded-2xl bg-[#FFFBEB] text-[#DB9558] flex items-center justify-center mx-auto">
-              <Heart className="w-7 h-7" />
+              <HeartIcon filled className="w-7 h-7" />
             </div>
             <h2 className="text-lg sm:text-xl font-bold text-[#1A241E]">
               Masuk untuk Mengakses Wishlist Tersimpan
@@ -158,7 +158,7 @@ export function WishlistView({
                 href="/login?next=/wishlist"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-bold text-xs sm:text-sm transition-colors shadow-xs"
               >
-                <LogIn className="w-4 h-4" />
+                <LogInIcon className="w-4 h-4" />
                 <span>Masuk Akun RUMA</span>
               </Link>
               <Link
@@ -171,7 +171,7 @@ export function WishlistView({
           </div>
         ) : items.length === 0 ? (
           <div className="bg-white rounded-3xl border border-[#F3F4F6] p-10 sm:p-14 text-center space-y-4 shadow-2xs">
-            <Heart className="w-12 h-12 text-[#D1D5DB] mx-auto stroke-1" />
+            <HeartIcon className="w-12 h-12 text-[#D1D5DB] mx-auto" />
             <h2 className="text-lg sm:text-xl font-bold text-[#1A241E]">
               Wishlist Anda Masih Kosong
             </h2>
@@ -191,7 +191,7 @@ export function WishlistView({
                 href="/moodboard"
                 className="px-6 py-3 rounded-full border border-[#E5E7EB] hover:bg-[#FCFBF8] text-[#1A241E] font-semibold text-xs sm:text-sm transition-colors inline-flex items-center gap-1.5"
               >
-                <Layers className="w-4 h-4 text-[#97A87A]" />
+                <MoodboardIcon className="w-4 h-4 text-[#97A87A]" />
                 <span>Coba Moodboard 2D</span>
               </Link>
             </div>
@@ -255,7 +255,7 @@ export function WishlistView({
                           title="Hapus dari wishlist"
                           aria-label={`Hapus ${product.name} dari wishlist`}
                         >
-                          <X className="w-4 h-4 text-[#4B5563] stroke-[2.5]" />
+                          <CloseIcon className="w-4 h-4 text-[#4B5563]" />
                         </button>
 
                         <Link
@@ -373,7 +373,7 @@ export function WishlistView({
                           title="Hapus"
                           aria-label={`Hapus ${product.name}`}
                         >
-                          <X className="w-4 h-4 text-[#4B5563] stroke-[2.5]" />
+                          <CloseIcon className="w-4 h-4 text-[#4B5563]" />
                         </button>
                       </div>
 
@@ -458,7 +458,7 @@ export function WishlistView({
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <h3 className="text-sm font-bold text-[#1A241E] flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#DB9558]" />
+                <SparkleBadgeIcon className="w-4 h-4 text-[#DB9558]" />
                 <span>Simpanan Furnitur Terproteksi &amp; Konsultasi Tata Ruang</span>
               </h3>
               <p className="text-xs text-[#6B7280] max-w-2xl leading-relaxed">
@@ -478,7 +478,7 @@ export function WishlistView({
                 href="/cart"
                 className="py-2 px-4 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-xs transition-colors flex items-center gap-1.5"
               >
-                <ShoppingBag className="w-3.5 h-3.5 text-[#DB9558]" />
+                <CartBagIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                 <span>Lihat Keranjang Belanja</span>
               </Link>
             </div>

@@ -1,7 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, ChevronDown, Mail, MapPin, Phone, X } from 'lucide-react';
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  CloseIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+} from '@/components/ui/RumaIcons';
 
 export type FooterModalType =
   | 'about'
@@ -49,7 +56,7 @@ export function FooterModalTrigger({
               aria-label="Tutup modal"
               className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#F3F4F6] hover:bg-[#E5E7EB] text-[#1A241E] flex items-center justify-center transition-colors cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <CloseIcon className="w-4 h-4" />
             </button>
 
             {modalType === 'about' && (
@@ -93,7 +100,7 @@ export function FooterModalTrigger({
                 </p>
                 <div className="space-y-3 pt-2">
                   <div className="p-4 rounded-2xl bg-[#FCFBF8] flex items-start gap-3 border border-[#F3F4F6]">
-                    <Phone className="w-5 h-5 text-[#DB9558] shrink-0 mt-0.5" />
+                    <PhoneIcon className="w-5 h-5 text-[#DB9558] shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-bold text-[#1A241E]">
                         Telepon / Call Center
@@ -107,7 +114,7 @@ export function FooterModalTrigger({
                     </div>
                   </div>
                   <div className="p-4 rounded-2xl bg-[#FCFBF8] flex items-start gap-3 border border-[#F3F4F6]">
-                    <Mail className="w-5 h-5 text-[#DB9558] shrink-0 mt-0.5" />
+                    <MailIcon className="w-5 h-5 text-[#DB9558] shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-bold text-[#1A241E]">
                         Email Dukungan Resmi
@@ -121,7 +128,7 @@ export function FooterModalTrigger({
                     </div>
                   </div>
                   <div className="p-4 rounded-2xl bg-[#FCFBF8] flex items-start gap-3 border border-[#F3F4F6]">
-                    <MapPin className="w-5 h-5 text-[#DB9558] shrink-0 mt-0.5" />
+                    <MapPinIcon className="w-5 h-5 text-[#DB9558] shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-bold text-[#1A241E]">
                         Alamat Showroom &amp; Kantor
@@ -303,7 +310,7 @@ export function FooterLocaleSelectors() {
           className="flex items-center gap-1.5 hover:text-white font-bold transition-colors cursor-pointer py-1"
         >
           <span>{selectedLanguage}</span>
-          <ChevronDown className="w-3.5 h-3.5 stroke-[2.5]" />
+          <ChevronDownIcon className="w-3.5 h-3.5" />
         </button>
 
         {isLangMenuOpen && (
@@ -324,7 +331,7 @@ export function FooterLocaleSelectors() {
               >
                 <span>{lang}</span>
                 {selectedLanguage === lang && (
-                  <Check className="w-3.5 h-3.5 text-[#DB9558]" />
+                  <CheckIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                 )}
               </button>
             ))}
@@ -346,7 +353,7 @@ export function FooterLocaleSelectors() {
           className="flex items-center gap-1.5 hover:text-white font-bold transition-colors cursor-pointer py-1"
         >
           <span>{selectedCurrency}</span>
-          <ChevronDown className="w-3.5 h-3.5 stroke-[2.5]" />
+          <ChevronDownIcon className="w-3.5 h-3.5" />
         </button>
 
         {isCurrencyMenuOpen && (
@@ -370,7 +377,7 @@ export function FooterLocaleSelectors() {
               >
                 <span>{curr.label}</span>
                 {selectedCurrency === curr.code && (
-                  <Check className="w-3.5 h-3.5 text-[#DB9558]" />
+                  <CheckIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                 )}
               </button>
             ))}

@@ -1,6 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { CreditCard, ShieldCheck, Truck } from 'lucide-react';
+import {
+  CreditCardIcon,
+  ShieldWarrantyIcon,
+  TruckDeliveryIcon,
+} from '@/components/ui/RumaIcons';
 
 export function CategoryBentoSection() {
   return (
@@ -11,7 +15,7 @@ export function CategoryBentoSection() {
           <div className="grid grid-cols-3 gap-2 md:gap-6">
             <div className="flex flex-col md:flex-row items-center text-center md:text-left gap-1.5 md:gap-4.5 p-2.5 md:p-5 rounded-xl md:rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6] hover:border-[#E5E7EB] transition-all group">
               <div className="w-7 h-7 md:w-13 md:h-13 rounded-lg md:rounded-xl bg-[#FFFBEB] border border-[#FEF3C7] shadow-xs flex items-center justify-center text-[#DB9558] shrink-0 transition-transform group-hover:scale-105">
-                <Truck className="w-3.5 h-3.5 md:w-6 md:h-6 text-[#DB9558]" />
+                <TruckDeliveryIcon className="w-3.5 h-3.5 md:w-6 md:h-6 text-[#DB9558]" />
               </div>
               <div className="space-y-0.5 min-w-0">
                 <h4 className="text-[11px] leading-tight sm:text-xs md:text-lg font-black text-[#1A241E] tracking-tight">
@@ -25,7 +29,7 @@ export function CategoryBentoSection() {
 
             <div className="flex flex-col md:flex-row items-center text-center md:text-left gap-1.5 md:gap-4.5 p-2.5 md:p-5 rounded-xl md:rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6] hover:border-[#E5E7EB] transition-all group">
               <div className="w-7 h-7 md:w-13 md:h-13 rounded-lg md:rounded-xl bg-[#ECFDF5] border border-[#D1FAE5] shadow-xs flex items-center justify-center text-[#97A87A] shrink-0 transition-transform group-hover:scale-105">
-                <CreditCard className="w-3.5 h-3.5 md:w-6 md:h-6 text-[#97A87A]" />
+                <CreditCardIcon className="w-3.5 h-3.5 md:w-6 md:h-6 text-[#97A87A]" />
               </div>
               <div className="space-y-0.5 min-w-0">
                 <h4 className="text-[11px] leading-tight sm:text-xs md:text-lg font-black text-[#1A241E] tracking-tight">
@@ -39,7 +43,7 @@ export function CategoryBentoSection() {
 
             <div className="flex flex-col md:flex-row items-center text-center md:text-left gap-1.5 md:gap-4.5 p-2.5 md:p-5 rounded-xl md:rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6] hover:border-[#E5E7EB] transition-all group">
               <div className="w-7 h-7 md:w-13 md:h-13 rounded-lg md:rounded-xl bg-[#FFFBEB] border border-[#FEF3C7] shadow-xs flex items-center justify-center text-[#DB9558] shrink-0 transition-transform group-hover:scale-105">
-                <ShieldCheck className="w-3.5 h-3.5 md:w-6 md:h-6 text-[#DB9558]" />
+                <ShieldWarrantyIcon className="w-3.5 h-3.5 md:w-6 md:h-6 text-[#DB9558]" />
               </div>
               <div className="space-y-0.5 min-w-0">
                 <h4 className="text-[11px] leading-tight sm:text-xs md:text-lg font-black text-[#1A241E] tracking-tight">

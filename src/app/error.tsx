@@ -2,7 +2,11 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, Home, RotateCcw } from 'lucide-react';
+import {
+  AlertTriangleIcon,
+  HomeIcon,
+  RotateCcwIcon,
+} from '@/components/ui/RumaIcons';
 
 export default function GlobalSegmentError({
   error,
@@ -42,7 +46,7 @@ export default function GlobalSegmentError({
       <main className="flex-1 flex items-center justify-center px-4 py-16">
         <div className="max-w-lg w-full bg-white rounded-3xl border border-[#F3F4F6] shadow-xs p-8 sm:p-10 text-center space-y-6">
           <div className="w-16 h-16 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-center mx-auto text-[#DB9558]">
-            <AlertTriangle className="w-8 h-8" />
+            <AlertTriangleIcon className="w-8 h-8" />
           </div>
 
           <div className="space-y-2.5">
@@ -69,14 +73,14 @@ export default function GlobalSegmentError({
               onClick={() => retry()}
               className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4 text-[#DB9558]" />
+              <RotateCcwIcon className="w-4 h-4 text-[#DB9558]" />
               <span>Coba Muat Ulang</span>
             </button>
             <Link
               href="/"
               className="w-full sm:w-auto px-6 py-3 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FCFBF8] text-[#1A241E] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
             >
-              <Home className="w-4 h-4 text-[#97A87A]" />
+              <HomeIcon className="w-4 h-4 text-[#97A87A]" />
               <span>Kembali ke Beranda</span>
             </Link>
           </div>

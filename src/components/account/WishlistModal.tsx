@@ -2,14 +2,14 @@
 
 import Link from 'next/link';
 import {
-  ArrowRight,
-  Heart,
-  Loader2,
-  LogIn,
-  ShoppingBag,
-  Trash2,
-  X,
-} from 'lucide-react';
+  ArrowRightIcon,
+  CartBagIcon,
+  CloseIcon,
+  HeartIcon,
+  LogInIcon,
+  SpinnerIcon,
+  TrashDeleteIcon,
+} from '@/components/ui/RumaIcons';
 import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDimensions, formatRupiah } from '@/lib/formatters';
@@ -52,7 +52,7 @@ export function WishlistModal({
         <div className="p-4 sm:p-5 border-b border-[#F3F4F6] flex items-center justify-between bg-[#FCFBF8]">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-[#FFFBEB] text-[#DB9558] flex items-center justify-center">
-              <Heart className="w-4 h-4 fill-current" />
+              <HeartIcon filled className="w-4 h-4" />
             </div>
             <div>
               <h2 className="text-base font-bold text-[#1A241E]">
@@ -72,7 +72,7 @@ export function WishlistModal({
             aria-label="Tutup modal wishlist"
             className="p-1.5 rounded-lg text-[#6B7280] hover:bg-[#F3F4F6] transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <CloseIcon className="w-5 h-5" />
           </button>
         </div>
 
@@ -80,7 +80,7 @@ export function WishlistModal({
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">
           {!isAuthenticated ? (
             <div className="text-center py-10 space-y-3">
-              <Heart className="w-12 h-12 text-[#D1D5DB] mx-auto stroke-1" />
+              <HeartIcon className="w-12 h-12 text-[#D1D5DB] mx-auto" />
               <div className="text-sm font-bold text-[#1A241E]">
                 Simpan Furnitur Favorit ke Akun Anda
               </div>
@@ -94,7 +94,7 @@ export function WishlistModal({
                   onClick={onClose}
                   className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#1A241E] text-white text-xs font-bold hover:bg-[#1A241E]/90 transition-colors"
                 >
-                  <LogIn className="w-3.5 h-3.5" />
+                  <LogInIcon className="w-3.5 h-3.5" />
                   <span>Masuk Akun</span>
                 </Link>
                 <Link
@@ -108,12 +108,12 @@ export function WishlistModal({
             </div>
           ) : isLoading ? (
             <div className="py-12 flex flex-col items-center justify-center gap-2 text-xs text-[#6B7280]">
-              <Loader2 className="w-6 h-6 animate-spin text-[#DB9558]" />
+              <SpinnerIcon className="w-6 h-6 animate-spin text-[#DB9558]" />
               <span>Memuat wishlist tersimpan...</span>
             </div>
           ) : items.length === 0 ? (
             <div className="text-center py-12 space-y-3">
-              <Heart className="w-12 h-12 text-[#D1D5DB] mx-auto stroke-1" />
+              <HeartIcon className="w-12 h-12 text-[#D1D5DB] mx-auto" />
               <div className="text-sm font-bold text-[#1A241E]">
                 Belum ada produk di Wishlist
               </div>
@@ -193,7 +193,7 @@ export function WishlistModal({
                         }}
                         className="px-3 py-1.5 rounded-lg bg-[#1A241E] text-white text-xs font-semibold hover:bg-[#1A241E]/90 flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                       >
-                        <ShoppingBag className="w-3 h-3 text-[#DB9558]" />
+                        <CartBagIcon className="w-3 h-3 text-[#DB9558]" />
                         <span className="hidden sm:inline">
                           {variant.stock <= 0 ? 'Habis' : 'Beli'}
                         </span>
@@ -206,7 +206,7 @@ export function WishlistModal({
                         title="Hapus dari wishlist"
                         aria-label={`Hapus ${product.name} dari wishlist`}
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <TrashDeleteIcon className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
@@ -224,7 +224,7 @@ export function WishlistModal({
             className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A241E] hover:underline"
           >
             <span>Lihat Halaman Wishlist Penuh</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#DB9558]" />
+            <ArrowRightIcon className="w-3.5 h-3.5 text-[#DB9558]" />
           </Link>
 
           <button

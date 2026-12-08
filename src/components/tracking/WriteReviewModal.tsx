@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import {
-  AlertCircle,
-  Camera,
-  Loader2,
-  ShieldCheck,
-  Star,
-  Trash2,
-  X,
-} from 'lucide-react';
+  AlertInfoIcon,
+  CameraARIcon,
+  CloseIcon,
+  ShieldWarrantyIcon,
+  SpinnerIcon,
+  StarRatingIcon,
+  TrashDeleteIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { ROOM_SIZE_PRESETS } from '@/lib/validators/review';
 import type { AuthenticatedOrderItemDetailDTO } from '@/types/tracking';
@@ -183,7 +183,7 @@ export function WriteReviewModal({
         <div className="bg-[#1A241E] text-white p-5 sm:px-7 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-[#DB9558] text-[#1A241E] flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5" />
+              <ShieldWarrantyIcon className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <h3 className="font-bold text-base sm:text-lg leading-tight truncate">
@@ -201,7 +201,7 @@ export function WriteReviewModal({
             aria-label="Tutup modal ulasan"
             className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" />
+            <CloseIcon className="w-4 h-4" />
           </button>
         </div>
 
@@ -237,7 +237,7 @@ export function WriteReviewModal({
               role="alert"
               className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2"
             >
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <AlertInfoIcon className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}
@@ -263,11 +263,10 @@ export function WriteReviewModal({
                       aria-label={`Beri ${starValue} bintang`}
                       className="p-1 rounded-lg hover:scale-110 transition-transform cursor-pointer"
                     >
-                      <Star
+                      <StarRatingIcon
+                        filled={active}
                         className={`w-7 h-7 transition-colors ${
-                          active
-                            ? 'fill-[#F59E0B] text-[#F59E0B]'
-                            : 'text-[#D1D5DB]'
+                          active ? 'text-[#F59E0B]' : 'text-[#D1D5DB]'
                         }`}
                       />
                     </button>
@@ -384,7 +383,7 @@ export function WriteReviewModal({
                     aria-label="Hapus foto ulasan"
                     className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-rose-600 transition-colors cursor-pointer"
                   >
-                    <Trash2 className="w-3 h-3" />
+                    <TrashDeleteIcon className="w-3 h-3" />
                   </button>
                 </div>
               ))}
@@ -395,7 +394,7 @@ export function WriteReviewModal({
                   onClick={() => fileInputRef.current?.click()}
                   className="w-20 h-20 rounded-2xl border-2 border-dashed border-[#D1D5DB] hover:border-[#DB9558] bg-[#FCFBF8] hover:bg-white text-[#6B7280] hover:text-[#1A241E] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer"
                 >
-                  <Camera className="w-5 h-5" />
+                  <CameraARIcon className="w-5 h-5" />
                   <span className="text-[10px] font-semibold">Tambah</span>
                 </button>
               )}
@@ -427,7 +426,7 @@ export function WriteReviewModal({
               disabled={!isCommentValid || isSubmitting}
               className="px-6 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+              {isSubmitting && <SpinnerIcon className="w-4 h-4 animate-spin" />}
               <span>{isSubmitting ? 'Mengirim...' : 'Kirim Ulasan'}</span>
             </button>
           </div>

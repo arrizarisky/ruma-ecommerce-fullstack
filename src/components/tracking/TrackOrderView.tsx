@@ -3,12 +3,12 @@
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import {
-  AlertCircle,
-  ArrowLeft,
-  Lock,
-  Package,
-  Search,
-} from 'lucide-react';
+  AlertInfoIcon,
+  ArrowLeftIcon,
+  LockPrivacyIcon,
+  PackageBoxIcon,
+  SearchIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate } from '@/lib/formatters';
 import type { PublicTrackedOrderDTO } from '@/types/tracking';
@@ -115,7 +115,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
                 your receipt and in your RUMA account order history.
               </p>
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] text-xs text-[#047857] font-semibold">
-                <Lock className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
+                <LockPrivacyIcon className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
                 <span>
                   Demi keamanan dan privasi Anda, rincian alamat pengiriman
                   hanya ditampilkan saat Anda masuk ke akun.
@@ -174,7 +174,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
                   role="alert"
                   className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm flex items-start gap-3"
                 >
-                  <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                  <AlertInfoIcon className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
                   <p className="font-semibold">{errorMessage}</p>
                 </div>
               )}
@@ -186,7 +186,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
                   disabled={isLoading}
                   className="py-3.5 px-9 sm:px-11 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white font-semibold text-sm sm:text-base transition-all shadow-xs hover:shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-2"
                 >
-                  <Search className="w-4 h-4" />
+                  <SearchIcon className="w-4 h-4" />
                   <span>{isLoading ? 'Memeriksa...' : 'Track Order'}</span>
                 </button>
 
@@ -234,7 +234,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
                   onClick={handleReset}
                   className="px-4 py-2 rounded-full border border-[#E5E7EB] hover:border-[#1A241E] bg-white text-[#4B5563] text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <ArrowLeftIcon className="w-3.5 h-3.5" />
                   <span>Lacak ID Lain</span>
                 </button>
 
@@ -301,7 +301,7 @@ export function TrackOrderView({ initialOrderCode = '' }: TrackOrderViewProps) {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-[#9CA3AF]">
-                          <Package className="w-5 h-5" />
+                          <PackageBoxIcon className="w-5 h-5" />
                         </div>
                       )}
                     </div>

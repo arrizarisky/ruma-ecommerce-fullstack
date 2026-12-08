@@ -3,16 +3,16 @@
 import { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import {
-  AlertCircle,
-  Check,
-  Image as ImageIcon,
-  Loader2,
-  Package,
-  RefreshCw,
-  Search,
-  Upload,
-  X,
-} from 'lucide-react';
+  AlertInfoIcon,
+  CheckIcon,
+  CloseIcon,
+  ImageIcon,
+  PackageBoxIcon,
+  RefreshIcon,
+  SearchIcon,
+  SpinnerIcon,
+  UploadIcon,
+} from '@/components/ui/RumaIcons';
 import { formatRupiah } from '@/lib/formatters';
 import { isNextConfiguredImageSrc } from '@/lib/image-src';
 import { BLOG_CATEGORY_SUGGESTIONS } from '@/lib/validators/admin-blog';
@@ -285,7 +285,7 @@ export function BlogFormModal({
             aria-label="Tutup modal artikel blog"
             className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" />
+            <CloseIcon className="w-4 h-4" />
           </button>
         </div>
 
@@ -298,7 +298,7 @@ export function BlogFormModal({
               role="alert"
               className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2"
             >
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <AlertInfoIcon className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}
@@ -342,7 +342,7 @@ export function BlogFormModal({
                     }}
                     className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#DB9558] hover:text-[#1A241E] cursor-pointer"
                   >
-                    <RefreshCw className="w-3 h-3" />
+                    <RefreshIcon className="w-3 h-3" />
                     <span>Auto dari Judul</span>
                   </button>
                 </div>
@@ -496,9 +496,9 @@ export function BlogFormModal({
                     className="px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#FCF9EA] text-xs font-bold text-[#1A241E] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
                   >
                     {isUploadingImage ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#DB9558]" />
+                      <SpinnerIcon className="w-3.5 h-3.5 animate-spin text-[#DB9558]" />
                     ) : (
-                      <Upload className="w-3.5 h-3.5 text-[#DB9558]" />
+                      <UploadIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                     )}
                     <span>
                       {isUploadingImage ? 'Mengunggah...' : 'Unggah Sampul'}
@@ -582,7 +582,7 @@ export function BlogFormModal({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h3 className="font-bold text-[#1A241E] text-xs sm:text-sm flex items-center gap-1.5">
-                  <Package className="w-4 h-4 text-[#DB9558]" />
+                  <PackageBoxIcon className="w-4 h-4 text-[#DB9558]" />
                   <span>
                     Produk Terkait ({relatedProductIds.length}/12 dipilih)
                   </span>
@@ -594,7 +594,7 @@ export function BlogFormModal({
               </div>
 
               <div className="relative w-full sm:w-64">
-                <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <SearchIcon className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={productSearch}
@@ -639,7 +639,7 @@ export function BlogFormModal({
                             : 'bg-white border-[#D1D5DB]'
                         }`}
                       >
-                        {isChecked && <Check className="w-3 h-3" />}
+                        {isChecked && <CheckIcon className="w-3 h-3" />}
                       </span>
                       <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-[#F3F4F6] border border-[#E5E7EB] shrink-0">
                         <Image
@@ -713,7 +713,7 @@ export function BlogFormModal({
                 disabled={isSubmitting || isUploadingImage}
                 className="px-6 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-bold text-xs inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                {isSubmitting && <SpinnerIcon className="w-4 h-4 animate-spin" />}
                 <span>
                   {isSubmitting
                     ? 'Menyimpan...'

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRightIcon } from '@/components/ui/RumaIcons';
 
 export function FlashSaleSection() {
   const [timer, setTimer] = useState({
@@ -121,7 +121,7 @@ export function FlashSaleSection() {
               className="mt-4 sm:mt-6 md:mt-10 inline-flex items-center justify-center gap-2 md:gap-2.5 px-5 py-2.5 sm:px-7 sm:py-3 md:px-10 md:py-4 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-bold text-xs sm:text-sm md:text-base transition-all duration-200 shadow-sm hover:shadow-md hover:scale-105 group"
             >
               <span>Shop Now</span>
-              <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
+              <ArrowRightIcon className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
 

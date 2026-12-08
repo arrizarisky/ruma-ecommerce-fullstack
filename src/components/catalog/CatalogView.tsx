@@ -3,15 +3,15 @@
 import { useCallback, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  RotateCcw,
-  Ruler,
-  SlidersHorizontal,
-  X,
-} from 'lucide-react';
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  FilterSlidersIcon,
+  RotateCcwIcon,
+  RulerDimensionIcon,
+} from '@/components/ui/RumaIcons';
 import { ProductGridSkeleton } from '@/components/layout/Skeleton';
 import { ARViewerDynamic } from '@/components/product/ARViewerDynamic';
 import { ProductDetailModal } from '@/components/product/ProductDetailModal';
@@ -524,7 +524,7 @@ export function CatalogView({
                 />
                 <span className="flex-1">{color.name}</span>
                 {isSelected && (
-                  <Check className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
+                  <CheckIcon className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
                 )}
               </button>
             );
@@ -603,10 +603,10 @@ export function CatalogView({
           className="w-full flex items-center justify-between py-2 text-left text-xs sm:text-sm font-bold text-[#1A241E] hover:text-[#DB9558] transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2">
-            <Ruler className="w-4 h-4 text-[#97A87A]" />
+            <RulerDimensionIcon className="w-4 h-4 text-[#97A87A]" />
             <span>Cek Dimensi Ruang</span>
           </div>
-          <ChevronDown
+          <ChevronDownIcon
             className={`w-4 h-4 text-[#6B7280] transition-transform duration-200 ${
               isDimensionOpen ? 'rotate-180' : ''
             }`}
@@ -769,7 +769,7 @@ export function CatalogView({
                   onClick={() => setIsMobileFilterOpen(true)}
                   className="lg:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#E5E7EB] text-xs font-bold text-[#1A241E] hover:bg-[#FCFBF8] transition-colors cursor-pointer"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#97A87A]" />
+                  <FilterSlidersIcon className="w-3.5 h-3.5 text-[#97A87A]" />
                   <span>Filter</span>
                   {activeFilters.length > 0 && (
                     <span className="w-4 h-4 rounded-full bg-[#DB9558] text-white text-[10px] flex items-center justify-center font-bold">
@@ -831,7 +831,7 @@ export function CatalogView({
                       <option value="discount">Diskon Terbesar</option>
                       <option value="newest">Terbaru</option>
                     </select>
-                    <ChevronDown className="w-3.5 h-3.5 text-[#6B7280] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <ChevronDownIcon className="w-3.5 h-3.5 text-[#6B7280] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
               </div>
@@ -851,7 +851,7 @@ export function CatalogView({
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCF9EA] border border-[#FDE68A] text-[#1A241E] text-xs font-semibold shadow-2xs hover:bg-[#FEF3C7] transition-colors cursor-pointer"
                   >
                     <span>{af.label}</span>
-                    <X className="w-3 h-3 stroke-2 text-[#DB9558]" />
+                    <CloseIcon className="w-3 h-3 text-[#DB9558]" />
                   </button>
                 ))}
 
@@ -873,7 +873,7 @@ export function CatalogView({
             ) : products.length === 0 ? (
               <div className="bg-[#FCFBF8] rounded-3xl p-12 sm:p-16 text-center border border-[#F3F4F6] space-y-4 max-w-md mx-auto my-8">
                 <div className="w-12 h-12 rounded-full bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center mx-auto text-[#DB9558]">
-                  <RotateCcw className="w-6 h-6" />
+                  <RotateCcwIcon className="w-6 h-6" />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-[#1A241E]">
                   Tidak Ada Produk yang Cocok
@@ -927,7 +927,7 @@ export function CatalogView({
                   }`}
                   aria-label="Previous Page"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeftIcon className="w-4 h-4" />
                 </button>
 
                 {Array.from({ length: totalPages }).map((_, idx) => {
@@ -970,7 +970,7 @@ export function CatalogView({
                   }`}
                   aria-label="Next Page"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRightIcon className="w-4 h-4" />
                 </button>
               </div>
             )}
@@ -997,7 +997,7 @@ export function CatalogView({
                   aria-label="Tutup Filter Mobile"
                   className="p-1 rounded-lg text-[#6B7280] hover:text-[#1A241E] hover:bg-[#F3F4F6] cursor-pointer"
                 >
-                  <X className="w-5 h-5" />
+                  <CloseIcon className="w-5 h-5" />
                 </button>
               </div>
               {renderFilterSidebar()}

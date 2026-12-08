@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { Check, Mail } from 'lucide-react';
+import { CheckIcon, MailIcon } from '@/components/ui/RumaIcons';
 
 export function NewsletterSection() {
   const [email, setEmail] = useState('');
@@ -99,7 +99,7 @@ export function NewsletterSection() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 md:gap-4 w-full">
               <div className="relative flex items-center bg-[#F9FAFB] rounded-full border border-[#E5E7EB] hover:border-[#D1D5DB] focus-within:border-[#1A241E] focus-within:ring-1 focus-within:ring-[#1A241E] shadow-xs p-1 pl-1.5 md:p-1.5 md:pl-2 w-full sm:w-[420px] transition-all">
                 <div className="w-8 h-8 md:w-11 md:h-11 rounded-full bg-[#1A241E] flex items-center justify-center text-white shrink-0 shadow-xs">
-                  <Mail className="w-4 h-4 md:w-5 md:h-5 text-white" />
+                  <MailIcon className="w-4 h-4 md:w-5 md:h-5 text-white" />
                 </div>
                 <input
                   type="email"
@@ -131,7 +131,7 @@ export function NewsletterSection() {
         ) : (
           <div className="mt-8 sm:mt-10 p-6 sm:p-7 rounded-3xl bg-[#FCFBF8] border border-[#F3F4F6] shadow-sm max-w-lg mx-auto animate-in fade-in duration-300">
             <div className="w-12 h-12 rounded-full bg-[#ECFDF5] text-[#97A87A] flex items-center justify-center mx-auto mb-3">
-              <Check className="w-6 h-6 stroke-[2.5]" />
+              <CheckIcon className="w-6 h-6" />
             </div>
 
             <h3 className="text-lg font-black text-[#1A241E]">

@@ -3,16 +3,16 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Heart,
-  Maximize2,
-  Ruler,
-  ShoppingBag,
-  Sparkles,
-  Star,
-} from 'lucide-react';
+  ArrowRightIcon,
+  CartBagIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  HeartIcon,
+  MaximizeIcon,
+  RulerDimensionIcon,
+  SparkleBadgeIcon,
+  StarRatingIcon,
+} from '@/components/ui/RumaIcons';
 import { useWishlist } from '@/components/account/WishlistContext';
 import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
@@ -83,7 +83,7 @@ export function SmartRecommendationsSection({
             className="inline-flex items-center gap-1.5 md:gap-2 px-3.5 py-2 md:px-5 md:py-2.5 rounded-full bg-white hover:bg-[#FCFBF8] border border-[#E5E7EB] text-xs md:text-sm font-bold text-[#1A241E] shadow-xs transition-all"
           >
             <span>Jelajahi Semua Furnitur</span>
-            <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#DB9558]" />
+            <ArrowRightIcon className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#DB9558]" />
           </Link>
         </div>
       </div>
@@ -121,7 +121,7 @@ export function SmartRecommendationsSection({
 
       {currentItems.length === 0 ? (
         <div className="bg-[#FCFBF8] rounded-3xl p-8 md:p-12 text-center border border-[#F3F4F6] space-y-4 max-w-md mx-auto my-8">
-          <Sparkles className="w-10 h-10 text-[#DB9558] mx-auto" />
+          <SparkleBadgeIcon className="w-10 h-10 text-[#DB9558] mx-auto" />
           <h3 className="text-base font-bold text-[#1A241E]">
             Belum Ada Rekomendasi di Tab Ini
           </h3>
@@ -152,7 +152,7 @@ export function SmartRecommendationsSection({
                 <div className="relative aspect-square md:aspect-[4/3] rounded-xl md:rounded-2xl overflow-hidden bg-white flex items-center justify-center p-1.5 md:p-3 mb-2 md:mb-3.5 shadow-xs">
                   <div className="absolute top-2 left-2 md:top-2.5 md:left-2.5 z-10 flex flex-col gap-1 pointer-events-none">
                     <span className="px-2 py-0.5 md:px-2.5 md:py-1 rounded-full bg-[#1A241E] text-white text-[10px] md:text-[11px] font-bold tracking-tight shadow-xs flex items-center gap-1 whitespace-nowrap">
-                      <Sparkles className="w-2.5 h-2.5 md:w-3 md:h-3 text-[#DB9558] fill-[#DB9558]" />
+                      <SparkleBadgeIcon className="w-2.5 h-2.5 md:w-3 md:h-3 text-[#DB9558]" />
                       <span>{matchPercent}% Cocok</span>
                     </span>
                   </div>
@@ -170,7 +170,7 @@ export function SmartRecommendationsSection({
                       title={wishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
                       aria-label={wishlisted ? `Hapus ${product.name}` : `Simpan ${product.name}`}
                     >
-                      <Heart className={`w-3.5 h-3.5 ${wishlisted ? 'fill-red-500 text-red-500' : ''}`} />
+                      <HeartIcon filled={wishlisted} className={`w-3.5 h-3.5 ${wishlisted ? 'text-red-500' : ''}`} />
                     </button>
 
                     <Link
@@ -179,7 +179,7 @@ export function SmartRecommendationsSection({
                       title="Lihat Detail Produk"
                       aria-label={`Detail ${product.name}`}
                     >
-                      <Maximize2 className="w-3.5 h-3.5" />
+                      <MaximizeIcon className="w-3.5 h-3.5" />
                     </Link>
 
                     <button
@@ -200,7 +200,7 @@ export function SmartRecommendationsSection({
                       title="Tambah ke Keranjang"
                       aria-label={`Tambah ${product.name} ke keranjang`}
                     >
-                      <ShoppingBag className="w-3.5 h-3.5" />
+                      <CartBagIcon className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
@@ -219,7 +219,7 @@ export function SmartRecommendationsSection({
                 {/* Reason Banner */}
                 <div className="mb-2 md:mb-3 px-2 py-1 md:px-2.5 md:py-1.5 rounded-lg md:rounded-xl bg-white/90 border border-[#F3F4F6] text-[10px] md:text-[11px] text-[#4B5563] flex items-start gap-1 md:gap-1.5 leading-snug">
                   <span className="text-[#DB9558] font-bold shrink-0">
-                    <Sparkles className="w-3 h-3 md:w-3.5 md:h-3.5 mt-0.5" />
+                    <SparkleBadgeIcon className="w-3 h-3 md:w-3.5 md:h-3.5 mt-0.5" />
                   </span>
                   <span className="line-clamp-2">{reason}</span>
                 </div>
@@ -235,7 +235,7 @@ export function SmartRecommendationsSection({
                       </span>
                     </span>
                     <div className="flex items-center gap-0.5 md:gap-1 text-[#1A241E] font-bold shrink-0">
-                      <Star className="w-3 h-3 md:w-3.5 md:h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                      <StarRatingIcon filled className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#F59E0B]" />
                       <span>
                         {product.rating !== null && product.reviewCount > 0
                           ? product.rating.toFixed(1)
@@ -251,7 +251,7 @@ export function SmartRecommendationsSection({
                   </Link>
 
                   <div className="inline-flex items-center gap-1 text-[10px] md:text-[11px] text-[#6B7280] font-mono">
-                    <Ruler className="w-2.5 h-2.5 md:w-3 md:h-3 text-[#97A87A] shrink-0" />
+                    <RulerDimensionIcon className="w-2.5 h-2.5 md:w-3 md:h-3 text-[#97A87A] shrink-0" />
                     <span>
                       {product.dimensions.length}×{product.dimensions.width}×
                       {product.dimensions.height} cm
@@ -278,7 +278,7 @@ export function SmartRecommendationsSection({
                     className="w-full py-1.5 md:py-2.5 rounded-full bg-white hover:bg-[#1A241E] text-[#1A241E] hover:text-white border border-[#E5E7EB] hover:border-[#1A241E] text-[11px] md:text-xs font-bold transition-all flex items-center justify-center gap-1 md:gap-1.5 shadow-xs"
                   >
                     <span>Lihat Spesifikasi</span>
-                    <ArrowRight className="w-3 h-3 md:w-3.5 md:h-3.5" />
+                    <ArrowRightIcon className="w-3 h-3 md:w-3.5 md:h-3.5" />
                   </Link>
                 </div>
               </div>
@@ -312,7 +312,7 @@ export function SmartRecommendationsSection({
               }`}
               aria-label="Halaman Sebelumnya"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeftIcon className="w-4 h-4" />
             </button>
 
             {Array.from({ length: totalPages }).map((_, index) => {
@@ -347,7 +347,7 @@ export function SmartRecommendationsSection({
               }`}
               aria-label="Halaman Selanjutnya"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRightIcon className="w-4 h-4" />
             </button>
           </div>
         </div>

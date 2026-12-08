@@ -2,7 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Heart, Maximize2, ShoppingBag, Star } from 'lucide-react';
+import {
+  ArrowRightIcon,
+  CartBagIcon,
+  HeartIcon,
+  MaximizeIcon,
+  StarRatingIcon,
+} from '@/components/ui/RumaIcons';
 import { useWishlist } from '@/components/account/WishlistContext';
 import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
@@ -82,14 +88,14 @@ export function DealsAndPromosSection({ products }: DealsAndPromosSectionProps) 
                         : 'bg-white text-[#1A241E] hover:text-red-500 border-[#F3F4F6]'
                     }`}
                   >
-                    <Heart className={`w-3.5 h-3.5 md:w-4 md:h-4 ${wishlisted ? 'fill-red-500 text-red-500' : ''}`} />
+                    <HeartIcon filled={wishlisted} className={`w-3.5 h-3.5 md:w-4 md:h-4 ${wishlisted ? 'text-red-500' : ''}`} />
                   </button>
                   <Link
                     href={detailHref}
                     title="Lihat Detail"
                     className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-[#1A241E] hover:text-[#DB9558] transition-transform hover:scale-110 border border-[#F3F4F6]"
                   >
-                    <Maximize2 className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                    <MaximizeIcon className="w-3.5 h-3.5 md:w-4 md:h-4" />
                   </Link>
                   <button
                     type="button"
@@ -108,7 +114,7 @@ export function DealsAndPromosSection({ products }: DealsAndPromosSectionProps) 
                     }
                     className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-[#1A241E] hover:text-[#DB9558] transition-transform hover:scale-110 cursor-pointer border border-[#F3F4F6] disabled:opacity-45 disabled:cursor-not-allowed"
                   >
-                    <ShoppingBag className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                    <CartBagIcon className="w-3.5 h-3.5 md:w-4 md:h-4" />
                   </button>
                 </div>
 
@@ -148,7 +154,7 @@ export function DealsAndPromosSection({ products }: DealsAndPromosSectionProps) 
                   </div>
 
                   <div className="flex items-center gap-1 md:gap-1.5 mt-1 md:mt-2">
-                    <Star className="w-3.5 h-3.5 md:w-4 md:h-4 fill-[#F59E0B] text-[#F59E0B]" />
+                    <StarRatingIcon filled className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#F59E0B]" />
                     <span className="text-[11px] md:text-sm font-black text-[#1A241E]">
                       {product.rating !== null && product.reviewCount > 0
                         ? product.rating.toFixed(1)
@@ -167,7 +173,7 @@ export function DealsAndPromosSection({ products }: DealsAndPromosSectionProps) 
                     className="inline-flex items-center gap-1.5 text-xs md:text-sm font-bold text-[#1A241E] hover:text-[#DB9558] group-hover:underline"
                   >
                     <span>Shop Now</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRightIcon className="w-3.5 h-3.5 text-[#DB9558] group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
               </div>
@@ -196,7 +202,7 @@ export function DealsAndPromosSection({ products }: DealsAndPromosSectionProps) 
                 className="inline-flex items-center gap-1.5 md:gap-2 px-4 py-2 md:px-7 md:py-3 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-bold text-xs md:text-sm transition-all shadow-xs hover:shadow-md group/btn"
               >
                 <span>Shop Now</span>
-                <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#DB9558] group-hover/btn:translate-x-1 transition-transform" />
+                <ArrowRightIcon className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#DB9558] group-hover/btn:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>
@@ -230,7 +236,7 @@ export function DealsAndPromosSection({ products }: DealsAndPromosSectionProps) 
                 className="inline-flex items-center gap-1.5 md:gap-2 px-4 py-2 md:px-7 md:py-3 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-bold text-xs md:text-sm transition-all shadow-xs hover:shadow-md group/btn"
               >
                 <span>Shop Now</span>
-                <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#97A87A] group-hover/btn:translate-x-1 transition-transform" />
+                <ArrowRightIcon className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#97A87A] group-hover/btn:translate-x-1 transition-transform" />
               </Link>
             </div>
           </div>

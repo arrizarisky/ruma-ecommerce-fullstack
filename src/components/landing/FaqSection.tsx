@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Minus, Plus } from 'lucide-react';
+import { ArrowRightIcon, MinusIcon, PlusIcon } from '@/components/ui/RumaIcons';
 
 const FAQ_ITEMS = [
   {
@@ -109,9 +109,9 @@ export function FaqSection() {
                     }`}
                   >
                     {isOpen ? (
-                      <Minus className="w-4 h-4 md:w-5 md:h-5 stroke-[2.5]" />
+                      <MinusIcon className="w-4 h-4 md:w-5 md:h-5" />
                     ) : (
-                      <Plus className="w-4 h-4 md:w-5 md:h-5 stroke-[2.5]" />
+                      <PlusIcon className="w-4 h-4 md:w-5 md:h-5" />
                     )}
                   </div>
                 </button>
@@ -129,7 +129,7 @@ export function FaqSection() {
                           className="px-4 py-2 md:px-5 md:py-2.5 rounded-full bg-white text-[#1A241E] hover:bg-[#FCF9EA] text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs"
                         >
                           <span>{faq.actionLabel}</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-[#DB9558]" />
+                          <ArrowRightIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                         </Link>
                       </div>
                     )}

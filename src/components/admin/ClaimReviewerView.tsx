@@ -4,16 +4,16 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  AlertCircle,
-  Check,
-  Clock,
-  ExternalLink,
-  Loader2,
-  Play,
-  RefreshCw,
-  Search,
-  ShieldAlert,
-} from 'lucide-react';
+  AlertInfoIcon,
+  CheckIcon,
+  ClockTimerIcon,
+  ExternalLinkIcon,
+  PlayIcon,
+  RefreshIcon,
+  SearchIcon,
+  ShieldAlertIcon,
+  SpinnerIcon,
+} from '@/components/ui/RumaIcons';
 import {
   CLAIM_STATUS_OPTIONS,
   getClaimStatusMeta,
@@ -207,9 +207,9 @@ export function ClaimReviewerView({ initialClaims }: ClaimReviewerViewProps) {
           }`}
         >
           {toast.variant === 'error' ? (
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <AlertInfoIcon className="w-4 h-4 text-rose-600 shrink-0" />
           ) : (
-            <Check className="w-4 h-4 text-[#047857] shrink-0" />
+            <CheckIcon className="w-4 h-4 text-[#047857] shrink-0" />
           )}
           <span>{toast.message}</span>
         </div>
@@ -276,7 +276,7 @@ export function ClaimReviewerView({ initialClaims }: ClaimReviewerViewProps) {
         </div>
 
         <div className="relative w-full lg:w-72">
-          <Search className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <SearchIcon className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={searchQuery}
@@ -290,7 +290,7 @@ export function ClaimReviewerView({ initialClaims }: ClaimReviewerViewProps) {
       {/* Claims List */}
       {filteredClaims.length === 0 ? (
         <div className="py-16 px-6 text-center rounded-3xl border border-dashed border-[#E5E7EB] bg-white space-y-2">
-          <ShieldAlert className="w-10 h-10 text-[#D1D5DB] mx-auto" />
+          <ShieldAlertIcon className="w-10 h-10 text-[#D1D5DB] mx-auto" />
           <p className="text-sm font-bold text-[#1A241E]">
             Tidak ada klaim garansi yang cocok
           </p>
@@ -345,7 +345,7 @@ export function ClaimReviewerView({ initialClaims }: ClaimReviewerViewProps) {
                     className="px-3.5 py-1.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FAFAF7] text-xs font-semibold text-[#1A241E] inline-flex items-center gap-1.5 self-start lg:self-auto"
                   >
                     <span>Lihat Detail Order</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLinkIcon className="w-3.5 h-3.5" />
                   </Link>
                 </div>
 
@@ -401,9 +401,9 @@ export function ClaimReviewerView({ initialClaims }: ClaimReviewerViewProps) {
                             className="px-4 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                           >
                             {isLoadingVideo ? (
-                              <Loader2 className="w-4 h-4 animate-spin" />
+                              <SpinnerIcon className="w-4 h-4 animate-spin" />
                             ) : (
-                              <Play className="w-4 h-4 text-[#DB9558]" />
+                              <PlayIcon className="w-4 h-4 text-[#DB9558]" />
                             )}
                             <span>
                               {isLoadingVideo
@@ -415,7 +415,7 @@ export function ClaimReviewerView({ initialClaims }: ClaimReviewerViewProps) {
                           <div className="rounded-2xl border border-[#E5E7EB] bg-[#FCFBF8] p-3.5 space-y-2.5">
                             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4B5563]">
                               <span className="inline-flex items-center gap-1.5 font-semibold text-[#047857]">
-                                <Clock className="w-3.5 h-3.5 text-[#97A87A]" />
+                                <ClockTimerIcon className="w-3.5 h-3.5 text-[#97A87A]" />
                                 <span>
                                   Signed URL privat aktif ({videoState.expiresIn}{' '}
                                   detik)
@@ -429,7 +429,7 @@ export function ClaimReviewerView({ initialClaims }: ClaimReviewerViewProps) {
                                 disabled={isLoadingVideo}
                                 className="inline-flex items-center gap-1 font-semibold text-[#4B5563] hover:text-[#1A241E] cursor-pointer"
                               >
-                                <RefreshCw
+                                <RefreshIcon
                                   className={`w-3 h-3 ${
                                     isLoadingVideo ? 'animate-spin' : ''
                                   }`}
@@ -521,7 +521,7 @@ export function ClaimReviewerView({ initialClaims }: ClaimReviewerViewProps) {
                       onClick={() => void handleSaveDecision(claim)}
                       className="w-full py-2.5 px-5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                     >
-                      {isSaving && <Loader2 className="w-4 h-4 animate-spin" />}
+                      {isSaving && <SpinnerIcon className="w-4 h-4 animate-spin" />}
                       <span>
                         {isSaving ? 'Menyimpan...' : 'Simpan Keputusan Klaim'}
                       </span>

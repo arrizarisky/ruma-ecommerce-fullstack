@@ -1,7 +1,11 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ArrowLeft, PackageCheck, User } from 'lucide-react';
+import {
+  ArrowLeftIcon,
+  PackageCheckIcon,
+  UserProfileIcon,
+} from '@/components/ui/RumaIcons';
 import { AdminNavLinks } from '@/components/admin/AdminNavLinks';
 import { createClient } from '@/lib/supabase/server';
 
@@ -54,7 +58,7 @@ export default async function AdminLayout({
 
           <div className="flex items-center gap-2 shrink-0">
             <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FCFBF8] border border-[#E5E7EB] text-xs whitespace-nowrap shrink-0">
-              <PackageCheck className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
+              <PackageCheckIcon className="w-3.5 h-3.5 text-[#97A87A] shrink-0" />
               <span className="font-semibold text-[#1A241E] max-w-[160px] truncate">
                 {adminName}
               </span>
@@ -64,7 +68,7 @@ export default async function AdminLayout({
               href="/account"
               className="px-3 py-1.5 rounded-full border border-[#E5E7EB] hover:bg-[#FCFBF8] text-[#4B5563] hover:text-[#1A241E] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
             >
-              <User className="w-3.5 h-3.5 shrink-0" />
+              <UserProfileIcon className="w-3.5 h-3.5 shrink-0" />
               <span>Akun</span>
             </Link>
 
@@ -72,7 +76,7 @@ export default async function AdminLayout({
               href="/"
               className="px-3.5 py-1.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
+              <ArrowLeftIcon className="w-3.5 h-3.5 text-[#DB9558] shrink-0" />
               <span>Ke Toko</span>
             </Link>
           </div>

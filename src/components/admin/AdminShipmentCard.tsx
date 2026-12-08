@@ -2,14 +2,14 @@
 
 import { useState } from 'react';
 import {
-  AlertCircle,
-  Check,
-  ChevronDown,
-  ChevronRight,
-  Loader2,
-  MapPin,
-  PackageCheck,
-} from 'lucide-react';
+  AlertInfoIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  MapPinIcon,
+  PackageCheckIcon,
+  SpinnerIcon,
+} from '@/components/ui/RumaIcons';
 import {
   buildShipmentStageTemplate,
   NEXT_SHIPMENT_STATUS,
@@ -210,7 +210,7 @@ export function AdminShipmentCard({
                 className="px-3 py-1.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FAFAF7] text-[11px] font-semibold text-[#4B5563] inline-flex items-center gap-1 cursor-pointer"
               >
                 <span>Edit Lokasi/Catatan</span>
-                <ChevronDown
+                <ChevronDownIcon
                   className={`w-3 h-3 transition-transform ${
                     showCustomOverride ? 'rotate-180' : ''
                   }`}
@@ -224,9 +224,9 @@ export function AdminShipmentCard({
                 className="px-4 py-2 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
               >
                 {isAdvancing ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <SpinnerIcon className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <ChevronRight className="w-3.5 h-3.5 text-[#DB9558]" />
+                  <ChevronRightIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                 )}
                 <span>
                   {isAdvancing ? 'Memproses...' : nextStageMeta.actionLabel}
@@ -266,14 +266,14 @@ export function AdminShipmentCard({
 
           {errorMessage && (
             <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <AlertInfoIcon className="w-4 h-4 shrink-0 mt-0.5" />
               <span className="font-semibold">{errorMessage}</span>
             </div>
           )}
         </div>
       ) : (
         <div className="p-3 rounded-xl bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857] text-xs font-semibold flex items-center gap-2">
-          <PackageCheck className="w-4 h-4 shrink-0" />
+          <PackageCheckIcon className="w-4 h-4 shrink-0" />
           <span>
             Simulasi selesai: Paket telah tiba di tujuan (Delivered).
           </span>
@@ -304,7 +304,7 @@ export function AdminShipmentCard({
                   </span>{' '}
                   <span className="text-[#9CA3AF]">•</span>{' '}
                   <span className="inline-flex items-center gap-0.5 text-[#97A87A] font-medium">
-                    <MapPin className="w-3 h-3" />
+                    <MapPinIcon className="w-3 h-3" />
                     {ev.location}
                   </span>{' '}
                   <span className="text-[#9CA3AF]">
@@ -318,7 +318,7 @@ export function AdminShipmentCard({
             ))}
             {shipment.events.length > 3 && (
               <p className="text-[11px] text-[#9CA3AF] flex items-center gap-1 pl-4">
-                <Check className="w-3 h-3" />+{shipment.events.length - 3} event
+                <CheckIcon className="w-3 h-3" />+{shipment.events.length - 3} event
                 sebelumnya tersimpan di database
               </p>
             )}

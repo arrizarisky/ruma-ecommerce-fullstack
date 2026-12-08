@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { Check, AlertCircle } from 'lucide-react';
+import { AlertInfoIcon, CheckIcon } from '@/components/ui/RumaIcons';
 import type { CatalogProduct, WishlistItemWithProduct } from '@/types/catalog';
 import { WishlistModal } from './WishlistModal';
 
@@ -330,9 +330,9 @@ export function WishlistProvider({
             }`}
           >
             {toast.variant === 'error' ? (
-              <AlertCircle className="w-3.5 h-3.5" />
+              <AlertInfoIcon className="w-3.5 h-3.5" />
             ) : (
-              <Check className="w-3 h-3 stroke-3" />
+              <CheckIcon className="w-3 h-3" />
             )}
           </div>
           <span>{toast.message}</span>

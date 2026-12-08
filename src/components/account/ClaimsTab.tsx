@@ -4,19 +4,18 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  AlertCircle,
-  Clock,
-  Film,
-  Loader2,
-  Lock,
-  Play,
-  Plus,
-  RefreshCw,
-  ShieldCheck,
-  Trash2,
-  Upload,
-  Video,
-} from 'lucide-react';
+  AlertInfoIcon,
+  ClockTimerIcon,
+  LockPrivacyIcon,
+  PlayIcon,
+  PlusIcon,
+  RefreshIcon,
+  ShieldWarrantyIcon,
+  SpinnerIcon,
+  TrashDeleteIcon,
+  UploadIcon,
+  VideoIcon,
+} from '@/components/ui/RumaIcons';
 import {
   CLAIM_TYPE_OPTIONS,
   getClaimStatusMeta,
@@ -257,7 +256,7 @@ export function ClaimsTab({
             onClick={() => setIsFormOpen((prev) => !prev)}
             className="px-5 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer shadow-2xs"
           >
-            <Plus className="w-4 h-4" />
+            <PlusIcon className="w-4 h-4" />
             <span>{isFormOpen ? 'Tutup Formulir' : 'Ajukan Klaim Baru'}</span>
           </button>
         )}
@@ -268,7 +267,7 @@ export function ClaimsTab({
         <div className="rounded-3xl border border-[#F3F4F6] bg-[#FCFBF8] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div className="w-10 h-10 rounded-2xl bg-[#FFFBEB] border border-[#FEF3C7] text-[#DB9558] flex items-center justify-center shrink-0">
-              <Lock className="w-5 h-5" />
+              <LockPrivacyIcon className="w-5 h-5" />
             </div>
             <div className="space-y-1">
               <h3 className="text-sm font-bold text-[#1A241E]">
@@ -296,7 +295,7 @@ export function ClaimsTab({
           >
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-2xl bg-[#1A241E] text-white flex items-center justify-center shrink-0">
-                <Video className="w-5 h-5 text-[#DB9558]" />
+                <VideoIcon className="w-5 h-5 text-[#DB9558]" />
               </div>
               <div>
                 <h3 className="text-sm sm:text-base font-bold text-[#1A241E]">
@@ -314,7 +313,7 @@ export function ClaimsTab({
                 role="alert"
                 className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2"
               >
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <AlertInfoIcon className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{formError}</span>
               </div>
             )}
@@ -409,7 +408,7 @@ export function ClaimsTab({
                 <div className="rounded-2xl bg-white border border-[#E5E7EB] p-4 space-y-3">
                   <div className="flex items-center justify-between gap-3 text-xs">
                     <div className="flex items-center gap-2 min-w-0">
-                      <Film className="w-4 h-4 text-[#DB9558] shrink-0" />
+                      <VideoIcon className="w-4 h-4 text-[#DB9558] shrink-0" />
                       <span className="font-semibold text-[#1A241E] truncate">
                         {videoFile.name}
                       </span>
@@ -422,7 +421,7 @@ export function ClaimsTab({
                       onClick={clearSelectedVideo}
                       className="text-rose-600 hover:text-rose-700 font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <TrashDeleteIcon className="w-3.5 h-3.5" />
                       <span>Ganti</span>
                     </button>
                   </div>
@@ -441,7 +440,7 @@ export function ClaimsTab({
                   onClick={() => videoInputRef.current?.click()}
                   className="w-full py-7 px-4 rounded-2xl border-2 border-dashed border-[#D1D5DB] hover:border-[#DB9558] bg-white text-[#4B5563] hover:text-[#1A241E] flex flex-col items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <Upload className="w-6 h-6 text-[#DB9558]" />
+                  <UploadIcon className="w-6 h-6 text-[#DB9558]" />
                   <span className="text-xs font-bold">
                     Pilih Video Bukti Unboxing (.mp4 / .webm)
                   </span>
@@ -476,7 +475,7 @@ export function ClaimsTab({
                 disabled={!canSubmit}
                 className="px-6 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                {isSubmitting && <SpinnerIcon className="w-4 h-4 animate-spin" />}
                 <span>
                   {isSubmitting
                     ? 'Mengunggah Video...'
@@ -490,7 +489,7 @@ export function ClaimsTab({
 
       {claims.length === 0 ? (
         <div className="py-14 px-6 text-center rounded-3xl border border-dashed border-[#E5E7EB] bg-white space-y-3">
-          <ShieldCheck className="w-10 h-10 text-[#97A87A] mx-auto stroke-[1.5]" />
+          <ShieldWarrantyIcon className="w-10 h-10 text-[#97A87A] mx-auto" />
           <div className="text-sm sm:text-base font-bold text-[#1A241E]">
             Belum Ada Pengajuan Klaim Garansi
           </div>
@@ -555,9 +554,9 @@ export function ClaimsTab({
                         className="px-4 py-2 rounded-full border border-[#E5E7EB] hover:border-[#1A241E] bg-[#FCFBF8] hover:bg-white text-xs font-semibold text-[#1A241E] inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                       >
                         {isLoadingVideo ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-[#DB9558]" />
+                          <SpinnerIcon className="w-3.5 h-3.5 animate-spin text-[#DB9558]" />
                         ) : (
-                          <Play className="w-3.5 h-3.5 text-[#DB9558]" />
+                          <PlayIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                         )}
                         <span>
                           {isLoadingVideo
@@ -569,7 +568,7 @@ export function ClaimsTab({
                       <div className="rounded-2xl border border-[#E5E7EB] bg-[#FCFBF8] p-3.5 space-y-2.5">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4B5563]">
                           <span className="inline-flex items-center gap-1.5 font-semibold text-[#047857]">
-                            <Clock className="w-3.5 h-3.5 text-[#97A87A]" />
+                            <ClockTimerIcon className="w-3.5 h-3.5 text-[#97A87A]" />
                             <span>
                               Video bukti ditampilkan secara privat untuk
                               keamanan akun Anda
@@ -583,7 +582,7 @@ export function ClaimsTab({
                             disabled={isLoadingVideo}
                             className="inline-flex items-center gap-1 font-semibold text-[#4B5563] hover:text-[#1A241E] cursor-pointer"
                           >
-                            <RefreshCw
+                            <RefreshIcon
                               className={`w-3 h-3 ${
                                 isLoadingVideo ? 'animate-spin' : ''
                               }`}

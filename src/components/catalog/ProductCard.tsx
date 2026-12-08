@@ -4,13 +4,13 @@ import { useState, type MouseEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  Camera,
-  Check,
-  Eye,
-  Heart,
-  ShoppingCart,
-  Star,
-} from 'lucide-react';
+  CameraARIcon,
+  CheckIcon,
+  EyeQuickViewIcon,
+  HeartIcon,
+  ShoppingCartIcon,
+  StarRatingIcon,
+} from '@/components/ui/RumaIcons';
 import { useWishlist } from '@/components/account/WishlistContext';
 import { useCart } from '@/components/checkout/CartContext';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
@@ -133,8 +133,9 @@ export function ProductCard({
                 : `Simpan ${product.name} ke Wishlist`
             }
           >
-            <Heart
-              className={`w-3.5 h-3.5 md:w-4.5 md:h-4.5 ${wishlisted ? 'fill-red-500 text-red-500' : ''}`}
+            <HeartIcon
+              filled={wishlisted}
+              className={`w-3.5 h-3.5 md:w-4.5 md:h-4.5 ${wishlisted ? 'text-red-500' : ''}`}
             />
           </button>
 
@@ -157,7 +158,7 @@ export function ProductCard({
             title="Lihat AR di Ruanganmu"
             aria-label={`Pratinjau AR ${product.name}`}
           >
-            <Camera className="w-3.5 h-3.5 md:w-4.5 md:h-4.5" />
+            <CameraARIcon className="w-3.5 h-3.5 md:w-4.5 md:h-4.5" />
           </button>
         </div>
 
@@ -173,7 +174,7 @@ export function ProductCard({
               }}
               className="flex-1 py-2.5 px-3 rounded-xl bg-white/95 text-[#1A241E] text-xs font-bold shadow-md hover:bg-white flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
             >
-              <Eye className="w-4 h-4 text-[#DB9558]" />
+              <EyeQuickViewIcon className="w-4 h-4 text-[#DB9558]" />
               <span>Quick View</span>
             </button>
           ) : (
@@ -181,7 +182,7 @@ export function ProductCard({
               href={detailHref}
               className="flex-1 py-2.5 px-4 rounded-xl bg-white/95 text-[#1A241E] text-xs sm:text-sm font-bold shadow-md hover:bg-white flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
             >
-              <Eye className="w-4 h-4 text-[#DB9558]" />
+              <EyeQuickViewIcon className="w-4 h-4 text-[#DB9558]" />
               <span>Lihat Detail Lengkap</span>
             </Link>
           )}
@@ -202,7 +203,7 @@ export function ProductCard({
             </span>
 
             <div className="flex items-center gap-0.5 md:gap-1.5 text-[10px] md:text-sm text-[#1A241E] shrink-0 whitespace-nowrap font-medium">
-              <Star className="w-3 h-3 md:w-4 md:h-4 fill-[#F59E0B] text-[#F59E0B]" />
+              <StarRatingIcon filled className="w-3 h-3 md:w-4 md:h-4 text-[#F59E0B]" />
               {product.rating !== null && product.reviewCount > 0 ? (
                 <>
                   <span className="font-black">{product.rating.toFixed(1)}</span>
@@ -316,9 +317,9 @@ export function ProductCard({
               aria-label={`Tambah ${product.name} ke Keranjang`}
             >
               {justCheckedAction ? (
-                <Check className="w-3.5 h-3.5 md:w-4.5 md:h-4.5 stroke-[2.5]" />
+                <CheckIcon className="w-3.5 h-3.5 md:w-4.5 md:h-4.5" />
               ) : (
-                <ShoppingCart className="w-3.5 h-3.5 md:w-4.5 md:h-4.5" />
+                <ShoppingCartIcon className="w-3.5 h-3.5 md:w-4.5 md:h-4.5" />
               )}
             </button>
           </div>

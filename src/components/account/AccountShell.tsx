@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { AlertCircle, Check, Loader2 } from 'lucide-react';
+import { AlertInfoIcon, CheckIcon, SpinnerIcon } from '@/components/ui/RumaIcons';
 import type {
   AccountOrderSummary,
   AccountWarrantyClaimSummary,
@@ -156,9 +156,9 @@ export function AccountShell({
             }`}
           >
             {toast.variant === 'error' ? (
-              <AlertCircle className="w-5 h-5 text-red-500 shrink-0" />
+              <AlertInfoIcon className="w-5 h-5 text-red-500 shrink-0" />
             ) : (
-              <Check className="w-5 h-5 text-[#047857] shrink-0" />
+              <CheckIcon className="w-5 h-5 text-[#047857] shrink-0" />
             )}
             <span>{toast.message}</span>
           </div>
@@ -244,7 +244,7 @@ export function AccountShell({
                     className="py-3 px-8 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 disabled:opacity-60 text-white font-semibold text-xs sm:text-sm transition-all shadow-xs cursor-pointer active:scale-95 inline-flex items-center gap-2"
                   >
                     {isLoggingOut && (
-                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <SpinnerIcon className="w-4 h-4 animate-spin" />
                     )}
                     <span>
                       {isLoggingOut ? 'Mengeluarkan...' : 'Ya, Keluar Sekarang'}

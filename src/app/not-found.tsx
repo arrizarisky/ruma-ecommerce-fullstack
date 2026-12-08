@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Compass, PackageSearch, ShoppingBag } from 'lucide-react';
+import {
+  ArrowRightIcon,
+  CartBagIcon,
+  CompassIcon,
+  PackageSearchIcon,
+} from '@/components/ui/RumaIcons';
 
 export const metadata: Metadata = {
   title: '404 — Halaman Tidak Ditemukan | Ruma.',
@@ -31,7 +36,7 @@ export default function GlobalNotFound() {
       <main className="flex-1 flex items-center justify-center px-4 py-16">
         <div className="max-w-lg w-full bg-white rounded-3xl border border-[#F3F4F6] shadow-xs p-8 sm:p-10 text-center space-y-6">
           <div className="w-16 h-16 rounded-2xl bg-[#FCF9EA] border border-[#FDE68A] flex items-center justify-center mx-auto text-[#DB9558]">
-            <Compass className="w-8 h-8" />
+            <CompassIcon className="w-8 h-8" />
           </div>
 
           <div className="space-y-2.5">
@@ -53,13 +58,13 @@ export default function GlobalNotFound() {
               className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
             >
               <span>Kembali ke Beranda</span>
-              <ArrowRight className="w-4 h-4 text-[#DB9558]" />
+              <ArrowRightIcon className="w-4 h-4 text-[#DB9558]" />
             </Link>
             <Link
               href="/catalog"
               className="w-full sm:w-auto px-6 py-3 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FCFBF8] text-[#1A241E] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
             >
-              <ShoppingBag className="w-4 h-4 text-[#97A87A]" />
+              <CartBagIcon className="w-4 h-4 text-[#97A87A]" />
               <span>Lihat Katalog</span>
             </Link>
           </div>
@@ -69,7 +74,7 @@ export default function GlobalNotFound() {
               href="/track"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] hover:text-[#1A241E] transition-colors"
             >
-              <PackageSearch className="w-3.5 h-3.5 text-[#DB9558]" />
+              <PackageSearchIcon className="w-3.5 h-3.5 text-[#DB9558]" />
               <span>Sedang mencari pesanan? Lacak di sini</span>
             </Link>
           </div>

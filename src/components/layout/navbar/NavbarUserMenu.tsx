@@ -5,13 +5,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  ChevronDown,
-  Loader2,
-  LogOut,
-  Shield,
-  Truck,
-  User,
-} from 'lucide-react';
+  ChevronDownIcon,
+  LogOutIcon,
+  ShieldPlainIcon,
+  SpinnerIcon,
+  TruckDeliveryIcon,
+  UserProfileIcon,
+} from '@/components/ui/RumaIcons';
 import type { NavbarUserSummary } from './nav-data';
 
 interface NavbarUserMenuProps {
@@ -68,7 +68,7 @@ export function NavbarUserMenu({
           title="Masuk atau Daftar"
           aria-label="Masuk atau Daftar"
         >
-          <User className="w-5 h-5" strokeWidth={1.8} />
+          <UserProfileIcon className="w-5 h-5" />
         </Link>
 
         {/* Desktop & Tablet Clean Auth Links */}
@@ -125,7 +125,7 @@ export function NavbarUserMenu({
         <span className="hidden lg:inline text-xs sm:text-sm font-semibold text-[#1A241E] max-w-[110px] truncate">
           {user.firstName}
         </span>
-        <ChevronDown
+        <ChevronDownIcon
           className={`hidden md:block w-3.5 h-3.5 text-[#6B7280] transition-transform duration-150 ${
             isOpen ? 'rotate-180 text-[#1A241E]' : ''
           }`}
@@ -168,7 +168,7 @@ export function NavbarUserMenu({
                   onClick={() => setIsOpen(false)}
                   className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#1A241E] hover:bg-[#1A241E]/8 transition-colors"
                 >
-                  <Shield className="w-4 h-4 shrink-0 text-[#DB9558]" />
+                  <ShieldPlainIcon className="w-4 h-4 shrink-0 text-[#DB9558]" />
                   <span>Panel Admin RUMA</span>
                 </Link>
               )}
@@ -179,7 +179,7 @@ export function NavbarUserMenu({
                 onClick={() => setIsOpen(false)}
                 className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#4B5563] hover:bg-[#FCFBF8] hover:text-[#1A241E] transition-colors"
               >
-                <User className="w-4 h-4 shrink-0 text-[#9CA3AF]" />
+                <UserProfileIcon className="w-4 h-4 shrink-0 text-[#9CA3AF]" />
                 <span>Akun Saya</span>
               </Link>
 
@@ -189,7 +189,7 @@ export function NavbarUserMenu({
                 onClick={() => setIsOpen(false)}
                 className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#4B5563] hover:bg-[#FCFBF8] hover:text-[#1A241E] transition-colors"
               >
-                <Truck className="w-4 h-4 shrink-0 text-[#9CA3AF]" />
+                <TruckDeliveryIcon className="w-4 h-4 shrink-0 text-[#9CA3AF]" />
                 <span>Lacak Pesanan</span>
               </Link>
             </div>
@@ -208,9 +208,9 @@ export function NavbarUserMenu({
                 className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors cursor-pointer disabled:opacity-60"
               >
                 {isLoggingOut ? (
-                  <Loader2 className="w-4 h-4 shrink-0 animate-spin" />
+                  <SpinnerIcon className="w-4 h-4 shrink-0 animate-spin" />
                 ) : (
-                  <LogOut className="w-4 h-4 shrink-0" />
+                  <LogOutIcon className="w-4 h-4 shrink-0" />
                 )}
                 <span>{isLoggingOut ? 'Keluar...' : 'Keluar Akun'}</span>
               </button>

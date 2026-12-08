@@ -4,17 +4,17 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  AlertCircle,
-  Box,
-  Check,
-  ExternalLink,
-  Loader2,
-  Pencil,
-  Plus,
-  Search,
-  Sparkles,
-  Star,
-} from 'lucide-react';
+  AlertInfoIcon,
+  CheckIcon,
+  EditPenIcon,
+  ExternalLinkIcon,
+  PackageBoxIcon,
+  PlusIcon,
+  SearchIcon,
+  SparkleBadgeIcon,
+  SpinnerIcon,
+  StarRatingIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatRupiah } from '@/lib/formatters';
 import type {
@@ -209,7 +209,7 @@ export function ProductManagerView({
           onClick={() => setModalState({ mode: 'create_product' })}
           className="px-5 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 self-start sm:self-auto cursor-pointer shadow-2xs"
         >
-          <Plus className="w-4 h-4" />
+          <PlusIcon className="w-4 h-4" />
           <span>Tambah Produk Baru</span>
         </button>
       </div>
@@ -224,9 +224,9 @@ export function ProductManagerView({
           }`}
         >
           {toast.variant === 'error' ? (
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <AlertInfoIcon className="w-4 h-4 text-rose-600 shrink-0" />
           ) : (
-            <Check className="w-4 h-4 text-[#047857] shrink-0" />
+            <CheckIcon className="w-4 h-4 text-[#047857] shrink-0" />
           )}
           <span>{toast.message}</span>
         </div>
@@ -302,7 +302,7 @@ export function ProductManagerView({
           </select>
 
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <SearchIcon className="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
@@ -317,7 +317,7 @@ export function ProductManagerView({
       {/* Products List */}
       {filteredProducts.length === 0 ? (
         <div className="py-16 px-6 text-center rounded-3xl border border-dashed border-[#E5E7EB] bg-white space-y-2">
-          <Box className="w-10 h-10 text-[#D1D5DB] mx-auto" />
+          <PackageBoxIcon className="w-10 h-10 text-[#D1D5DB] mx-auto" />
           <p className="text-sm font-bold text-[#1A241E]">
             Tidak ada produk yang cocok
           </p>
@@ -401,7 +401,7 @@ export function ProductManagerView({
                           : 'bg-white border-[#E5E7EB] text-[#6B7280]'
                       }`}
                     >
-                      <Sparkles className="w-3 h-3" />
+                      <SparkleBadgeIcon className="w-3 h-3" />
                       <span>Space Saver</span>
                     </button>
 
@@ -419,7 +419,7 @@ export function ProductManagerView({
                           : 'bg-white border-[#E5E7EB] text-[#6B7280]'
                       }`}
                     >
-                      <Star className="w-3 h-3" />
+                      <StarRatingIcon filled className="w-3 h-3" />
                       <span>Best Seller</span>
                     </button>
 
@@ -430,7 +430,7 @@ export function ProductManagerView({
                       }
                       className="px-3.5 py-1.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FAFAF7] text-xs font-semibold text-[#1A241E] inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Pencil className="w-3.5 h-3.5" />
+                      <EditPenIcon className="w-3.5 h-3.5" />
                       <span>Edit</span>
                     </button>
 
@@ -441,7 +441,7 @@ export function ProductManagerView({
                       }
                       className="px-3.5 py-1.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                     >
-                      <Plus className="w-3.5 h-3.5" />
+                      <PlusIcon className="w-3.5 h-3.5" />
                       <span>SKU</span>
                     </button>
 
@@ -452,7 +452,7 @@ export function ProductManagerView({
                         aria-label={`Lihat ${product.name} di toko`}
                         className="p-1.5 rounded-full border border-[#E5E7EB] bg-white hover:bg-[#FAFAF7] text-[#4B5563]"
                       >
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <ExternalLinkIcon className="w-3.5 h-3.5" />
                       </Link>
                     )}
                   </div>
@@ -558,7 +558,7 @@ export function ProductManagerView({
                                   className="px-3 py-1.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                                 >
                                   {isSavingVar && (
-                                    <Loader2 className="w-3 h-3 animate-spin" />
+                                    <SpinnerIcon className="w-3 h-3 animate-spin" />
                                   )}
                                   <span>Simpan</span>
                                 </button>

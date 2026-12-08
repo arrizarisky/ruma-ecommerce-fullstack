@@ -3,15 +3,15 @@
 import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowLeft,
-  ChevronLeft,
-  ChevronRight,
-  Heart,
-  Maximize2,
-  Scale,
-  ShoppingBag,
-  Star,
-} from 'lucide-react';
+  ArrowLeftIcon,
+  CartBagIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  HeartIcon,
+  MaximizeIcon,
+  ScaleCompareIcon,
+  StarRatingIcon,
+} from '@/components/ui/RumaIcons';
 import { useWishlist } from '@/components/account/WishlistContext';
 import { useCompare } from '@/components/catalog/CompareContext';
 import { useCart } from '@/components/checkout/CartContext';
@@ -180,7 +180,7 @@ export function ProductDetailView({
               id="back-to-catalog-btn"
               className="flex items-center gap-1.5 font-bold text-[#1A241E] hover:text-[#DB9558] transition-colors py-1 px-2.5 rounded-lg hover:bg-[#FCFBF8] shrink-0"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeftIcon className="w-4 h-4" />
               <span>Kembali ke Katalog</span>
             </Link>
             <span className="text-[#D1D5DB]">/</span>
@@ -236,7 +236,7 @@ export function ProductDetailView({
               title={compared ? 'Hapus dari Komparasi' : 'Bandingkan Produk'}
               aria-label="Bandingkan Produk"
             >
-              <Scale className="w-4 h-4" />
+              <ScaleCompareIcon className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -367,7 +367,7 @@ export function ProductDetailView({
                 aria-label="Geser produk terkait ke kiri"
                 className="hidden sm:flex absolute -left-4 top-1/3 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-md border border-[#E5E7EB] items-center justify-center hover:border-[#1A241E] text-[#1A241E] cursor-pointer"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeftIcon className="w-5 h-5" />
               </button>
 
               <button
@@ -376,7 +376,7 @@ export function ProductDetailView({
                 aria-label="Geser produk terkait ke kanan"
                 className="hidden sm:flex absolute -right-4 top-1/3 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-md border border-[#E5E7EB] items-center justify-center hover:border-[#1A241E] text-[#1A241E] cursor-pointer"
               >
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRightIcon className="w-5 h-5" />
               </button>
 
               <div
@@ -421,10 +421,11 @@ export function ProductDetailView({
                             aria-label={`Simpan ${rel.name} ke Wishlist`}
                             className="w-8 h-8 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center transition-all cursor-pointer"
                           >
-                            <Heart
+                            <HeartIcon
+                              filled={relWishlisted}
                               className={`w-4 h-4 transition-colors ${
                                 relWishlisted
-                                  ? 'fill-red-500 text-red-500'
+                                  ? 'text-red-500'
                                   : 'text-[#1A241E] hover:text-red-500'
                               }`}
                             />
@@ -436,7 +437,7 @@ export function ProductDetailView({
                             aria-label={`Lihat detail ${rel.name}`}
                             className="w-8 h-8 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-[#1A241E] hover:text-[#DB9558] transition-all"
                           >
-                            <Maximize2 className="w-4 h-4" />
+                            <MaximizeIcon className="w-4 h-4" />
                           </Link>
 
                           <button
@@ -457,7 +458,7 @@ export function ProductDetailView({
                             aria-label={`Tambah ${rel.name} ke Keranjang`}
                             className="w-8 h-8 rounded-full bg-white shadow-xs hover:shadow-md flex items-center justify-center text-[#1A241E] hover:text-[#DB9558] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                           >
-                            <ShoppingBag className="w-4 h-4" />
+                            <CartBagIcon className="w-4 h-4" />
                           </button>
                         </div>
 
@@ -479,7 +480,7 @@ export function ProductDetailView({
                             {rel.categoryName}
                           </span>
                           <div className="flex items-center gap-1 font-bold text-[#1A241E]">
-                            <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                            <StarRatingIcon filled className="w-3.5 h-3.5 text-[#F59E0B]" />
                             <span>
                               {rel.rating !== null && rel.reviewCount > 0
                                 ? rel.rating.toFixed(1)

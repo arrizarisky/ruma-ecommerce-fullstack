@@ -5,17 +5,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  ShieldCheck,
-  Sparkles,
-  Truck,
-} from 'lucide-react';
+  AlertInfoIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  EyeOffIcon,
+  EyeQuickViewIcon,
+  ShieldWarrantyIcon,
+  SparkleBadgeIcon,
+  TruckDeliveryIcon,
+} from '@/components/ui/RumaIcons';
 import {
   AUTHENTICATED_HOME_PATH,
   sanitizeNextPath,
@@ -159,7 +159,7 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
               href="/"
               className="inline-flex items-center gap-1.5 font-semibold text-[#4B5563] hover:text-[#1A241E] transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeftIcon className="w-4 h-4" />
               <span>Kembali ke Beranda</span>
             </Link>
             <span className="text-[#D1D5DB]">|</span>
@@ -286,7 +286,7 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
                     role="alert"
                     className="p-4 rounded-2xl bg-red-50/80 border border-red-200/80 text-red-700 text-xs sm:text-sm font-medium flex items-start gap-3"
                   >
-                    <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+                    <AlertInfoIcon className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
                     <span>{errorMsg}</span>
                   </div>
                 )}
@@ -294,7 +294,7 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
                 {confirmationMsg ? (
                   <div className="p-6 rounded-2xl bg-[#ECFDF5] border border-[#D1FAE5] space-y-4">
                     <div className="flex items-start gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-[#047857] shrink-0 mt-0.5" />
+                      <CheckCircleIcon className="w-5 h-5 text-[#047857] shrink-0 mt-0.5" />
                       <div className="space-y-1">
                         <div className="text-sm font-bold text-[#1A241E]">
                           Periksa Email Anda
@@ -309,7 +309,7 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
                       className="inline-flex items-center gap-2 py-2.5 px-6 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-xs sm:text-sm transition-colors"
                     >
                       <span>Lanjut ke Halaman Masuk</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRightIcon className="w-4 h-4" />
                     </Link>
                   </div>
                 ) : (
@@ -443,9 +443,9 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
                             }
                           >
                             {showPassword ? (
-                              <EyeOff className="w-4 h-4" />
+                              <EyeOffIcon className="w-4 h-4" />
                             ) : (
-                              <Eye className="w-4 h-4" />
+                              <EyeQuickViewIcon className="w-4 h-4" />
                             )}
                           </button>
                         </div>
@@ -513,9 +513,9 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
                             }
                           >
                             {showConfirmPassword ? (
-                              <EyeOff className="w-4 h-4" />
+                              <EyeOffIcon className="w-4 h-4" />
                             ) : (
-                              <Eye className="w-4 h-4" />
+                              <EyeQuickViewIcon className="w-4 h-4" />
                             )}
                           </button>
                         </div>
@@ -549,7 +549,7 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
                           }`}
                         >
                           {acceptTerms && (
-                            <Check className="w-3.5 h-3.5 stroke-3" />
+                            <CheckIcon className="w-3.5 h-3.5" />
                           )}
                         </button>
                         <span className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
@@ -578,7 +578,7 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
                           }`}
                         >
                           {subscribePromo && (
-                            <Check className="w-3.5 h-3.5 stroke-3" />
+                            <CheckIcon className="w-3.5 h-3.5" />
                           )}
                         </button>
                         <span className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
@@ -601,7 +601,7 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
                             ? 'Membuat Akun...'
                             : 'Buat Akun Sekarang'}
                         </span>
-                        {!isSubmitting && <ArrowRight className="w-4 h-4" />}
+                        {!isSubmitting && <ArrowRightIcon className="w-4 h-4" />}
                       </button>
                     </div>
                   </form>
@@ -616,7 +616,7 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
                   className="inline-flex items-center gap-1.5 font-bold text-[#1A241E] hover:text-[#DB9558] hover:underline underline-offset-4 self-start sm:self-auto transition-colors"
                 >
                   <span>Masuk ke Akun Anda</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRightIcon className="w-4 h-4" />
                 </Link>
               </div>
             </div>
@@ -628,7 +628,7 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10">
             <div className="flex items-start gap-4">
               <div className="w-11 h-11 rounded-2xl bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center shrink-0 text-[#DB9558]">
-                <ShieldCheck className="w-5 h-5" />
+                <ShieldWarrantyIcon className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="text-sm sm:text-base font-bold text-[#1A241E]">
@@ -643,7 +643,7 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
 
             <div className="flex items-start gap-4">
               <div className="w-11 h-11 rounded-2xl bg-[#ECFDF5] border border-[#D1FAE5] flex items-center justify-center shrink-0 text-[#97A87A]">
-                <Sparkles className="w-5 h-5" />
+                <SparkleBadgeIcon className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="text-sm sm:text-base font-bold text-[#1A241E]">
@@ -658,7 +658,7 @@ export function RegisterForm({ nextPath }: RegisterFormProps) {
 
             <div className="flex items-start gap-4">
               <div className="w-11 h-11 rounded-2xl bg-[#FFFBEB] border border-[#FEF3C7] flex items-center justify-center shrink-0 text-[#DB9558]">
-                <Truck className="w-5 h-5" />
+                <TruckDeliveryIcon className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="text-sm sm:text-base font-bold text-[#1A241E]">

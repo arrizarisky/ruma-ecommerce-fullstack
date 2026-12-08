@@ -1,5 +1,10 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Calendar, Clock } from 'lucide-react';
+import {
+  ArrowRightIcon,
+  BookOpenIcon,
+  CalendarIcon,
+  ClockTimerIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import { formatDate } from '@/lib/formatters';
 import type { BlogPostSummary } from '@/types/catalog';
@@ -40,7 +45,7 @@ export function LatestBlogsSection({ posts }: LatestBlogsSectionProps) {
           href="/blog"
           className="px-4 py-2 md:px-7 md:py-3 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white text-xs md:text-sm font-bold transition-all duration-200 shadow-xs hover:shadow-md self-start sm:self-auto shrink-0 flex items-center gap-1.5 md:gap-2"
         >
-          <BookOpen className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#DB9558]" />
+          <BookOpenIcon className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#DB9558]" />
           <span>View All Blogs</span>
         </Link>
       </div>
@@ -48,7 +53,7 @@ export function LatestBlogsSection({ posts }: LatestBlogsSectionProps) {
       {/* Horizontal Snap-Scroll on Mobile, 3-Column Grid on Desktop */}
       {posts.length === 0 ? (
         <div className="rounded-3xl border border-dashed border-[#E5E7EB] bg-[#FAFAF7] py-12 px-6 text-center space-y-2">
-          <BookOpen className="w-8 h-8 text-[#DB9558] mx-auto" />
+          <BookOpenIcon className="w-8 h-8 text-[#DB9558] mx-auto" />
           <p className="text-sm font-bold text-[#1A241E]">
             Belum Ada Artikel Jurnal Terbit
           </p>
@@ -81,7 +86,7 @@ export function LatestBlogsSection({ posts }: LatestBlogsSectionProps) {
                     />
 
                     <div className="absolute -bottom-3 md:-bottom-3.5 left-1/2 -translate-x-1/2 bg-white/90 text-[#1A241E] text-[10px] md:text-sm font-bold px-3 py-1 md:px-4 md:py-1.5 rounded-full shadow-xs ring-3 md:ring-4 ring-white border border-[#F3F4F6] whitespace-nowrap z-10 flex items-center gap-1 md:gap-1.5">
-                      <Calendar className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#DB9558]" />
+                      <CalendarIcon className="w-3 h-3 md:w-3.5 md:h-3.5 text-[#DB9558]" />
                       <span>{formatDate(blog.publishedAt)}</span>
                     </div>
                   </Link>
@@ -99,7 +104,7 @@ export function LatestBlogsSection({ posts }: LatestBlogsSectionProps) {
                       </span>
                       <span className="text-[#D1D5DB]">•</span>
                       <span className="text-[#6B7280] flex items-center gap-1 font-medium">
-                        <Clock className="w-3 h-3 text-[#9CA3AF]" />
+                        <ClockTimerIcon className="w-3 h-3 text-[#9CA3AF]" />
                         {blog.readTimeMinutes} min baca
                       </span>
                     </div>
@@ -122,7 +127,7 @@ export function LatestBlogsSection({ posts }: LatestBlogsSectionProps) {
                     className="text-xs md:text-sm font-bold text-[#1A241E] underline underline-offset-4 hover:text-[#DB9558] transition-colors inline-flex items-center gap-1"
                   >
                     <span>Read More</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#DB9558]" />
+                    <ArrowRightIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                   </Link>
                 </div>
               </article>

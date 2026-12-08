@@ -3,18 +3,18 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowLeft,
-  Camera,
-  Check,
-  Heart,
-  Ruler,
-  Scale,
-  ShoppingBag,
-  Star,
-  Truck,
-  Wrench,
-  X,
-} from 'lucide-react';
+  ArrowLeftIcon,
+  CameraARIcon,
+  CartBagIcon,
+  CheckIcon,
+  CloseIcon,
+  HeartIcon,
+  RulerDimensionIcon,
+  ScaleCompareIcon,
+  StarRatingIcon,
+  TruckDeliveryIcon,
+  WrenchAssemblyIcon,
+} from '@/components/ui/RumaIcons';
 import { useWishlist } from '@/components/account/WishlistContext';
 import { useCompare } from '@/components/catalog/CompareContext';
 import { useCart } from '@/components/checkout/CartContext';
@@ -164,7 +164,7 @@ export function ProductDetailModal({
               }`}
               title="Bandingkan Spesifikasi"
             >
-              <Scale className="w-4 h-4" />
+              <ScaleCompareIcon className="w-4 h-4" />
               <span className="hidden sm:inline">Bandingkan</span>
             </button>
 
@@ -179,7 +179,7 @@ export function ProductDetailModal({
               title={wishlisted ? 'Hapus dari Wishlist' : 'Simpan ke Wishlist'}
               aria-label="Wishlist"
             >
-              <Heart className={`w-4 h-4 ${wishlisted ? 'fill-current' : ''}`} />
+              <HeartIcon filled={wishlisted} className="w-4 h-4" />
             </button>
 
             <button
@@ -188,7 +188,7 @@ export function ProductDetailModal({
               aria-label="Tutup Quick View"
               className="p-1.5 rounded-lg text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#1A241E] transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <CloseIcon className="w-5 h-5" />
             </button>
           </div>
         </div>
@@ -212,12 +212,12 @@ export function ProductDetailModal({
                   onClick={() => onOpenAR(product, selectedVariant)}
                   className="absolute bottom-3 right-3 px-3 py-2 rounded-xl bg-white/95 text-[#1A241E] hover:bg-white text-xs font-bold shadow-md flex items-center gap-2 transition-transform active:scale-95 border border-[#E5E7EB] cursor-pointer z-10"
                 >
-                  <Camera className="w-4 h-4 text-[#DB9558]" />
+                  <CameraARIcon className="w-4 h-4 text-[#DB9558]" />
                   <span>Lihat AR</span>
                 </button>
 
                 <div className="absolute top-3 left-3 bg-[#1A241E]/90 backdrop-blur-xs text-white px-2.5 py-1 rounded-lg text-[11px] font-mono flex items-center gap-1.5 z-10">
-                  <Ruler className="w-3.5 h-3.5 text-[#DB9558]" />
+                  <RulerDimensionIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                   <span>
                     {formatDimensions({
                       length: selectedVariant.lengthCm,
@@ -303,7 +303,7 @@ export function ProductDetailModal({
               <div>
                 <div className="flex items-center gap-2 mb-1 text-xs">
                   <div className="flex items-center gap-1">
-                    <Star className="w-4 h-4 fill-[#F59E0B] text-[#F59E0B]" />
+                    <StarRatingIcon filled className="w-4 h-4 text-[#F59E0B]" />
                     <span className="font-bold text-[#1A241E]">
                       {product.rating !== null && product.reviewCount > 0
                         ? product.rating.toFixed(1)
@@ -357,7 +357,7 @@ export function ProductDetailModal({
               <div className="bg-[#FCFBF8] p-3.5 rounded-xl border border-[#F3F4F6] text-xs space-y-1.5">
                 <div className="flex items-center justify-between font-bold text-[#1A241E]">
                   <span className="flex items-center gap-1.5">
-                    <Truck className="w-4 h-4 text-[#DB9558]" />
+                    <TruckDeliveryIcon className="w-4 h-4 text-[#DB9558]" />
                     <span>Estimasi Kargo Volumetrik</span>
                   </span>
                   <span>Berat tagih: {billedWeightKg} kg</span>
@@ -382,7 +382,7 @@ export function ProductDetailModal({
                     <div className="flex-1 text-xs">
                       <div className="flex items-center justify-between font-bold text-[#1A241E]">
                         <span className="flex items-center gap-1.5">
-                          <Wrench className="w-3.5 h-3.5 text-[#97A87A]" />
+                          <WrenchAssemblyIcon className="w-3.5 h-3.5 text-[#97A87A]" />
                           <span>Tambah Jasa Rakit di Tempat</span>
                         </span>
                         <span className="text-[#1A241E]">
@@ -405,7 +405,7 @@ export function ProductDetailModal({
                       key={idx}
                       className="flex items-start gap-1.5 text-xs text-[#4B5563]"
                     >
-                      <Check className="w-3.5 h-3.5 text-[#97A87A] shrink-0 mt-0.5" />
+                      <CheckIcon className="w-3.5 h-3.5 text-[#97A87A] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -540,7 +540,7 @@ export function ProductDetailModal({
               onClick={onClose}
               className="px-3 sm:px-4 py-2.5 rounded-xl border border-[#E5E7EB] text-[#1A241E] hover:bg-[#FCFBF8] font-semibold text-xs flex items-center gap-1 whitespace-nowrap"
             >
-              <ArrowLeft className="w-3.5 h-3.5 rotate-180 hidden sm:inline" />
+              <ArrowLeftIcon className="w-3.5 h-3.5 rotate-180 hidden sm:inline" />
               <span>Halaman Detail</span>
             </Link>
 
@@ -550,7 +550,7 @@ export function ProductDetailModal({
               onClick={() => void handleAddToCart()}
               className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
             >
-              <ShoppingBag className="w-3.5 h-3.5 text-[#DB9558]" />
+              <CartBagIcon className="w-3.5 h-3.5 text-[#DB9558]" />
               <span>
                 {isOutOfStock
                   ? 'Stok Habis'

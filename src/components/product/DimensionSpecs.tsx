@@ -1,6 +1,12 @@
 'use client';
 
-import { Box, Download, Ruler, Truck, Wrench } from 'lucide-react';
+import {
+  DownloadIcon,
+  PackageBoxIcon,
+  RulerDimensionIcon,
+  TruckDeliveryIcon,
+  WrenchAssemblyIcon,
+} from '@/components/ui/RumaIcons';
 import {
   calculateVolumetricWeight,
   formatDimensions,
@@ -33,7 +39,7 @@ export function DimensionSummaryCard({
     <div className="bg-[#FCFBF8] p-4 rounded-2xl border border-[#F3F4F6] space-y-3">
       <div className="flex items-center justify-between text-xs font-bold text-[#1A241E]">
         <span className="flex items-center gap-1.5">
-          <Box className="w-4 h-4 text-[#DB9558]" />
+          <PackageBoxIcon className="w-4 h-4 text-[#DB9558]" />
           <span>Dimensi &amp; Estimasi Kargo Volumetrik</span>
         </span>
         <span className="text-[11px] text-[#DB9558] font-semibold">
@@ -80,7 +86,7 @@ export function DimensionSummaryCard({
 
       <div className="pt-2 border-t border-[#F3F4F6] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4B5563]">
         <span className="inline-flex items-center gap-1.5">
-          <Truck className="w-3.5 h-3.5 text-[#DB9558]" />
+          <TruckDeliveryIcon className="w-3.5 h-3.5 text-[#DB9558]" />
           <span>
             Aktual: <strong>{actualWeightKg} kg</strong> • Volumetrik:{' '}
             <strong>{volumetricWeightKg} kg</strong>
@@ -163,7 +169,7 @@ export function DimensionSpecs({
       <div className="bg-[#FCFBF8] rounded-3xl border border-[#F3F4F6] p-6 sm:p-8 space-y-6">
         <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
           <div className="flex items-center gap-2.5 text-[#1A241E] font-bold text-base">
-            <Ruler className="w-5 h-5 text-[#DB9558]" />
+            <RulerDimensionIcon className="w-5 h-5 text-[#DB9558]" />
             <span>Spesifikasi Lengkap &amp; Informasi Teknis</span>
           </div>
           <span className="text-xs font-mono text-[#6B7280]">{variant.sku}</span>
@@ -231,7 +237,7 @@ export function DimensionSpecs({
         {product.assemblySteps.length > 0 && (
           <div className="pt-2 space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold text-[#1A241E]">
-              <Wrench className="w-4 h-4 text-[#97A87A]" />
+              <WrenchAssemblyIcon className="w-4 h-4 text-[#97A87A]" />
               <span>Panduan Ringkas Langkah Perakitan</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -268,7 +274,7 @@ export function DimensionSpecs({
               rel="noreferrer"
               className="py-2 px-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#DB9558] text-[#1A241E] text-xs font-semibold flex items-center gap-2 shadow-2xs transition-colors"
             >
-              <Download className="w-3.5 h-3.5 text-[#DB9558]" />
+              <DownloadIcon className="w-3.5 h-3.5 text-[#DB9558]" />
               <span>Download Panduan Perakitan (PDF)</span>
             </a>
           </div>

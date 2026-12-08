@@ -2,11 +2,11 @@
 
 import { useRef, useState } from 'react';
 import {
-  AlertCircle,
-  Loader2,
-  Upload,
-  X,
-} from 'lucide-react';
+  AlertInfoIcon,
+  CloseIcon,
+  SpinnerIcon,
+  UploadIcon,
+} from '@/components/ui/RumaIcons';
 import { ImageWithSkeleton } from '@/components/layout/ImageWithSkeleton';
 import type {
   AdminCategoryOption,
@@ -331,7 +331,7 @@ export function ProductFormModal({
             aria-label="Tutup modal produk"
             className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <CloseIcon className="w-4 h-4" />
           </button>
         </div>
 
@@ -344,7 +344,7 @@ export function ProductFormModal({
               role="alert"
               className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2"
             >
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <AlertInfoIcon className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}
@@ -720,9 +720,9 @@ export function ProductFormModal({
                       className="px-3.5 py-1.5 rounded-full border border-[#E5E7EB] bg-[#FCFBF8] hover:bg-white text-xs font-semibold text-[#1A241E] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       {isUploadingImage ? (
-                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#DB9558]" />
+                        <SpinnerIcon className="w-3.5 h-3.5 animate-spin text-[#DB9558]" />
                       ) : (
-                        <Upload className="w-3.5 h-3.5 text-[#DB9558]" />
+                        <UploadIcon className="w-3.5 h-3.5 text-[#DB9558]" />
                       )}
                       <span>
                         {isUploadingImage
@@ -758,7 +758,7 @@ export function ProductFormModal({
               disabled={isSubmitting || isUploadingImage}
               className="px-6 py-2.5 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-xs inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
-              {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+              {isSubmitting && <SpinnerIcon className="w-4 h-4 animate-spin" />}
               <span>{isSubmitting ? 'Menyimpan...' : 'Simpan Perubahan'}</span>
             </button>
           </div>

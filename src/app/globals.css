@@ -50,6 +50,11 @@ body {
   display: none;
 }
 
+/* Safe-area bottom padding for mobile fixed navigation bars */
+@utility pb-safe {
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom, 0px));
+}
+
 /* Modern smooth shimmer animation for skeleton loaders */
 @keyframes shimmerWave {
   0% {

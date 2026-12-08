@@ -4,11 +4,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  AlertCircle,
-  ArrowLeft,
-  CheckCircle2,
-  ShoppingBag,
-} from 'lucide-react';
+  AlertInfoIcon,
+  ArrowLeftIcon,
+  CartBagIcon,
+  CheckCircleIcon,
+} from '@/components/ui/RumaIcons';
 import { formatRupiah } from '@/lib/formatters';
 import type { UserAddressDTO } from '@/types/account';
 import { EMPTY_CART_SUMMARY, type CartPayload } from '@/types/cart';
@@ -341,7 +341,7 @@ export function CheckoutView({
         {!pendingSession && items.length === 0 ? (
           <div className="bg-white rounded-3xl border border-[#F3F4F6] p-10 sm:p-16 text-center max-w-xl mx-auto shadow-2xs space-y-5">
             <div className="w-18 h-18 rounded-full bg-[#FCF9EA] text-[#DB9558] flex items-center justify-center mx-auto">
-              <ShoppingBag className="w-9 h-9 stroke-[1.5]" />
+              <CartBagIcon className="w-9 h-9" />
             </div>
             <div className="space-y-2">
               <h1 className="text-xl sm:text-2xl font-bold text-[#1A241E]">
@@ -357,7 +357,7 @@ export function CheckoutView({
                 href="/catalog"
                 className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1A241E] hover:bg-[#1A241E]/90 text-white font-semibold text-sm transition-colors"
               >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeftIcon className="w-4 h-4" />
                 <span>Jelajahi Katalog</span>
               </Link>
               <Link
@@ -376,7 +376,7 @@ export function CheckoutView({
                   role="alert"
                   className="p-4 rounded-2xl border border-red-200 bg-red-50 text-red-700 text-xs sm:text-sm font-semibold flex items-start gap-2.5"
                 >
-                  <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                  <AlertInfoIcon className="w-5 h-5 shrink-0 mt-0.5" />
                   <span>{submitError}</span>
                 </div>
               )}
@@ -385,7 +385,7 @@ export function CheckoutView({
                 <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#D1FAE5] shadow-2xs space-y-5">
                   <div className="flex items-start gap-3">
                     <div className="w-11 h-11 rounded-2xl bg-[#ECFDF5] text-[#047857] flex items-center justify-center shrink-0">
-                      <CheckCircle2 className="w-6 h-6" />
+                      <CheckCircleIcon className="w-6 h-6" />
                     </div>
                     <div>
                       <h1 className="text-lg sm:text-xl font-bold text-[#1A241E]">

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { MapPin, Truck } from 'lucide-react';
+import { MapPinIcon, TruckDeliveryIcon } from '@/components/ui/RumaIcons';
 import { POPULAR_CITIES } from './nav-data';
 
 interface NavbarTopStripProps {
@@ -76,7 +76,7 @@ export function NavbarTopStrip({
           </div>
 
           <div className="flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-[#DB9558]" />
+            <MapPinIcon className="w-3.5 h-3.5 text-[#DB9558]" />
             <span className="hidden sm:inline text-[10px] text-[#D1D5DB]">
               Kirim ke:
             </span>
@@ -102,7 +102,7 @@ export function NavbarTopStrip({
             href="/track"
             className="hidden sm:flex hover:text-white transition-colors items-center gap-1 underline underline-offset-2 whitespace-nowrap"
           >
-            <Truck className="w-3.5 h-3.5 text-[#DB9558]" />
+            <TruckDeliveryIcon className="w-3.5 h-3.5 text-[#DB9558]" />
             <span className="text-xs">Lacak Kargo</span>
           </Link>
         </div>
