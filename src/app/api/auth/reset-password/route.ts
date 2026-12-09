@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     const { error } = await supabase.auth.resetPasswordForEmail(
       parsed.data.email,
       {
-        redirectTo: `${origin}/account`,
+        redirectTo: `${origin}/auth/callback?next=/account`,
       }
     );
 

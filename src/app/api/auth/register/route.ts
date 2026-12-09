@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { encryptPII } from '@/lib/crypto';
 import { readBoundedJsonBody } from '@/lib/http/read-json-body';
+import { getSiteUrl } from '@/lib/site-url';
 import { createClient } from '@/lib/supabase/server';
 import { registerSchema } from '@/lib/validators/auth';
 
@@ -26,11 +27,14 @@ export async function POST(request: Request) {
     const fullName = `${firstName} ${lastName}`.trim();
     const supabase = await createClient();
 
+    const origin = getSiteUrl();
+
     // Never pass plaintext phone into raw_user_meta_data / JWT claims.
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
+        emailRedirectTo: `${origin}/auth/callback`,
         data: {
           full_name: fullName,
         },
