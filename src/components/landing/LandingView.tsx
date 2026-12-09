@@ -3,12 +3,10 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ShopByRoomModal } from '@/components/catalog/ShopByRoomModal';
-import { SmartRecommendationsSection } from '@/components/catalog/SmartRecommendationsSection';
 import type {
   BlogPostSummary,
   CatalogProduct,
   RoomWithHotspots,
-  ScoredRecommendation,
 } from '@/types/catalog';
 import { CategoryBentoSection } from './CategoryBentoSection';
 import { DealsAndPromosSection } from './DealsAndPromosSection';
@@ -23,7 +21,6 @@ import { TestimonialsSection } from './TestimonialsSection';
 interface LandingViewProps {
   products: CatalogProduct[];
   rooms: RoomWithHotspots[];
-  recommendations: ScoredRecommendation[];
   blogPosts: BlogPostSummary[];
   initialRoomsOpen: boolean;
   initialRoomSlug?: string;
@@ -32,7 +29,6 @@ interface LandingViewProps {
 export function LandingView({
   products,
   rooms,
-  recommendations,
   blogPosts,
   initialRoomsOpen,
   initialRoomSlug,
@@ -74,7 +70,6 @@ export function LandingView({
       <HeroSection rooms={rooms} onOpenRooms={handleOpenRooms} />
       <CategoryBentoSection />
       <FeaturedCollectionsSection products={products} />
-      <SmartRecommendationsSection recommendations={recommendations} />
       <FlashSaleSection />
       <DealsAndPromosSection products={products} />
       <TestimonialsSection />
