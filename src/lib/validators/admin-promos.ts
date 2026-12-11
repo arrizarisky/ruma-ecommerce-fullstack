@@ -2,6 +2,8 @@ import { z } from 'zod';
 
 const uuidSchema = z.uuid({ error: 'ID kode promo tidak valid.' });
 
+export const adminPromosQuerySchema = z.strictObject({});
+
 export const promoCodeIdParamsSchema = z.strictObject({
   id: uuidSchema,
 });

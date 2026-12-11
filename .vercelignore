@@ -1,0 +1,8 @@
+legacy-ui/
+.tmp-rumafurniture/
+.scaffold-next/
+ruma-scaffold-tmp/
+coverage/
+*.log
+.env.local
+.env.*.local

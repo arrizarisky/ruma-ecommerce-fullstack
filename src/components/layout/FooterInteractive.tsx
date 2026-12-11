@@ -1,10 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
   CheckIcon,
   ChevronDownIcon,
   CloseIcon,
+  ExternalLinkIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
@@ -16,7 +18,8 @@ export type FooterModalType =
   | 'career'
   | 'privacy'
   | 'terms'
-  | 'return';
+  | 'return'
+  | 'demo';
 
 interface FooterModalTriggerProps {
   modalType: FooterModalType;
@@ -265,6 +268,123 @@ export function FooterModalTrigger({
                     Seluruh engsel hidrolik, roda modular, dan rel laci
                     dilindungi oleh Garansi Mekanisme selama 1 tahun penuh
                     dengan penggantian komponen gratis.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {modalType === 'demo' && (
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-xl font-black text-[#1A241E]">
+                    Panduan Uji &amp; Simulasi Pembayaran (Sandbox)
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
+                    Gunakan akun dan data simulasi berikut untuk menguji alur
+                    belanja hingga pengelolaan pengiriman secara menyeluruh.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-[#FCF9EA] border border-[#FDE68A] space-y-2 text-xs">
+                  <div className="font-bold text-[#1A241E]">
+                    1. Kredensial Akun Demo
+                  </div>
+                  <div className="space-y-1 text-[#4B5563]">
+                    <div>
+                      <strong className="text-[#1A241E]">Pembeli:</strong>{' '}
+                      <span className="font-mono text-[#1A241E]">
+                        customer@ruma.test
+                      </span>
+                    </div>
+                    <div>
+                      <strong className="text-[#1A241E]">Pengelola Toko:</strong>{' '}
+                      <span className="font-mono text-[#1A241E]">
+                        admin@ruma.test
+                      </span>{' '}
+                      (akses menu <span className="font-mono">/admin</span>)
+                    </div>
+                    <div>
+                      <strong className="text-[#1A241E]">Kata Sandi:</strong>{' '}
+                      <span className="font-mono font-semibold text-[#1A241E]">
+                        RumaDemo#2026
+                      </span>
+                    </div>
+                  </div>
+                  <div className="pt-1 flex flex-wrap gap-2">
+                    <Link
+                      href="/login"
+                      onClick={() => setIsOpen(false)}
+                      className="px-3 py-1.5 rounded-full bg-[#1A241E] text-white font-semibold hover:bg-[#1A241E]/90 transition-colors"
+                    >
+                      Buka Halaman Masuk
+                    </Link>
+                    <Link
+                      href="/track"
+                      onClick={() => setIsOpen(false)}
+                      className="px-3 py-1.5 rounded-full bg-white border border-[#E5E7EB] text-[#1A241E] font-semibold hover:border-[#1A241E] transition-colors"
+                    >
+                      Lacak Pesanan
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-[#FCFBF8] border border-[#F3F4F6] space-y-1.5 text-xs text-[#4B5563]">
+                  <div className="font-bold text-[#1A241E]">
+                    2. Kode Promo Uji Pengguna Baru
+                  </div>
+                  <p className="leading-relaxed">
+                    Masukkan kode{' '}
+                    <span className="font-mono font-bold text-[#047857] bg-[#ECFDF5] px-1.5 py-0.5 rounded-md">
+                      RUMA25
+                    </span>{' '}
+                    di halaman Keranjang atau Checkout untuk potongan 25% pada
+                    pesanan pertama akun baru.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-[#ECFDF5]/70 border border-[#D1FAE5] space-y-2 text-xs text-[#4B5563]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-[#1A241E]">
+                      3. Simulasi Pembayaran &amp; Cicilan 0%
+                    </span>
+                    <a
+                      href="https://simulator.sandbox.midtrans.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-bold text-[#1A241E] underline hover:text-[#DB9558] shrink-0"
+                    >
+                      <span>Payment Simulator</span>
+                      <ExternalLinkIcon className="w-3 h-3" />
+                    </a>
+                  </div>
+                  <p className="leading-relaxed">
+                    Untuk metode Virtual Account &amp; QRIS, selesaikan simulasi
+                    pelunasan melalui{' '}
+                    <a
+                      href="https://simulator.sandbox.midtrans.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#1A241E] underline hover:text-[#DB9558]"
+                    >
+                      simulator.sandbox.midtrans.com
+                    </a>
+                    .
+                  </p>
+                  <div className="bg-white/90 p-2.5 rounded-xl border border-[#E5E7EB] font-mono text-[11px] text-[#1A241E] space-y-0.5">
+                    <div>
+                      <span className="text-[#9CA3AF]">Kartu Uji:</span> 4811
+                      1111 1111 1114
+                    </div>
+                    <div>
+                      <span className="text-[#9CA3AF]">Exp / CVV / OTP:</span>{' '}
+                      12/30 · 123 · 112233
+                    </div>
+                  </div>
+                  <p className="text-[11px] leading-relaxed">
+                    <strong className="text-[#1A241E]">Uji Cicilan 0%:</strong>{' '}
+                    Pilih metode Kartu Kredit di pop-up pembayaran dan pilih
+                    tenor <strong>3, 6, atau 12 bulan</strong> (min. transaksi
+                    Rp 500.000).
                   </p>
                 </div>
               </div>

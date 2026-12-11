@@ -8,7 +8,11 @@ import {
   uploadWarrantyEvidenceVideo,
 } from '@/lib/storage';
 import { createClient } from '@/lib/supabase/server';
-import { createClaimFieldsSchema } from '@/lib/validators/claim';
+import { cleanSearchParams } from '@/lib/validators/catalog';
+import {
+  createClaimFieldsSchema,
+  customerClaimsQuerySchema,
+} from '@/lib/validators/claim';
 
 const ALLOWED_CLAIM_FORM_KEYS = new Set([
   'order_id',
@@ -19,7 +23,7 @@ const ALLOWED_CLAIM_FORM_KEYS = new Set([
 
 const MAX_CLAIM_MULTIPART_BYTES = MAX_WARRANTY_VIDEO_BYTES + 1024 * 1024;
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const supabase = await createClient();
     const {
@@ -30,6 +34,16 @@ export async function GET() {
       return NextResponse.json(
         { error: 'Autentikasi diperlukan untuk mengakses klaim garansi.' },
         { status: 401 }
+      );
+    }
+
+    const queryParsed = customerClaimsQuerySchema.safeParse(
+      cleanSearchParams(request.nextUrl.searchParams)
+    );
+    if (!queryParsed.success) {
+      return NextResponse.json(
+        { error: 'Parameter permintaan klaim garansi tidak valid.' },
+        { status: 400 }
       );
     }
 

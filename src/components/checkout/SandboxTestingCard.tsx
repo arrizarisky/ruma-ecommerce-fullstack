@@ -56,6 +56,26 @@ export function SandboxTestingCard() {
         ), lalu pilih tenor <strong>3 / 6 / 12 Bulan</strong> di dalam popup
         Snap (min. transaksi Rp 500.000).
       </p>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#4B5563] leading-relaxed bg-white/75 px-3 py-2 rounded-xl border border-[#D1FAE5]">
+        <div>
+          <strong className="text-[#1A241E]">Kode Promo Uji:</strong>{' '}
+          <span className="font-mono font-bold text-[#047857] bg-[#ECFDF5] px-1.5 py-0.5 rounded-md">
+            RUMA25
+          </span>{' '}
+          (diskon 25% pesanan pertama akun baru)
+        </div>
+        <div>
+          <strong className="text-[#1A241E]">Akun Demo:</strong>{' '}
+          <span className="font-mono text-[#1A241E]">customer@ruma.test</span>{' '}
+          / <span className="font-mono text-[#1A241E]">admin@ruma.test</span>{' '}
+          (Sandi:{' '}
+          <span className="font-mono font-semibold text-[#1A241E]">
+            RumaDemo#2026
+          </span>
+          )
+        </div>
+      </div>
     </div>
   );
 }

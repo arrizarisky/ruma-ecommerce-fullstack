@@ -26,6 +26,8 @@ export const createClaimFieldsSchema = z.strictObject({
     .max(1500, { error: 'Kronologi kendala maksimal 1500 karakter.' }),
 });
 
+export const customerClaimsQuerySchema = z.strictObject({});
+
 export const claimIdParamsSchema = z.strictObject({
   id: z.uuid({ error: 'ID klaim garansi tidak valid.' }),
 });

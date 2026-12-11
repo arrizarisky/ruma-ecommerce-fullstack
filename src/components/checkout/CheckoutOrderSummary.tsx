@@ -41,7 +41,6 @@ interface CheckoutOrderSummaryProps {
 }
 
 export function CheckoutOrderSummary({
-  checkoutMode = 'cart',
   summary,
   selectedCourier,
   hasStockIssue,
@@ -91,15 +90,6 @@ export function CheckoutOrderSummary({
           </span>
         )}
       </div>
-
-      {/* {checkoutMode === 'buy_now' && !pendingSession && (
-        <div
-          id="checkout-buy-now-badge"
-          className="px-3.5 py-2.5 rounded-xl bg-[#ECFDF5] border border-[#D1FAE5] text-[#047857] text-xs font-semibold leading-snug"
-        >
-          Beli Langsung • Item lain di keranjang Anda tetap tersimpan
-        </div>
-      )} */}
 
       <div className="divide-y divide-[#F3F4F6] text-sm">
         <div className="py-3 flex items-center justify-between">
@@ -262,8 +252,6 @@ export function CheckoutOrderSummary({
       )}
 
       <div className="pt-4 border-t border-[#F3F4F6] space-y-2.5 text-xs text-[#6B7280]">
-        {/* <div className="flex items-center gap-2">
-        </div> */}
         <div className="flex items-center gap-2">
           <PackageCheckIcon className="w-4 h-4 text-[#DB9558] shrink-0" />
           <span>Proteksi Peti Kayu Solid untuk kargo furnitur</span>

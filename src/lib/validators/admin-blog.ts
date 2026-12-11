@@ -74,6 +74,8 @@ const relatedProductIdsSchema = z
   .array(uuidSchema, { error: 'Daftar produk terkait tidak valid.' })
   .max(12, { error: 'Maksimal 12 produk terkait per artikel.' });
 
+export const adminBlogQuerySchema = z.strictObject({});
+
 export const blogPostIdParamsSchema = z.strictObject({
   id: uuidSchema,
 });

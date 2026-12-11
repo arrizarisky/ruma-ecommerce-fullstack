@@ -20,6 +20,7 @@ const ALLOWED_ADMIN_IMPORTERS = new Set([
   'src/app/api/admin/blog/[id]/route.ts',
   'src/app/api/admin/promos/route.ts',
   'src/app/api/admin/promos/[id]/route.ts',
+  'src/app/api/promo/validate/route.ts',
 ]);
 
 const ALLOWED_NEXT_PUBLIC_VARS = new Set([
@@ -184,6 +185,26 @@ async function main() {
       /\brequest\.json\s*\(/.test(content),
       false,
       `Raw request.json() found in ${rel}; use readBoundedJsonBody()`
+    );
+    if (rel.startsWith('src/app/api/admin/')) {
+      assert.ok(
+        content.includes('verifyAdminSession('),
+        `Admin API route must call verifyAdminSession(): ${rel}`
+      );
+    }
+  }
+
+  for (const ignoreFile of ['.gitignore', '.vercelignore']) {
+    const ignorePath = path.join(ROOT, ignoreFile);
+    assert.equal(
+      fs.existsSync(ignorePath),
+      true,
+      `Missing required ignore file: ${ignoreFile}`
+    );
+    const ignoreContent = fs.readFileSync(ignorePath, 'utf8');
+    assert.ok(
+      ignoreContent.includes('legacy-ui/'),
+      `${ignoreFile} must ignore legacy-ui/`
     );
   }
 

@@ -4,7 +4,11 @@ import { readBoundedJsonBody } from '@/lib/http/read-json-body';
 import { fetchAdminPromoCodesWithClient } from '@/lib/queries/admin-promos';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { verifyAdminSession } from '@/lib/supabase/verify-admin';
-import { createAdminPromoBodySchema } from '@/lib/validators/admin-promos';
+import {
+  adminPromosQuerySchema,
+  createAdminPromoBodySchema,
+} from '@/lib/validators/admin-promos';
+import { cleanSearchParams } from '@/lib/validators/catalog';
 
 function revalidatePromoRoutes() {
   revalidatePath('/admin/promos');
@@ -12,10 +16,20 @@ function revalidatePromoRoutes() {
   revalidatePath('/checkout');
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const auth = await verifyAdminSession('api/admin/promos');
     if (!auth.ok) return auth.response;
+
+    const queryParsed = adminPromosQuerySchema.safeParse(
+      cleanSearchParams(request.nextUrl.searchParams)
+    );
+    if (!queryParsed.success) {
+      return NextResponse.json(
+        { error: 'Parameter permintaan kode promo admin tidak valid.' },
+        { status: 400 }
+      );
+    }
 
     const admin = createAdminClient();
     const promos = await fetchAdminPromoCodesWithClient(admin);

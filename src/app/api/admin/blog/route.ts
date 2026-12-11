@@ -9,15 +9,29 @@ import { fetchAdminBlogPageDataWithClient } from '@/lib/queries/admin-blog';
 import { MAX_IMAGE_FILE_BYTES, uploadProductImage } from '@/lib/storage';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { verifyAdminSession } from '@/lib/supabase/verify-admin';
-import { createAdminBlogBodySchema } from '@/lib/validators/admin-blog';
+import {
+  adminBlogQuerySchema,
+  createAdminBlogBodySchema,
+} from '@/lib/validators/admin-blog';
+import { cleanSearchParams } from '@/lib/validators/catalog';
 
 const ALLOWED_BLOG_IMAGE_FORM_KEYS = new Set(['file', 'folder']);
 const MAX_BLOG_IMAGE_MULTIPART_BYTES = MAX_IMAGE_FILE_BYTES + 256 * 1024;
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const auth = await verifyAdminSession('api/admin/blog');
     if (!auth.ok) return auth.response;
+
+    const queryParsed = adminBlogQuerySchema.safeParse(
+      cleanSearchParams(request.nextUrl.searchParams)
+    );
+    if (!queryParsed.success) {
+      return NextResponse.json(
+        { error: 'Parameter permintaan artikel blog admin tidak valid.' },
+        { status: 400 }
+      );
+    }
 
     const admin = createAdminClient();
     const payload = await fetchAdminBlogPageDataWithClient(admin);

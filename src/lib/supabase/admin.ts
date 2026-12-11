@@ -10,6 +10,7 @@ import type { Database } from '@/types/database';
  * 2. `src/app/api/track/route.ts` (non-PII status/event projection only)
  * 3. `src/app/api/admin/**\/route.ts` (after `profiles.role === 'admin'` check)
  * 4. `src/app/api/checkout/route.ts` (after `getUser()` & Zod validation, for `create_order_atomic`)
+ * 5. `src/app/api/promo/validate/route.ts` (after `getUser()`, rate limit & Zod validation; exact-code lookup only, never returns promo list)
  */
 export function createAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

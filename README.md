@@ -87,6 +87,7 @@
 | **Produk & Varian SKU** | `/admin/products` | Menambah produk baru, mengubah harga, memperbarui stok tiap varian warna/material, dan mengatur biaya jasa perakitan. |
 | **Shop by Room** | `/admin/rooms` | Menambahkan foto inspirasi ruangan baru serta menempatkan dan menggeser titik pin produk secara visual di atas foto ruangan. |
 | **Pengiriman & Simulator Kurir** | `/admin/shipments` | Memecah satu pesanan pelanggan menjadi beberapa paket pengiriman (*split shipment*) dan memperbarui tahapan status pengiriman secara langsung. |
+| **Kode Promo & Voucher** | `/admin/promos` | Membuat, mengatur batas pemakaian, dan mengaktifkan atau menonaktifkan kode promo (termasuk voucher pengguna baru seperti `RUMA25`). |
 | **Klaim Garansi** | `/admin/claims` | Memeriksa video bukti keluhan pelanggan melalui tautan aman dan memperbarui status persetujuan klaim garansi. |
 | **Jurnal & Blog** | `/admin/blog` | Membuat, menyunting, menerbitkan, atau menghapus artikel inspirasi tata ruang. |
 
@@ -140,9 +141,10 @@ Penguji atau dosen penilai dapat mendaftarkan akun baru melalui halaman **`/regi
 3. Selesaikan simulasi pembayaran menggunakan data uji di bawah ini, lalu tutup pop-up pembayaran. Status pesanan pada **Akun Saya → Riwayat Pesanan** akan otomatis berubah menjadi **Dibayar (`paid`)** dan siap diproses di Panel Admin.
 
 > [!TIP]
-> **Data Uji Resmi Midtrans Sandbox**
+> **Data Uji Resmi Midtrans Sandbox & Promo**
 > * **Payment Simulator (VA / QRIS):** [`simulator.sandbox.midtrans.com`](https://simulator.sandbox.midtrans.com/)
-> * **Kartu Kredit / Cicilan 0%:** `4811 1111 1111 1114` · **Exp:** `12/30` · **CVV:** `123` · **OTP:** `112233`
+> * **Kartu Kredit / Cicilan 0%:** `4811 1111 1111 1114` · **Exp:** `12/30` · **CVV:** `123` · **OTP:** `112233` *(tenor 3/6/12 bulan, min. transaksi Rp 500.000)*
+> * **Kode Promo Uji:** `RUMA25` *(diskon 25% khusus pesanan pertama akun baru di Keranjang / Checkout)*
 
 ---
 
@@ -160,7 +162,7 @@ Bagi penguji yang ingin meninjau spesifikasi sistem atau menjalankan proyek ini 
 * **Ringkasan Menjalankan Lokal:**
   1. Pasang dependensi dengan `npm install`.
   2. Salin `.env.example` menjadi `.env.local` dan lengkapi kunci Supabase, `PII_ENCRYPTION_KEY`, Upstash Redis, serta Midtrans Sandbox.
-  3. Terapkan berkas SQL di `supabase/migrations/` (`0001` sampai `0007`) serta `supabase/seed.sql` pada **Supabase SQL Editor**.
+  3. Terapkan berkas SQL di `supabase/migrations/` (`0001` sampai `0009`) serta `supabase/seed.sql` pada **Supabase SQL Editor**.
   4. Jalankan server lokal dengan `npm run dev`.
 * **Skrip Verifikasi (`package.json`):**
   * `npm run typecheck` · `npm run lint` · `npm run build`

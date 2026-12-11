@@ -216,6 +216,12 @@ export function Footer() {
               <li>
                 <FooterModalTrigger modalType="return" label="Return Policy" />
               </li>
+              <li>
+                <FooterModalTrigger
+                  modalType="demo"
+                  label="Panduan Uji (Sandbox)"
+                />
+              </li>
             </ul>
           </div>
 

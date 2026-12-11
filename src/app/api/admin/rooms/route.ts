@@ -10,15 +10,26 @@ import { getAdminRoomsPageData } from '@/lib/queries/admin-rooms';
 import { MAX_IMAGE_FILE_BYTES, uploadProductImage } from '@/lib/storage';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { verifyAdminSession } from '@/lib/supabase/verify-admin';
-import { createAdminRoomBodySchema } from '@/lib/validators/admin-rooms';
+import { createAdminRoomBodySchema, adminRoomsQuerySchema } from '@/lib/validators/admin-rooms';
+import { cleanSearchParams } from '@/lib/validators/catalog';
 
 const ALLOWED_ROOM_IMAGE_FORM_KEYS = new Set(['file', 'folder']);
 const MAX_ROOM_IMAGE_MULTIPART_BYTES = MAX_IMAGE_FILE_BYTES + 256 * 1024;
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const auth = await verifyAdminSession('api/admin/rooms');
     if (!auth.ok) return auth.response;
+
+    const queryParsed = adminRoomsQuerySchema.safeParse(
+      cleanSearchParams(request.nextUrl.searchParams)
+    );
+    if (!queryParsed.success) {
+      return NextResponse.json(
+        { error: 'Parameter permintaan ruangan Shop by Room admin tidak valid.' },
+        { status: 400 }
+      );
+    }
 
     const payload = await getAdminRoomsPageData();
     return NextResponse.json(

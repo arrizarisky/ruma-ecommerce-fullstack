@@ -23,6 +23,8 @@ const roomSlugSchema = z
 
 const roundPercent = (value: number) => Math.round(value * 100) / 100;
 
+export const adminRoomsQuerySchema = z.strictObject({});
+
 export const roomSceneIdParamsSchema = z.strictObject({
   id: uuidSchema,
 });
